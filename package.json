@@ -9,28 +9,18 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@emotion/react": "^11.7.1",
-    "@emotion/styled": "^11.6.0",
     "@material-ui/core": "^4.12.3",
-    "@mui/icons-material": "^5.2.4",
-    "@mui/material": "^5.2.4",
-    "@mui/styles": "^5.2.3",
     "axios": "^0.24.0",
-    "css-loader": "^6.5.1",
     "next": "12.0.4",
     "react": "17.0.2",
     "react-dom": "17.0.2",
     "react-redux": "^7.2.6",
     "redux": "^4.1.2",
-    "redux-thunk": "^2.4.1",
-    "sass-loader": "^12.4.0",
-    "style-loader": "^3.3.1"
+    "redux-thunk": "^2.4.1"
   },
   "devDependencies": {
-    "@zeit/next-css": "^1.0.1",
     "eslint": "7",
     "eslint-config-next": "12.0.4",
-    "redux-devtools-extension": "^2.13.9",
-    "url-loader": "^4.1.1"
+    "redux-devtools-extension": "^2.13.9"
   }
 }
