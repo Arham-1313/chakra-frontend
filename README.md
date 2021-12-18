@@ -5,6 +5,7 @@ It is a generator to output xml from ui components developed by user.
 This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
 ## Installation
+
 Clone the repository through https or ssh
 
 Install the dependencies
@@ -35,10 +36,28 @@ You can start editing the page by modifying `pages/index.jsx`. The page auto-upd
 
 The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
 
+## Code Formatting
+
+If using vscode
+
+- Add the extension StandardJS - JavaScript Standard Style by Sam Chen
+- Add the extension `Prettier-Standard - JavaScript formatter` by numso
+- Override your VSCode settings by the following JSON
+
+  ```JSON{
+
+  "editor.tabSize": 2,
+
+  "editor.formatOnSave": true,
+
+  "editor.formatOnSaveTimeout": 1500
+  ```
+
+- Override this only in the workspace setting for frontend
 
 ## Author
 
 👤 **ayush bansal**
 
-* Website: http://ayu023ban.github.io
-* Github: [@ayu023ban](https://github.com/ayu023ban)
+- Website: http://ayu023ban.github.io
+- Github: [@ayu023ban](https://github.com/ayu023ban)
