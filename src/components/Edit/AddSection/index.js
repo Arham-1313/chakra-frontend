@@ -128,7 +128,7 @@ export default function AddSection () {
           </Grid>
         </DialogContent>
         <DialogActions disableSpacing className={classes.dialogAction}>
-          <Button sx={button} onClick={handleClose}>
+          <Button variant='contained' sx={button} onClick={handleClose}>
             Create new section
           </Button>
         </DialogActions>
