@@ -3,6 +3,8 @@ import Stack from '@mui/material/Stack'
 import { styled } from '@mui/material/styles'
 import EditForm from '../src/components/Edit/CMSComponents'
 import ComponentTree from '../src/components/Edit/ComponentTree'
+import PublishBar from '../src/components/Edit/PublishBar'
+
 const Item = styled(Paper)(({ theme }) => ({
   ...theme.typography.body2,
   padding: theme.spacing(1),
@@ -16,7 +18,7 @@ export default function DirectionStack () {
       <Stack fullWidth direction='row' spacing={2}>
         <ComponentTree />
         <Stack direction='column' spacing={2}>
-          <Item>Item 2</Item>
+          <PublishBar />
           <Item>Item 2</Item>
           <EditForm />
         </Stack>
