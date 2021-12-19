@@ -7,13 +7,13 @@ const useStyles = makeStyles({
     justifyContent: 'space-between',
     alignItems: 'center',
     font: 'Work Sans',
-    fontColor: colors.dialogTitle,
+    fontColor: colors.ns9,
     fontSize: '18px',
     fontWeight: '500'
   },
   dialogContentText: {
     font: 'Work Sans',
-    fontColor: colors.dialogText,
+    fontColor: colors.ns7,
     fontSize: '14px',
     fontWeight: '400',
     marginBottom: '8px'

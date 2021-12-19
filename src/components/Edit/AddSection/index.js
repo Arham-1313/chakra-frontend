@@ -31,7 +31,7 @@ const Item = styled(Paper)(({ theme }) => ({
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'center',
-  color: '#677993',
+  color: colors.ns7,
   width: '10rem'
 }))
 
@@ -51,7 +51,7 @@ export default function AddSection () {
   }
 
   const getColor = idx => {
-    if (selected === idx) return { background: colors.containerActive }
+    if (selected === idx) return { background: colors.ns5 }
     else return { background: colors.containerInactive }
   }
 

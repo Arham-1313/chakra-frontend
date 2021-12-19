@@ -1,18 +1,40 @@
 import { colors } from './colors.module.css'
 
 export const button = {
-  color: colors.buttonText,
-  backgroundColor: colors.buttonBackground,
-  border: 'none',
   borderRadius: '2px',
   textAlign: 'center',
+  margin: '4px',
   paddingLeft: '20px',
   paddingRight: '20px',
   paddingTop: '8px',
   paddingBottom: '8px',
-  '&:hover': {
-    backgroundColor: colors.buttonBackground,
-
-    color: colors.buttonText
+  fontFamily: 'Work Sans , sans-serif',
+  '&.MuiButton-outlined': {
+    paddingTop: '6px',
+    paddingBottom: '6px',
+    color: colors.ns9,
+    border: '2px solid',
+    borderColor: colors.ns9,
+    '&:hover': {
+      paddingTop: '6px',
+      paddingBottom: '6px',
+      color: colors.ns9,
+      border: '2px solid',
+      borderColor: colors.ns9
+    }
+  },
+  '&.MuiButton-contained': {
+    color: colors.buttonText,
+    backgroundColor: colors.ns9,
+    '&:hover': {
+      backgroundColor: colors.ns9,
+      color: colors.buttonText
+    }
   }
+}
+
+export const buttonGroup = {
+  display: 'flex',
+  flexDirection: 'row',
+  justifyContent: 'flex-end'
 }
