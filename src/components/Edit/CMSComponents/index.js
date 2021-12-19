@@ -7,9 +7,7 @@ import {
   Button,
   MenuItem,
   FormControl,
-  FormGroup,
-  InputLabel,
-  NativeSelect
+  FormGroup
 } from '@mui/material'
 import ContainerIcon, { containers } from '../containers'
 import useStyles, { header } from './CMSComponent.module.css'
