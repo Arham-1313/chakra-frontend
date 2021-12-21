@@ -24,7 +24,7 @@ const useStyles = makeStyles({
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
-    position: 'absolute',
+    position: 'fixed',
     bottom: 0
   },
   footerItem: {

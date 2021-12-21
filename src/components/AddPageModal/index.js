@@ -74,10 +74,10 @@ function AddPageModal () {
       <Button variant='outlined' onClick={handleClickOpen}>
         Add new page
       </Button>
-      <Dialog open={open} onClose={handleClose} fullScreen >
+      <Dialog open={open} onClose={handleClose} fullScreen>
         <div className={styles.addpageContainer}>
-          <Box className={styles.addpageForm} sx={{display:'flex'}}>
-            <Box sx={{display : 'flex'}} className={styles.headingClosebutton}>
+          <Box className={styles.addpageForm} sx={{ display: 'flex' }}>
+            <Box sx={{ display: 'flex' }} className={styles.headingClosebutton}>
               <div>
                 <p className={styles.headingText}> Add new page:</p>
               </div>
@@ -87,8 +87,11 @@ function AddPageModal () {
                 </IconButton>
               </div>
             </Box>
-            <Box sx={{display:'flex'}} className ={styles.formFields}>
-              <Box sx={{display:'flex'}} className ={styles.specialParentNode}>
+            <Box sx={{ display: 'flex' }} className={styles.formFields}>
+              <Box
+                sx={{ display: 'flex' }}
+                className={styles.specialParentNode}
+              >
                 <FormControl className={styles.specialnode} size='small'>
                   <InputLabel
                     id='labelSpecialNode'
@@ -150,7 +153,10 @@ function AddPageModal () {
                   onChange={handleChangeTitle}
                 />
               </FormControl>
-              <Box sx={{ display: 'flex',justifyContent: 'space-between'}} className={styles.templateAccess}>
+              <Box
+                sx={{ display: 'flex', justifyContent: 'space-between' }}
+                className={styles.templateAccess}
+              >
                 <FormControl className={styles.initialtemplate} size='small'>
                   <InputLabel
                     id='initialtemplate'
@@ -218,7 +224,7 @@ function AddPageModal () {
                     ))}
                   </Select>
                 </FormControl>
-              </Box> 
+              </Box>
             </Box>
             <ButtonUnstyled
               className={styles.createButton}

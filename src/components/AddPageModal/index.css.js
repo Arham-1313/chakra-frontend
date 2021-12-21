@@ -5,7 +5,7 @@ const useStyles = makeStyles({
   addpageContainer: {
     height: '100vh',
     width: '100vw',
-    position:'relative',
+    position: 'relative',
     backgroundColor: colors.bgColormodal
   },
   headingClosebutton: {
@@ -116,7 +116,7 @@ const useStyles = makeStyles({
   },
   boxformultiselect: {
     marginTop: '0.25rem',
-    flexWrap: 'wrap',
+    flexWrap: 'wrap'
   }
 })
 export default useStyles

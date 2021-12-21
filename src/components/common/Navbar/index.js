@@ -1,4 +1,4 @@
-import * as React from "react";
+import * as React from 'react'
 import {
   AppBar,
   Toolbar,
@@ -6,50 +6,50 @@ import {
   IconButton,
   Box,
   Avatar,
-  Button,
-} from "@mui/material";
-import DefaultImage from "../../../../public/assets/logo.svg";
-import LogoutIcon from "@mui/icons-material/Logout";
-import Image from "next/image";
-import Menu from "@mui/material/Menu";
-import MenuItem from "@mui/material/MenuItem";
-import Divider from "@mui/material/Divider";
-import useStyles from "./navbar.module.css.js";
+  Button
+} from '@mui/material'
+import DefaultImage from '../../../../public/assets/logo.svg'
+import LogoutIcon from '@mui/icons-material/Logout'
+import Image from 'next/image'
+import Menu from '@mui/material/Menu'
+import MenuItem from '@mui/material/MenuItem'
+import Divider from '@mui/material/Divider'
+import useStyles from './navbar.module.css.js'
 
-function Navbar() {
-  const [anchorEl, setAnchorEl] = React.useState(null);
-  const open = Boolean(anchorEl);
-  const handleClick = (event) => {
-    setAnchorEl(event.currentTarget);
-  };
+function Navbar () {
+  const [anchorEl, setAnchorEl] = React.useState(null)
+  const open = Boolean(anchorEl)
+  const handleClick = event => {
+    setAnchorEl(event.currentTarget)
+  }
   const handleClose = () => {
-    setAnchorEl(null);
-  };
+    setAnchorEl(null)
+  }
 
-  const navStyles = useStyles();
+  const navStyles = useStyles()
   return (
-    <AppBar position="static">
-      <Toolbar className={navStyles.navbar} variant="dense">
+    <AppBar position='static'>
+      <Toolbar className={navStyles.navbar} variant='dense'>
         <Box className={navStyles.leftNavbar}>
           <Box className={navStyles.img}>
-            <DefaultImage/>
+            <DefaultImage />
           </Box>
           <Box className={navStyles.title}>
             <Typography
               className={navStyles.titleFont}
-              sx="typography"
-              component="div"
+              sx='typography'
+              component='div'
             >
               CMS Generator
             </Typography>
           </Box>
         </Box>
         <Box className={navStyles.rightNavbar}>
-          <Button className={navStyles.button} variant="contained">
+          <Button className={navStyles.button} variant='contained'>
             <Typography
               className={navStyles.buttonText}
-              sx="typography"
-              component="div"
+              sx='typography'
+              component='div'
             >
               Explore UI Library
             </Typography>
@@ -60,15 +60,15 @@ function Navbar() {
             open={open}
             onClose={handleClose}
             className={navStyles.menu}
-            onKeyDown={(e) => e.stopPropagation()}
+            onKeyDown={e => e.stopPropagation()}
             PaperProps={{
               style: {
-                width: "17.5rem",
-                height: "7.625rem",
+                width: '17.5rem',
+                height: '7.625rem',
                 backgroundImage: 'url("../assets/dropdown.svg")',
-                backgroundColor: "none",
-                boxShadow: "none",
-              },
+                backgroundColor: 'none',
+                boxShadow: 'none'
+              }
             }}
           >
             <MenuItem
@@ -98,7 +98,7 @@ function Navbar() {
         </Box>
       </Toolbar>
     </AppBar>
-  );
+  )
 }
 
-export default Navbar;
+export default Navbar
