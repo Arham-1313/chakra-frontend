@@ -3,14 +3,11 @@ import {
   Box,
   Divider,
   Typography,
-  TextField,
   Button,
-  MenuItem,
   FormControl,
   FormGroup
 } from '@mui/material'
-import ContainerIcon, { containers } from '../containers'
-import useStyles, { header } from './CMSComponent.module.css'
+import useStyles from './CMSComponent.module.css'
 import { button, buttonGroup } from '../../../../styles/button.module.css'
 import {
   typographyLight,
@@ -18,79 +15,16 @@ import {
 } from '../../../../styles/typography.module.css'
 import { colors } from '../../../../styles/colors.module.css'
 
-function TextEditField (props) {
-  return (
-    <FormControl
-      sx={{
-        display: 'flex',
-        flexDirection: 'row',
-        justifyContent: 'left',
-        alignItems: 'flex-start',
-        width: '400px',
-        margin: '10px'
-      }}
-    >
-      <Typography
-        sx={typographyLight}
-        style={{ marginRight: '23px', fontSize: '18px', fontWeight: '400' }}
-      >
-        {props.fieldName}:
-      </Typography>
-      <TextField
-        variant='outlined'
-        size={props.size}
-        multiline
-        rows={props.rows}
-      />
-    </FormControl>
-  )
-}
+import { useSelector } from 'react-redux'
+import { useEffect, useState } from 'react'
+import { getComponentJson } from './utils'
 
-// Pass the onChange functions through props to reuse these components everytime
-function DropdownField (props) {
-  const [option, setOption] = React.useState()
-
-  const handleChange = event => {
-    setOption(event.target.value)
-  }
-  return (
-    <FormControl
-      sx={{
-        display: 'flex',
-        flexDirection: 'row',
-        justifyContent: 'left',
-        alignItems: 'flex-start',
-        margin: '10px'
-      }}
-    >
-      <Typography
-        sx={typographyLight}
-        style={{ marginRight: '23px', fontSize: '18px', fontWeight: '400' }}
-      >
-        {' '}
-        {props.fieldName}:
-      </Typography>
-      <div>
-        <TextField
-          id='outlined-select-currency'
-          select
-          label='Component'
-          value={option}
-          onChange={handleChange}
-          fullWidth
-          size='normal'
-          sx={{ width: '15rem' }}
-        >
-          {props.menu.map(option => (
-            <MenuItem key={option.key} value={option.value}>
-              {option.label}
-            </MenuItem>
-          ))}
-        </TextField>
-      </div>
-    </FormControl>
-  )
-}
+import {
+  TextEditField,
+  DropdownField,
+  DropdownWithCaptionField,
+  ContainerInfoHeader
+} from './editFormFields'
 
 const menu = [
   { value: '10', key: 'First Item', label: 'Label 1' },
@@ -99,76 +33,91 @@ const menu = [
   { value: '40', key: 'Fourth Item', label: 'Label 4' }
 ]
 
-export default function EditForm () {
-  const containerType = 'halfWidthContainer' // Will come from props
+export function TabEditForm () {
   const classes = useStyles()
-  const [tabType, setTabType] = React.useState('p')
 
-  const handleTabChange = event => {
-    setTabType(event.target.value)
+  return (
+    <>
+      <div className={classes.typeSelectHeader}>
+        <div>
+          <Typography
+            variant='subtitle1'
+            sx={typographyDark}
+            style={{ display: 'block' }}
+          >
+            Tabs:
+          </Typography>
+          <Typography
+            variant='subtitle2'
+            sx={typographyLight}
+            style={{ display: 'block' }}
+          >
+            Allows you to divide similar content into different factions
+          </Typography>
+        </div>
+        <FormControl>
+          <DropdownField
+            menu={menu}
+            label={'Type'}
+            size={'small'}
+            className={classes.typeSelect}
+            fullWidth={true}
+          />
+        </FormControl>
+      </div>
+      <TextEditField fieldName='Tab title' size='small' rows={1} />
+      <TextEditField fieldName='Tab title' size='large' rows={2} />
+      <DropdownWithCaptionField fieldName='Option select' menu={menu} />
+    </>
+  )
+}
+
+function SelectFormType (props) {
+  const componentId = useSelector(state => state.edit.activeComponentId)
+  const isJsonLoaded = useSelector(state => state.edit.isLoaded)
+  const jsonData = useSelector(state => state.edit.jsonData)
+  const [data, setData] = useState({})
+
+  useEffect(() => {
+    if (isJsonLoaded === true) {
+      setData(getComponentJson({ ...jsonData }, componentId))
+    }
+  })
+
+  if (Object.keys(data).length !== 0) {
+    console.log('Here is Data', data)
+    switch (props.componentType) {
+      case 'Tabs':
+        return <TabEditForm />
+      default:
+        return <></>
+    }
+  } else {
+    // Correct this to return correct loaded screen
+    return <></>
   }
+}
+
+export default function EditForm (props) {
+  const classes = useStyles()
+  const containerType = 'halfWidthContainer' // Will come from props
 
   return (
     <div>
       <Box fullWidth className={classes.editBox}>
-        <Box component='span' sx={header}>
-          <span>
-            <Typography variant='subtitle1' sx={typographyLight}>
-              Section Type:
-            </Typography>
-            <Typography sx={typographyDark}>
-              {containers[containerType]}
-            </Typography>
-          </span>
-          <ContainerIcon container={containerType} />
-        </Box>
+        <ContainerInfoHeader containerType={containerType} />
         <Divider
           sx={{ borderBottomColor: colors.ns6, borderBottomWidth: '1px' }}
           variant='inset'
         />
         <FormGroup>
-          <div className={classes.typeSelectHeader}>
-            <div>
-              <Typography
-                variant='subtitle1'
-                sx={typographyDark}
-                style={{ display: 'block' }}
-              >
-                Tabs:
-              </Typography>
-              <Typography
-                variant='subtitle2'
-                sx={typographyLight}
-                style={{ display: 'block' }}
-              >
-                Allows you to divide similar content into different factions
-              </Typography>
-            </div>
-            <FormControl>
-              <TextField
-                className={classes.typeSelect}
-                id='outlined-select-currency'
-                select
-                label='Type'
-                value={tabType}
-                onChange={handleTabChange}
-                fullWidth
-                size='small'
-              >
-                <MenuItem value='p'>Primary Tab</MenuItem>
-                <MenuItem value='s'>Secondary Tab</MenuItem>
-              </TextField>
-            </FormControl>
-          </div>
-          <TextEditField fieldName='Tab title' size='small' rows={1} />
-          <TextEditField fieldName='Tab title' size='large' rows={2} />
-          <DropdownField fieldName='Option select' menu={menu} />
+          <SelectFormType componentType={'Tabs'} />
           <Box sx={buttonGroup}>
             <Button variant='outlined' sx={button}>
-              Button 1
+              Save Item
             </Button>
             <Button variant='contained' sx={button}>
-              Button 2
+              Save and add new Item
             </Button>
           </Box>
         </FormGroup>

@@ -4,7 +4,10 @@ import { styled } from '@mui/material/styles'
 import EditForm from '../src/components/Edit/CMSComponents'
 import ComponentTree from '../src/components/Edit/ComponentTree'
 import PublishBar from '../src/components/Edit/PublishBar'
-import ComponentPalette from '../src/components/Edit/CMSComponentPalette'
+import { getPageJson } from '../redux/actions/Edit'
+
+import { useSelector, useDispatch } from 'react-redux'
+import { useEffect } from 'react'
 
 const Item = styled(Paper)(({ theme }) => ({
   ...theme.typography.body2,
@@ -14,13 +17,25 @@ const Item = styled(Paper)(({ theme }) => ({
 }))
 
 export default function DirectionStack () {
+  const dispatch = useDispatch()
+
+  useEffect(() => {
+    dispatch(getPageJson(1, callback))
+  }, [dispatch])
+
+  const callback = res => {
+    if (res !== 200) {
+      console.log(res)
+    }
+  }
+
   return (
     <div>
       <Stack fullWidth direction='row' spacing={2}>
         <ComponentTree />
         <Stack direction='column' spacing={2}>
           <PublishBar />
-          <ComponentPalette />
+          {/* <ComponentPalette /> */}
           <EditForm />
         </Stack>
         <Item>Item 3</Item>

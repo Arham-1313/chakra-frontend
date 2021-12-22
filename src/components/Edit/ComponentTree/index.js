@@ -1,5 +1,6 @@
 import * as React from 'react'
-
+import { useSelector, useDispatch } from 'react-redux'
+import { useEffect, useState } from 'react'
 import { TreeView, TreeItem } from '@material-ui/lab'
 import { Box, SvgIcon, Typography, Divider } from '@mui/material'
 import { alpha, withStyles } from '@material-ui/core/styles'
@@ -10,6 +11,8 @@ import { dummy } from '../dummy'
 import AddSection from '../AddSection'
 import { typographyDark } from '../../../../styles/typography.module.css'
 import { colors } from '../../../../styles/colors.module.css'
+import { getPageJson } from '../../../../redux/actions/Edit'
+import { setActiveComponentId } from '../../../../redux/actions/Edit'
 
 // TO DO: Add styling and redux
 function MinusSquare (props) {
@@ -54,8 +57,25 @@ const StyledTreeItem = withStyles(theme => ({
 }))(props => <TreeItem {...props} />)
 
 export default function ComponentTree () {
+  const jsonNodes = useSelector(state => state.edit.jsonData)
+  const isLoaded = useSelector(state => state.edit.isLoaded)
+  // const activeComponentId = useSelector(state => state.edit.activeComponentId)
+
+  const dispatch = useDispatch()
+
+  const setComponentId = (e, id) => {
+    dispatch(setActiveComponentId(id))
+  }
+
   const renderTree = nodes => (
-    <StyledTreeItem key={nodes.id} nodeId={nodes.id} label={nodes.label}>
+    <StyledTreeItem
+      key={nodes.id}
+      nodeId={String(nodes.id)}
+      label={nodes.label}
+      onClick={e => {
+        setComponentId(e, nodes.id)
+      }}
+    >
       {Array.isArray(nodes.children)
         ? nodes.children.map(node => renderTree(node))
         : null}
@@ -79,8 +99,8 @@ export default function ComponentTree () {
         defaultEndIcon={<CloseSquare />}
         sx={{ height: 264, flexGrow: 1, maxWidth: 400, overflowY: 'auto' }}
       >
-        {Array.isArray(dummy.children[1].children)
-          ? dummy.children[1].children.map(node => renderTree(node))
+        {isLoaded === true && Array.isArray(jsonNodes.children[1].children)
+          ? jsonNodes.children[1].children.map(node => renderTree(node))
           : null}
       </TreeView>
       <AddSection />
