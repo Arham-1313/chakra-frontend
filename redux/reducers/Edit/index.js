@@ -4,7 +4,8 @@ const initialState = {
   jsonData: {},
   isLoaded: false,
   erred: false,
-  activeComponentId: -1
+  activeComponentId: -1,
+  maxIdUsed: 0
 }
 
 export const editReducer = (state = initialState, action) => {
@@ -14,6 +15,7 @@ export const editReducer = (state = initialState, action) => {
         ...state,
         jsonData: action.payload.json,
         activeComponentId: action.payload.body_id,
+        maxIdUsed: action.payload.max_id,
         isLoaded: true
       }
     }
@@ -21,6 +23,12 @@ export const editReducer = (state = initialState, action) => {
       return {
         ...state,
         activeComponentId: action.componentId
+      }
+    }
+    case types.SET_PAGE_JSON: {
+      return {
+        ...state,
+        jsonData: action.jsonData
       }
     }
     default:

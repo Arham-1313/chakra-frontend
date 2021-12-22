@@ -1,10 +1,29 @@
+// Let's write a linear search too!
+
+export const componentSearchLinear = (childrenArray, componentId) => {
+  let component
+  for (let i = 0; i < childrenArray.length; i++) {
+    if (childrenArray[i].id === componentId) {
+      return childrenArray[i]
+    }
+    if (childrenArray[i].children === undefined) {
+      continue
+    }
+    component = componentSearchLinear(childrenArray[i].children, componentId)
+    if (component !== null) {
+      return component
+    }
+  }
+  return component
+}
+
 export const getComponentJson = (jsonData, componentId) => {
-  var children = jsonData.children //jsonData has first component HTML
-  return searchComponent(
+  // jsonData has first component HTML
+  return componentSearchLinear(
     jsonData.children,
-    componentId,
-    0,
-    jsonData.children.length - 1
+    componentId
+    // 0,
+    // jsonData.children.length - 1
   )
 }
 
@@ -52,7 +71,7 @@ export const searchComponent = (
       )
     }
 
-    var slice =
+    const slice =
       parseInt(endIdx / 2) + 1 === endIdx
         ? Array(childrenArray[endIdx])
         : childrenArray.slice(parseInt(endIdx / 2) + 1, endIdx + 1)
@@ -64,4 +83,54 @@ export const searchComponent = (
       endIdx - (parseInt(endIdx / 2) + 1)
     )
   }
+}
+
+export const setComponentJSON = (
+  componentId,
+  componentJSON,
+  completeJsonData
+) => {
+  for (let i = 0; i < completeJsonData.children.length; i++) {
+    if (completeJsonData.children[i].id === componentId) {
+      completeJsonData.children[i] = componentJSON
+      return completeJsonData
+    }
+    if (completeJsonData.children[i].children !== undefined) {
+      const b = setComponentJSON(
+        componentId,
+        componentJSON,
+        completeJsonData.children[i]
+      )
+      if (b !== null) {
+        completeJsonData.children[i] = b
+        return completeJsonData
+      }
+    }
+  }
+  return null
+}
+
+export const addChildComponentJSON = (
+  componentId, // needed to choose parent
+  componentJSON,
+  completeJsonData
+) => {
+  for (let i = 0; i < completeJsonData.children.length; i++) {
+    if (completeJsonData.children[i].id === componentId) {
+      completeJsonData.children.push(componentJSON)
+      return completeJsonData
+    }
+    if (completeJsonData.children[i].children !== undefined) {
+      const b = addChildComponentJSON(
+        componentId,
+        componentJSON,
+        completeJsonData.children[i]
+      )
+      if (b !== null) {
+        completeJsonData.children[i] = b
+        return completeJsonData
+      }
+    }
+  }
+  return null
 }

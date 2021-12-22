@@ -18,7 +18,19 @@ import {
 } from '../../../../styles/typography.module.css'
 import { colors } from '../../../../styles/colors.module.css'
 
-export function TextEditField (props) {
+import { useEffect, useState } from 'react'
+
+export function TextEditField ({
+  defaultValue,
+  fieldName,
+  size,
+  rows,
+  onChange
+}) {
+  const [initialValue, setInitialValue] = useState('')
+  useEffect(() => {
+    setInitialValue(defaultValue)
+  }, [defaultValue])
   return (
     <FormControl
       sx={{
@@ -34,13 +46,15 @@ export function TextEditField (props) {
         sx={typographyLight}
         style={{ marginRight: '23px', fontSize: '18px', fontWeight: '400' }}
       >
-        {props.fieldName}:
+        {fieldName}:
       </Typography>
       <TextField
         variant='outlined'
-        size={props.size}
+        size={size}
         multiline
-        rows={props.rows}
+        rows={rows}
+        onChange={onChange}
+        defaultValue={initialValue}
       />
     </FormControl>
   )

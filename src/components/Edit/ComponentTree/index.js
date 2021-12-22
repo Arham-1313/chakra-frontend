@@ -1,17 +1,14 @@
 import * as React from 'react'
 import { useSelector, useDispatch } from 'react-redux'
-import { useEffect, useState } from 'react'
 import { TreeView, TreeItem } from '@material-ui/lab'
 import { Box, SvgIcon, Typography, Divider } from '@mui/material'
 import { alpha, withStyles } from '@material-ui/core/styles'
 // import ExpandIcon from '../../../../public/assets/icons/tree-icons/open.svg'
 // import CollapseIcon from '../../../../public/assets/icons/tree-icons/close.svg'
 // import EndIcon from '../../../../public/assets/icons/tree-icons/end.svg'
-import { dummy } from '../dummy'
 import AddSection from '../AddSection'
 import { typographyDark } from '../../../../styles/typography.module.css'
 import { colors } from '../../../../styles/colors.module.css'
-import { getPageJson } from '../../../../redux/actions/Edit'
 import { setActiveComponentId } from '../../../../redux/actions/Edit'
 
 // TO DO: Add styling and redux

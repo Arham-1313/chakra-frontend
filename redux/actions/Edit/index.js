@@ -21,3 +21,9 @@ export const setActiveComponentId = componentId => {
     dispatch({ type: types.SET_COMPOENENT_ID, componentId: componentId })
   }
 }
+
+export const setPageJSON = completeJsonData => {
+  return async dispatch => {
+    dispatch({ type: types.SET_PAGE_JSON, jsonData: completeJsonData })
+  }
+}
