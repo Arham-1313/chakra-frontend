@@ -27,7 +27,6 @@ function SelectFormType (props) {
   })
 
   if (Object.keys(data).length !== 0) {
-    // console.log('Here is Data', data)
     switch (data.label) {
       case 'Tabs':
         return <TabEditForm />

@@ -1,5 +1,6 @@
 import * as React from 'react'
-import { useSelector, useDispatch } from 'react-redux'
+import { useEffect } from 'react'
+import { useSelector, useDispatch, shallowEqual } from 'react-redux'
 import { TreeView, TreeItem } from '@material-ui/lab'
 import { Box, SvgIcon, Typography, Divider } from '@mui/material'
 import { alpha, withStyles } from '@material-ui/core/styles'
@@ -54,15 +55,29 @@ const StyledTreeItem = withStyles(theme => ({
 }))(props => <TreeItem {...props} />)
 
 export default function ComponentTree () {
-  const jsonNodes = useSelector(state => state.edit.jsonData)
-  const isLoaded = useSelector(state => state.edit.isLoaded)
-  // const activeComponentId = useSelector(state => state.edit.activeComponentId)
+  const editStore = useSelector(state => state.edit)
+
+  const [js, setJs] = React.useState({})
 
   const dispatch = useDispatch()
 
   const setComponentId = (e, id) => {
     dispatch(setActiveComponentId(id))
   }
+
+  useEffect(() => {
+    setJs(editStore.jsonData)
+  })
+
+  useEffect(() => {
+    console.log(
+      'Component Tree Re render',
+      editStore.jsonData,
+      editStore.isLoaded,
+      editStore.jsonData.children
+    )
+    setJs({ ...editStore.jsonData })
+  }, [editStore.jsonData])
 
   const renderTree = nodes => (
     <StyledTreeItem
@@ -96,8 +111,11 @@ export default function ComponentTree () {
         defaultEndIcon={<CloseSquare />}
         sx={{ height: 264, flexGrow: 1, maxWidth: 400, overflowY: 'auto' }}
       >
-        {isLoaded === true && Array.isArray(jsonNodes.children[1].children)
-          ? jsonNodes.children[1].children.map(node => renderTree(node))
+        {editStore.isLoaded === true &&
+        Array.isArray(editStore.jsonData.children[1].children)
+          ? editStore.jsonData.children[1].children.map(node =>
+              renderTree(node)
+            )
           : null}
       </TreeView>
       <AddSection />

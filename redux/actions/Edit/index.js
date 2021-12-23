@@ -24,6 +24,19 @@ export const setActiveComponentId = componentId => {
 
 export const setPageJSON = completeJsonData => {
   return async dispatch => {
-    dispatch({ type: types.SET_PAGE_JSON, jsonData: completeJsonData })
+    dispatch({
+      type: types.SET_PAGE_JSON,
+      jsonData: completeJsonData
+    })
+  }
+}
+
+export const addNewComponent = (completeJsonData, pageId) => {
+  return async dispatch => {
+    dispatch({
+      type: types.ADD_NEW_COMPONENT,
+      jsonData: completeJsonData,
+      maxPageId: pageId + 1
+    })
   }
 }

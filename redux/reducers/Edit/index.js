@@ -28,9 +28,19 @@ export const editReducer = (state = initialState, action) => {
     case types.SET_PAGE_JSON: {
       return {
         ...state,
-        jsonData: action.jsonData
+        jsonData: action.jsonData,
+        isJsonLoaded: true
       }
     }
+    case types.ADD_NEW_COMPONENT: {
+      return {
+        ...state,
+        jsonData: action.jsonData,
+        isJsonLoaded: true,
+        maxIdUsed: action.maxPageId
+      }
+    }
+
     default:
       return state
   }

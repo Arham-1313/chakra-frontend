@@ -18,10 +18,13 @@ const Item = styled(Paper)(({ theme }) => ({
 
 export default function DirectionStack () {
   const dispatch = useDispatch()
+  const jsonData = useSelector(state => state.edit.jsonData)
 
   useEffect(() => {
     dispatch(getPageJson(1, callback))
   }, [dispatch])
+
+  useEffect(() => {}, [jsonData])
 
   const callback = res => {
     if (res !== 200) {

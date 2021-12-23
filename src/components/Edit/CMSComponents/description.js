@@ -12,12 +12,15 @@ import {
 } from '../../../../styles/typography.module.css'
 import { TextEditField } from './editFormFields'
 import { setComponentJSON, addChildComponentJSON } from './utils'
-import { setPageJSON } from '../../../../redux/actions/Edit/index'
+import {
+  setPageJSON,
+  addNewComponent
+} from '../../../../redux/actions/Edit/index'
+
 export function DescriptionEditForm (props) {
   const classes = useStyles()
-  const jsonData = useSelector(state => state.edit.jsonData)
   const [data, setData] = useState(props.data)
-  const maxIdUsed = useSelector(state => state.edit.maxIdUsed)
+  const editStore = useSelector(state => state.edit)
 
   const onChange = e => {
     setData({
@@ -25,29 +28,30 @@ export function DescriptionEditForm (props) {
       innerText: e.target.value
     })
   }
+
   useEffect(() => {
-    console.log(props.data)
+    console.log('Re rendering edit', props)
     setData({
       ...props.data
     })
-  }, [props.data])
+  }, [props.data, editStore])
 
   const dispatch = useDispatch()
   const save = () => {
-    dispatch(setPageJSON(setComponentJSON(data.id, data, jsonData)))
+    dispatch(setPageJSON(setComponentJSON(data.id, data, editStore.jsonData)))
   }
 
   const saveAndAdd = () => {
-    let newJson = setComponentJSON(data.id, data, jsonData)
+    let newJson = setComponentJSON(data.id, data, editStore.jsonData)
     const newDesc = {
       innerText: '',
-      id: maxIdUsed + 1,
+      id: editStore.maxIdUsed + 1,
       label: 'Description'
     }
     newJson = addChildComponentJSON(data.id, newDesc, newJson)
-    console.log(newJson)
-    dispatch(setPageJSON(newJson))
+    dispatch(addNewComponent(newJson, editStore.maxIdUsed))
   }
+
   return (
     <FormGroup>
       <div className={classes.typeSelectHeader}>
@@ -70,7 +74,7 @@ export function DescriptionEditForm (props) {
         fieldName='Description'
         size='large'
         rows={3}
-        defaultValue={props.data.innerText}
+        value={data.innerText}
         onChange={onChange}
       />
       <Box sx={buttonGroup}>
