@@ -15,16 +15,16 @@ import { LinkEditForm } from './link'
 import { ImageEditForm } from './image'
 
 function SelectFormType (props) {
-  const componentId = useSelector(state => state.edit.activeComponentId)
-  const isJsonLoaded = useSelector(state => state.edit.isLoaded)
-  const jsonData = useSelector(state => state.edit.jsonData)
+  const editStore = useSelector(state => state.edit)
   const [data, setData] = useState({})
 
   useEffect(() => {
-    if (isJsonLoaded === true) {
-      setData(getComponentJson({ ...jsonData }, componentId))
+    if (editStore.isLoaded === true) {
+      setData(
+        getComponentJson({ ...editStore.jsonData }, editStore.activeComponentId)
+      )
     }
-  })
+  }, [editStore])
 
   if (Object.keys(data).length !== 0) {
     switch (data.label) {

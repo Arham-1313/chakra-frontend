@@ -37,7 +37,7 @@ export const editReducer = (state = initialState, action) => {
         ...state,
         jsonData: action.jsonData,
         isJsonLoaded: true,
-        maxIdUsed: action.maxPageId
+        maxIdUsed: action.maxComponentId
       }
     }
 

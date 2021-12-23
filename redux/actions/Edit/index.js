@@ -31,12 +31,12 @@ export const setPageJSON = completeJsonData => {
   }
 }
 
-export const addNewComponent = (completeJsonData, pageId) => {
+export const addNewComponent = (completeJsonData, maxComponentId) => {
   return async dispatch => {
     dispatch({
       type: types.ADD_NEW_COMPONENT,
       jsonData: completeJsonData,
-      maxPageId: pageId + 1
+      maxComponentId: maxComponentId + 1
     })
   }
 }
