@@ -134,3 +134,10 @@ export const addChildComponentJSON = (
   }
   return null
 }
+
+export const addNewSection = (componentJson, completeJsonData) => {
+  // Append it to the end of body children
+  // 1st Index is the body tag
+  completeJsonData.children[1].children.push(componentJson)
+  return completeJsonData
+}

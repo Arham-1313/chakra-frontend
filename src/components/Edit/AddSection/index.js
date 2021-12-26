@@ -13,6 +13,11 @@ import {
   experimentalStyled as styled
 } from '@mui/material'
 
+import { useSelector, useDispatch } from 'react-redux'
+
+import { addNewSection } from '../CMSComponents/utils'
+import { setPageJSON } from '../../../../redux/actions/Edit'
+
 import CloseIcon from '../../../../public/assets/icons/close.svg'
 import FullWidthIcon from '../../../../public/assets/icons/container-icons/fullwidth.svg'
 import HalfWidthIcon from '../../../../public/assets/icons/container-icons/halfwidth.svg'
@@ -35,9 +40,14 @@ const Item = styled(Paper)(({ theme }) => ({
   width: '10rem'
 }))
 
-export default function AddSection () {
+export default function AddSection (props) {
   const [open, setOpen] = React.useState(false)
   const [selected, setSelected] = React.useState(0)
+  const [label, setLabel] = React.useState('FullWidthContainer')
+
+  const editStore = useSelector(state => state.edit)
+  const dispatch = useDispatch()
+
   const handleClickOpen = () => {
     setOpen(true)
   }
@@ -46,7 +56,18 @@ export default function AddSection () {
     setOpen(false)
   }
 
-  const handleOnClickGridItem = idx => {
+  const handleSubmit = () => {
+    const data = {
+      label: label
+    }
+    const newJson = addNewSection(data, editStore.jsonData)
+    console.log('DATA -- ', data, newJson, editStore.jsonData, props.pageId)
+    dispatch(setPageJSON(props.pageId, newJson, () => {}))
+    setOpen(false)
+  }
+
+  const handleOnClickGridItem = (idx, containerLabel) => {
+    setLabel(containerLabel)
     setSelected(idx)
   }
 
@@ -79,7 +100,10 @@ export default function AddSection () {
           >
             <Grid item xs={2} sm={4} md={4} key={0}>
               <Item style={getColor(0)}>
-                <IconButton onClick={() => handleOnClickGridItem(0)}>
+                <IconButton
+                  name='FullWidthContainer'
+                  onClick={() => handleOnClickGridItem(0, 'FullWidthContainer')}
+                >
                   <FullWidthIcon />
                 </IconButton>
                 Full Width Container
@@ -87,7 +111,10 @@ export default function AddSection () {
             </Grid>
             <Grid item xs={2} sm={4} md={4} key={1}>
               <Item style={getColor(1)}>
-                <IconButton onClick={() => handleOnClickGridItem(1)}>
+                <IconButton
+                  name='HalfWidthContainer'
+                  onClick={() => handleOnClickGridItem(1, 'HalfWidthContainer')}
+                >
                   <HalfWidthIcon />
                 </IconButton>
                 Half Width Container
@@ -95,7 +122,12 @@ export default function AddSection () {
             </Grid>
             <Grid item xs={2} sm={4} md={4} key={2}>
               <Item style={getColor(2)}>
-                <IconButton onClick={() => handleOnClickGridItem(2)}>
+                <IconButton
+                  name='EightyTwentyContainer'
+                  onClick={() =>
+                    handleOnClickGridItem(2, 'EightyTwentyContainer')
+                  }
+                >
                   <EightyTwentyIcon />
                 </IconButton>
                 Eighty Twenty Container
@@ -103,7 +135,12 @@ export default function AddSection () {
             </Grid>
             <Grid item xs={2} sm={4} md={4} key={3}>
               <Item style={getColor(3)}>
-                <IconButton onClick={() => handleOnClickGridItem(3)}>
+                <IconButton
+                  name='TwentyEightyContainer'
+                  onClick={() =>
+                    handleOnClickGridItem(3, 'TwentyEightyContainer')
+                  }
+                >
                   <TwentyEightyIcon />
                 </IconButton>
                 Twenty Eighty Container
@@ -111,7 +148,12 @@ export default function AddSection () {
             </Grid>
             <Grid item xs={2} sm={4} md={4} key={4}>
               <Item style={getColor(4)}>
-                <IconButton onClick={() => handleOnClickGridItem(4)}>
+                <IconButton
+                  name='SixtyFortyContainer'
+                  onClick={() =>
+                    handleOnClickGridItem(4, 'SixtyFortyContainer')
+                  }
+                >
                   <SixtyFortyIcon />
                 </IconButton>
                 Sixty Forty Container
@@ -119,7 +161,12 @@ export default function AddSection () {
             </Grid>
             <Grid item xs={2} sm={4} md={4} key={5}>
               <Item style={getColor(5)}>
-                <IconButton onClick={() => handleOnClickGridItem(5)}>
+                <IconButton
+                  name='FortySixtyContainer'
+                  onClick={() =>
+                    handleOnClickGridItem(5, 'FortySixtyContainer')
+                  }
+                >
                   <FortySixtyIcon />
                 </IconButton>
                 Forty Sixty Container
@@ -128,7 +175,7 @@ export default function AddSection () {
           </Grid>
         </DialogContent>
         <DialogActions disableSpacing className={classes.dialogAction}>
-          <Button variant='contained' sx={button} onClick={handleClose}>
+          <Button variant='contained' sx={button} onClick={handleSubmit}>
             Create new section
           </Button>
         </DialogActions>

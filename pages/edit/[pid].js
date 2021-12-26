@@ -41,7 +41,7 @@ export default function DirectionStack () {
   return (
     <div>
       <Stack fullWidth direction='row' spacing={2}>
-        <ComponentTree />
+        <ComponentTree pageId={router.query.pid} />
         <Stack direction='column' spacing={2}>
           <PublishBar />
           {/* <ComponentPalette /> */}

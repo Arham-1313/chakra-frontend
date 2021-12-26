@@ -54,7 +54,7 @@ const StyledTreeItem = withStyles(theme => ({
   }
 }))(props => <TreeItem {...props} />)
 
-export default function ComponentTree () {
+export default function ComponentTree (props) {
   const editStore = useSelector(state => state.edit)
 
   const [js, setJs] = React.useState({})
@@ -112,7 +112,7 @@ export default function ComponentTree () {
             )
           : null}
       </TreeView>
-      <AddSection />
+      <AddSection pageId={props.pageId} />
     </Box>
   )
 }

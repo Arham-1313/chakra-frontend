@@ -27,7 +27,6 @@ export function LinkEditForm (props) {
       ...data,
       [e.target.name]: e.target.value
     })
-    console.log('Change', data, e)
   }
 
   useEffect(() => {
