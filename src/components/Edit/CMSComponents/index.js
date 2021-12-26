@@ -33,9 +33,17 @@ function SelectFormType (props) {
       case 'Description':
         return <DescriptionEditForm data={data} pageId={props.pageId} />
       case 'ArrowLink':
+        return (
+          <LinkEditForm data={data} pageId={props.pageId} type='arrow_link' />
+        )
       case 'TextLink':
+        return (
+          <LinkEditForm data={data} pageId={props.pageId} type='text_link' />
+        )
       case 'Button':
-        return <LinkEditForm pageId={props.pageId} />
+        return (
+          <LinkEditForm data={data} pageId={props.pageId} type='button_link' />
+        )
       case 'Image':
       case 'FluidImage':
         return <ImageEditForm pageId={props.pageId} />

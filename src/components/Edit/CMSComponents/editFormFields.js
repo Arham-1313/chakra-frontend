@@ -46,6 +46,7 @@ export function TextEditField (props) {
         variant='outlined'
         size={props.size}
         multiline
+        name={props.name}
         rows={props.rows}
         onChange={props.onChange}
         value={props.value}
@@ -55,17 +56,14 @@ export function TextEditField (props) {
 }
 
 export function DropdownField (props) {
-  const [option, setOption] = React.useState()
-  const handleChange = event => {
-    setOption(event.target.value)
-  }
   return (
     <TextField
       id='outlined-select-currency'
       select
+      name={props.name}
       label={props.label}
-      value={option}
-      onChange={handleChange}
+      value={props.value}
+      onChange={props.onChange}
       fullWidth
       size={props.size ? props.size : 'normal'}
       className={props.className}
@@ -99,7 +97,13 @@ export function DropdownWithCaptionField (props) {
         {props.fieldName}:
       </Typography>
       <div>
-        <DropdownField menu={props.menu} label={'Component'}></DropdownField>
+        <DropdownField
+          onChange={props.onChange}
+          menu={props.menu}
+          label={props.label}
+          name={props.name}
+          value={props.value}
+        />
       </div>
     </FormControl>
   )
