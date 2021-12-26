@@ -20,7 +20,7 @@ const useStyles = makeStyles({
     left: 0,
     right: 0,
     margin: 'auto',
-    background: colors.bgColorForm,
+    background: colors.white,
     boxShadow: '0rem 0.25rem 1.25rem 0rem #0000001f',
     borderRadius: '0.5rem',
     paddingLeft: '4rem',
@@ -43,7 +43,7 @@ const useStyles = makeStyles({
     lineHeight: '0.082rem',
     letterSpacing: '0rem',
     textAlign: 'left',
-    color: '#021028'
+    color: colors.ns9
   },
   specialParentNode: {
     justifyContent: 'space-between'
@@ -61,7 +61,7 @@ const useStyles = makeStyles({
     fontFamily: '"Work Sans", sans-serif',
     fontSize: '1rem',
     marginLeft: '-0.25rem',
-    color: colors.formTextfieldLabel
+    color: colors.ns7
   },
   parentnode: {
     minWidth: '55%',
@@ -75,7 +75,7 @@ const useStyles = makeStyles({
     marginLeft: '-0.75rem',
     fontFamily: 'Work Sans, sans-serif',
     fontSize: '1.2rem',
-    color: colors.formTextfieldLabel
+    color: colors.ns7
   },
   textfieldInput: {
     marginTop: '0.75rem',
@@ -96,8 +96,8 @@ const useStyles = makeStyles({
   },
   createButton: {
     alignSelf: 'flex-start',
-    color: colors.formCreateButtonText,
-    backgroundColor: colors.formCreateButton,
+    color: colors.buttonText,
+    backgroundColor: colors.ns9,
     fontFamily: 'Work Sans, sans-serif',
     border: 'none',
     borderRadius: '0.125rem',
@@ -111,7 +111,7 @@ const useStyles = makeStyles({
   },
   selectedValues: {
     borderRadius: '0.25rem',
-    backgroundColor: colors.formSelctedMultibgColor,
+    backgroundColor: colors.ns5,
     height: '1.25rem'
   },
   boxformultiselect: {

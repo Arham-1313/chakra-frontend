@@ -3,7 +3,7 @@ import { colors } from '../../../../styles/colors.module.css'
 
 const useStyles = makeStyles({
   navbar: {
-    backgroundColor: colors.navbar,
+    backgroundColor: colors.white,
     boxShadow: '0rem 0.25rem 1.5rem rgba(26, 26, 26, 0.04)',
     display: 'flex',
     position: 'relative',
@@ -44,7 +44,7 @@ const useStyles = makeStyles({
     fontWeight: 'normal',
     fontSize: '1.25rem',
     lineHeight: '1.5rem',
-    color: colors.navbarTitleFont
+    color: colors.ns9
   },
   button: {
     position: 'relative',
@@ -52,11 +52,11 @@ const useStyles = makeStyles({
     height: '2.5rem',
     alignItems: 'center',
     verticalAlign: 'middle',
-    backgroundColor: colors.buttonBackground,
+    backgroundColor: colors.ns9,
     borderRadius: '0.13rem',
     textTransform: 'unset !important',
     '&:hover': {
-      backgroundColor: colors.buttonBackground
+      backgroundColor: colors.ns9
     }
   },
   buttonText: {
@@ -65,7 +65,7 @@ const useStyles = makeStyles({
     fontWeight: 'normal',
     fontSize: '1rem',
     lineHeight: '1.5rem',
-    color: colors.navbarButtonText
+    color: colors.buttonText
   },
   avatar: {
     position: 'relative',
@@ -103,7 +103,7 @@ const useStyles = makeStyles({
     fontWeight: 'normal',
     fontSize: '0.875rem',
     lineHeight: '1.063rem',
-    color: colors.role,
+    color: colors.ns6,
     '&:hover': {
       backgroundColor: 'transparent'
     }
@@ -116,7 +116,7 @@ const useStyles = makeStyles({
     height: '0rem',
     opacity: '0.7',
     border: '0.031rem solid',
-    borderColor: colors.divider
+    borderColor: colors.ns6
   },
   logout: {
     top: '5.332rem',

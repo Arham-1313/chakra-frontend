@@ -9,12 +9,12 @@ export const typography = {
 }
 export const footerImg = {
   ...typography,
-  color: colors.img
+  color: colors.ns7
 }
 
 const useStyles = makeStyles({
   footerContainer: {
-    background: colors.footer,
+    background: colors.ns5,
     fontFamily: 'Lato',
     fontSize: 16,
     fontStyle: 'normal',
