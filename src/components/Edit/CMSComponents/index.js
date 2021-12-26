@@ -29,18 +29,18 @@ function SelectFormType (props) {
   if (Object.keys(data).length !== 0) {
     switch (data.label) {
       case 'Tabs':
-        return <TabEditForm />
+        return <TabEditForm pageId={props.pageId} />
       case 'Description':
-        return <DescriptionEditForm data={data} />
+        return <DescriptionEditForm data={data} pageId={props.pageId} />
       case 'ArrowLink':
       case 'TextLink':
       case 'Button':
-        return <LinkEditForm />
+        return <LinkEditForm pageId={props.pageId} />
       case 'Image':
       case 'FluidImage':
-        return <ImageEditForm />
+        return <ImageEditForm pageId={props.pageId} />
       default:
-        return <ImageEditForm />
+        return <ImageEditForm pageId={props.pageId} />
     }
   } else {
     // Correct this to return correct loaded screen
@@ -60,7 +60,7 @@ export default function EditForm (props) {
           sx={{ borderBottomColor: colors.ns6, borderBottomWidth: '1px' }}
           variant='inset'
         />
-        <SelectFormType />
+        <SelectFormType pageId={props.pageId} />
       </Box>
     </div>
   )

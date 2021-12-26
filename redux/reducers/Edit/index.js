@@ -29,7 +29,8 @@ export const editReducer = (state = initialState, action) => {
       return {
         ...state,
         jsonData: action.jsonData,
-        isJsonLoaded: true
+        isJsonLoaded: true,
+        maxIdUsed: action.maxIdUsed
       }
     }
     case types.ADD_NEW_COMPONENT: {

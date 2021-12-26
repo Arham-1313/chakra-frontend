@@ -70,12 +70,6 @@ export default function ComponentTree () {
   })
 
   useEffect(() => {
-    console.log(
-      'Component Tree Re render',
-      editStore.jsonData,
-      editStore.isLoaded,
-      editStore.jsonData.children
-    )
     setJs({ ...editStore.jsonData })
   }, [editStore.jsonData])
 

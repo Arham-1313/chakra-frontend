@@ -1,8 +1,7 @@
 import * as React from 'react'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { button, buttonGroup } from '../../../../styles/button.module.css'
 import { useDispatch, useSelector } from 'react-redux'
-import { useEffect } from 'react'
 
 import { Typography, Box, Button, FormGroup } from '@mui/material'
 import useStyles from './CMSComponent.module.css'
@@ -20,6 +19,7 @@ import {
 export function DescriptionEditForm (props) {
   const classes = useStyles()
   const [data, setData] = useState(props.data)
+  const [disabled, setDisabled] = useState(false)
   const editStore = useSelector(state => state.edit)
 
   const onChange = e => {
@@ -30,7 +30,6 @@ export function DescriptionEditForm (props) {
   }
 
   useEffect(() => {
-    console.log('Re rendering edit', props)
     setData({
       ...props.data
     })
@@ -38,18 +37,22 @@ export function DescriptionEditForm (props) {
 
   const dispatch = useDispatch()
   const save = () => {
-    dispatch(setPageJSON(setComponentJSON(data.id, data, editStore.jsonData)))
+    dispatch(
+      setPageJSON(
+        props.pageId,
+        setComponentJSON(editStore.activeComponentId, data, editStore.jsonData)
+      )
+    )
   }
 
   const saveAndAdd = () => {
     let newJson = setComponentJSON(data.id, data, editStore.jsonData)
     const newDesc = {
       innerText: '',
-      id: editStore.maxIdUsed + 1,
       label: 'Description'
     }
     newJson = addChildComponentJSON(data.id, newDesc, newJson)
-    dispatch(addNewComponent(newJson, editStore.maxIdUsed))
+    dispatch(setPageJSON(props.pageId, newJson))
   }
 
   return (
@@ -78,10 +81,24 @@ export function DescriptionEditForm (props) {
         onChange={onChange}
       />
       <Box sx={buttonGroup}>
-        <Button variant='outlined' onClick={save} sx={button}>
+        <Button
+          variant='outlined'
+          onClick={() => {
+            setDisabled(true)
+            save()
+          }}
+          sx={button}
+        >
           Save Item
         </Button>
-        <Button variant='contained' onClick={saveAndAdd} sx={button}>
+        <Button
+          variant='contained'
+          onClick={() => {
+            setDisabled(true)
+            saveAndAdd()
+          }}
+          sx={button}
+        >
           Save and add new Item
         </Button>
       </Box>

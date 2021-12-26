@@ -22,16 +22,24 @@ export const setActiveComponentId = componentId => {
   }
 }
 
-export const setPageJSON = completeJsonData => {
+export const setPageJSON = (pageId, completeJsonData, callback) => {
   return async dispatch => {
-    dispatch({
-      type: types.SET_PAGE_JSON,
-      jsonData: completeJsonData
-    })
+    try {
+      const res = await axios.put(getPageJsonAPI(pageId), {
+        page_data: completeJsonData
+      })
+      dispatch({
+        type: types.SET_PAGE_JSON,
+        jsonData: res.data.json,
+        maxIdUsed: res.data.max_id
+      })
+    } catch (err) {
+      callback(err)
+    }
   }
 }
 
-export const addNewComponent = (completeJsonData, maxComponentId) => {
+export const addNewComponent = (pageId, completeJsonData, maxComponentId) => {
   return async dispatch => {
     dispatch({
       type: types.ADD_NEW_COMPONENT,
