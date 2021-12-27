@@ -35,3 +35,7 @@ yarn-error.log*
 
 # editor
 .vscode
+
+#yarn.lock and package-lock.json
+yarn.lock
+package-lock.json
