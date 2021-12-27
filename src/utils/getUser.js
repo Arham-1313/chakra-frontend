@@ -1,16 +1,16 @@
 import axios from 'axios';
+import { OAUTH, LOGIN_CHECK } from './backend_urls';
 
 async function getUser(code) {
     let log = false;
     let user = null;
     if (code !== undefined && code !== null) {
         user = await axios
-            .get(`/api/cms_auth/oauth_redirect/?code=${code}`, { withCredentials: true })
+            .get(`${OAUTH.concat(code)}`, { withCredentials: true })
             .then(res => {
                 return res.data.user;
             })
             .catch(err => {
-                console.log(err);
                 return null;
             })
         if (user !== null) {
@@ -18,10 +18,9 @@ async function getUser(code) {
         }
     } else {
         let res = await axios
-            .get(`/api/cms_auth/check_login`, { withCredentials: true })
+            .get(`${LOGIN_CHECK}`, { withCredentials: true })
             .then(res => res.data)
             .catch(err => {
-                console.log(err);
                 log = false;
                 return null;
             })

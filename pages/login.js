@@ -1,28 +1,23 @@
 import Login from '../src/components/Login'
-import { connect } from 'react-redux';
+import { useSelector, shallowEqual, useDispatch } from 'react-redux';
 import React from 'react';
 import Router from 'next/router';
 import PromiseAction from '../src/components/Login/actions/promiseAction';
 
-function Authenticate(props) {
+export default function Authenticate(props) {
+    const { loggedIn } = useSelector(state => ({
+        loggedIn: state.login.loggedIn,
+    }), shallowEqual);
+
+    const dispatch = useDispatch();
+
     React.useEffect(() => {
-        props.login();
+        dispatch(PromiseAction());
     }, [])
     React.useEffect(() => {
-        if (props.loggedIn === true) {
+        if (loggedIn === true) {
             Router.push("/");
         }
-    }, [props.loggedIn])
+    }, [loggedIn])
     return <Login />;
 }
-const mapStateToProps = state => {
-    return {
-        loggedIn: state.login.loggedIn
-    }
-}
-const mapDispatchToProps = dispatch => {
-    return {
-        login: code => dispatch(PromiseAction(code))
-    }
-}
-export default connect(mapStateToProps, mapDispatchToProps)(Authenticate);
