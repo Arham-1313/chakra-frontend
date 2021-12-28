@@ -1,12 +1,13 @@
 import makeStyles from "@mui/styles/makeStyles";
+import { colors } from '../../../../styles/colors.module.css'
 
 const useStyles = makeStyles({
   container404: {
-    height: "95%",
+    height: "90vh",
     paddingTop: "5%",
     paddingLeft: "10%",
     paddingRight: "25%",
-    background: "#F4F6F9",
+    background: colors.ns2,
     display: "flex",
     flexDirection: "column",
   },
@@ -23,7 +24,7 @@ const useStyles = makeStyles({
     fontFamily: '"Work Sans", sans-serif',
     fontSize: "1.125rem",
     fontWeight: 400,
-    color: "#677993",
+    color: colors.ns7,
     margin: "0.5rem",
   },
   gobackbutton: {
@@ -36,11 +37,11 @@ const useStyles = makeStyles({
   button: {
     textTransform: "none",
     borderWidth: "0.125rem",
-    borderColor: "#324766",
+    borderColor: colors.ns8,
     width: "15%",
     fontFamily: '"Work Sans", sans-serif',
     fontSize: "1.125rem",
-    color: "#324766",
+    color: colors.ns8,
   },
 });
 export default useStyles;
