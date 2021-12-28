@@ -1,7 +1,6 @@
 import * as React from 'react'
 import useStyles from './CMSComponent.module.css'
-import { button, buttonGroup } from '../../../../styles/button.module.css'
-import { Typography, Box, Button, FormGroup } from '@mui/material'
+import { Typography } from '@mui/material'
 
 import {
   typographyLight,
@@ -11,14 +10,7 @@ import { TextEditField, DropdownWithCaptionField } from './editFormFields'
 
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-
-import { setPageJson } from '../../../../redux/actions/Edit'
-import {
-  setComponentJSON,
-  addChildComponentJSON,
-  save,
-  saveAndAdd
-} from './utils'
+import { SaveButtonGroup } from './saveButtonGroup'
 
 const linkChoices = [
   { value: 'TextLink', key: 'text_link', label: 'Text Link' },
@@ -90,38 +82,13 @@ export function LinkEditForm (props) {
         onChange={onChange}
         value={data.label}
       />
-      <Box sx={buttonGroup}>
-        <Button
-          variant='outlined'
-          onClick={() => {
-            save(
-              dispatch,
-              props.pageId,
-              editStore.activeComponentId,
-              data,
-              editStore.pageJson
-            )
-          }}
-          sx={button}
-        >
-          Save Item
-        </Button>
-        <Button
-          variant='contained'
-          onClick={() => {
-            saveAndAdd(
-              dispatch,
-              props.pageId,
-              editStore.activeComponentId,
-              data,
-              editStore.pageJson
-            )
-          }}
-          sx={button}
-        >
-          Save and add new Item
-        </Button>
-      </Box>
+      <SaveButtonGroup
+        dispatch={dispatch}
+        pageId={props.pageId}
+        activeComponentId={editStore.activeComponentId}
+        data={data}
+        pageJson={editStore.pageJson}
+      />
     </>
   )
 }

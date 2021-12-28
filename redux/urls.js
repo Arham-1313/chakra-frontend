@@ -1,5 +1,5 @@
 export const BaseAPIUrl = () => {
-  return 'http://localhost:8000/cms_auth/'
+  return 'http://localhost:8000/generator/'
 }
 
 export const getPageJsonAPI = id => {

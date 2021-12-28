@@ -1,30 +1,19 @@
 import * as React from 'react'
 import {
   Box,
-  Divider,
   Typography,
   TextField,
-  Button,
   MenuItem,
-  FormControl,
-  FormGroup
+  FormControl
 } from '@mui/material'
 import ContainerIcon, { containers } from '../containers'
-import useStyles, { header } from './CMSComponent.module.css'
-import { button, buttonGroup } from '../../../../styles/button.module.css'
+import { header } from './CMSComponent.module.css'
 import {
   typographyLight,
   typographyDark
 } from '../../../../styles/typography.module.css'
-import { colors } from '../../../../styles/colors.module.css'
-
-import { useEffect, useState } from 'react'
 
 export function TextEditField (props) {
-  const [initialValue, setInitialValue] = useState('')
-  // useEffect(() => {
-  //   setInitialValue(props.value)
-  // })
   return (
     <FormControl
       sx={{

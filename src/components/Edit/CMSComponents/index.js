@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Box, Divider, Button, FormGroup } from '@mui/material'
+import { Box, Divider } from '@mui/material'
 import useStyles from './CMSComponent.module.css'
 import { colors } from '../../../../styles/colors.module.css'
 
@@ -58,10 +58,23 @@ function SelectFormType (props) {
           />
         )
       case 'Image':
+        return (
+          <ImageEditForm
+            pageId={props.pageId}
+            data={componentData}
+            type='Image'
+          />
+        )
       case 'FluidImage':
-        return <ImageEditForm pageId={props.pageId} />
+        return (
+          <ImageEditForm
+            pageId={props.pageId}
+            data={componentData}
+            type='FluidImage'
+          />
+        )
       default:
-        return <ImageEditForm pageId={props.pageId} />
+        return <></>
     }
   } else {
     // Correct this to return correct loaded screen

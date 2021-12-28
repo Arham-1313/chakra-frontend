@@ -1,16 +1,15 @@
 import * as React from 'react'
 import { useState, useEffect } from 'react'
-import { button, buttonGroup } from '../../../../styles/button.module.css'
 import { useDispatch, useSelector } from 'react-redux'
 
-import { Typography, Box, Button, FormGroup } from '@mui/material'
+import { Typography, FormGroup } from '@mui/material'
 import useStyles from './CMSComponent.module.css'
 import {
   typographyLight,
   typographyDark
 } from '../../../../styles/typography.module.css'
 import { TextEditField } from './editFormFields'
-import { save, saveAndAdd } from './utils'
+import { SaveButtonGroup } from './saveButtonGroup'
 
 export function DescriptionEditForm (props) {
   const classes = useStyles()
@@ -58,40 +57,13 @@ export function DescriptionEditForm (props) {
         value={data.innerText}
         onChange={onChange}
       />
-      <Box sx={buttonGroup}>
-        <Button
-          variant='outlined'
-          onClick={() => {
-            setDisabled(true)
-            save(
-              dispatch,
-              props.pageId,
-              editStore.activeComponentId,
-              data,
-              editStore.pageJson
-            )
-          }}
-          sx={button}
-        >
-          Save Item
-        </Button>
-        <Button
-          variant='contained'
-          onClick={() => {
-            setDisabled(true)
-            saveAndAdd(
-              dispatch,
-              props.pageId,
-              editStore.activeComponentId,
-              data,
-              editStore.pageJson
-            )
-          }}
-          sx={button}
-        >
-          Save and add new Item
-        </Button>
-      </Box>
+      <SaveButtonGroup
+        dispatch={dispatch}
+        pageId={props.pageId}
+        activeComponentId={editStore.activeComponentId}
+        data={data}
+        pageJson={editStore.pageJson}
+      />
     </FormGroup>
   )
 }
