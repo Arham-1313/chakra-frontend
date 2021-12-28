@@ -19,10 +19,7 @@ function Page404 () {
           Oops! This page does not exist!
         </Box>
         <Box className={styles.gobackbutton}>
-          <Button
-            className={styles.button}
-            onClick={() => router.back()}
-          >
+          <Button className={styles.button} onClick={() => router.back()}>
             Go Back?
           </Button>
         </Box>
