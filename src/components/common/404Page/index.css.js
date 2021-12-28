@@ -3,7 +3,7 @@ import { colors } from '../../../../styles/colors.module.css'
 
 const useStyles = makeStyles({
   container404: {
-    height: "90vh",
+    height: "100%",
     paddingTop: "5%",
     paddingLeft: "10%",
     paddingRight: "25%",
@@ -36,9 +36,10 @@ const useStyles = makeStyles({
   },
   button: {
     textTransform: "none",
+    border :"solid",
     borderWidth: "0.125rem",
     borderColor: colors.ns8,
-    width: "15%",
+    width: "10rem",
     fontFamily: '"Work Sans", sans-serif',
     fontSize: "1.125rem",
     color: colors.ns8,
