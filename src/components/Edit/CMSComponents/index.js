@@ -4,7 +4,6 @@ import useStyles from './CMSComponent.module.css'
 import { colors } from '../../../../styles/colors.module.css'
 
 import { useSelector } from 'react-redux'
-import { useEffect, useState } from 'react'
 import { getComponentJson } from './utils'
 
 import { ContainerInfoHeader } from './editFormFields'
@@ -16,33 +15,47 @@ import { ImageEditForm } from './image'
 
 function SelectFormType (props) {
   const editStore = useSelector(state => state.edit)
-  const [data, setData] = useState({})
+  const [componentData, setComponentData] = React.useState({})
 
-  useEffect(() => {
+  React.useEffect(() => {
     if (editStore.isLoaded === true) {
-      setData(
-        getComponentJson({ ...editStore.jsonData }, editStore.activeComponentId)
+      setComponentData(
+        getComponentJson(editStore.pageJson, editStore.activeComponentId)
       )
     }
-  }, [editStore])
+  }, [editStore.activeComponentId, editStore.pageJson])
 
-  if (Object.keys(data).length !== 0) {
-    switch (data.label) {
+  if (Object.keys(componentData).length !== 0) {
+    switch (componentData.label) {
       case 'Tabs':
         return <TabEditForm pageId={props.pageId} />
       case 'Description':
-        return <DescriptionEditForm data={data} pageId={props.pageId} />
+        return (
+          <DescriptionEditForm data={componentData} pageId={props.pageId} />
+        )
       case 'ArrowLink':
         return (
-          <LinkEditForm data={data} pageId={props.pageId} type='arrow_link' />
+          <LinkEditForm
+            data={componentData}
+            pageId={props.pageId}
+            type='arrow_link'
+          />
         )
       case 'TextLink':
         return (
-          <LinkEditForm data={data} pageId={props.pageId} type='text_link' />
+          <LinkEditForm
+            data={componentData}
+            pageId={props.pageId}
+            type='text_link'
+          />
         )
       case 'Button':
         return (
-          <LinkEditForm data={data} pageId={props.pageId} type='button_link' />
+          <LinkEditForm
+            data={componentData}
+            pageId={props.pageId}
+            type='button_link'
+          />
         )
       case 'Image':
       case 'FluidImage':

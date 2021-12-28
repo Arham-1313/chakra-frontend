@@ -1,7 +1,7 @@
 import * as types from '../../types'
 
 const initialState = {
-  jsonData: {},
+  pageJson: {},
   isLoaded: false,
   erred: false,
   activeComponentId: -1,
@@ -13,30 +13,33 @@ export const editReducer = (state = initialState, action) => {
     case types.GET_PAGE_JSON: {
       return {
         ...state,
-        jsonData: action.payload.json,
+        pageJson: action.payload.json,
         activeComponentId: action.payload.body_id,
         maxIdUsed: action.payload.max_id,
         isLoaded: true
       }
     }
+
     case types.SET_COMPOENENT_ID: {
       return {
         ...state,
         activeComponentId: action.componentId
       }
     }
+
     case types.SET_PAGE_JSON: {
       return {
         ...state,
-        jsonData: action.jsonData,
+        pageJson: action.pageJson,
         isJsonLoaded: true,
         maxIdUsed: action.maxIdUsed
       }
     }
+
     case types.ADD_NEW_COMPONENT: {
       return {
         ...state,
-        jsonData: action.jsonData,
+        pageJson: action.pageJson,
         isJsonLoaded: true,
         maxIdUsed: action.maxComponentId
       }

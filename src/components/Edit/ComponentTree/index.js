@@ -1,12 +1,9 @@
 import * as React from 'react'
 import { useEffect } from 'react'
-import { useSelector, useDispatch, shallowEqual } from 'react-redux'
+import { useSelector, useDispatch } from 'react-redux'
 import { TreeView, TreeItem } from '@material-ui/lab'
 import { Box, SvgIcon, Typography, Divider } from '@mui/material'
 import { alpha, withStyles } from '@material-ui/core/styles'
-// import ExpandIcon from '../../../../public/assets/icons/tree-icons/open.svg'
-// import CollapseIcon from '../../../../public/assets/icons/tree-icons/close.svg'
-// import EndIcon from '../../../../public/assets/icons/tree-icons/end.svg'
 import AddSection from '../AddSection'
 import { typographyDark } from '../../../../styles/typography.module.css'
 import { colors } from '../../../../styles/colors.module.css'
@@ -57,21 +54,14 @@ const StyledTreeItem = withStyles(theme => ({
 export default function ComponentTree (props) {
   const editStore = useSelector(state => state.edit)
 
-  const [js, setJs] = React.useState({})
-
   const dispatch = useDispatch()
 
   const setComponentId = (e, id) => {
     dispatch(setActiveComponentId(id))
   }
 
-  useEffect(() => {
-    setJs(editStore.jsonData)
-  })
-
-  useEffect(() => {
-    setJs({ ...editStore.jsonData })
-  }, [editStore.jsonData])
+  // Re Render the component every time the global pageJson updates
+  useEffect(() => {}, [editStore.pageJson])
 
   const renderTree = nodes => (
     <StyledTreeItem
@@ -106,8 +96,8 @@ export default function ComponentTree (props) {
         sx={{ height: 264, flexGrow: 1, maxWidth: 400, overflowY: 'auto' }}
       >
         {editStore.isLoaded === true &&
-        Array.isArray(editStore.jsonData.children[1].children)
-          ? editStore.jsonData.children[1].children.map(node =>
+        Array.isArray(editStore.pageJson.children[1].children)
+          ? editStore.pageJson.children[1].children.map(node =>
               renderTree(node)
             )
           : null}

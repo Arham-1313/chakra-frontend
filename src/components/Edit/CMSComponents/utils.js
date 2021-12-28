@@ -1,5 +1,7 @@
 // Let's write a linear search too!
 
+import { setPageJson } from '../../../../redux/actions/Edit'
+
 export const componentSearchLinear = (childrenArray, componentId) => {
   let component
   for (let i = 0; i < childrenArray.length; i++) {
@@ -17,14 +19,9 @@ export const componentSearchLinear = (childrenArray, componentId) => {
   return component
 }
 
-export const getComponentJson = (jsonData, componentId) => {
-  // jsonData has first component HTML
-  return componentSearchLinear(
-    jsonData.children,
-    componentId
-    // 0,
-    // jsonData.children.length - 1
-  )
+export const getComponentJson = (pageJson, componentId) => {
+  // pageJson has first component HTML
+  return componentSearchLinear(pageJson.children, componentId)
 }
 
 // This is a binary search for the given ID inside the json we have.
@@ -140,4 +137,37 @@ export const addNewSection = (componentJson, completeJsonData) => {
   // 1st Index is the body tag
   completeJsonData.children[1].children.push(componentJson)
   return completeJsonData
+}
+
+export const save = (dispatch, pageId, activeComponentId, data, pageJson) => {
+  dispatch(
+    setPageJson(
+      pageId,
+      setComponentJSON(activeComponentId, data, pageJson),
+      status => {
+        if (status !== 200) {
+          console.log('Error setting page JSON')
+        }
+      }
+    )
+  )
+}
+
+export const saveAndAdd = (
+  dispatch,
+  pageId,
+  activeComponentId,
+  data,
+  pageJson
+) => {
+  let newJson = setComponentJSON(activeComponentId, data, pageJson)
+  const newDesc = data
+  newJson = addChildComponentJSON(activeComponentId, newDesc, newJson)
+  dispatch(
+    setPageJson(pageId, newJson, status => {
+      if (status !== 200) {
+        console.log('Error setting page JSON')
+      }
+    })
+  )
 }

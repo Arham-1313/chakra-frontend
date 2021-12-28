@@ -19,7 +19,7 @@ const Item = styled(Paper)(({ theme }) => ({
 
 export default function DirectionStack () {
   const dispatch = useDispatch()
-  const jsonData = useSelector(state => state.edit.jsonData)
+  const pageJson = useSelector(state => state.edit.pageJson)
 
   const router = useRouter()
 
@@ -30,7 +30,7 @@ export default function DirectionStack () {
     }
   }, [dispatch, router])
 
-  useEffect(() => {}, [jsonData])
+  useEffect(() => {}, [pageJson])
 
   const callback = res => {
     if (res !== 200) {

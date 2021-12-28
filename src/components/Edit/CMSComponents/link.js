@@ -12,14 +12,24 @@ import { TextEditField, DropdownWithCaptionField } from './editFormFields'
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 
-import { setPageJSON } from '../../../../redux/actions/Edit'
-import { setComponentJSON, addChildComponentJSON } from './utils'
+import { setPageJson } from '../../../../redux/actions/Edit'
+import {
+  setComponentJSON,
+  addChildComponentJSON,
+  save,
+  saveAndAdd
+} from './utils'
+
+const linkChoices = [
+  { value: 'TextLink', key: 'text_link', label: 'Text Link' },
+  { value: 'ArrowLink', key: 'arrow_link', label: 'Arrow Link' },
+  { value: 'Button', key: 'button_link', label: 'Button' }
+]
 
 export function LinkEditForm (props) {
   const classes = useStyles()
 
   const [data, setData] = useState(props.data)
-  const [disabled, setDisabled] = useState(false)
   const editStore = useSelector(state => state.edit)
 
   const onChange = e => {
@@ -36,27 +46,6 @@ export function LinkEditForm (props) {
   }, [props.data, editStore])
 
   const dispatch = useDispatch()
-  const save = () => {
-    dispatch(
-      setPageJSON(
-        props.pageId,
-        setComponentJSON(editStore.activeComponentId, data, editStore.jsonData)
-      )
-    )
-  }
-
-  const saveAndAdd = () => {
-    let newJson = setComponentJSON(data.id, data, editStore.jsonData)
-    const newItem = data
-    newJson = addChildComponentJSON(data.id, newItem, newJson)
-    dispatch(setPageJSON(props.pageId, newJson))
-  }
-
-  const menu = [
-    { value: 'TextLink', key: 'text_link', label: 'Text Link' },
-    { value: 'ArrowLink', key: 'arrow_link', label: 'Arrow Link' },
-    { value: 'Button', key: 'button_link', label: 'Button' }
-  ]
 
   return (
     <>
@@ -94,8 +83,8 @@ export function LinkEditForm (props) {
         onChange={onChange}
       />
       <DropdownWithCaptionField
-        fieldName='Option select'
-        menu={menu}
+        fieldName='Select link type'
+        menu={linkChoices}
         name='label'
         label='Label'
         onChange={onChange}
@@ -105,8 +94,13 @@ export function LinkEditForm (props) {
         <Button
           variant='outlined'
           onClick={() => {
-            setDisabled(true)
-            save()
+            save(
+              dispatch,
+              props.pageId,
+              editStore.activeComponentId,
+              data,
+              editStore.pageJson
+            )
           }}
           sx={button}
         >
@@ -115,8 +109,13 @@ export function LinkEditForm (props) {
         <Button
           variant='contained'
           onClick={() => {
-            setDisabled(true)
-            saveAndAdd()
+            saveAndAdd(
+              dispatch,
+              props.pageId,
+              editStore.activeComponentId,
+              data,
+              editStore.pageJson
+            )
           }}
           sx={button}
         >

@@ -16,7 +16,7 @@ import {
 import { useSelector, useDispatch } from 'react-redux'
 
 import { addNewSection } from '../CMSComponents/utils'
-import { setPageJSON } from '../../../../redux/actions/Edit'
+import { setPageJson } from '../../../../redux/actions/Edit'
 
 import CloseIcon from '../../../../public/assets/icons/close.svg'
 import FullWidthIcon from '../../../../public/assets/icons/container-icons/fullwidth.svg'
@@ -40,10 +40,18 @@ const Item = styled(Paper)(({ theme }) => ({
   width: '10rem'
 }))
 
+const containerIdxMapping = {
+  0: 'FullWidthContainer',
+  1: 'HalfWidthContainer',
+  2: 'EightyTwentyContainer',
+  3: 'TwentyEightyContainer',
+  4: 'SixtyFortyContainer',
+  5: 'FortySixtyContainer'
+}
+
 export default function AddSection (props) {
   const [open, setOpen] = React.useState(false)
   const [selected, setSelected] = React.useState(0)
-  const [label, setLabel] = React.useState('FullWidthContainer')
 
   const editStore = useSelector(state => state.edit)
   const dispatch = useDispatch()
@@ -58,16 +66,20 @@ export default function AddSection (props) {
 
   const handleSubmit = () => {
     const data = {
-      label: label
+      label: containerIdxMapping[selected]
     }
-    const newJson = addNewSection(data, editStore.jsonData)
-    console.log('DATA -- ', data, newJson, editStore.jsonData, props.pageId)
-    dispatch(setPageJSON(props.pageId, newJson, () => {}))
+    const newJson = addNewSection(data, editStore.pageJson)
+    dispatch(
+      setPageJson(props.pageId, newJson, status => {
+        if (status !== 200) {
+          console.log('Error updating pageJson')
+        }
+      })
+    )
     setOpen(false)
   }
 
-  const handleOnClickGridItem = (idx, containerLabel) => {
-    setLabel(containerLabel)
+  const handleOnClickGridItem = idx => {
     setSelected(idx)
   }
 
@@ -102,7 +114,7 @@ export default function AddSection (props) {
               <Item style={getColor(0)}>
                 <IconButton
                   name='FullWidthContainer'
-                  onClick={() => handleOnClickGridItem(0, 'FullWidthContainer')}
+                  onClick={() => handleOnClickGridItem(0)}
                 >
                   <FullWidthIcon />
                 </IconButton>
@@ -113,7 +125,7 @@ export default function AddSection (props) {
               <Item style={getColor(1)}>
                 <IconButton
                   name='HalfWidthContainer'
-                  onClick={() => handleOnClickGridItem(1, 'HalfWidthContainer')}
+                  onClick={() => handleOnClickGridItem(1)}
                 >
                   <HalfWidthIcon />
                 </IconButton>
@@ -124,9 +136,7 @@ export default function AddSection (props) {
               <Item style={getColor(2)}>
                 <IconButton
                   name='EightyTwentyContainer'
-                  onClick={() =>
-                    handleOnClickGridItem(2, 'EightyTwentyContainer')
-                  }
+                  onClick={() => handleOnClickGridItem(2)}
                 >
                   <EightyTwentyIcon />
                 </IconButton>
@@ -137,9 +147,7 @@ export default function AddSection (props) {
               <Item style={getColor(3)}>
                 <IconButton
                   name='TwentyEightyContainer'
-                  onClick={() =>
-                    handleOnClickGridItem(3, 'TwentyEightyContainer')
-                  }
+                  onClick={() => handleOnClickGridItem(3)}
                 >
                   <TwentyEightyIcon />
                 </IconButton>
@@ -150,9 +158,7 @@ export default function AddSection (props) {
               <Item style={getColor(4)}>
                 <IconButton
                   name='SixtyFortyContainer'
-                  onClick={() =>
-                    handleOnClickGridItem(4, 'SixtyFortyContainer')
-                  }
+                  onClick={() => handleOnClickGridItem(4)}
                 >
                   <SixtyFortyIcon />
                 </IconButton>
@@ -163,9 +169,7 @@ export default function AddSection (props) {
               <Item style={getColor(5)}>
                 <IconButton
                   name='FortySixtyContainer'
-                  onClick={() =>
-                    handleOnClickGridItem(5, 'FortySixtyContainer')
-                  }
+                  onClick={() => handleOnClickGridItem(5)}
                 >
                   <FortySixtyIcon />
                 </IconButton>

@@ -2,8 +2,13 @@ import axios from 'axios'
 
 import { getPageJsonAPI } from '../../urls'
 import * as types from '../../types'
-import { ClickAwayListener } from '@mui/material'
 
+/*
+Actions for Edit Page of the generator interface. 
+*/
+
+// getPageJson - Action called when the page is loaded initailly.
+// Gets JSON data from the backend API for a given page Id
 export const getPageJson = (pageId, callback) => {
   return async dispatch => {
     try {
@@ -16,34 +21,38 @@ export const getPageJson = (pageId, callback) => {
   }
 }
 
+// setActiveComponentId - Action called to set the Active Component (selected in edit page)
 export const setActiveComponentId = componentId => {
   return async dispatch => {
     dispatch({ type: types.SET_COMPOENENT_ID, componentId: componentId })
   }
 }
 
-export const setPageJSON = (pageId, completeJsonData, callback) => {
+// setPageJson - Action to send updated JSON of a page
+export const setPageJson = (pageId, pageJson, callback) => {
   return async dispatch => {
     try {
       const res = await axios.put(getPageJsonAPI(pageId), {
-        page_data: completeJsonData
+        page_data: pageJson
       })
       dispatch({
         type: types.SET_PAGE_JSON,
-        jsonData: res.data.json,
+        pageJson: res.data.json,
         maxIdUsed: res.data.max_id
       })
+      callback(res.status)
     } catch (err) {
       callback(err)
     }
   }
 }
 
+// TODO -- REMOVE
 export const addNewComponent = (pageId, completeJsonData, maxComponentId) => {
   return async dispatch => {
     dispatch({
       type: types.ADD_NEW_COMPONENT,
-      jsonData: completeJsonData,
+      pageJson: completeJsonData,
       maxComponentId: maxComponentId + 1
     })
   }

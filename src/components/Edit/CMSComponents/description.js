@@ -10,11 +10,7 @@ import {
   typographyDark
 } from '../../../../styles/typography.module.css'
 import { TextEditField } from './editFormFields'
-import { setComponentJSON, addChildComponentJSON } from './utils'
-import {
-  setPageJSON,
-  addNewComponent
-} from '../../../../redux/actions/Edit/index'
+import { save, saveAndAdd } from './utils'
 
 export function DescriptionEditForm (props) {
   const classes = useStyles()
@@ -24,7 +20,7 @@ export function DescriptionEditForm (props) {
 
   const onChange = e => {
     setData({
-      ...props.data,
+      ...data,
       innerText: e.target.value
     })
   }
@@ -36,24 +32,6 @@ export function DescriptionEditForm (props) {
   }, [props.data, editStore])
 
   const dispatch = useDispatch()
-  const save = () => {
-    dispatch(
-      setPageJSON(
-        props.pageId,
-        setComponentJSON(editStore.activeComponentId, data, editStore.jsonData)
-      )
-    )
-  }
-
-  const saveAndAdd = () => {
-    let newJson = setComponentJSON(data.id, data, editStore.jsonData)
-    const newDesc = {
-      innerText: '',
-      label: 'Description'
-    }
-    newJson = addChildComponentJSON(data.id, newDesc, newJson)
-    dispatch(setPageJSON(props.pageId, newJson))
-  }
 
   return (
     <FormGroup>
@@ -85,7 +63,13 @@ export function DescriptionEditForm (props) {
           variant='outlined'
           onClick={() => {
             setDisabled(true)
-            save()
+            save(
+              dispatch,
+              props.pageId,
+              editStore.activeComponentId,
+              data,
+              editStore.pageJson
+            )
           }}
           sx={button}
         >
@@ -95,7 +79,13 @@ export function DescriptionEditForm (props) {
           variant='contained'
           onClick={() => {
             setDisabled(true)
-            saveAndAdd()
+            saveAndAdd(
+              dispatch,
+              props.pageId,
+              editStore.activeComponentId,
+              data,
+              editStore.pageJson
+            )
           }}
           sx={button}
         >
