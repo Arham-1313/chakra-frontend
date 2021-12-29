@@ -1,7 +1,7 @@
-import { LOGOUT } from "../../types";
+import { LOGOUT } from '../../types'
 
 const LogoutActionCreator = () => ({
   type: LOGOUT
 })
 
-export default LogoutActionCreator;
+export default LogoutActionCreator

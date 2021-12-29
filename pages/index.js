@@ -2,53 +2,53 @@ import SidebarLayout from '../layouts/SidebarLayout'
 import { Box } from '@mui/material'
 import { shallowEqual, useDispatch, useSelector } from 'react-redux'
 import BasicLayout from '../layouts/BasicLayout'
-import CircularProgress from '@mui/material/CircularProgress';
-import React from 'react';
+import CircularProgress from '@mui/material/CircularProgress'
+import React from 'react'
 import Router from 'next/router'
-import PromiseAction from '../redux/actions/Login/promiseAction';
+import PromiseAction from '../redux/actions/Login/promiseAction'
 
-export default function Home(props) {
-  const { auth, loggedIn, user } = useSelector(state => ({
-    auth: state.login.auth,
-    loggedIn: state.login.loggedIn,
-  }), shallowEqual);
+export default function Home (props) {
+  const { auth, loggedIn, user } = useSelector(
+    state => ({
+      auth: state.login.auth,
+      loggedIn: state.login.loggedIn
+    }),
+    shallowEqual
+  )
 
-  console.log('user', user);
+  console.log('user', user)
 
-  const dispatch = useDispatch();
+  const dispatch = useDispatch()
 
   const gotoLogin = () => {
-    return auth === false && loggedIn === false;
+    return auth === false && loggedIn === false
   }
   const fromAuthForLogin = () => {
-    return auth === true && loggedIn === false;
+    return auth === true && loggedIn === false
   }
 
   const loginUser = () => {
-    const queryParams = new URLSearchParams(window.location.search);
-    const code = queryParams.get('code');
-    dispatch(PromiseAction(code));
+    const queryParams = new URLSearchParams(window.location.search)
+    const code = queryParams.get('code')
+    dispatch(PromiseAction(code))
   }
 
   React.useEffect(() => {
-    loginUser();
-
-  }, []);
+    loginUser()
+  }, [])
   React.useEffect(() => {
     if (gotoLogin()) {
-      Router.push("/login");
+      Router.push('/login')
     }
-  }, [loggedIn]);
-
+  }, [loggedIn])
 
   if (fromAuthForLogin()) {
-    return <CircularProgress color="secondary" />
-  }
-  else {
+    return <CircularProgress color='secondary' />
+  } else {
     return (
       <SidebarLayout>
         <Box style={{ background: '#f4f6f9', height: '100%' }}>Homepage</Box>
       </SidebarLayout>
-    );
+    )
   }
 }

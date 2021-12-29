@@ -1,7 +1,7 @@
-import { CODE_REQUESTED } from "../../types"
+import { CODE_REQUESTED } from '../../types'
 
-export default function AuthCodeCreator(auth) {
+export default function AuthCodeCreator (auth) {
   return {
-    type: CODE_REQUESTED,
+    type: CODE_REQUESTED
   }
 }

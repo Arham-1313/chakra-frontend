@@ -1,13 +1,18 @@
-import { initState } from '../../initialState';
-import { CODE_REQUESTED, CHECK_LOGIN, PROMISE, LOGOUT} from '../../types';
+// import { initState } from '../../initialState'
+import { CODE_REQUESTED, CHECK_LOGIN, PROMISE, LOGOUT } from '../../types'
+const initState = {
+  auth: false,
+  loggedIn: undefined,
+  user: {}
+}
 
-export default function LoginReducer(state = initState, action) {
+export default function LoginReducer (state = initState, action) {
   switch (action.type) {
     case CODE_REQUESTED:
       return {
         ...state,
         auth: true
-      };
+      }
     case PROMISE:
       return {
         ...state,
@@ -18,15 +23,15 @@ export default function LoginReducer(state = initState, action) {
         ...state,
         loggedIn: action.payload.log,
         user: action.payload.user
-      };
+      }
     case LOGOUT:
       return {
         auth: false,
         loggedIn: false,
         user: {}
-      };
+      }
 
     default:
-      return state;
+      return state
   }
 }

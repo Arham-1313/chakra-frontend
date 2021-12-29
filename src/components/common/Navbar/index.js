@@ -1,16 +1,7 @@
 import * as React from 'react'
-import {
-  AppBar,
-  Toolbar,
-  Typography,
-  IconButton,
-  Box,
-  Avatar,
-  Button
-} from '@mui/material'
+import { AppBar, Toolbar, Typography, Box, Avatar, Button } from '@mui/material'
 import DefaultImage from '../../../../public/assets/logo.svg'
 import LogoutIcon from '@mui/icons-material/Logout'
-import Image from 'next/image'
 import Menu from '@mui/material/Menu'
 import MenuItem from '@mui/material/MenuItem'
 import Divider from '@mui/material/Divider'
@@ -19,12 +10,15 @@ import { useSelector, useDispatch, shallowEqual } from 'react-redux'
 import LogoutApiAction from '../../../../redux/actions/Login/logoutApiAction'
 import Router from 'next/router'
 
-function Navbar() {
+function Navbar () {
   const [anchorEl, setAnchorEl] = React.useState(null)
   const open = Boolean(anchorEl)
-  const { auth, loggedIn, user } = useSelector(state => ({
-    user: state.login.user
-  }), shallowEqual);
+  const { auth, loggedIn, user } = useSelector(
+    state => ({
+      user: state.login.user
+    }),
+    shallowEqual
+  )
   const dispatch = useDispatch()
   const handleClick = event => {
     setAnchorEl(event.currentTarget)
@@ -34,7 +28,7 @@ function Navbar() {
   }
   const logout = () => {
     dispatch(LogoutApiAction())
-    Router.push("/login");
+    Router.push('/login')
   }
 
   const navStyles = useStyles()
@@ -65,7 +59,7 @@ function Navbar() {
               Explore UI Library
             </Typography>
           </Button>
-          <Avatar className={navStyles.avatar} onClick={handleClick}></Avatar>
+          <Avatar className={navStyles.avatar} onClick={handleClick} />
           <Menu
             anchorEl={anchorEl}
             open={open}
