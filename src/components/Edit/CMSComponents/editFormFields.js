@@ -4,7 +4,8 @@ import {
   Typography,
   TextField,
   MenuItem,
-  FormControl
+  FormControl,
+  TextareaAutosize
 } from '@mui/material'
 import ContainerIcon, { containers } from '../containers'
 import { header } from './CMSComponent.module.css'
@@ -31,7 +32,7 @@ export function TextEditField (props) {
       >
         {props.fieldName}:
       </Typography>
-      <TextField
+      <TextareaAutosize
         variant='outlined'
         size={props.size}
         multiline
