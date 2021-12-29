@@ -6,7 +6,7 @@ import Robot404 from '../../../../public/assets/icons/404Robot.svg'
 import BasicLayout from '../../../../layouts/BasicLayout'
 import { useRouter } from 'next/router'
 
-function Page404() {
+function Page404 () {
   const router = useRouter()
   const styles = useStyles()
   return (

@@ -1,5 +1,5 @@
 import axios from 'axios'
-import { OAUTH, LOGIN_CHECK } from './backend_urls'
+import { OAUTH, WHOAMI } from './backend_urls'
 
 async function getUser (code) {
   let log = false
@@ -18,18 +18,22 @@ async function getUser (code) {
       log = true
     }
   } else {
-    const res = await axios
-      .get(`${LOGIN_CHECK}`, { withCredentials: true })
-      .then(res => res.data)
+    await axios
+      .get(`${WHOAMI}`, { withCredentials: true })
+      .then(res => {
+        if (res.status === 200) {
+          user = res.data
+          log = true
+        } else {
+          log = false
+          user = null
+        }
+      })
       .catch(err => {
         log = false
+        user = null
         console.log(err)
-        return null
       })
-    if (res !== null) {
-      user = res.loggedIn === true ? res.user : null
-      log = res.loggedIn
-    }
   }
   const payload = {
     user: user,

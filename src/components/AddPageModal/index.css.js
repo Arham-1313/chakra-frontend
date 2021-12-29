@@ -95,7 +95,7 @@ const useStyles = makeStyles({
     backgroundColor: colors.formFieldbgColor
   },
   createButton: {
-    "&.MuiButtonBase-root.MuiButton-root": {
+    '&.MuiButtonBase-root.MuiButton-root': {
       alignSelf: 'flex-start',
       color: colors.buttonText,
       backgroundColor: colors.ns9,

@@ -8,7 +8,7 @@ module.exports = {
 
     return config
   },
-  async rewrites() {
+  async rewrites () {
     return [
       {
         source: '/api/:path*',
@@ -16,5 +16,4 @@ module.exports = {
       }
     ]
   }
-
 }

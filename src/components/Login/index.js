@@ -5,28 +5,31 @@ import ManOnStandIcon from '../../../public/assets/ManOnStand.svg'
 import ImgIcon from '../../../public/assets/imgLogo.svg'
 import useStyles from './index.css'
 import Typography from '@material-ui/core/Typography'
-import Footer from '../../components/common/Footer';
+import Footer from '../../components/common/Footer'
 import Navbar from '../../components/common/Navbar'
 
-function Login() {
-  const classes = useStyles();
+function Login () {
+  const classes = useStyles()
   const redirect = () => {
-    window.location.href =
-      `https://stage.channeli.in/oauth/authorise?client_id=${CLIENT_ID}&redirect_uri=${REDIRECT_URI}`;
-  };
+    window.location.href = `https://stage.channeli.in/oauth/authorise?client_id=${CLIENT_ID}&redirect_uri=${REDIRECT_URI}`
+  }
   return (
     <div>
       <Navbar />
       <div className={classes.loginContainer}>
         <ManOnStandIcon />
         <div className={classes.loginButtonContainer}>
-          <Typography variant="h6" component="div" className={classes.loginButtonContainerHeading}>
+          <Typography
+            variant='h6'
+            component='div'
+            className={classes.loginButtonContainerHeading}
+          >
             Welcome To CMS Generator!
           </Typography>
 
           <Button
             onClick={redirect}
-            variant="contained"
+            variant='contained'
             startIcon={<ImgIcon />}
             disableElevation
             className={classes.loginButton}

@@ -1,3 +1,3 @@
 export const fonts = {
-    buttonFont: "Work Sans"
+  buttonFont: 'Work Sans'
 }

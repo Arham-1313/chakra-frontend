@@ -5,7 +5,7 @@ import Divider from '@material-ui/core/Divider'
 import React from 'react'
 import sideStyles from './Sidebar.module.css'
 
-function Sidebar() {
+function Sidebar () {
   const sideOpt1 = [
     { id: 1, option: 'Academics' },
     { id: 2, option: 'Admissions' },

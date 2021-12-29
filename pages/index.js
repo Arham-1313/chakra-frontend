@@ -6,7 +6,7 @@ import React from 'react'
 import Router from 'next/router'
 import PromiseAction from '../redux/actions/Login/promiseAction'
 
-export default function Home(props) {
+export default function Home (props) {
   const { auth, loggedIn, user } = useSelector(
     state => ({
       auth: state.login.auth,
@@ -14,8 +14,6 @@ export default function Home(props) {
     }),
     shallowEqual
   )
-
-  console.log('user', user)
 
   const dispatch = useDispatch()
 
@@ -26,14 +24,10 @@ export default function Home(props) {
     return auth === true && loggedIn === false
   }
 
-  const loginUser = () => {
-    const queryParams = new URLSearchParams(window.location.search)
-    const code = queryParams.get('code')
-    dispatch(PromiseAction(code))
-  }
-
   React.useEffect(() => {
-    loginUser()
+    if (loggedIn === undefined) {
+      Router.push('/login')
+    }
   }, [])
   React.useEffect(() => {
     if (gotoLogin()) {

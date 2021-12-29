@@ -4,7 +4,7 @@ import InputLabel from '@material-ui/core/InputLabel'
 import MenuItem from '@material-ui/core/MenuItem'
 import FormControl from '@material-ui/core/FormControl'
 import Select from '@material-ui/core/Select'
-import CloseIcon from '@material-ui/icons/Close';
+import CloseIcon from '@material-ui/icons/Close'
 import Box from '@material-ui/core/Box'
 import OutlinedInput from '@material-ui/core/OutlinedInput'
 import Chip from '@material-ui/core/Chip'
@@ -13,7 +13,7 @@ import IconButton from '@material-ui/core/IconButton'
 import Dialog from '@material-ui/core/Dialog'
 import Button from '@material-ui/core/Button'
 
-function AddPageModal() {
+function AddPageModal () {
   const styles = useStyles()
   const [personName, setPersonName] = useState([])
   const [parentNode, setParentNode] = useState('')
@@ -225,10 +225,7 @@ function AddPageModal() {
                 </FormControl>
               </Box>
             </Box>
-            <Button
-              className={styles.createButton}
-              onClick={handleSubmit}
-            >
+            <Button className={styles.createButton} onClick={handleSubmit}>
               Create New Page
             </Button>
           </Box>
