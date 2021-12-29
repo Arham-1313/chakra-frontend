@@ -15,15 +15,26 @@ import Menu from '@mui/material/Menu'
 import MenuItem from '@mui/material/MenuItem'
 import Divider from '@mui/material/Divider'
 import useStyles from './navbar.module.css.js'
+import { useSelector, useDispatch, shallowEqual } from 'react-redux'
+import LogoutApiAction from '../../../../redux/Login/actions/logoutApiAction'
+import Router from 'next/router'
 
-function Navbar () {
+function Navbar() {
   const [anchorEl, setAnchorEl] = React.useState(null)
   const open = Boolean(anchorEl)
+  const { auth, loggedIn, user } = useSelector(state => ({
+    user: state.login.user
+  }), shallowEqual);
+  const dispatch = useDispatch()
   const handleClick = event => {
     setAnchorEl(event.currentTarget)
   }
   const handleClose = () => {
     setAnchorEl(null)
+  }
+  const logout = () => {
+    dispatch(LogoutApiAction())
+    Router.push("/login");
   }
 
   const navStyles = useStyles()
@@ -76,7 +87,7 @@ function Navbar () {
               onClick={handleClose}
               className={navStyles.name}
             >
-              Yavnika Garg
+              {user}
             </MenuItem>
             <MenuItem
               disableRipple
@@ -88,7 +99,7 @@ function Navbar () {
             <Divider className={navStyles.divider} />
             <MenuItem
               disableRipple
-              onClick={handleClose}
+              onClick={logout}
               className={navStyles.logout}
             >
               <LogoutIcon className={navStyles.logoutIcon} />

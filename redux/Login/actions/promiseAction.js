@@ -1,6 +1,6 @@
-import getUser from "../../../utils/getUser";
+import getUser from "../../../src/utils/getUser";
 import LoginActionCreator from "./loginUserAction";
-import { PROMISE } from "./actionTypes";
+import { PROMISE } from "../../types";
 
 const PromiseAction = (code) => {
     return (dispatch) => {

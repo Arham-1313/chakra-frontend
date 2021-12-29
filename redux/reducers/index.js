@@ -1,5 +1,5 @@
 import { combineReducers } from 'redux';
-import LoginReducer from '../../src/components/Login/reducers';
+import LoginReducer from '../Login/reducers';
 const reducers = {
     login: LoginReducer
 }

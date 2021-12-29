@@ -5,14 +5,15 @@ import BasicLayout from '../layouts/BasicLayout'
 import CircularProgress from '@mui/material/CircularProgress';
 import React from 'react';
 import Router from 'next/router'
-import PromiseAction from '../src/components/Login/actions/promiseAction';
+import PromiseAction from '../redux/Login/actions/promiseAction';
 
 export default function Home(props) {
   const { auth, loggedIn, user } = useSelector(state => ({
     auth: state.login.auth,
     loggedIn: state.login.loggedIn,
-    user: state.login.user
   }), shallowEqual);
+
+  console.log('user', user);
 
   const dispatch = useDispatch();
 

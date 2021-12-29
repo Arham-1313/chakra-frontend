@@ -2,7 +2,7 @@ import Login from '../src/components/Login'
 import { useSelector, shallowEqual, useDispatch } from 'react-redux';
 import React from 'react';
 import Router from 'next/router';
-import PromiseAction from '../src/components/Login/actions/promiseAction';
+import PromiseAction from '../redux/Login/actions/promiseAction';
 
 export default function Authenticate(props) {
     const { loggedIn } = useSelector(state => ({
