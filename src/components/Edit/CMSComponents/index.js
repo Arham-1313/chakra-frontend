@@ -18,7 +18,8 @@ import {
   ImageCardEditForm,
   SpotlightCardEditForm,
   StatsCardEditForm,
-  CompleteInfoCardEditForm
+  CompleteInfoCardEditForm,
+  NumberedCardEditForm
 } from './cards'
 
 function SelectFormType (props) {
@@ -104,6 +105,10 @@ function SelectFormType (props) {
 
       case 'StatsCard':
         return <StatsCardEditForm pageId={props.pageId} data={componentData} />
+      case 'NumberedCard':
+        return (
+          <NumberedCardEditForm pageId={props.pageId} data={componentData} />
+        )
       default:
         return <></>
     }
