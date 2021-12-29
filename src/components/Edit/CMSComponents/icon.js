@@ -10,7 +10,7 @@ import {
 import { DropdownWithCaptionField } from './editFormFields'
 import { SaveButtonGroup } from './saveButtonGroup'
 
-const iconList = [
+export const iconList = [
   { value: 'search', label: 'search', key: 'search' },
   { value: 'dropdown', label: 'dropdown', key: 'dropdown' },
   { value: 'carouselright', label: 'carouselright', key: 'carouselright' },

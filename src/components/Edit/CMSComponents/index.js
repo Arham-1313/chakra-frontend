@@ -13,6 +13,7 @@ import { TabEditForm } from './tabs'
 import { LinkEditForm } from './link'
 import { ImageEditForm } from './image'
 import { IconEditForm } from './icon'
+import { IconCardEditForm } from './cards/iconCard'
 
 function SelectFormType (props) {
   const editStore = useSelector(state => state.edit)
@@ -74,8 +75,10 @@ function SelectFormType (props) {
             type='FluidImage'
           />
         )
-      case 'Icon':
-        return <IconEditForm pageId={props.pageId} data={componentData} />
+      // case 'Icon':
+      //   return <IconEditForm pageId={props.pageId} data={componentData} />
+      case 'IconCard':
+        return <IconCardEditForm pageId={props.pageId} data={componentData} />
       default:
         return <></>
     }
