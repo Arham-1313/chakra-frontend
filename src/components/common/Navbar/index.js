@@ -1,16 +1,16 @@
 import * as React from 'react'
-import { AppBar, Toolbar, Typography, Box, Avatar, Button } from '@mui/material'
+import { AppBar, Toolbar, Typography, Box, Avatar, Button } from '@material-ui/core'
 import DefaultImage from '../../../../public/assets/logo.svg'
-import LogoutIcon from '@mui/icons-material/Logout'
-import Menu from '@mui/material/Menu'
-import MenuItem from '@mui/material/MenuItem'
-import Divider from '@mui/material/Divider'
+import ExitToAppIcon from '@material-ui/icons/ExitToApp';
+import Menu from '@material-ui/core/Menu'
+import MenuItem from '@material-ui/core/MenuItem'
+import Divider from '@material-ui/core/Divider'
 import useStyles from './navbar.module.css.js'
 import { useSelector, useDispatch, shallowEqual } from 'react-redux'
 import LogoutApiAction from '../../../../redux/actions/Login/logoutApiAction'
 import Router from 'next/router'
 
-function Navbar () {
+function Navbar() {
   const [anchorEl, setAnchorEl] = React.useState(null)
   const open = Boolean(anchorEl)
   const { auth, loggedIn, user } = useSelector(
@@ -81,14 +81,14 @@ function Navbar () {
               onClick={handleClose}
               className={navStyles.name}
             >
-              {user}
+              {user !== null && user.username}
             </MenuItem>
             <MenuItem
               disableRipple
               onClick={handleClose}
               className={navStyles.role}
             >
-              Maintainer
+              {(user !== null && user.is_cms_admin) ? "CMS-Admin" : "CMS-User"}
             </MenuItem>
             <Divider className={navStyles.divider} />
             <MenuItem
@@ -96,7 +96,7 @@ function Navbar () {
               onClick={logout}
               className={navStyles.logout}
             >
-              <LogoutIcon className={navStyles.logoutIcon} />
+              <ExitToAppIcon />
               <Typography className={navStyles.logoutText}>Logout</Typography>
             </MenuItem>
           </Menu>

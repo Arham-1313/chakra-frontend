@@ -1,4 +1,3 @@
-// import makeStyles from '@mui/styles/makeStyles'
 import { makeStyles } from '@material-ui/core/styles';
 
 import { colors } from '../../../../styles/colors.module.css'
@@ -16,28 +15,33 @@ export const footerImg = {
 
 const useStyles = makeStyles({
   footerContainer: {
-    background: colors.ns5,
-    fontFamily: 'Lato',
-    fontSize: 16,
-    fontStyle: 'normal',
-    fontWeight: 400,
-    height: '4rem',
-    width: '100%',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    position: 'fixed',
-    bottom: 0
+    "&.MuiBox-root": {
+      backgroundColor: colors.ns5,
+      fontFamily: 'Lato',
+      fontSize: 16,
+      fontStyle: 'normal',
+      fontWeight: 400,
+      height: '4rem',
+      width: '100%',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      bottom: 0
+    }
   },
   footerItem: {
-    display: 'flex',
-    alignItems: 'center'
+    "&.MuiBox-root": {
+      display: 'flex',
+      alignItems: 'center'
+    }
   },
   footerItemItem: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginLeft: '5rem'
+    "&.MuiBox-root": {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      marginLeft: '5rem'
+    }
   },
   typography: {
     '&.MuiTypography-root': {

@@ -1,4 +1,4 @@
-import makeStyles from '@mui/styles/makeStyles'
+import { makeStyles } from '@material-ui/core/styles'
 import { colors } from '../../../styles/colors.module.css'
 
 const useStyles = makeStyles({
@@ -95,19 +95,21 @@ const useStyles = makeStyles({
     backgroundColor: colors.formFieldbgColor
   },
   createButton: {
-    alignSelf: 'flex-start',
-    color: colors.buttonText,
-    backgroundColor: colors.ns9,
-    fontFamily: 'Work Sans, sans-serif',
-    border: 'none',
-    borderRadius: '0.125rem',
-    textAlign: 'center',
-    height: '3rem',
-    fontSize: '1rem',
-    lineHeight: '1.5rem',
-    letterSpacing: '0rem',
-    width: '12.5rem',
-    marginTop: '1rem'
+    "&.MuiButtonBase-root.MuiButton-root": {
+      alignSelf: 'flex-start',
+      color: colors.buttonText,
+      backgroundColor: colors.ns9,
+      fontFamily: 'Work Sans, sans-serif',
+      border: 'none',
+      borderRadius: '0.125rem',
+      textAlign: 'center',
+      height: '3rem',
+      fontSize: '1rem',
+      lineHeight: '1.5rem',
+      letterSpacing: '0rem',
+      width: '12.5rem',
+      marginTop: '1rem'
+    }
   },
   selectedValues: {
     borderRadius: '0.25rem',

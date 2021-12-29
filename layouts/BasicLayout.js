@@ -1,8 +1,8 @@
 import Navbar from '../src/components/common/Navbar'
 import Footer from '../src/components/common/Footer'
-import { Grid } from '@mui/material'
+import { Grid } from '@material-ui/core'
 
-export default function BasicLayout ({ children }) {
+export default function BasicLayout({ children }) {
   return (
     <div style={{ position: 'relative', height: '100vh', width: '100vw' }}>
       <Grid container>

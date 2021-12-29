@@ -1,11 +1,11 @@
-import List from '@mui/material/List'
-import ListItem from '@mui/material/ListItem'
-import ListItemText from '@mui/material/ListItemText'
-import Divider from '@mui/material/Divider'
+import List from '@material-ui/core/List'
+import ListItem from '@material-ui/core/ListItem'
+import ListItemText from '@material-ui/core/ListItemText'
+import Divider from '@material-ui/core/Divider'
 import React from 'react'
 import sideStyles from './Sidebar.module.css'
 
-function Sidebar () {
+function Sidebar() {
   const sideOpt1 = [
     { id: 1, option: 'Academics' },
     { id: 2, option: 'Admissions' },

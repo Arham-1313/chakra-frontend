@@ -1,18 +1,16 @@
 import React from 'react'
-// import Box from '@mui/material/Box'
-import Box from '@material-ui/core/Box';
-import useStyles, { typography, footerImg } from './Footer.module.css'
-// import Typography from '@mui/material/Typography'
+import useStyles from './Footer.module.css'
 import Typography from '@material-ui/core/Typography';
 import GuideIcon from '../../../../public/assets/icons/guide.svg'
 import HeartIcon from '../../../../public/assets/icons/heart.svg'
 import SiteMapIcon from '../../../../public/assets/icons/sitemap.svg'
 import WebsiteIcon from '../../../../public/assets/icons/website.svg'
+import Box from '@material-ui/core/Box';
 
 function Footer() {
-  const classes = useStyles()
+  const classes = useStyles();
   return (
-    <Box fullwidth className={classes.footerContainer}>
+    <Box fullwidth="true" className={classes.footerContainer}>
       <Box className={classes.footerItem}>
         <Box className={classes.footerItemItem}>
           <GuideIcon width={20} height={20} />
@@ -40,9 +38,9 @@ function Footer() {
           Contact IMG
         </Typography>
       </Box>
-
     </Box>
-  )
+
+  );
 }
 
 export default Footer

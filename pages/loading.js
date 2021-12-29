@@ -3,9 +3,9 @@ import AuthCodeCreator from '../redux/actions/Login/authAction'
 import { useSelector, useDispatch, shallowEqual } from 'react-redux'
 import PromiseAction from '../redux/actions/Login/promiseAction'
 import Router from 'next/router'
-import CircularProgress from '@mui/material/CircularProgress'
+import CircularProgress from '@material-ui/core/CircularProgress'
 
-export default function Loading (props) {
+export default function Loading(props) {
   const { auth, loggedIn } = useSelector(
     state => ({
       auth: state.login.auth,

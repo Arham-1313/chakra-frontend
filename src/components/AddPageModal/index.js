@@ -1,20 +1,19 @@
 import React, { useState } from 'react'
-import TextField from '@mui/material/TextField'
-import InputLabel from '@mui/material/InputLabel'
-import MenuItem from '@mui/material/MenuItem'
-import FormControl from '@mui/material/FormControl'
-import Select from '@mui/material/Select'
-import CloseIcon from '@mui/icons-material/Close'
-import ButtonUnstyled from '@mui/base/ButtonUnstyled'
-import Box from '@mui/material/Box'
-import OutlinedInput from '@mui/material/OutlinedInput'
-import Chip from '@mui/material/Chip'
+import TextField from '@material-ui/core/TextField'
+import InputLabel from '@material-ui/core/InputLabel'
+import MenuItem from '@material-ui/core/MenuItem'
+import FormControl from '@material-ui/core/FormControl'
+import Select from '@material-ui/core/Select'
+import CloseIcon from '@material-ui/icons/Close';
+import Box from '@material-ui/core/Box'
+import OutlinedInput from '@material-ui/core/OutlinedInput'
+import Chip from '@material-ui/core/Chip'
 import useStyles from './index.css'
-import IconButton from '@mui/material/IconButton'
-import Dialog from '@mui/material/Dialog'
-import Button from '@mui/material/Button'
+import IconButton from '@material-ui/core/IconButton'
+import Dialog from '@material-ui/core/Dialog'
+import Button from '@material-ui/core/Button'
 
-function AddPageModal () {
+function AddPageModal() {
   const styles = useStyles()
   const [personName, setPersonName] = useState([])
   const [parentNode, setParentNode] = useState('')
@@ -226,12 +225,12 @@ function AddPageModal () {
                 </FormControl>
               </Box>
             </Box>
-            <ButtonUnstyled
+            <Button
               className={styles.createButton}
               onClick={handleSubmit}
             >
               Create New Page
-            </ButtonUnstyled>
+            </Button>
           </Box>
         </div>
       </Dialog>

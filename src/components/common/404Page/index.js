@@ -1,12 +1,12 @@
 import React, { useState } from 'react'
-import Button from '@mui/material/Button'
-import Box from '@mui/material/Box'
+import Button from '@material-ui/core/Button'
+import Box from '@material-ui/core/Box'
 import useStyles from './index.css'
 import Robot404 from '../../../../public/assets/icons/404Robot.svg'
 import BasicLayout from '../../../../layouts/BasicLayout'
 import { useRouter } from 'next/router'
 
-function Page404 () {
+function Page404() {
   const router = useRouter()
   const styles = useStyles()
   return (
