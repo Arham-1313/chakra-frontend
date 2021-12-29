@@ -16,6 +16,7 @@ export const componentSearchLinear = (childrenArray, componentId) => {
       return component
     }
   }
+  if (component === undefined) return null
   return component
 }
 
@@ -35,11 +36,12 @@ export const searchComponent = (
   endIdx
 ) => {
   if (startIdx === endIdx) {
-    if (childrenArray[startIdx].id === componentId)
+    if (childrenArray[startIdx].id === componentId) {
       return childrenArray[startIdx]
+    }
     if (childrenArray[startIdx].children === undefined) return null
     else {
-      if (typeof childrenArray[startIdx].children === undefined) return null
+      if (childrenArray[startIdx].children === undefined) return null
       return searchComponent(
         childrenArray[startIdx].children,
         componentId,

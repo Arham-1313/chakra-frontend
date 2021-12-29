@@ -130,7 +130,6 @@ export function IconEditForm (props) {
   const classes = useStyles()
   const dispatch = useDispatch()
   React.useEffect(() => {
-    console.log(props.data)
     setData({
       ...props.data
     })

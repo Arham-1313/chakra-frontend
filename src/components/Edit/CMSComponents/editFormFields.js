@@ -113,3 +113,26 @@ export function ContainerInfoHeader (props) {
     </Box>
   )
 }
+
+export function LinkEditField (props) {
+  return (
+    <span>
+      <TextEditField
+        fieldName='Link Text'
+        size='small'
+        rows={1}
+        name='innerText'
+        value={props.innerText}
+        onChange={props.onChange}
+      />
+      <TextEditField
+        fieldName='Link'
+        size='small'
+        rows={1}
+        name='link'
+        value={props.link}
+        onChange={props.onChange}
+      />
+    </span>
+  )
+}

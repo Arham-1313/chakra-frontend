@@ -13,7 +13,11 @@ import { TabEditForm } from './tabs'
 import { LinkEditForm } from './link'
 import { ImageEditForm } from './image'
 import { IconEditForm } from './icon'
-import { IconCardEditForm } from './cards/iconCard'
+import {
+  IconCardEditForm,
+  ImageCardEditForm,
+  SpotlightCardEditForm
+} from './cards'
 
 function SelectFormType (props) {
   const editStore = useSelector(state => state.edit)
@@ -22,7 +26,10 @@ function SelectFormType (props) {
   React.useEffect(() => {
     if (editStore.isLoaded === true) {
       setComponentData(
-        getComponentJson(editStore.pageJson, editStore.activeComponentId)
+        getComponentJson(
+          editStore.pageJson,
+          editStore.activeComponentId.toString()
+        )
       )
     }
   }, [editStore.activeComponentId, editStore.pageJson])
@@ -75,10 +82,16 @@ function SelectFormType (props) {
             type='FluidImage'
           />
         )
-      // case 'Icon':
-      //   return <IconEditForm pageId={props.pageId} data={componentData} />
+      case 'Icon':
+        return <IconEditForm pageId={props.pageId} data={componentData} />
       case 'IconCard':
         return <IconCardEditForm pageId={props.pageId} data={componentData} />
+      case 'ImageCard':
+        return <ImageCardEditForm pageId={props.pageId} data={componentData} />
+      case 'SpotlightCard':
+        return (
+          <SpotlightCardEditForm pageId={props.pageId} data={componentData} />
+        )
       default:
         return <></>
     }

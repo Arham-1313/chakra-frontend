@@ -5,9 +5,7 @@ import { save, saveAndAdd } from './utils'
 import { useEffect } from 'react'
 
 export function SaveButtonGroup (props) {
-  useEffect(() => {
-    console.log(props)
-  }, [props])
+  useEffect(() => {}, [props])
   return (
     <Box sx={buttonGroup}>
       <Button
