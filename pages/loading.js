@@ -1,5 +1,5 @@
 import React from 'react'
-import AuthCodeCreator from '../redux/Login/actions/authAction';
+import AuthCodeCreator from '../redux/actions/Login/authAction';
 import { useSelector, useDispatch, shallowEqual } from 'react-redux';
 import PromiseAction from '../redux/Login/actions/promiseAction';
 import Router from 'next/router';

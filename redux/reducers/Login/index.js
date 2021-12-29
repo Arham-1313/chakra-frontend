@@ -1,5 +1,5 @@
 import { initState } from '../../initialState';
-import { CODE_REQUESTED, CHECK_LOGIN, PROMISE, LOGOUT } from '../../types';
+import { CODE_REQUESTED, CHECK_LOGIN, PROMISE, LOGOUT} from '../../types';
 
 export default function LoginReducer(state = initState, action) {
   switch (action.type) {

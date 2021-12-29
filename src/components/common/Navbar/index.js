@@ -16,7 +16,7 @@ import MenuItem from '@mui/material/MenuItem'
 import Divider from '@mui/material/Divider'
 import useStyles from './navbar.module.css.js'
 import { useSelector, useDispatch, shallowEqual } from 'react-redux'
-import LogoutApiAction from '../../../../redux/Login/actions/logoutApiAction'
+import LogoutApiAction from '../../../../redux/actions/Login/logoutApiAction'
 import Router from 'next/router'
 
 function Navbar() {
