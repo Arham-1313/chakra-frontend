@@ -1,13 +1,12 @@
 import SidebarLayout from '../layouts/SidebarLayout'
 import { Box } from '@mui/material'
 import { shallowEqual, useDispatch, useSelector } from 'react-redux'
-import BasicLayout from '../layouts/BasicLayout'
 import CircularProgress from '@mui/material/CircularProgress'
 import React from 'react'
 import Router from 'next/router'
 import PromiseAction from '../redux/actions/Login/promiseAction'
 
-export default function Home (props) {
+export default function Home(props) {
   const { auth, loggedIn, user } = useSelector(
     state => ({
       auth: state.login.auth,

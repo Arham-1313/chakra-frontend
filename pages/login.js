@@ -4,7 +4,7 @@ import React from 'react'
 import Router from 'next/router'
 import PromiseAction from '../redux/actions/Login/promiseAction'
 
-export default function Authenticate (props) {
+export default function Authenticate(props) {
   const { loggedIn } = useSelector(
     state => ({
       loggedIn: state.login.loggedIn
@@ -17,10 +17,12 @@ export default function Authenticate (props) {
   React.useEffect(() => {
     dispatch(PromiseAction())
   }, [])
+
   React.useEffect(() => {
     if (loggedIn === true) {
       Router.push('/')
     }
   }, [loggedIn])
+
   return <Login />
 }

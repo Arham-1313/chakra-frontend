@@ -1,4 +1,6 @@
-import makeStyles from '@mui/styles/makeStyles'
+// import makeStyles from '@mui/styles/makeStyles'
+import { makeStyles } from '@material-ui/core/styles';
+
 import { colors } from '../../../../styles/colors.module.css'
 
 export const typography = {
@@ -36,6 +38,19 @@ const useStyles = makeStyles({
     justifyContent: 'space-between',
     alignItems: 'center',
     marginLeft: '5rem'
+  },
+  typography: {
+    '&.MuiTypography-root': {
+      fontWeight: 400,
+      fontFamily: 'Lato',
+      fontSize: 18,
+      marginLeft: '1rem'
+    }
+  },
+  footerImg: {
+    '&.MuiTypography-root': {
+      ...footerImg
+    }
   }
 })
 

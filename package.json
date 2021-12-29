@@ -11,6 +11,7 @@
   "dependencies": {
     "@emotion/react": "^11.7.1",
     "@emotion/styled": "^11.6.0",
+    "@material-ui/core": "^4.12.3",
     "@mui/icons-material": "^5.2.4",
     "@mui/material": "^5.2.5",
     "@mui/styles": "^5.2.3",
@@ -28,10 +29,9 @@
     "redux-promise-middleware": "^6.1.2"
   },
   "devDependencies": {
-    "babel-plugin-styled-components": "^2.0.2",
+    "babel-plugin-styled-components": "^1.8.0",
     "eslint": "7",
     "eslint-config-next": "12.0.4",
-    "redux-devtools-extension": "^2.13.9",
-    "babel-plugin-styled-components": "^1.8.0"
+    "redux-devtools-extension": "^2.13.9"
   }
 }
