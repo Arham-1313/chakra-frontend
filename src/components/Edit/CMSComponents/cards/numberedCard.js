@@ -1,11 +1,5 @@
 import * as React from 'react'
 import useStyles from '../CMSComponent.module.css'
-import { Typography } from '@material-ui/core'
-
-import {
-  StyledTypographyLight,
-  StyledTypographyDark
-} from '../../../../../styles/typography.module.css'
 import { TextEditField, FormHeader } from '../editFormFields'
 
 import { useState } from 'react'

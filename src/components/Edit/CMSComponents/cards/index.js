@@ -3,12 +3,13 @@ import { IconCardEditForm } from './iconCard'
 import { StatsCardEditForm } from './statsCard'
 import { CompleteInfoCardEditForm } from './completeInfoCard'
 import { NumberedCardEditForm } from './numberedCard'
-
+import { ContactCardEditForm } from './contactCard'
 export {
   ImageCardEditForm,
   SpotlightCardEditForm,
   IconCardEditForm,
   StatsCardEditForm,
   CompleteInfoCardEditForm,
-  NumberedCardEditForm
+  NumberedCardEditForm,
+  ContactCardEditForm
 }
