@@ -1,7 +1,6 @@
 import * as React from 'react'
-import { Box, Divider } from '@mui/material'
+import { Box, Divider } from '@material-ui/core'
 import useStyles from './CMSComponent.module.css'
-import { colors } from '../../../../styles/colors.module.css'
 
 import { useSelector } from 'react-redux'
 import { getComponentJson } from './utils'
@@ -126,10 +125,7 @@ export default function EditForm (props) {
     <div>
       <Box fullWidth className={classes.editBox}>
         <ContainerInfoHeader containerType={containerType} />
-        <Divider
-          sx={{ borderBottomColor: colors.ns6, borderBottomWidth: '1px' }}
-          variant='inset'
-        />
+        <Divider className={classes.divider} variant='inset' />
         <SelectFormType pageId={props.pageId} />
       </Box>
     </div>

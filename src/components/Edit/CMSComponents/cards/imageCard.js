@@ -2,16 +2,12 @@ import * as React from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import axios from 'axios'
 
-import { Typography } from '@mui/material'
 import useStyles from '../CMSComponent.module.css'
-import {
-  typographyLight,
-  typographyDark
-} from '../../../../../styles/typography.module.css'
 import {
   TextEditField,
   DropdownWithCaptionField,
-  LinkEditField
+  LinkEditField,
+  FormHeader
 } from '../editFormFields'
 import { SaveButtonGroup } from '../saveButtonGroup'
 
@@ -71,22 +67,7 @@ export function ImageCardEditForm (props) {
   return (
     <>
       <div className={classes.typeSelectHeader}>
-        <div>
-          <Typography
-            variant='subtitle1'
-            sx={typographyDark}
-            style={{ display: 'block' }}
-          >
-            ImageCard:
-          </Typography>
-          <Typography
-            variant='subtitle2'
-            sx={typographyLight}
-            style={{ display: 'block' }}
-          >
-            Allows you to insert images with content
-          </Typography>
-        </div>
+        <FormHeader title='Image Card' description='This is a desc' />
       </div>
       {data.children && (
         <>
@@ -186,20 +167,7 @@ export function SpotlightCardEditForm (props) {
     <>
       <div className={classes.typeSelectHeader}>
         <div>
-          <Typography
-            variant='subtitle1'
-            sx={typographyDark}
-            style={{ display: 'block' }}
-          >
-            SpotlightCard:
-          </Typography>
-          <Typography
-            variant='subtitle2'
-            sx={typographyLight}
-            style={{ display: 'block' }}
-          >
-            Add these cards to highlight links on the page
-          </Typography>
+          <FormHeader title='Spotlight Card' description='This is a desc' />
         </div>
       </div>
       {data.children && (

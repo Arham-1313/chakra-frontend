@@ -2,19 +2,14 @@ import * as React from 'react'
 import { useState, useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 
-import { Typography, FormGroup } from '@mui/material'
+import { FormGroup } from '@material-ui/core'
 import useStyles from './CMSComponent.module.css'
-import {
-  typographyLight,
-  typographyDark
-} from '../../../../styles/typography.module.css'
-import { TextEditField } from './editFormFields'
+import { TextEditField, FormHeader } from './editFormFields'
 import { SaveButtonGroup } from './saveButtonGroup'
 
 export function DescriptionEditForm (props) {
   const classes = useStyles()
   const [data, setData] = useState(props.data)
-  const [disabled, setDisabled] = useState(false)
   const editStore = useSelector(state => state.edit)
 
   const onChange = e => {
@@ -35,20 +30,7 @@ export function DescriptionEditForm (props) {
   return (
     <FormGroup>
       <div className={classes.typeSelectHeader}>
-        <Typography
-          variant='subtitle1'
-          sx={typographyDark}
-          style={{ display: 'block' }}
-        >
-          Description:
-        </Typography>
-        <Typography
-          variant='subtitle2'
-          sx={typographyLight}
-          style={{ display: 'block' }}
-        >
-          Add any test that you need
-        </Typography>
+        <FormHeader title='Description' description='This is a desc' />
       </div>
       <TextEditField
         fieldName='Description'

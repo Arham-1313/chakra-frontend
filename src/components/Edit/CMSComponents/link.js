@@ -1,12 +1,10 @@
 import * as React from 'react'
 import useStyles from './CMSComponent.module.css'
-import { Typography } from '@mui/material'
-
 import {
-  typographyLight,
-  typographyDark
-} from '../../../../styles/typography.module.css'
-import { TextEditField, DropdownWithCaptionField } from './editFormFields'
+  TextEditField,
+  DropdownWithCaptionField,
+  FormHeader
+} from './editFormFields'
 
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
@@ -42,21 +40,7 @@ export function LinkEditForm (props) {
   return (
     <>
       <div className={classes.typeSelectHeader}>
-        <Typography
-          variant='subtitle1'
-          sx={typographyDark}
-          style={{ display: 'block' }}
-        >
-          Links:
-        </Typography>
-        <Typography
-          variant='subtitle2'
-          sx={typographyLight}
-          style={{ display: 'block' }}
-          label='innerText'
-        >
-          Allows you to insert links
-        </Typography>
+        <FormHeader title='Links' description=' Allows you to insert links' />
       </div>
       <TextEditField
         fieldName='Link Text'

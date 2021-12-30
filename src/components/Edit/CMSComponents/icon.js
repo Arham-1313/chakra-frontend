@@ -1,13 +1,9 @@
 import * as React from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 
-import { Typography } from '@mui/material'
 import useStyles from './CMSComponent.module.css'
-import {
-  typographyLight,
-  typographyDark
-} from '../../../../styles/typography.module.css'
-import { DropdownWithCaptionField } from './editFormFields'
+
+import { DropdownWithCaptionField, FormHeader } from './editFormFields'
 import { SaveButtonGroup } from './saveButtonGroup'
 
 export const iconList = [
@@ -151,22 +147,7 @@ export function IconEditForm (props) {
   return (
     <>
       <div className={classes.typeSelectHeader}>
-        <div>
-          <Typography
-            variant='subtitle1'
-            sx={typographyDark}
-            style={{ display: 'block' }}
-          >
-            Icon:
-          </Typography>
-          <Typography
-            variant='subtitle2'
-            sx={typographyLight}
-            style={{ display: 'block' }}
-          >
-            Allows you to insert icons
-          </Typography>
-        </div>
+        <FormHeader title='Icon' description='This is a desc' />
       </div>
       {data['data-icon'] && (
         <DropdownWithCaptionField

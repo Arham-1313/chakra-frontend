@@ -1,13 +1,17 @@
 import * as React from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 
-import { Typography } from '@mui/material'
+import { Typography } from '@material-ui/core'
 import useStyles from '../CMSComponent.module.css'
 import {
-  typographyLight,
-  typographyDark
+  StyledTypographyLight,
+  StyledTypographyDark
 } from '../../../../../styles/typography.module.css'
-import { TextEditField, DropdownWithCaptionField } from '../editFormFields'
+import {
+  TextEditField,
+  DropdownWithCaptionField,
+  FormHeader
+} from '../editFormFields'
 import { SaveButtonGroup } from '../saveButtonGroup'
 import { iconList } from '../icon'
 
@@ -49,22 +53,7 @@ export function StatsCardEditForm (props) {
   return (
     <>
       <div className={classes.typeSelectHeader}>
-        <div>
-          <Typography
-            variant='subtitle1'
-            sx={typographyDark}
-            style={{ display: 'block' }}
-          >
-            Stats Card:
-          </Typography>
-          <Typography
-            variant='subtitle2'
-            sx={typographyLight}
-            style={{ display: 'block' }}
-          >
-            Allows you to insert stats with details
-          </Typography>
-        </div>
+        <FormHeader title='Stats Card' description='This is a desc' />
       </div>
       {data.children && (
         <>

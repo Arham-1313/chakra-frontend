@@ -32,33 +32,8 @@ const useStyles = makeStyles({
     gap: '1.625rem'
   },
   titleFont: {
-    fontFamily: 'Work Sans',
-    fontStyle: 'normal',
-    fontWeight: 'normal',
     fontSize: '1.25rem',
-    lineHeight: '1.5rem',
-    color: colors.ns9
-  },
-  button: {
-    position: 'relative',
-    width: '11.25rem',
-    height: '2.5rem',
-    alignItems: 'center',
-    verticalAlign: 'middle',
-    backgroundColor: colors.ns9,
-    borderRadius: '0.13rem',
-    textTransform: 'unset !important',
-    '&:hover': {
-      backgroundColor: colors.ns9
-    }
-  },
-  buttonText: {
-    fontFamily: 'Work Sans',
-    fontStyle: 'normal',
-    fontWeight: 'normal',
-    fontSize: '1rem',
-    lineHeight: '1.5rem',
-    color: colors.buttonText
+    lineHeight: '1.5rem'
   },
   avatar: {
     width: '2.5rem',

@@ -1,14 +1,11 @@
 import * as React from 'react'
-import { Typography, FormControl } from '@mui/material'
+import { FormControl } from '@material-ui/core'
 import useStyles from './CMSComponent.module.css'
-import {
-  typographyLight,
-  typographyDark
-} from '../../../../styles/typography.module.css'
 import {
   TextEditField,
   DropdownField,
-  DropdownWithCaptionField
+  DropdownWithCaptionField,
+  FormHeader
 } from './editFormFields'
 
 export function TabEditForm () {
@@ -24,22 +21,10 @@ export function TabEditForm () {
   return (
     <>
       <div className={classes.typeSelectHeader}>
-        <div>
-          <Typography
-            variant='subtitle1'
-            sx={typographyDark}
-            style={{ display: 'block' }}
-          >
-            Tabs:
-          </Typography>
-          <Typography
-            variant='subtitle2'
-            sx={typographyLight}
-            style={{ display: 'block' }}
-          >
-            Allows you to divide similar content into different factions
-          </Typography>
-        </div>
+        <FormHeader
+          title='Tabs'
+          description='Allows you to divide similar content into different factions'
+        />
         <FormControl>
           <DropdownField
             menu={menu}

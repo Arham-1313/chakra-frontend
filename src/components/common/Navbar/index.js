@@ -2,10 +2,8 @@ import * as React from 'react'
 import {
   AppBar,
   Toolbar,
-  Typography,
   Box,
   Avatar,
-  Button,
   ListItemIcon,
   ListItemText,
   IconButton
@@ -20,11 +18,13 @@ import { useSelector, useDispatch, shallowEqual } from 'react-redux'
 import LogoutApiAction from '../../../../redux/actions/Login/logoutApiAction'
 import Router from 'next/router'
 import { colors } from '../../../../styles/colors.module.css'
+import { StyledTypographyDark } from '../../../../styles/typography.module.css'
+import { StyledButton } from '../../../../styles/button.module.css'
 
 function Navbar () {
   const [anchorEl, setAnchorEl] = React.useState(null)
   const open = Boolean(anchorEl)
-  const { auth, loggedIn, user } = useSelector(
+  const { loggedIn, user } = useSelector(
     state => ({
       loggedIn: state.login.loggedIn,
       user: state.login.user
@@ -55,27 +55,18 @@ function Navbar () {
             <DefaultImage />
           </Box>
           <Box>
-            <Typography
+            <StyledTypographyDark
               className={navStyles.titleFont}
-              sx='typography'
               component='div'
             >
               CMS Generator
-            </Typography>
+            </StyledTypographyDark>
           </Box>
         </Box>
         <Box className={navStyles.rightNavbar}>
-          <Button className={navStyles.button} variant='contained'>
-            <Typography
-              className={navStyles.buttonText}
-              sx='typography'
-              component='div'
-            >
-              Explore UI Library
-            </Typography>
-          </Button>
+          <StyledButton variant='contained'>Explore UI Library</StyledButton>
 
-          {loggedIn === true && user !== null && user != undefined && (
+          {loggedIn === true && user !== null && user !== undefined && (
             <div>
               <IconButton className={navStyles.avatar} onClick={handleClick}>
                 <Avatar src={user.display_picture} />

@@ -1,15 +1,18 @@
+import { styled } from '@material-ui/core/styles'
+import { Typography } from '@material-ui/core'
+
 import { colors } from './colors.module.css'
 
-export const typographyLight = {
+export const StyledTypographyLight = styled(Typography)(() => ({
   fontFamily: 'Work Sans , sans-serif',
   fontWeight: '400',
   color: colors.ns7,
   display: 'inline-block'
-}
+}))
 
-export const typographyDark = {
+export const StyledTypographyDark = styled(Typography)(() => ({
   fontFamily: 'Work Sans , sans-serif',
   fontWeight: '500',
   color: colors.ns9,
   display: 'inline-block'
-}
+}))

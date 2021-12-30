@@ -2,11 +2,9 @@ import * as React from 'react'
 import { useEffect } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { TreeView, TreeItem } from '@material-ui/lab'
-import { Box, SvgIcon, Typography, Divider } from '@mui/material'
+import { SvgIcon, Typography, Divider } from '@material-ui/core'
 import { alpha, withStyles } from '@material-ui/core/styles'
 import AddSection from '../AddSection'
-import { typographyDark } from '../../../../styles/typography.module.css'
-import { colors } from '../../../../styles/colors.module.css'
 import { setActiveComponentId } from '../../../../redux/actions/Edit'
 
 // TO DO: Add styling and redux
@@ -79,21 +77,15 @@ export default function ComponentTree (props) {
   )
 
   return (
-    <Box>
-      <Typography variant='h5' sx={typographyDark}>
-        Page Index
-      </Typography>
-      <Divider
-        sx={{ borderBottomColor: colors.ns6, borderBottomWidth: '0.5px' }}
-        variant='inset'
-      />
+    <div>
+      <Typography variant='h5'>Page Index</Typography>
+      <Divider variant='inset' />
       <TreeView
         aria-label='customized'
         defaultCollapseIcon={<MinusSquare />}
         defaultExpanded={['root']}
         defaultExpandIcon={<PlusSquare />}
         defaultEndIcon={<CloseSquare />}
-        sx={{ height: 264, flexGrow: 1, maxWidth: 400, overflowY: 'auto' }}
       >
         {editStore.isLoaded === true &&
         Array.isArray(editStore.pageJson.children[1].children)
@@ -103,6 +95,6 @@ export default function ComponentTree (props) {
           : null}
       </TreeView>
       <AddSection pageId={props.pageId} />
-    </Box>
+    </div>
   )
 }

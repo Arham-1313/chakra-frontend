@@ -2,16 +2,17 @@ import * as React from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import axios from 'axios'
 
-import { Typography } from '@mui/material'
+import { Typography } from '@material-ui/core'
 import useStyles from '../CMSComponent.module.css'
 import {
-  typographyLight,
-  typographyDark
+  StyledTypographyLight,
+  StyledTypographyDark
 } from '../../../../../styles/typography.module.css'
 import {
   TextEditField,
   DropdownWithCaptionField,
-  LinkEditField
+  LinkEditField,
+  FormHeader
 } from '../editFormFields'
 import { SaveButtonGroup } from '../saveButtonGroup'
 
@@ -71,22 +72,7 @@ export function CompleteInfoCardEditForm (props) {
   return (
     <>
       <div className={classes.typeSelectHeader}>
-        <div>
-          <Typography
-            variant='subtitle1'
-            sx={typographyDark}
-            style={{ display: 'block' }}
-          >
-            ImageCard:
-          </Typography>
-          <Typography
-            variant='subtitle2'
-            sx={typographyLight}
-            style={{ display: 'block' }}
-          >
-            Allows you to insert images with content
-          </Typography>
-        </div>
+        <FormHeader title='Complete Info Card' description='This is a desc' />
       </div>
       {data.children && (
         <>

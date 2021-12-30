@@ -1,37 +1,27 @@
 import * as React from 'react'
 import {
   Box,
-  Typography,
   TextField,
   MenuItem,
   FormControl,
   TextareaAutosize
-} from '@mui/material'
+} from '@material-ui/core'
 import ContainerIcon, { containers } from '../containers'
-import { header } from './CMSComponent.module.css'
+import useStyles from './CMSComponent.module.css'
 import {
-  typographyLight,
-  typographyDark
+  StyledTypographyLight,
+  StyledTypographyDark
 } from '../../../../styles/typography.module.css'
 
 export function TextEditField (props) {
+  const classes = useStyles()
   return (
-    <FormControl
-      sx={{
-        display: 'flex',
-        flexDirection: 'row',
-        justifyContent: 'left',
-        alignItems: 'flex-start',
-        width: '400px',
-        margin: '10px'
-      }}
-    >
-      <Typography
-        sx={typographyLight}
+    <FormControl className={classes.textEditFormControl}>
+      <StyledTypographyLight
         style={{ marginRight: '23px', fontSize: '18px', fontWeight: '400' }}
       >
         {props.fieldName}:
-      </Typography>
+      </StyledTypographyLight>
       <TextareaAutosize
         variant='outlined'
         size={props.size}
@@ -69,23 +59,16 @@ export function DropdownField (props) {
 
 // Pass the onChange functions through props to reuse these components everytime
 export function DropdownWithCaptionField (props) {
+  const styles = useStyles()
+
   return (
-    <FormControl
-      sx={{
-        display: 'flex',
-        flexDirection: 'row',
-        justifyContent: 'left',
-        alignItems: 'flex-start',
-        margin: '10px'
-      }}
-    >
-      <Typography
-        sx={typographyLight}
+    <FormControl className={styles.dropdownWithCaptionFormControl}>
+      <StyledTypographyLight
         style={{ marginRight: '23px', fontSize: '18px', fontWeight: '400' }}
       >
         {' '}
         {props.fieldName}:
-      </Typography>
+      </StyledTypographyLight>
       <div>
         <DropdownField
           onChange={props.onChange}
@@ -100,15 +83,16 @@ export function DropdownWithCaptionField (props) {
 }
 
 export function ContainerInfoHeader (props) {
+  const classes = useStyles()
   return (
-    <Box component='span' sx={header}>
+    <Box component='span' className={classes.containerInfoHeader}>
       <span>
-        <Typography variant='subtitle1' sx={typographyLight}>
+        <StyledTypographyLight variant='subtitle1'>
           Section Type:
-        </Typography>
-        <Typography sx={typographyDark}>
+        </StyledTypographyLight>
+        <StyledTypographyDark>
           {containers[props.containerType]}
-        </Typography>
+        </StyledTypographyDark>
       </span>
       <ContainerIcon container={props.containerType} />
     </Box>
@@ -135,5 +119,18 @@ export function LinkEditField (props) {
         onChange={props.onChange}
       />
     </span>
+  )
+}
+
+export function FormHeader (props) {
+  return (
+    <div>
+      <StyledTypographyDark variant='subtitle1' style={{ display: 'block' }}>
+        {props.title}:
+      </StyledTypographyDark>
+      <StyledTypographyLight variant='subtitle2' style={{ display: 'block' }}>
+        {props.description}
+      </StyledTypographyLight>
+    </div>
   )
 }

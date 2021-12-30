@@ -2,13 +2,13 @@ import * as React from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import axios from 'axios'
 
-import { Typography } from '@mui/material'
 import useStyles from './CMSComponent.module.css'
+
 import {
-  typographyLight,
-  typographyDark
-} from '../../../../styles/typography.module.css'
-import { TextEditField, DropdownWithCaptionField } from './editFormFields'
+  TextEditField,
+  DropdownWithCaptionField,
+  FormHeader
+} from './editFormFields'
 import { SaveButtonGroup } from './saveButtonGroup'
 
 async function getImages (pageId, callback) {
@@ -58,22 +58,7 @@ export function ImageEditForm (props) {
   return (
     <>
       <div className={classes.typeSelectHeader}>
-        <div>
-          <Typography
-            variant='subtitle1'
-            sx={typographyDark}
-            style={{ display: 'block' }}
-          >
-            Image:
-          </Typography>
-          <Typography
-            variant='subtitle2'
-            sx={typographyLight}
-            style={{ display: 'block' }}
-          >
-            Allows you to insert images
-          </Typography>
-        </div>
+        <FormHeader title='Image' description='This is a desc' />
       </div>
       <DropdownWithCaptionField
         name='label'

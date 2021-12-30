@@ -1,6 +1,9 @@
+import { Button, Box } from '@material-ui/core'
+import { styled } from '@material-ui/core/styles'
 import { colors } from './colors.module.css'
 
-export const button = {
+export const StyledButton = styled(Button)(({ theme }) => ({
+  ...theme.typography.body2,
   borderRadius: '2px',
   textAlign: 'center',
   margin: '4px',
@@ -31,10 +34,10 @@ export const button = {
       color: colors.buttonText
     }
   }
-}
+}))
 
-export const buttonGroup = {
+export const StyledButtonGroup = styled(Box)(() => ({
   display: 'flex',
   flexDirection: 'row',
   justifyContent: 'flex-end'
-}
+}))

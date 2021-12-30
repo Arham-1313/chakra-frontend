@@ -1,12 +1,12 @@
 import * as React from 'react'
 import useStyles from '../CMSComponent.module.css'
-import { Typography } from '@mui/material'
+import { Typography } from '@material-ui/core'
 
 import {
-  typographyLight,
-  typographyDark
+  StyledTypographyLight,
+  StyledTypographyDark
 } from '../../../../../styles/typography.module.css'
-import { TextEditField } from '../editFormFields'
+import { TextEditField, FormHeader } from '../editFormFields'
 
 import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
@@ -48,20 +48,7 @@ export function NumberedCardEditForm (props) {
     <>
       <div className={classes.typeSelectHeader}>
         <div>
-          <Typography
-            variant='subtitle1'
-            sx={typographyDark}
-            style={{ display: 'block' }}
-          >
-            Numbered Card:
-          </Typography>
-          <Typography
-            variant='subtitle2'
-            sx={typographyLight}
-            style={{ display: 'block' }}
-          >
-            Allows you to create a Numbered Card
-          </Typography>
+          <FormHeader title='Numbered Card' description='This is a desc' />
         </div>
       </div>
       {data.children && (

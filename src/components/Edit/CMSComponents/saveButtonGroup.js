@@ -1,14 +1,16 @@
 import * as React from 'react'
-import { button, buttonGroup } from '../../../../styles/button.module.css'
-import { Box, Button } from '@mui/material'
+import {
+  StyledButton,
+  StyledButtonGroup
+} from '../../../../styles/button.module.css'
 import { save, saveAndAdd } from './utils'
 import { useEffect } from 'react'
 
 export function SaveButtonGroup (props) {
   useEffect(() => {}, [props])
   return (
-    <Box sx={buttonGroup}>
-      <Button
+    <StyledButtonGroup>
+      <StyledButton
         variant='outlined'
         onClick={() => {
           save(
@@ -19,11 +21,10 @@ export function SaveButtonGroup (props) {
             props.pageJson
           )
         }}
-        sx={button}
       >
         Save Item
-      </Button>
-      <Button
+      </StyledButton>
+      <StyledButton
         variant='contained'
         onClick={() => {
           saveAndAdd(
@@ -34,10 +35,9 @@ export function SaveButtonGroup (props) {
             props.pageJson
           )
         }}
-        sx={button}
       >
         Save and add new Item
-      </Button>
-    </Box>
+      </StyledButton>
+    </StyledButtonGroup>
   )
 }

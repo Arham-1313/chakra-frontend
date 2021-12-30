@@ -1,11 +1,6 @@
-import makeStyles from '@mui/styles/makeStyles'
+import { makeStyles } from '@material-ui/core/styles'
 import { colors } from '../../../../styles/colors.module.css'
-export const header = {
-  display: 'flex',
-  flexDirection: 'row',
-  alignItems: 'center',
-  justifyContent: 'space-between'
-}
+
 const useStyles = makeStyles({
   editBox: {
     display: 'flex',
@@ -23,7 +18,29 @@ const useStyles = makeStyles({
     display: 'flex',
     flexDirection: 'row',
     justifyContent: 'space-between'
-  }
+  },
+  textEditFormControl: {
+    display: 'flex',
+    flexDirection: 'row',
+    justifyContent: 'left',
+    alignItems: 'flex-start',
+    width: '400px',
+    margin: '10px'
+  },
+  dropdownWithCaptionFormControl: {
+    display: 'flex',
+    flexDirection: 'row',
+    justifyContent: 'left',
+    alignItems: 'flex-start',
+    margin: '10px'
+  },
+  containerInfoHeader: {
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between'
+  },
+  divider: { borderBottomColor: colors.ns6, borderBottomWidth: '1px' }
 })
 
 export default useStyles

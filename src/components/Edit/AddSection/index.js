@@ -1,7 +1,6 @@
 import * as React from 'react'
 
 import {
-  Button,
   Dialog,
   DialogActions,
   DialogContent,
@@ -9,9 +8,10 @@ import {
   DialogTitle,
   IconButton,
   Grid,
-  Paper,
-  experimentalStyled as styled
-} from '@mui/material'
+  Paper
+  // experimentalStyled as styled
+} from '@material-ui/core'
+import { styled } from '@material-ui/core/styles'
 
 import { useSelector, useDispatch } from 'react-redux'
 
@@ -26,7 +26,7 @@ import FortySixtyIcon from '../../../../public/assets/icons/container-icons/fort
 import EightyTwentyIcon from '../../../../public/assets/icons/container-icons/eightytwenty.svg'
 import TwentyEightyIcon from '../../../../public/assets/icons/container-icons/twentyeighty.svg'
 import useStyles from './AddSection.module.css'
-import { button } from '../../../../styles/button.module.css'
+import { StyledButton } from '../../../../styles/button.module.css'
 import { colors } from '../../../../styles/colors.module.css'
 
 const Item = styled(Paper)(({ theme }) => ({
@@ -91,9 +91,9 @@ export default function AddSection (props) {
   const classes = useStyles()
   return (
     <div>
-      <Button variant='contained' onClick={handleClickOpen} sx={button}>
+      <StyledButton variant='contained' onClick={handleClickOpen}>
         Open form dialog
-      </Button>
+      </StyledButton>
       <Dialog open={open} onClose={handleClose}>
         <DialogTitle className={classes.dialogTitle}>
           Add new section:
@@ -179,9 +179,9 @@ export default function AddSection (props) {
           </Grid>
         </DialogContent>
         <DialogActions disableSpacing className={classes.dialogAction}>
-          <Button variant='contained' sx={button} onClick={handleSubmit}>
+          <StyledButton variant='contained' onClick={handleSubmit}>
             Create new section
-          </Button>
+          </StyledButton>
         </DialogActions>
       </Dialog>
     </div>
