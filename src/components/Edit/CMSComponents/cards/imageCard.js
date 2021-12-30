@@ -1,31 +1,18 @@
 import * as React from 'react'
 import { useSelector, useDispatch } from 'react-redux'
-import axios from 'axios'
 
 import useStyles from '../CMSComponent.module.css'
 import {
   TextEditField,
-  DropdownWithCaptionField,
   LinkEditField,
-  FormHeader
+  FormHeader,
+  ImageEditField
 } from '../editFormFields'
 import { SaveButtonGroup } from '../saveButtonGroup'
-
-async function getImages (pageId, callback) {
-  try {
-    const res = await axios.get(
-      `http://localhost:8000/generator/image?xml_page_pk=${pageId.toString()}`
-    )
-    callback(res.data.images)
-  } catch (err) {
-    console.log(err)
-  }
-}
 
 export function ImageCardEditForm (props) {
   const classes = useStyles()
   const [data, setData] = React.useState({})
-  const [imagesList, setImagesList] = React.useState([])
   const dispatch = useDispatch()
   const editStore = useSelector(state => state.edit)
 
@@ -55,7 +42,6 @@ export function ImageCardEditForm (props) {
     setData({
       ...props.data
     })
-    getImages(props.pageId, setImagesList)
   }, [])
 
   React.useEffect(() => {
@@ -71,15 +57,12 @@ export function ImageCardEditForm (props) {
       </div>
       {data.children && (
         <>
-          {imagesList.length !== 0 && (
-            <DropdownWithCaptionField
-              name='src'
-              fieldName='Image select'
-              menu={imagesList}
-              onChange={onChangeImage}
-              value={data.children[0].src}
-            />
-          )}
+          <ImageEditField
+            fieldName='Image Select'
+            src={data.children[0].src}
+            pageId={props.pageId}
+            onChange={onChangeImage}
+          />
           <TextEditField
             name='heading'
             onChange={onChangeHeading}
@@ -128,7 +111,6 @@ export function ImageCardEditForm (props) {
 export function SpotlightCardEditForm (props) {
   const classes = useStyles()
   const [data, setData] = React.useState({})
-  const [imagesList, setImagesList] = React.useState([])
   const dispatch = useDispatch()
   const editStore = useSelector(state => state.edit)
 
@@ -154,7 +136,6 @@ export function SpotlightCardEditForm (props) {
     setData({
       ...props.data
     })
-    getImages(props.pageId, setImagesList)
   }, [])
 
   React.useEffect(() => {
@@ -172,15 +153,12 @@ export function SpotlightCardEditForm (props) {
       </div>
       {data.children && (
         <>
-          {imagesList.length !== 0 && (
-            <DropdownWithCaptionField
-              name='src'
-              fieldName='Image select'
-              menu={imagesList}
-              onChange={onChangeImage}
-              value={data.children[0].src}
-            />
-          )}
+          <ImageEditField
+            fieldName='Image Select'
+            src={data.children[0].src}
+            pageId={props.pageId}
+            onChange={onChangeImage}
+          />
           <TextEditField
             name='caption'
             onChange={onChangeCaption}

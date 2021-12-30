@@ -4,6 +4,7 @@ import { StatsCardEditForm } from './statsCard'
 import { CompleteInfoCardEditForm } from './completeInfoCard'
 import { NumberedCardEditForm } from './numberedCard'
 import { ContactCardEditForm } from './contactCard'
+import { QuoteCardEditForm } from './quoteCard'
 export {
   ImageCardEditForm,
   SpotlightCardEditForm,
@@ -11,5 +12,6 @@ export {
   StatsCardEditForm,
   CompleteInfoCardEditForm,
   NumberedCardEditForm,
-  ContactCardEditForm
+  ContactCardEditForm,
+  QuoteCardEditForm
 }

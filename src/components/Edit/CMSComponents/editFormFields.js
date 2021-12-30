@@ -12,6 +12,7 @@ import {
   StyledTypographyLight,
   StyledTypographyDark
 } from '../../../../styles/typography.module.css'
+import { getImages } from './utils'
 
 export function TextEditField (props) {
   const classes = useStyles()
@@ -132,5 +133,25 @@ export function FormHeader (props) {
         {props.description}
       </StyledTypographyLight>
     </div>
+  )
+}
+
+export function ImageEditField (props) {
+  const [imagesList, setImagesList] = React.useState([])
+
+  React.useEffect(() => {
+    getImages(props.pageId, setImagesList)
+  }, [props.pageId])
+
+  React.useEffect(() => {}, [props])
+  if (imagesList.length === 0) return <></>
+  return (
+    <DropdownWithCaptionField
+      name='src'
+      fieldName={props.fieldName}
+      menu={imagesList}
+      onChange={props.onChange}
+      value={props.src}
+    />
   )
 }

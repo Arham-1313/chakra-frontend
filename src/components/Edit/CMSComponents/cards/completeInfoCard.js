@@ -1,36 +1,17 @@
 import * as React from 'react'
 import { useSelector, useDispatch } from 'react-redux'
-import axios from 'axios'
-
-import { Typography } from '@material-ui/core'
 import useStyles from '../CMSComponent.module.css'
 import {
-  StyledTypographyLight,
-  StyledTypographyDark
-} from '../../../../../styles/typography.module.css'
-import {
   TextEditField,
-  DropdownWithCaptionField,
   LinkEditField,
-  FormHeader
+  FormHeader,
+  ImageEditField
 } from '../editFormFields'
 import { SaveButtonGroup } from '../saveButtonGroup'
-
-async function getImages (pageId, callback) {
-  try {
-    const res = await axios.get(
-      `http://localhost:8000/generator/image?xml_page_pk=${pageId.toString()}`
-    )
-    callback(res.data.images)
-  } catch (err) {
-    console.log(err)
-  }
-}
 
 export function CompleteInfoCardEditForm (props) {
   const classes = useStyles()
   const [data, setData] = React.useState({})
-  const [imagesList, setImagesList] = React.useState([])
   const dispatch = useDispatch()
   const editStore = useSelector(state => state.edit)
 
@@ -60,7 +41,6 @@ export function CompleteInfoCardEditForm (props) {
     setData({
       ...props.data
     })
-    getImages(props.pageId, setImagesList)
   }, [])
 
   React.useEffect(() => {
@@ -76,15 +56,12 @@ export function CompleteInfoCardEditForm (props) {
       </div>
       {data.children && (
         <>
-          {imagesList.length !== 0 && (
-            <DropdownWithCaptionField
-              name='src'
-              fieldName='Image select'
-              menu={imagesList}
-              onChange={onChangeImage}
-              value={data.children[0].src}
-            />
-          )}
+          <ImageEditField
+            fieldName='Image Select'
+            src={data.children[0].src}
+            pageId={props.pageId}
+            onChange={onChangeImage}
+          />
           <LinkEditField
             innerText={data.children[1].children[0].innerText}
             link={data.children[1].children[0].link}

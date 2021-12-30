@@ -1,7 +1,7 @@
-// Let's write a linear search too!
+import axios from 'axios'
 
 import { setPageJson } from '../../../../redux/actions/Edit'
-
+// Let's write a linear search too!
 export const componentSearchLinear = (childrenArray, componentId) => {
   let component
   for (let i = 0; i < childrenArray.length; i++) {
@@ -172,4 +172,15 @@ export const saveAndAdd = (
       }
     })
   )
+}
+
+export async function getImages (pageId, callback) {
+  try {
+    const res = await axios.get(
+      `http://localhost:8000/generator/image?xml_page_pk=${pageId.toString()}`
+    )
+    callback(res.data.images)
+  } catch (err) {
+    console.log(err)
+  }
 }
