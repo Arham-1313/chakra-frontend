@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import TextField from '@material-ui/core/TextField'
 import InputLabel from '@material-ui/core/InputLabel'
 import MenuItem from '@material-ui/core/MenuItem'
@@ -6,41 +6,73 @@ import FormControl from '@material-ui/core/FormControl'
 import Select from '@material-ui/core/Select'
 import CloseIcon from '@material-ui/icons/Close'
 import Box from '@material-ui/core/Box'
-import OutlinedInput from '@material-ui/core/OutlinedInput'
 import Chip from '@material-ui/core/Chip'
 import useStyles from './index.css'
 import IconButton from '@material-ui/core/IconButton'
 import Dialog from '@material-ui/core/Dialog'
 import Button from '@material-ui/core/Button'
+import Autocomplete from '@material-ui/lab/Autocomplete'
+import axios from 'axios'
+import { ADDPAGE } from '../../utils/backend_urls'
+import { GETNODES } from '../../utils/backend_urls'
+import { USER_SEARCH } from '../../utils/backend_urls'
 
-function AddPageModal () {
+export default function AddPageModal () {
   const styles = useStyles()
-  const [personName, setPersonName] = useState([])
+  const [personName, setPersonName] = useState()
   const [parentNode, setParentNode] = useState('')
   const [specialNode, setSpecialNode] = useState('')
   const [title, setTitle] = useState('')
   const [template, setTemplate] = useState('')
   const [open, setOpen] = useState(false)
+  const [nodes, setNode] = useState('')
+  const [searchName, setsearchName] = useState('')
+  const [options, setOptions] = useState([])
 
+  const handleSearchRequest = () => {
+    axios
+      .get(`${USER_SEARCH}${searchName}`, {
+        withCredentials: true
+      })
+      .then(function (response) {
+        const arr = response.data.map(person => {
+          return {
+            id: person.id,
+            name: person.username
+          }
+        })
+        setOptions(arr)
+      })
+      .catch(function (error) {
+        console.log(error)
+      })
+  }
+  const handleSearch = event => {
+    setsearchName(event.target.value)
+    handleSearchRequest()
+  }
+  useEffect(() => {
+    async function fetchNodes () {
+      await axios
+        .get(`${GETNODES}`, {
+          withCredentials: true
+        })
+        .then(function (response) {
+          setNode(response.data)
+        })
+        .catch(function (error) {
+          console.log(error)
+        })
+    }
+    fetchNodes()
+    handleSearchRequest()
+  }, [open])
   const options1 = [
-    { id: 1, name: 'IITR HOME' },
-    { id: 2, name: 'CSE DEPT' },
-    { id: 3, name: 'ECE DEPT' },
-    { id: 4, name: 'ARCH DEPT' },
-    { id: 3, name: 'HOSPIATL' }
-  ]
-
-  const persons = [
-    { id: 1, name: 'Oliver Hansen', role: 'Student' },
-    { id: 2, name: 'Van Henry', role: 'Maintainer' },
-    { id: 3, name: 'April Tucker', role: 'Maintainer' },
-    { id: 4, name: 'Ralph Hubbard', role: 'Faculty' },
-    { id: 5, name: 'Omar Alexander', role: 'Student' },
-    { id: 6, name: 'Carlos Abbott', role: 'Student' },
-    { id: 7, name: 'Miriam Wagner', role: 'Student' },
-    { id: 8, name: 'Bradley Wilkerson', role: 'Student' },
-    { id: 9, name: 'Virginia Andrews', role: 'Faculty' },
-    { id: 10, name: 'Kelly Snyder', role: 'Maintainer' }
+    { id: 1, name: 'TEMPLATE 1' },
+    { id: 2, name: 'TEMPLATE 2' },
+    { id: 3, name: 'TEMPLATE 3' },
+    { id: 4, name: 'TEMPLATE 4' },
+    { id: 3, name: 'TEMPLATE 5' }
   ]
 
   const handleChangeParentNode = event => {
@@ -55,43 +87,60 @@ function AddPageModal () {
   const handleChangeTemplate = event => {
     setTemplate(event.target.value)
   }
-  const handleChangeAccess = event => {
-    setPersonName(event.target.value)
+  const handleChangeAccess = (event, newValue) => {
+    var arr = newValue.map(person => person.id)
+    setPersonName([...new Set(arr)])
   }
   const handleClose = event => {
     setOpen(false)
   }
   const handleSubmit = event => {
-    //handle submit
+    const data = {
+      filename: `/${title}`,
+      node_path: `/${parentNode}`,
+      page_maintainers: personName
+    }
+    console.log(data)
+    axios
+      .post(`${ADDPAGE}`, data, {
+        withCredentials: true
+      })
+      .then(function (response) {
+        setOpen(false)
+      })
+      .catch(function (error) {
+        console.log(error.response)
+      })
   }
   const handleClickOpen = event => {
     setOpen(true)
   }
 
   return (
-    <div>
+    <Box>
       <Button variant='outlined' onClick={handleClickOpen}>
         Add new page
       </Button>
       <Dialog open={open} onClose={handleClose} fullScreen>
-        <div className={styles.addpageContainer}>
-          <Box className={styles.addpageForm} sx={{ display: 'flex' }}>
-            <Box sx={{ display: 'flex' }} className={styles.headingClosebutton}>
-              <div>
+        <Box className={styles.addpageContainer}>
+          <Box className={styles.addpageForm} display='flex'>
+            <Box display='flex' className={styles.headingClosebutton}>
+              <Box>
                 <p className={styles.headingText}> Add new page:</p>
-              </div>
-              <div>
+              </Box>
+              <Box>
                 <IconButton aria-label='delete' onClick={handleClose}>
                   <CloseIcon />
                 </IconButton>
-              </div>
+              </Box>
             </Box>
-            <Box sx={{ display: 'flex' }} className={styles.formFields}>
-              <Box
-                sx={{ display: 'flex' }}
-                className={styles.specialParentNode}
-              >
-                <FormControl className={styles.specialnode} size='small'>
+            <Box display='flex' className={styles.formFields}>
+              <Box display='flex' className={styles.specialParentNode}>
+                <FormControl
+                  className={styles.specialnode}
+                  size='small'
+                  variant='outlined'
+                >
                   <InputLabel
                     id='labelSpecialNode'
                     className={styles.selectfieldLabel}
@@ -106,14 +155,20 @@ function AddPageModal () {
                     size='small'
                     onChange={handleChangeSpeciaLNode}
                   >
-                    {options1.map(node => (
-                      <MenuItem key={node.name} value={node.name}>
-                        {node.name}
-                      </MenuItem>
-                    ))}
+                    {nodes
+                      ? Object.keys(nodes).map(node => (
+                          <MenuItem key={node} value={node}>
+                            {node}
+                          </MenuItem>
+                        ))
+                      : null}
                   </Select>
                 </FormControl>
-                <FormControl className={styles.parentnode} size='small'>
+                <FormControl
+                  className={styles.parentnode}
+                  size='small'
+                  variant='outlined'
+                >
                   <InputLabel
                     id='labelParentNode'
                     className={styles.selectfieldLabel}
@@ -128,15 +183,20 @@ function AddPageModal () {
                     size='small'
                     label='Parent Node'
                   >
-                    {options1.map(node => (
-                      <MenuItem key={node.name} value={node.name}>
-                        {node.name}
-                      </MenuItem>
-                    ))}
+                    {specialNode != ''
+                      ? nodes[specialNode].map(node => (
+                          <MenuItem key={node} value={node}>
+                            {node}
+                          </MenuItem>
+                        ))
+                      : null}
                   </Select>
                 </FormControl>
               </Box>
-              <FormControl className={styles.textfieldControl}>
+              <FormControl
+                className={styles.textfieldControl}
+                variant='outlined'
+              >
                 <InputLabel
                   shrink
                   htmlFor='textfield-input'
@@ -149,14 +209,20 @@ function AddPageModal () {
                   margin='dense'
                   size='small'
                   value={title}
+                  variant='outlined'
                   onChange={handleChangeTitle}
                 />
               </FormControl>
               <Box
-                sx={{ display: 'flex', justifyContent: 'space-between' }}
+                display='flex'
+                justifyContent='space-between'
                 className={styles.templateAccess}
               >
-                <FormControl className={styles.initialtemplate} size='small'>
+                <FormControl
+                  className={styles.initialtemplate}
+                  size='small'
+                  variant='outlined'
+                >
                   <InputLabel
                     id='initialtemplate'
                     className={styles.selectfieldLabel}
@@ -168,6 +234,7 @@ function AddPageModal () {
                     className={styles.selectfield}
                     value={template}
                     label='Initial Template '
+                    size='small'
                     onChange={handleChangeTemplate}
                   >
                     {options1.map(node => (
@@ -177,51 +244,42 @@ function AddPageModal () {
                     ))}
                   </Select>
                 </FormControl>
-                <FormControl className={styles.accessfield} size='small'>
-                  <InputLabel
-                    id='grantaccessto'
-                    className={styles.selectfieldLabel}
-                  >
-                    Grant Access To:
-                  </InputLabel>
-                  <Select
-                    labelId='grantaccessto'
+                <FormControl
+                  className={styles.accessfield}
+                  size='small'
+                  variant='outlined'
+                >
+                  <Autocomplete
                     multiple
+                    size='small'
+                    options={options}
+                    getOptionLabel={option => option.name}
                     value={personName}
                     onChange={handleChangeAccess}
-                    input={<OutlinedInput label='Grant Access To: ' />}
-                    renderValue={selected => (
-                      <Box
-                        className={styles.boxformultiselect}
-                        sx={{ display: 'flex', gap: 0.5 }}
-                      >
-                        {selected.map(value => (
-                          <Chip
-                            key={value}
-                            label={value}
-                            className={styles.selectedValues}
-                          />
-                        ))}
-                      </Box>
+                    filterSelectedOptions
+                    renderInput={params => (
+                      <TextField
+                        {...params}
+                        variant='outlined'
+                        value={searchName}
+                        label='Grant Access To:'
+                        placeholder='Search user'
+                        InputLabelProps={{
+                          shrik: true,
+                          className: styles.selectfieldLabel
+                        }}
+                      />
                     )}
-                    MenuProps={{
-                      PaperProps: {
-                        style: {
-                          maxHeight: 48 * 4.5 + 8,
-                          width: 250
-                        }
-                      }
-                    }}
-                  >
-                    {persons.map(person => (
-                      <MenuItem
-                        key={person.id}
-                        value={person.name + ', ' + person.role}
-                      >
-                        {person.name},{person.role}
-                      </MenuItem>
-                    ))}
-                  </Select>
+                    onInputChange={handleSearch}
+                    renderTags={(value, getTagProps) =>
+                      value.map((option, index) => (
+                        <Chip
+                          label={option.name}
+                          className={styles.selectedValues}
+                        />
+                      ))
+                    }
+                  />
                 </FormControl>
               </Box>
             </Box>
@@ -229,9 +287,8 @@ function AddPageModal () {
               Create New Page
             </Button>
           </Box>
-        </div>
+        </Box>
       </Dialog>
-    </div>
+    </Box>
   )
 }
-export default AddPageModal

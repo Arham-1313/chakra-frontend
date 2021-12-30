@@ -5,14 +5,15 @@ const useStyles = makeStyles({
   addpageContainer: {
     height: '100vh',
     width: '100vw',
-    position: 'relative',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
     backgroundColor: colors.bgColormodal
   },
   headingClosebutton: {
     justifyContent: 'space-between'
   },
   addpageForm: {
-    position: 'absolute',
     width: '50rem',
     height: '27.5rem',
     top: 0,
@@ -114,7 +115,8 @@ const useStyles = makeStyles({
   selectedValues: {
     borderRadius: '0.25rem',
     backgroundColor: colors.ns5,
-    height: '1.25rem'
+    height: '1.25rem',
+    margin: 2
   },
   boxformultiselect: {
     marginTop: '0.25rem',
