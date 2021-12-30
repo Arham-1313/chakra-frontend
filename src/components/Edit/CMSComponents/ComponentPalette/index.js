@@ -112,7 +112,8 @@ export default function ComponentPalette (props) {
       setOpen({ ...newOpen })
       setAnchorEl(e.currentTarget)
     } else {
-      addComponent(entry)
+      if (props.addComponent !== undefined) props.addComponent(entry)
+      else addComponent(entry)
     }
   }
   const addComponent = entry => {

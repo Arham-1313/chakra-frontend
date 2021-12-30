@@ -166,6 +166,9 @@ export const addChildComponentJSON = (
 export const addNewSection = (componentJson, completeJsonData) => {
   // Append it to the end of body children
   // 1st Index is the body tag
+  if (completeJsonData.children[1].children === undefined) {
+    completeJsonData.children[1].children = []
+  }
   completeJsonData.children[1].children.push(componentJson)
   return completeJsonData
 }

@@ -44,7 +44,7 @@ function SelectFormType (props) {
 
   if (Object.keys(componentData).length !== 0) {
     switch (componentData.label) {
-      case 'Tabs':
+      case 'Tab':
         return <TabEditForm pageId={props.pageId} />
       case 'Description':
         return (

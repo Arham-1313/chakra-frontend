@@ -294,6 +294,22 @@ export const components = {
       }
     }
   },
+  Tab: {
+    dummy_json: {
+      label: 'Tab',
+      innerText: 'Tab Title',
+      children: [{ label: 'Content', innerText: '' }]
+    },
+    active: [
+      'Slider',
+      'FlexBox',
+      'Description',
+      'Lists',
+      'BasicList',
+      'BlueBasicList',
+      'BulletedList'
+    ]
+  },
   Links: {
     types: {
       TextLink: {
@@ -366,7 +382,7 @@ export const components = {
       }
     }
   },
-  List: {
+  Lists: {
     types: {
       BasicList: {
         dummy_json: {

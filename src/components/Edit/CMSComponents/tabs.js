@@ -1,22 +1,31 @@
 import * as React from 'react'
-import { FormControl } from '@material-ui/core'
 import useStyles from './CMSComponent.module.css'
-import {
-  TextEditField,
-  DropdownField,
-  DropdownWithCaptionField,
-  FormHeader
-} from './editFormFields'
+import { TextEditField, FormHeader } from './editFormFields'
 import ComponentPalette from './ComponentPalette'
+import { addChildComponentJSON } from './utils'
+import { useSelector, useDispatch } from 'react-redux'
+import { setPageJson } from '../../../../redux/actions/Edit'
+
 export function TabEditForm (props) {
   const classes = useStyles()
+  const editStore = useSelector(state => state.edit)
+  const dispatch = useDispatch()
   React.useEffect(() => {}, [props])
-  const menu = [
-    { value: '10', key: 'First Item', label: 'Label 1' },
-    { value: '20', key: 'Second Item', label: 'Label 2' },
-    { value: '30', key: 'Third Item', label: 'Label 3' },
-    { value: '40', key: 'Fourth Item', label: 'Label 4' }
-  ]
+
+  const addComponent = entry => {
+    const newJson = addChildComponentJSON(
+      props.data.children[0].id,
+      entry[1].dummy_json,
+      editStore.pageJson
+    )
+    dispatch(
+      setPageJson(props.pageId, newJson, status => {
+        if (status !== 200) {
+          console.log('Error setting page JSON')
+        }
+      })
+    )
+  }
 
   return (
     <>
@@ -25,20 +34,9 @@ export function TabEditForm (props) {
           title='Tabs'
           description='Allows you to divide similar content into different factions'
         />
-        <FormControl>
-          <DropdownField
-            menu={menu}
-            label='Type'
-            size='small'
-            className={classes.typeSelect}
-            fullWidth
-          />
-        </FormControl>
       </div>
       <TextEditField fieldName='Tab title' size='small' rows={1} />
-      <TextEditField fieldName='Tab title' size='large' rows={2} />
-      <ComponentPalette pageId={props.pageId} />
-      <DropdownWithCaptionField fieldName='Option select' menu={menu} />
+      <ComponentPalette pageId={props.pageId} addComponent={addComponent} />
     </>
   )
 }
