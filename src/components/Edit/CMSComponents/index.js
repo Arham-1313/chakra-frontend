@@ -12,6 +12,7 @@ import { TabEditForm } from './tabs'
 import { LinkEditForm } from './link'
 import { ImageEditForm } from './image'
 import { IconEditForm } from './icon'
+import { ListItemEditForm, ListEditForm, BulletedListEditForm } from './list'
 import {
   IconCardEditForm,
   ImageCardEditForm,
@@ -126,6 +127,16 @@ function SelectFormType (props) {
         return (
           <DescriptionCardEditForm pageId={props.pageId} data={componentData} />
         )
+      case 'BasicList':
+        return <ListEditForm pageId={props.pageId} data={componentData} />
+      case 'BlueBasicList':
+        return <ListEditForm pageId={props.pageId} data={componentData} />
+      case 'BulletedList':
+        return (
+          <BulletedListEditForm pageId={props.pageId} data={componentData} />
+        )
+      case 'ListItem':
+        return <ListItemEditForm pageId={props.pageId} data={componentData} />
       default:
         return <></>
     }
