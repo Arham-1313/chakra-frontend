@@ -109,7 +109,7 @@ export const setComponentJSON = (
   return null
 }
 
-export const addChildComponentJSON = (
+export const addSiblingComponentJSON = (
   componentId, // needed to choose parent
   componentJSON,
   completeJsonData
@@ -117,6 +117,34 @@ export const addChildComponentJSON = (
   for (let i = 0; i < completeJsonData.children.length; i++) {
     if (completeJsonData.children[i].id === componentId) {
       completeJsonData.children.push(componentJSON)
+      return completeJsonData
+    }
+    if (completeJsonData.children[i].children !== undefined) {
+      const b = addSiblingComponentJSON(
+        componentId,
+        componentJSON,
+        completeJsonData.children[i]
+      )
+      if (b !== null) {
+        completeJsonData.children[i] = b
+        return completeJsonData
+      }
+    }
+  }
+  return null
+}
+
+export const addChildComponentJSON = (
+  componentId, // needed to choose parent
+  componentJSON,
+  completeJsonData
+) => {
+  for (let i = 0; i < completeJsonData.children.length; i++) {
+    if (completeJsonData.children[i].id === componentId) {
+      if (completeJsonData.children[i].children === undefined) {
+        completeJsonData.children[i].children = []
+      }
+      completeJsonData.children[i].children.push(componentJSON)
       return completeJsonData
     }
     if (completeJsonData.children[i].children !== undefined) {
@@ -133,7 +161,6 @@ export const addChildComponentJSON = (
   }
   return null
 }
-
 export const addNewSection = (componentJson, completeJsonData) => {
   // Append it to the end of body children
   // 1st Index is the body tag
@@ -164,7 +191,7 @@ export const saveAndAdd = (
 ) => {
   let newJson = setComponentJSON(activeComponentId, data, pageJson)
   const newDesc = data
-  newJson = addChildComponentJSON(activeComponentId, newDesc, newJson)
+  newJson = addSiblingComponentJSON(activeComponentId, newDesc, newJson)
   dispatch(
     setPageJson(pageId, newJson, status => {
       if (status !== 200) {

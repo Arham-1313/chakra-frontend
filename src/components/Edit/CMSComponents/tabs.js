@@ -7,10 +7,10 @@ import {
   DropdownWithCaptionField,
   FormHeader
 } from './editFormFields'
-
-export function TabEditForm () {
+import ComponentPalette from './ComponentPalette'
+export function TabEditForm (props) {
   const classes = useStyles()
-
+  React.useEffect(() => {}, [props])
   const menu = [
     { value: '10', key: 'First Item', label: 'Label 1' },
     { value: '20', key: 'Second Item', label: 'Label 2' },
@@ -37,6 +37,7 @@ export function TabEditForm () {
       </div>
       <TextEditField fieldName='Tab title' size='small' rows={1} />
       <TextEditField fieldName='Tab title' size='large' rows={2} />
+      <ComponentPalette pageId={props.pageId} />
       <DropdownWithCaptionField fieldName='Option select' menu={menu} />
     </>
   )

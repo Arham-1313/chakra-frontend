@@ -138,7 +138,7 @@ function SelectFormType (props) {
       case 'ListItem':
         return <ListItemEditForm pageId={props.pageId} data={componentData} />
       default:
-        return <></>
+        return <TabEditForm pageId={props.pageId} data={componentData} />
     }
   } else {
     // Correct this to return correct loaded screen

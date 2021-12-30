@@ -20,7 +20,6 @@ export default function Edit (props) {
 
   useEffect(() => {
     const { pageId } = props
-    console.log('Page Id --', pageId)
     if (typeof pageId !== 'undefined') {
       dispatch(getPageJson(pageId, callback))
     }

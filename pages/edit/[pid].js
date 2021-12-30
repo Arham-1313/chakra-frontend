@@ -10,15 +10,12 @@ export default function PageEditForm () {
 
   useEffect(() => {
     const { pid } = router.query
-    console.log(pid)
     if (typeof pid !== 'undefined') {
       setPid(pid)
     }
   }, [router])
 
-  useEffect(() => {
-    console.log(pageId)
-  }, [pageId])
+  useEffect(() => {}, [pageId])
   return (
     <BasicLayout>
       {pageId && pageId !== undefined && <Edit pageId={pageId} />}
