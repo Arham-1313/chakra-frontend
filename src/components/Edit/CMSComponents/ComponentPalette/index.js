@@ -169,6 +169,7 @@ export default function ComponentPalette (props) {
                     newOpen[entry[0]] = false
                     setOpen({ ...newOpen })
                   }}
+                  disabled={!activeButtons.includes(childEntry[0])}
                   className={classes.menuItem}
                 >
                   <ListItemIcon>

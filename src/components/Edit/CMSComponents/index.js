@@ -25,6 +25,7 @@ import {
   FacultyCardEditForm,
   DescriptionCardEditForm
 } from './cards'
+import { SliderEditForm } from './slider'
 
 function SelectFormType (props) {
   const editStore = useSelector(state => state.edit)
@@ -137,8 +138,10 @@ function SelectFormType (props) {
         )
       case 'ListItem':
         return <ListItemEditForm pageId={props.pageId} data={componentData} />
+      case 'Slider':
+        return <SliderEditForm pageId={props.pageId} data={componentData} />
       default:
-        return <TabEditForm pageId={props.pageId} data={componentData} />
+        return <></>
     }
   } else {
     // Correct this to return correct loaded screen

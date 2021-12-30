@@ -266,52 +266,28 @@ export const components = {
     types: {
       PrimaryTab: {
         dummy_json: {
-          label: 'TabsContainer',
-          innerText: '\\n    ',
+          label: 'TabContainer',
+          innerText: '',
           type: 'primary',
           children: [
             {
-              label: 'Tabs',
-              innerText: '\\n        ',
-              children: [
-                { label: 'Tab', innerText: '' },
-                { label: 'Tab', innerText: '' }
-              ]
-            },
-            {
-              label: 'Contents',
-              innerText: '\\n        ',
-              children: [
-                { label: 'Content', innerText: '' },
-                { label: 'Content', innerText: '' },
-                { label: 'Content', innerText: '' }
-              ]
+              label: 'Tab',
+              innerText: 'Tab Title',
+              children: [{ label: 'Content', innerText: '' }]
             }
           ]
         }
       },
       SecondaryTab: {
         dummy_json: {
-          label: 'TabsContainer',
-          innerText: '\\n    ',
+          label: 'TabContainer',
+          innerText: '',
           type: 'secondary',
           children: [
             {
-              label: 'Tabs',
-              innerText: '\\n        ',
-              children: [
-                { label: 'Tab', innerText: '' },
-                { label: 'Tab', innerText: '' }
-              ]
-            },
-            {
-              label: 'Contents',
-              innerText: '\\n        ',
-              children: [
-                { label: 'Content', innerText: '' },
-                { label: 'Content', innerText: '' },
-                { label: 'Content', innerText: '' }
-              ]
+              label: 'Tab',
+              innerText: '\\n        Tab Title\\n        ',
+              children: [{ label: 'Content', innerText: '' }]
             }
           ]
         }
@@ -342,7 +318,8 @@ export const components = {
     }
   },
   Slider: {
-    dummy_json: { label: 'Slider', innerText: '' }
+    dummy_json: { label: 'Slider', innerText: '' },
+    active: ['Cards', 'ImageCard', 'ImageCardwithoutButton', 'SpotlightCard']
   },
   FlexBox: {
     dummy_json: { label: 'FlexBox', innerText: '' }
