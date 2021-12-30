@@ -21,7 +21,8 @@ import {
   NumberedCardEditForm,
   ContactCardEditForm,
   QuoteCardEditForm,
-  FacultyCardEditForm
+  FacultyCardEditForm,
+  DescriptionCardEditForm
 } from './cards'
 
 function SelectFormType (props) {
@@ -120,6 +121,10 @@ function SelectFormType (props) {
       case 'FacultyCard':
         return (
           <FacultyCardEditForm pageId={props.pageId} data={componentData} />
+        )
+      case 'DescriptionCard':
+        return (
+          <DescriptionCardEditForm pageId={props.pageId} data={componentData} />
         )
       default:
         return <></>
