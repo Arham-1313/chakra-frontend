@@ -3,7 +3,8 @@ export const components = {
     dummy_json: {
       label: 'Description',
       innerText: ''
-    }
+    },
+    active: ['Cards', 'List']
   },
   Cards: {
     types: {
@@ -194,7 +195,8 @@ export const components = {
               ]
             }
           ]
-        }
+        },
+        active: ['Tabs', 'List']
       },
       ImageCardwithoutButton: {
         dummy_json: {
@@ -256,6 +258,189 @@ export const components = {
           link: '#',
           caption: '',
           children: [{ label: 'Image', innerText: '', src: '#' }]
+        }
+      }
+    }
+  },
+  Tabs: {
+    types: {
+      PrimaryTab: {
+        dummy_json: {
+          label: 'TabsContainer',
+          innerText: '\\n    ',
+          type: 'primary',
+          children: [
+            {
+              label: 'Tabs',
+              innerText: '\\n        ',
+              children: [
+                { label: 'Tab', innerText: '' },
+                { label: 'Tab', innerText: '' }
+              ]
+            },
+            {
+              label: 'Contents',
+              innerText: '\\n        ',
+              children: [
+                { label: 'Content', innerText: '' },
+                { label: 'Content', innerText: '' },
+                { label: 'Content', innerText: '' }
+              ]
+            }
+          ]
+        }
+      },
+      SecondaryTab: {
+        dummy_json: {
+          label: 'TabsContainer',
+          innerText: '\\n    ',
+          type: 'secondary',
+          children: [
+            {
+              label: 'Tabs',
+              innerText: '\\n        ',
+              children: [
+                { label: 'Tab', innerText: '' },
+                { label: 'Tab', innerText: '' }
+              ]
+            },
+            {
+              label: 'Contents',
+              innerText: '\\n        ',
+              children: [
+                { label: 'Content', innerText: '' },
+                { label: 'Content', innerText: '' },
+                { label: 'Content', innerText: '' }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  Links: {
+    types: {
+      TextLink: {
+        dummy_json: { label: 'TextLink', innerText: '', link: '#' }
+      },
+      ArrowLink: {
+        dummy_json: { label: 'ArrowLink', innerText: '', link: '#' }
+      },
+      Button: {
+        dummy_json: { label: 'Button', innerText: '', link: '#' }
+      },
+      ButtonGroup: {
+        dummy_json: {
+          label: 'MultiButton',
+          innerText: '',
+          children: [
+            { label: 'Button', innerText: '', link: '#' },
+            { label: 'Button', innerText: '', link: '#', inverted: 'true' }
+          ]
+        }
+      }
+    }
+  },
+  Slider: {
+    dummy_json: { label: 'Slider', innerText: '' }
+  },
+  FlexBox: {
+    dummy_json: { label: 'FlexBox', innerText: '' }
+  },
+  Accordian: {
+    types: {
+      Accordian: {
+        dummy_json: {
+          label: 'Accordion',
+          innerText: '\\n    ',
+          children: [
+            { label: 'TypographyText', innerText: '', type: 'section-heading' },
+            {
+              label: 'Item',
+              innerText: '\\n        ',
+              children: [
+                { label: 'TypographyText', innerText: '', type: 'sub-heading' },
+                {
+                  label: 'TypographyText',
+                  innerText: '',
+                  type: 'one-liner-captions'
+                }
+              ]
+            }
+          ]
+        }
+      },
+      ImageAccordian: {
+        dummy_json: {
+          label: 'ImageAccordian',
+          innerText: '\\n    ',
+          children: [
+            { label: 'TypographyText', innerText: '', type: 'section-heading' },
+            {
+              label: 'Item',
+              innerText: '\\n        ',
+              children: [
+                { label: 'Image', innerText: '', src: '#' },
+                { label: 'Content', innerText: '' }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  List: {
+    types: {
+      BasicList: {
+        dummy_json: {
+          label: 'BasicList',
+          innerText: '\\n    ',
+          children: [
+            {
+              label: 'ListItem',
+              innerText: '\\n        ',
+              children: [
+                { label: 'Typography', innerText: '', type: 'sub-heading' },
+                { label: 'Typography', innerText: '', type: 'intro-text' }
+              ]
+            }
+          ]
+        }
+      },
+      BlueBasicList: {
+        dummy_json: {
+          label: 'BlueBasicList',
+          innerText: '\\n    ',
+          children: [
+            {
+              label: 'ListItem',
+              innerText: '\\n        ',
+              children: [
+                { label: 'Typography', innerText: '', type: 'sub-heading' },
+                { label: 'Typography', innerText: '', type: 'intro-text' }
+              ]
+            }
+          ]
+        }
+      },
+      BulletedList: {
+        dummy_json: {
+          label: 'BulletedList',
+          innerText: '\\n    ',
+          'data-icon': 'download',
+          children: [
+            {
+              label: 'BulletedListItem',
+              innerText: '\\n        ',
+              children: [
+                {
+                  label: 'TypographyText',
+                  innerText: '',
+                  type: 'one-liner-captions'
+                }
+              ]
+            }
+          ]
         }
       }
     }

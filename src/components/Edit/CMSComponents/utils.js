@@ -1,6 +1,8 @@
 import axios from 'axios'
 
 import { setPageJson } from '../../../../redux/actions/Edit'
+import { components } from './ComponentPalette/config'
+
 // Let's write a linear search too!
 export const componentSearchLinear = (childrenArray, componentId) => {
   let component
@@ -210,4 +212,34 @@ export async function getImages (pageId, callback) {
   } catch (err) {
     console.log(err)
   }
+}
+
+export const getComponent = (config, componentLabel) => {
+  const arrayObj = Object.entries(config)
+  console.log('array ', arrayObj)
+
+  for (let i = 0; i < arrayObj.length; ++i) {
+    if (componentLabel === arrayObj[i][0]) {
+      return arrayObj[i][1]
+    }
+    if (arrayObj[i][1].types !== undefined) {
+      const b = getComponent(arrayObj[i][1].types, componentLabel)
+
+      if (b !== null) {
+        return b
+      }
+    }
+  }
+  return null
+}
+
+export const getComponentFromConfig = componentLabel => {
+  return getComponent(components, componentLabel)
+}
+
+export const getActive = componentLabel => {
+  const conf = getComponentFromConfig(componentLabel)
+  console.log('Conf', conf)
+  if (conf !== null) return conf.active
+  return null
 }

@@ -5,26 +5,85 @@ import {
   IconButton,
   ListItemText,
   MenuItem,
-  Menu
+  Menu,
+  ListItemIcon
 } from '@material-ui/core'
+import { withStyles } from '@material-ui/core/styles'
 
 // import AccordianIcon from '../../../../../public/assets/icons/component-icons/accordian.svg'
 import useStyles from './ComponentPalette.module.css'
 import DescriptionIcon from '../../../../../public/assets/icons/component-icons/description.svg'
 import { components } from './config'
 import CardIcon from '../../../../../public/assets/icons/component-icons/card.svg'
-import { addChildComponentJSON } from '../utils'
+import LinkIcon from '../../../../../public/assets/icons/component-icons/link.svg'
+import SliderIcon from '../../../../../public/assets/icons/component-icons/slider.svg'
+import FlexBoxIcon from '../../../../../public/assets/icons/component-icons/flexbox.svg'
+import ListIcon from '../../../../../public/assets/icons/component-icons/list.svg'
+import AccordianIcon from '../../../../../public/assets/icons/component-icons/accordian.svg'
+import TabsIcon from '../../../../../public/assets/icons/component-icons/tabs.svg'
+import CarouselIcon from '../../../../../public/assets/icons/component-icons/carousel.svg'
+import IframeIcon from '../../../../../public/assets/icons/component-icons/iframe.svg'
+import TitleBarIcon from '../../../../../public/assets/icons/component-icons/titlebar.svg'
+import { addChildComponentJSON, getActive } from '../utils'
 import { useSelector, useDispatch } from 'react-redux'
 
 import { setPageJson } from '../../../../../redux/actions/Edit'
 
+const StyledMenu = withStyles({
+  list: {
+    padding: 0
+  },
+  paper: {
+    borderRadius: '0px'
+  }
+})(props => (
+  <Menu
+    elevation={0}
+    getContentAnchorEl={null}
+    anchorOrigin={{
+      vertical: 'bottom',
+      horizontal: 'left'
+    }}
+    transformOrigin={{
+      vertical: 'top',
+      horizontal: 'left'
+    }}
+    {...props}
+  />
+))
+
 export function GetIcon (props) {
   const classes = useStyles()
+  const [className, setClassName] = React.useState(classes.paletteIcon)
+  React.useEffect(() => {
+    if (props.open === true) setClassName(classes.paletteIconOpen)
+    else {
+      setClassName(classes.paletteIcon)
+    }
+  }, [props.open])
   switch (props.component) {
     case 'Description':
-      return <DescriptionIcon className={classes.paletteIcon} />
+      return <DescriptionIcon className={className} />
+    case 'Tabs':
+      return <TabsIcon className={className} />
     case 'Cards':
-      return <CardIcon className={classes.paletteIcon} />
+      return <CardIcon className={className} />
+    case 'Links':
+      return <LinkIcon className={className} />
+    case 'Slider':
+      return <SliderIcon className={className} />
+    case 'FlexBox':
+      return <FlexBoxIcon className={className} />
+    case 'Accordian':
+      return <AccordianIcon className={className} />
+    case 'List':
+      return <ListIcon className={className} />
+    case 'Carousel':
+      return <CarouselIcon className={className} />
+    case 'Iframe':
+      return <IframeIcon className={className} />
+    case 'TitleBar':
+      return <TitleBarIcon classeName={className} />
     default:
       return <></>
   }
@@ -32,10 +91,19 @@ export function GetIcon (props) {
 
 export default function ComponentPalette (props) {
   const [open, setOpen] = React.useState({})
+  const [activeButtons, setActiveButtons] = React.useState([])
   const [anchorEl, setAnchorEl] = React.useState(null)
   const classes = useStyles()
   const editStore = useSelector(state => state.edit)
   const dispatch = useDispatch()
+
+  React.useEffect(() => {
+    const active = getActive(props.componentLabel)
+    if (active !== null) {
+      setActiveButtons(active)
+    }
+  }, [props])
+  React.useEffect(() => {}, [activeButtons])
 
   const onClick = (e, entry) => {
     if (entry[1].types) {
@@ -66,15 +134,23 @@ export default function ComponentPalette (props) {
       {Object.entries(components).map((entry, index) => (
         <Box key={entry.key}>
           <IconButton
-            // value={entry}
-            className={classes.paletteButton}
+            className={
+              open[entry[0]] === true
+                ? classes.paletteButtonOpen
+                : classes.paletteButton
+            }
             onClick={e => onClick(e, entry)}
+            disabled={!activeButtons.includes(entry[0])}
           >
-            <GetIcon component={entry[0]} />
+            <GetIcon
+              open={open[entry[0]] ? open[entry[0]] : false}
+              component={entry[0]}
+            />
           </IconButton>
           {entry[1].types && (
-            <Menu
+            <StyledMenu
               anchorEl={anchorEl}
+              getContentAnchorEl={null}
               open={open[entry[0]] ? open[entry[0]] : false}
               onClose={() => {
                 const newOpen = open
@@ -89,12 +165,19 @@ export default function ComponentPalette (props) {
                   disableRipple
                   onClick={e => {
                     addComponent(childEntry)
+                    const newOpen = open
+                    newOpen[entry[0]] = false
+                    setOpen({ ...newOpen })
                   }}
+                  className={classes.menuItem}
                 >
+                  <ListItemIcon>
+                    <GetIcon component={childEntry[0]} />
+                  </ListItemIcon>
                   <ListItemText>{childEntry[0]}</ListItemText>
                 </MenuItem>
               ))}
-            </Menu>
+            </StyledMenu>
           )}
         </Box>
       ))}

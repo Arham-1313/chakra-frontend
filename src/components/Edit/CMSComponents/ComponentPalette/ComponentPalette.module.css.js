@@ -17,16 +17,43 @@ const useStyles = makeStyles({
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
-    height: '100%',
+    height: '60px',
     borderRadius: '4px',
     '&:hover': {
+      height: '60px',
+      width: '5rem',
       backgroundColor: colors.ns7
     }
+  },
+  paletteButtonOpen: {
+    width: '5rem',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: '60px',
+    borderRadius: '0px',
+    backgroundColor: colors.ns7,
+    '&:hover': {
+      height: '60px',
+      width: '5rem',
+      backgroundColor: colors.ns7
+    }
+  },
+  paletteIconOpen: {
+    fill: colors.buttonText
   },
   paletteIcon: {
     fill: colors.ns7,
     '&:hover': {
       fill: colors.buttonText
+    }
+  },
+  menuItem: {
+    backgroundColor: colors.ns7,
+    color: colors.buttonText,
+    '&:hover': {
+      color: colors.ns7,
+      backgroundColor: colors.ns5
     }
   }
 })
