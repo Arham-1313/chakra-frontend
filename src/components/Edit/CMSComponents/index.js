@@ -27,6 +27,7 @@ import {
 } from './cards'
 import { SliderEditForm } from './slider'
 import { FlexBoxEditForm } from './flexbox'
+import { CarouselEditForm } from './carousel'
 import { FullWidthContainerEditForm } from './containers/fullwidth'
 import { HalfWidthContainerEditForm } from './containers/halfwidth'
 
@@ -149,6 +150,8 @@ function SelectFormType (props) {
         return <ListItemEditForm pageId={props.pageId} data={componentData} />
       case 'Slider':
         return <SliderEditForm pageId={props.pageId} data={componentData} />
+      case 'Carousel':
+        return <CarouselEditForm pageId={props.pageId} data={componentData} />
       case 'FullWidthContainer':
         return (
           <FullWidthContainerEditForm

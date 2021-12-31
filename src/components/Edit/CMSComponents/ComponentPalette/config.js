@@ -18,7 +18,8 @@ export const components = {
       'Links',
       'ArrowLink',
       'TextLink',
-      'Button'
+      'Button',
+      'Carousel'
     ]
   },
   HalfWidthContainer: {
@@ -481,6 +482,13 @@ export const components = {
           ]
         }
       }
+    }
+  },
+  Carousel: {
+    dummy_json: {
+      label: 'Carousel',
+      innerText: '',
+      children: [{ label: 'FluidImage', innerText: '', src: '#', alt: 'Alt' }]
     }
   }
 }

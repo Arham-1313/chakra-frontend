@@ -84,6 +84,8 @@ export function GetIcon (props) {
       return <IframeIcon className={className} />
     case 'TitleBar':
       return <TitleBarIcon classeName={className} />
+    case 'Carousel':
+      return <CarouselIcon classeName={className} />
     default:
       return <></>
   }
