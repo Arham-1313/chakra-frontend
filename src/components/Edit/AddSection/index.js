@@ -5,12 +5,15 @@ import {
   DialogActions,
   DialogContent,
   DialogContentText,
-  DialogTitle,
+  // MuiDialogTitle,
   IconButton,
   Grid,
-  Paper
+  Paper,
+  Box
   // experimentalStyled as styled
 } from '@material-ui/core'
+import MuiDialogTitle from '@material-ui/core/DialogTitle'
+
 import { styled } from '@material-ui/core/styles'
 
 import { useSelector, useDispatch } from 'react-redux'
@@ -90,17 +93,23 @@ export default function AddSection (props) {
 
   const classes = useStyles()
   return (
-    <div>
-      <StyledButton variant='contained' onClick={handleClickOpen}>
+    <div style={{ display: 'flex', justifyContent: 'center' }}>
+      <StyledButton
+        variant='contained'
+        onClick={handleClickOpen}
+        className={classes.button}
+      >
         Open form dialog
       </StyledButton>
       <Dialog open={open} onClose={handleClose}>
-        <DialogTitle className={classes.dialogTitle}>
-          Add new section:
-          <IconButton onClick={handleClose}>
-            <CloseIcon />
-          </IconButton>
-        </DialogTitle>
+        <MuiDialogTitle>
+          <Box className={classes.dialogTitle}>
+            <span>Add new section:</span>
+            <IconButton onClick={handleClose}>
+              <CloseIcon />
+            </IconButton>
+          </Box>
+        </MuiDialogTitle>
         <DialogContent>
           <DialogContentText className={classes.dialogContentText}>
             Choose a type of container to bind all the components

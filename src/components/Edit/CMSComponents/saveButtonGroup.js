@@ -5,11 +5,13 @@ import {
 } from '../../../../styles/button.module.css'
 import { save, saveAndAdd } from './utils'
 import { useEffect } from 'react'
+import useStyles from './CMSComponent.module.css'
 
 export function SaveButtonGroup (props) {
+  const classes = useStyles()
   useEffect(() => {}, [props])
   return (
-    <StyledButtonGroup>
+    <StyledButtonGroup className={classes.saveButtonGroup}>
       <StyledButton
         variant='outlined'
         onClick={() => {
@@ -26,6 +28,7 @@ export function SaveButtonGroup (props) {
       </StyledButton>
       <StyledButton
         variant='contained'
+        disabled={props.disableSaveAndAdd}
         onClick={() => {
           saveAndAdd(
             props.dispatch,

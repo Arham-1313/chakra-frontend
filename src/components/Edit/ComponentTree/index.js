@@ -2,10 +2,12 @@ import * as React from 'react'
 import { useEffect } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { TreeView, TreeItem } from '@material-ui/lab'
-import { SvgIcon, Typography, Divider } from '@material-ui/core'
+import { SvgIcon, Divider, Box } from '@material-ui/core'
 import { alpha, withStyles } from '@material-ui/core/styles'
 import AddSection from '../AddSection'
 import { setActiveComponentId } from '../../../../redux/actions/Edit'
+import useStyles from './ComponentTree.module.css'
+import { StyledTypographyDark } from '../../../../styles/typography.module.css'
 
 // TO DO: Add styling and redux
 function MinusSquare (props) {
@@ -50,6 +52,7 @@ const StyledTreeItem = withStyles(theme => ({
 }))(props => <TreeItem {...props} />)
 
 export default function ComponentTree (props) {
+  const classes = useStyles()
   const editStore = useSelector(state => state.edit)
 
   const dispatch = useDispatch()
@@ -77,23 +80,28 @@ export default function ComponentTree (props) {
   )
 
   return (
-    <div>
-      <Typography variant='h5'>Page Index</Typography>
-      <Divider variant='inset' />
-      <TreeView
-        aria-label='customized'
-        defaultCollapseIcon={<MinusSquare />}
-        defaultExpanded={['root']}
-        defaultExpandIcon={<PlusSquare />}
-        defaultEndIcon={<CloseSquare />}
-      >
-        {editStore.isLoaded === true &&
-        Array.isArray(editStore.pageJson.children[1].children)
-          ? editStore.pageJson.children[1].children.map(node =>
-              renderTree(node)
-            )
-          : null}
-      </TreeView>
+    <div className={classes.box}>
+      <Box className={classes.treeBox}>
+        <StyledTypographyDark className={classes.heading}>
+          Page Index
+        </StyledTypographyDark>
+        <Divider variant='middle' />
+        <TreeView
+          aria-label='customized'
+          defaultCollapseIcon={<MinusSquare />}
+          defaultExpanded={['root']}
+          defaultExpandIcon={<PlusSquare />}
+          defaultEndIcon={<CloseSquare />}
+          style={{ paddingTop: '6%', paddingLeft: '2%' }}
+        >
+          {editStore.isLoaded === true &&
+          Array.isArray(editStore.pageJson.children[1].children)
+            ? editStore.pageJson.children[1].children.map(node =>
+                renderTree(node)
+              )
+            : null}
+        </TreeView>
+      </Box>
       <AddSection pageId={props.pageId} />
     </div>
   )

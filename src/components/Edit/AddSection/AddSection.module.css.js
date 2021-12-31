@@ -8,8 +8,7 @@ const useStyles = makeStyles({
     alignItems: 'center',
     font: 'Work Sans',
     fontColor: colors.ns9,
-    fontSize: '18px',
-    fontWeight: '500'
+    width: '100%'
   },
   dialogContentText: {
     font: 'Work Sans',
@@ -21,6 +20,9 @@ const useStyles = makeStyles({
   dialogAction: {
     display: 'flex',
     justifyContent: 'flex-start'
+  },
+  button: {
+    marginBottom: '20px'
   }
 })
 

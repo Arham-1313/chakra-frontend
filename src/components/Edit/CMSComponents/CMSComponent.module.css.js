@@ -3,10 +3,28 @@ import { colors } from '../../../../styles/colors.module.css'
 
 const useStyles = makeStyles({
   editBox: {
+    // display: 'flex',
+    // flexDirection: 'column',
+    // justifyContent: 'space-between',
+    backgroundColor: colors.ns3,
+    borderRadius: '12px',
+    height: '100%'
+  },
+  innerBox: {
+    paddingLeft: '1%',
+    paddingRight: '1%',
+    paddingBottom: '1%',
+    paddingTop: '1%'
+  },
+  innerBoxForm: {
+    paddingLeft: '1%',
+    paddingRight: '1%',
+    paddingBottom: '1%',
+    paddingTop: '1%',
+    height: '90%',
     display: 'flex',
-    flexDirection: 'column',
-    justifyContent: 'space-between',
-    backgroundColor: colors.ns3
+    justifyContent: 'flex-start',
+    flexDirection: 'column'
   },
   typeSelect: {
     display: 'inline-block',
@@ -40,7 +58,11 @@ const useStyles = makeStyles({
     alignItems: 'center',
     justifyContent: 'space-between'
   },
-  divider: { borderBottomColor: colors.ns6, borderBottomWidth: '1px' }
+  divider: { borderBottomColor: colors.ns6, borderBottomWidth: '1px' },
+  saveButtonGroup: {
+    marginTop: 'auto',
+    marginBottom: '40px'
+  }
 })
 
 export default useStyles
