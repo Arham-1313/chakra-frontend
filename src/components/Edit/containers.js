@@ -1,25 +1,25 @@
 import * as React from 'react'
 
-import FullWidthIcon from '../../../public/assets/icons/container-icons/fullwidth.svg'
-import HalfWidthIcon from '../../../public/assets/icons/container-icons/halfwidth.svg'
-import SixtyFortyIcon from '../../../public/assets/icons/container-icons/sixtyforty.svg'
-import FortySixtyIcon from '../../../public/assets/icons/container-icons/fortysixty.svg'
-import EightyTwentyIcon from '../../../public/assets/icons/container-icons/eightytwenty.svg'
-import TwentyEightyIcon from '../../../public/assets/icons/container-icons/twentyeighty.svg'
+import FullWidthIcon from '../../../public/assets/icons/container-icons-small/fullwidth.svg'
+import HalfWidthIcon from '../../../public/assets/icons/container-icons-small/halfwidth.svg'
+import SixtyFortyIcon from '../../../public/assets/icons/container-icons-small/sixtyforty.svg'
+import FortySixtyIcon from '../../../public/assets/icons/container-icons-small/fortysixty.svg'
+import EightyTwentyIcon from '../../../public/assets/icons/container-icons-small/eightytwenty.svg'
+import TwentyEightyIcon from '../../../public/assets/icons/container-icons-small/twentyeighty.svg'
 
 export default function ContainerIcon (props) {
   switch (props.container) {
-    case 'fullWidthContainer':
+    case 'FullWidthContainer':
       return <FullWidthIcon />
-    case 'halfWidthContainer':
+    case 'HalfWidthContainer':
       return <HalfWidthIcon />
-    case 'fortySixtyContainer':
+    case 'FortySixtyContainer':
       return <FortySixtyIcon />
-    case 'sixtyFortyContainer':
+    case 'SixtyFortyContainer':
       return <SixtyFortyIcon />
-    case 'twentyEightyContainer':
+    case 'TwentyEightyContainer':
       return <TwentyEightyIcon />
-    case 'eightyTwentyContainer':
+    case 'EightyTwentyContainer':
       return <EightyTwentyIcon />
     default:
       return <FullWidthIcon />
@@ -27,10 +27,10 @@ export default function ContainerIcon (props) {
 }
 
 export const containers = {
-  fullWidthContainer: 'Full Width Container',
-  halfWidthContainer: 'Half Width Container',
-  eightyTwentyContainer: 'Eighty Twenty Container',
-  twentyEightyContainer: 'Twenty Eighty Container',
-  sixtyFortyContainer: 'Sixty Forty Container',
-  fortySixtyContainer: 'Forty Sixty Container'
+  FullWidthContainer: 'Full Width Container',
+  HalfWidthContainer: 'Half Width Container',
+  EightyTwentyContainer: 'Eighty Twenty Container',
+  TwentyEightyContainer: 'Twenty Eighty Container',
+  SixtyFortyContainer: 'Sixty Forty Container',
+  FortySixtyContainer: 'Forty Sixty Container'
 }
