@@ -1,4 +1,48 @@
 export const components = {
+  FullWidthContainer: {
+    dummy_json: { label: 'FullWidthContainer', innerText: '' },
+    active: [
+      'Cards',
+      'NumberedCard',
+      'DescriptionCard',
+      'Slider',
+      'FlexBox',
+      'List',
+      'BasicList',
+      'BasicBlueList',
+      'BulletedList',
+      'Tabs',
+      'PrimaryTab',
+      'SecondaryTab',
+      'Description',
+      'Links',
+      'ArrowLink',
+      'TextLink',
+      'Button'
+    ]
+  },
+  HalfWidthContainer: {
+    dummy_json: { label: 'HalfWidthContainer', innerText: '' },
+    active: [
+      'Cards',
+      'NumberedCard',
+      'DescriptionCard',
+      'Slider',
+      'FlexBox',
+      'List',
+      'BasicList',
+      'BasicBlueList',
+      'BulletedList',
+      'Tabs',
+      'PrimaryTab',
+      'SecondaryTab',
+      'Description',
+      'Links',
+      'ArrowLink',
+      'TextLink',
+      'Button'
+    ]
+  },
   Description: {
     dummy_json: {
       label: 'Description',
@@ -338,7 +382,8 @@ export const components = {
     active: ['Cards', 'ImageCard', 'ImageCardwithoutButton', 'SpotlightCard']
   },
   FlexBox: {
-    dummy_json: { label: 'FlexBox', innerText: '' }
+    dummy_json: { label: 'FlexBox', innerText: '' },
+    active: ['Cards', 'SpotlightCard']
   },
   Accordian: {
     types: {

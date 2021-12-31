@@ -8,7 +8,7 @@ import { getComponentJson } from './utils'
 import { ContainerInfoHeader } from './editFormFields'
 
 import { DescriptionEditForm } from './description'
-import { TabEditForm } from './tabs'
+import { TabEditForm, TabContainerEditForm } from './tabs'
 import { LinkEditForm } from './link'
 import { ImageEditForm } from './image'
 import { IconEditForm } from './icon'
@@ -26,6 +26,9 @@ import {
   DescriptionCardEditForm
 } from './cards'
 import { SliderEditForm } from './slider'
+import { FlexBoxEditForm } from './flexbox'
+import { FullWidthContainerEditForm } from './containers/fullwidth'
+import { HalfWidthContainerEditForm } from './containers/halfwidth'
 
 function SelectFormType (props) {
   const editStore = useSelector(state => state.edit)
@@ -45,7 +48,13 @@ function SelectFormType (props) {
   if (Object.keys(componentData).length !== 0) {
     switch (componentData.label) {
       case 'Tab':
-        return <TabEditForm pageId={props.pageId} />
+        return <TabEditForm pageId={props.pageId} data={componentData} />
+      case 'FlexBox':
+        return <FlexBoxEditForm pageId={props.pageId} data={componentData} />
+      case 'TabContainer':
+        return (
+          <TabContainerEditForm pageId={props.pageId} data={componentData} />
+        )
       case 'Description':
         return (
           <DescriptionEditForm data={componentData} pageId={props.pageId} />
@@ -140,6 +149,20 @@ function SelectFormType (props) {
         return <ListItemEditForm pageId={props.pageId} data={componentData} />
       case 'Slider':
         return <SliderEditForm pageId={props.pageId} data={componentData} />
+      case 'FullWidthContainer':
+        return (
+          <FullWidthContainerEditForm
+            pageId={props.pageId}
+            data={componentData}
+          />
+        )
+      case 'HalfWidthContainer':
+        return (
+          <HalfWidthContainerEditForm
+            pageId={props.pageId}
+            data={componentData}
+          />
+        )
       default:
         return <></>
     }
@@ -151,15 +174,19 @@ function SelectFormType (props) {
 
 export default function EditForm (props) {
   const classes = useStyles()
-  const containerType = 'halfWidthContainer' // Will come from props
+  const containerType = 'HalfWidthContainer' // Will come from props
 
   return (
-    <div>
-      <Box fullWidth className={classes.editBox}>
+    // <div>
+    <Box fullWidth className={classes.editBox}>
+      <Box className={classes.innerBox}>
         <ContainerInfoHeader containerType={containerType} />
-        <Divider className={classes.divider} variant='inset' />
+      </Box>
+      <Divider className={classes.divider} variant='middle' />
+      <Box className={classes.innerBoxForm}>
         <SelectFormType pageId={props.pageId} />
       </Box>
-    </div>
+    </Box>
+    // </div>
   )
 }

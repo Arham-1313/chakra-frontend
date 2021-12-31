@@ -219,7 +219,6 @@ export async function getImages (pageId, callback) {
 
 export const getComponent = (config, componentLabel) => {
   const arrayObj = Object.entries(config)
-  console.log('array ', arrayObj)
 
   for (let i = 0; i < arrayObj.length; ++i) {
     if (componentLabel === arrayObj[i][0]) {
@@ -242,7 +241,6 @@ export const getComponentFromConfig = componentLabel => {
 
 export const getActive = componentLabel => {
   const conf = getComponentFromConfig(componentLabel)
-  console.log('Conf', conf)
   if (conf !== null) return conf.active
   return null
 }

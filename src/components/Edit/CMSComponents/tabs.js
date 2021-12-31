@@ -1,16 +1,96 @@
 import * as React from 'react'
 import useStyles from './CMSComponent.module.css'
-import { TextEditField, FormHeader } from './editFormFields'
+import {
+  TextEditField,
+  FormHeader,
+  DropdownWithCaptionField
+} from './editFormFields'
+import { SaveButtonGroup } from './saveButtonGroup'
 import ComponentPalette from './ComponentPalette'
 import { addChildComponentJSON } from './utils'
 import { useSelector, useDispatch } from 'react-redux'
 import { setPageJson } from '../../../../redux/actions/Edit'
 
-export function TabEditForm (props) {
+export function TabContainerEditForm (props) {
   const classes = useStyles()
   const editStore = useSelector(state => state.edit)
   const dispatch = useDispatch()
+  const [data, setData] = React.useState({})
+
+  const menu = [
+    { value: 'secondary', label: 'Secondary', key: 'secondary' },
+    { value: 'primary', label: 'Primary', key: 'primary' }
+  ]
+  const onChange = e => {
+    setData({
+      ...data,
+      [e.target.name]: e.target.value
+    })
+  }
+
+  React.useEffect(() => {
+    setData({
+      ...props.data
+    })
+  }, [])
+
+  React.useEffect(() => {
+    setData({
+      ...props.data
+    })
+  }, [props.data, editStore])
+
+  return (
+    <>
+      <div className={classes.typeSelectHeader}>
+        <FormHeader
+          title='Tabs Container'
+          description='Select the kind of Tabs you want'
+        />
+      </div>
+      <DropdownWithCaptionField
+        name='type'
+        onChange={onChange}
+        fieldName='Option select'
+        menu={menu}
+        value={data.type ? data.type : props.data.type}
+      />
+      <SaveButtonGroup
+        dispatch={dispatch}
+        pageId={props.pageId}
+        activeComponentId={editStore.activeComponentId}
+        data={data}
+        pageJson={editStore.pageJson}
+      />
+    </>
+  )
+}
+
+export function TabEditForm (props) {
+  const classes = useStyles()
+  const editStore = useSelector(state => state.edit)
+  const [data, setData] = React.useState({})
+  const dispatch = useDispatch()
   React.useEffect(() => {}, [props])
+
+  const onChange = e => {
+    setData({
+      ...data,
+      innerText: e.target.value
+    })
+  }
+
+  React.useEffect(() => {
+    setData({
+      ...props.data
+    })
+  }, [])
+
+  React.useEffect(() => {
+    setData({
+      ...props.data
+    })
+  }, [props.data, editStore])
 
   const addComponent = entry => {
     const newJson = addChildComponentJSON(
@@ -35,8 +115,25 @@ export function TabEditForm (props) {
           description='Allows you to divide similar content into different factions'
         />
       </div>
-      <TextEditField fieldName='Tab title' size='small' rows={1} />
-      <ComponentPalette pageId={props.pageId} addComponent={addComponent} />
+      <TextEditField
+        fieldName='Tab title'
+        size='small'
+        rows={1}
+        value={data.innerText}
+        onChange={onChange}
+      />
+      <ComponentPalette
+        pageId={props.pageId}
+        addComponent={addComponent}
+        componentLabel='Tab'
+      />
+      <SaveButtonGroup
+        dispatch={dispatch}
+        pageId={props.pageId}
+        activeComponentId={editStore.activeComponentId}
+        data={data}
+        pageJson={editStore.pageJson}
+      />
     </>
   )
 }
