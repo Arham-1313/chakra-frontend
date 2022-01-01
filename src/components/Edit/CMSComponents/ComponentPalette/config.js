@@ -490,5 +490,11 @@ export const components = {
       innerText: '',
       children: [{ label: 'FluidImage', innerText: '', src: '#', alt: 'Alt' }]
     }
+  },
+  Table: {
+    dummy_json: {
+      label: 'Table',
+      src: ''
+    }
   }
 }

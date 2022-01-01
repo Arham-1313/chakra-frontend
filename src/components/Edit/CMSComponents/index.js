@@ -30,6 +30,7 @@ import { FlexBoxEditForm } from './flexbox'
 import { CarouselEditForm } from './carousel'
 import { FullWidthContainerEditForm } from './containers/fullwidth'
 import { HalfWidthContainerEditForm } from './containers/halfwidth'
+import { TableEditForm } from './table'
 
 function SelectFormType (props) {
   const editStore = useSelector(state => state.edit)
@@ -152,6 +153,8 @@ function SelectFormType (props) {
         return <SliderEditForm pageId={props.pageId} data={componentData} />
       case 'Carousel':
         return <CarouselEditForm pageId={props.pageId} data={componentData} />
+      case 'Table':
+        return <TableEditForm pageId={props.pageId} data={componentData} />
       case 'FullWidthContainer':
         return (
           <FullWidthContainerEditForm
