@@ -244,3 +244,21 @@ export const getActive = componentLabel => {
   if (conf !== null) return conf.active
   return null
 }
+
+// Delete a Component and its children!!
+
+export const deleteComponent = (componentId, completeJsonData) => {
+  for (let i = 0; i < completeJsonData.children.length; ++i) {
+    if (componentId === completeJsonData.children[i].id) {
+      console.log
+      completeJsonData.children.splice(i, 1)
+      return completeJsonData.id
+    }
+
+    if (completeJsonData.children[i].children !== undefined) {
+      const b = deleteComponent(componentId, completeJsonData.children[i])
+      if (b !== null) return b
+    }
+  }
+  return null
+}

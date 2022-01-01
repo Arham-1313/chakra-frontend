@@ -46,7 +46,7 @@ function SelectFormType (props) {
     }
   }, [editStore.activeComponentId, editStore.pageJson])
 
-  if (Object.keys(componentData).length !== 0) {
+  if (componentData && Object.keys(componentData).length !== 0) {
     switch (componentData.label) {
       case 'Tab':
         return <TabEditForm pageId={props.pageId} data={componentData} />

@@ -5,9 +5,14 @@ import { TreeView, TreeItem } from '@material-ui/lab'
 import { SvgIcon, Divider, Box } from '@material-ui/core'
 import { alpha, withStyles } from '@material-ui/core/styles'
 import AddSection from '../AddSection'
-import { setActiveComponentId } from '../../../../redux/actions/Edit'
+import {
+  setActiveComponentId,
+  setPageJson
+} from '../../../../redux/actions/Edit'
 import useStyles from './ComponentTree.module.css'
 import { StyledTypographyDark } from '../../../../styles/typography.module.css'
+import DeleteIcon from '../../../../public/assets/icons/delete.svg'
+import { deleteComponent } from '../CMSComponents/utils'
 
 // TO DO: Add styling and redux
 function MinusSquare (props) {
@@ -51,6 +56,21 @@ const StyledTreeItem = withStyles(theme => ({
   }
 }))(props => <TreeItem {...props} />)
 
+const TreeLabel = props => {
+  const classes = useStyles()
+  return (
+    <div className={classes.treeLabel}>
+      <StyledTypographyDark>{props.labelText}</StyledTypographyDark>
+      <DeleteIcon
+        className={classes.deleteIcon}
+        onClick={e => {
+          props.onIconClick()
+        }}
+      />
+    </div>
+  )
+}
+
 export default function ComponentTree (props) {
   const classes = useStyles()
   const editStore = useSelector(state => state.edit)
@@ -61,6 +81,16 @@ export default function ComponentTree (props) {
     dispatch(setActiveComponentId(id))
   }
 
+  const onDelete = id => {
+    const jsonCopy = { ...editStore.pageJson }
+    deleteComponent(id, jsonCopy)
+    dispatch(
+      setPageJson(props.pageId, jsonCopy, res => {
+        console.log(res)
+      })
+    )
+  }
+
   // Re Render the component every time the global pageJson updates
   useEffect(() => {}, [editStore.pageJson])
 
@@ -68,7 +98,14 @@ export default function ComponentTree (props) {
     <StyledTreeItem
       key={nodes.id}
       nodeId={String(nodes.id)}
-      label={nodes.label}
+      label={
+        <TreeLabel
+          labelText={nodes.label}
+          onIconClick={e => {
+            onDelete(nodes.id)
+          }}
+        />
+      }
       onClick={e => {
         setComponentId(e, nodes.id)
       }}

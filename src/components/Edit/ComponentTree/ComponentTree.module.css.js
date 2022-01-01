@@ -18,6 +18,15 @@ const useStyles = makeStyles({
   treeView: {
     paddingTop: '6%',
     paddingLeft: '2%'
+  },
+  treeLabel: {
+    display: 'flex',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center'
+  },
+  deleteIcon: {
+    marginRight: '8px'
   }
 })
 
