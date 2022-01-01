@@ -23,7 +23,8 @@ import {
   ContactCardEditForm,
   QuoteCardEditForm,
   FacultyCardEditForm,
-  DescriptionCardEditForm
+  DescriptionCardEditForm,
+  TextCardEditForm
 } from './cards'
 import { SliderEditForm } from './slider'
 import { FlexBoxEditForm } from './flexbox'
@@ -140,6 +141,8 @@ function SelectFormType (props) {
         return (
           <DescriptionCardEditForm pageId={props.pageId} data={componentData} />
         )
+      case 'TextCard':
+        return <TextCardEditForm pageId={props.pageId} data={componentData} />
       case 'BasicList':
         return <ListEditForm pageId={props.pageId} data={componentData} />
       case 'BlueBasicList':

@@ -305,6 +305,17 @@ export const components = {
           caption: '',
           children: [{ label: 'Image', innerText: '', src: '#' }]
         }
+      },
+      TextCard: {
+        dummy_json: {
+          label: 'TextCard',
+          innerText: '\\n    ',
+          children: [
+            { label: 'TypographyText', innerText: '', type: 'sub-heading' },
+            { label: 'TypographyText', innerText: '', type: 'intro-text' },
+            { label: 'ArrowLink', innerText: '', link: '#', blue: 'true' }
+          ]
+        }
       }
     }
   },
