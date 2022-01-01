@@ -16,9 +16,9 @@ export function TitleBarEditForm (props) {
     newData.children[0].innerText = e.target.value
     setData({ ...newData })
   }
-  const onChangeRightTitle = e => {
+  const onChangeLink = e => {
     const newData = data
-    newData.children[1].innerText = e.target.value
+    newData.children[1][e.target.name] = e.target.value
     setData({ ...newData })
   }
 
@@ -53,9 +53,17 @@ export function TitleBarEditForm (props) {
             value={data.children[0].innerText ? data.children[0].innerText : ''}
           />
           <TextEditField
-            name='rightTitle'
-            onChange={onChangeRightTitle}
-            fieldName='Right Title'
+            name='link'
+            onChange={onChangeLink}
+            fieldName='Button Link'
+            size='small'
+            rows={1}
+            value={data.children[1].link ? data.children[1].link : ''}
+          />
+          <TextEditField
+            name='innerText'
+            onChange={onChangeLink}
+            fieldName='Button Text'
             size='small'
             rows={1}
             value={data.children[1].innerText ? data.children[1].innerText : ''}

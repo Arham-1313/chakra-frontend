@@ -514,8 +514,8 @@ export const components = {
       label: 'TitleBar',
       innerText: '',
       children: [
-        { label: 'TypographyText', innerText: '', type: 'intro-text' },
-        { label: 'TypographyText', innerText: '', type: 'intro-text' }
+        { label: 'TypographyText', innerText: '', type: 'section-heading' },
+        { label: 'Button', innerText: '', link: '#' }
       ]
     }
   }
