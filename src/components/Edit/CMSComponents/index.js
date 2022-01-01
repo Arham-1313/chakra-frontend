@@ -31,6 +31,7 @@ import { CarouselEditForm } from './carousel'
 import { FullWidthContainerEditForm } from './containers/fullwidth'
 import { HalfWidthContainerEditForm } from './containers/halfwidth'
 import { TableEditForm } from './table'
+import { TitleBarEditForm } from './titlebar'
 
 function SelectFormType (props) {
   const editStore = useSelector(state => state.edit)
@@ -169,6 +170,8 @@ function SelectFormType (props) {
             data={componentData}
           />
         )
+      case 'TitleBar':
+        return <TitleBarEditForm pageId={props.pageId} data={componentData} />
       default:
         return <></>
     }

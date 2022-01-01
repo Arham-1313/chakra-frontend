@@ -8,7 +8,6 @@ const useStyles = makeStyles({
     justifyContent: 'space-evenly',
     alignItems: 'center',
     backgroundColor: colors.ns5,
-    width: '60rem',
     height: '60px',
     borderRadius: '8px'
   },

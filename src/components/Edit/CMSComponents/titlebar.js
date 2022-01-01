@@ -1,0 +1,75 @@
+import * as React from 'react'
+import { useSelector, useDispatch } from 'react-redux'
+
+import useStyles from './CMSComponent.module.css'
+import { TextEditField, FormHeader } from './editFormFields'
+import { SaveButtonGroup } from './saveButtonGroup'
+
+export function TitleBarEditForm (props) {
+  const classes = useStyles()
+  const [data, setData] = React.useState({})
+  const dispatch = useDispatch()
+  const editStore = useSelector(state => state.edit)
+
+  const onChangeLeftTitle = e => {
+    const newData = data
+    newData.children[0].innerText = e.target.value
+    setData({ ...newData })
+  }
+  const onChangeRightTitle = e => {
+    const newData = data
+    newData.children[1].innerText = e.target.value
+    setData({ ...newData })
+  }
+
+  React.useEffect(() => {
+    setData({
+      ...props.data
+    })
+  }, [])
+
+  React.useEffect(() => {
+    setData({
+      ...props.data
+    })
+  }, [props.data, editStore])
+
+  return (
+    <>
+      <div className={classes.typeSelectHeader}>
+        <FormHeader
+          title='Title Bar'
+          description='Add Title to your component'
+        />
+      </div>
+      {data.children && (
+        <>
+          <TextEditField
+            name='leftTitle'
+            onChange={onChangeLeftTitle}
+            fieldName='Left Title'
+            size='small'
+            rows={1}
+            value={data.children[0].innerText ? data.children[0].innerText : ''}
+          />
+          <TextEditField
+            name='rightTitle'
+            onChange={onChangeRightTitle}
+            fieldName='Right Title'
+            size='small'
+            rows={1}
+            value={data.children[1].innerText ? data.children[1].innerText : ''}
+          />
+        </>
+      )}
+
+      <SaveButtonGroup
+        dispatch={dispatch}
+        pageId={props.pageId}
+        activeComponentId={editStore.activeComponentId}
+        data={data}
+        pageJson={editStore.pageJson}
+      />
+    </>
+  )
+}

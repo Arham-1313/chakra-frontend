@@ -19,7 +19,8 @@ export const components = {
       'ArrowLink',
       'TextLink',
       'Button',
-      'Carousel'
+      'Carousel',
+      'TitleBar'
     ]
   },
   HalfWidthContainer: {
@@ -495,6 +496,16 @@ export const components = {
     dummy_json: {
       label: 'Table',
       src: ''
+    }
+  },
+  TitleBar: {
+    dummy_json: {
+      label: 'TitleBar',
+      innerText: '',
+      children: [
+        { label: 'TypographyText', innerText: '', type: 'intro-text' },
+        { label: 'TypographyText', innerText: '', type: 'intro-text' }
+      ]
     }
   }
 }
