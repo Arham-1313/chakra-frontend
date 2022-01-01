@@ -12,7 +12,12 @@ import { TabEditForm, TabContainerEditForm } from './tabs'
 import { LinkEditForm } from './link'
 import { ImageEditForm } from './image'
 import { IconEditForm } from './icon'
-import { ListItemEditForm, ListEditForm, BulletedListEditForm } from './list'
+import {
+  ListItemEditForm,
+  ListEditForm,
+  BulletedListEditForm,
+  NoticeItemEditForm
+} from './list'
 import {
   IconCardEditForm,
   ImageCardEditForm,
@@ -153,6 +158,8 @@ function SelectFormType (props) {
         )
       case 'ListItem':
         return <ListItemEditForm pageId={props.pageId} data={componentData} />
+      case 'NoticeItem':
+        return <NoticeItemEditForm pageId={props.pageId} data={componentData} />
       case 'Slider':
         return <SliderEditForm pageId={props.pageId} data={componentData} />
       case 'Carousel':

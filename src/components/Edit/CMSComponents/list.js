@@ -189,3 +189,50 @@ export function ListItemEditForm (props) {
     </>
   )
 }
+
+export function NoticeItemEditForm (props) {
+  const classes = useStyles()
+  const [data, setData] = useState(props.data)
+  const editStore = useSelector(state => state.edit)
+
+  const onChange = e => {
+    const newData = data
+    newData.children[1].innerText = e.target.value
+    setData({
+      ...newData
+    })
+  }
+
+  React.useEffect(() => {
+    setData({
+      ...props.data
+    })
+  }, [props.data, editStore])
+
+  const dispatch = useDispatch()
+
+  return (
+    <>
+      <div className={classes.typeSelectHeader}>
+        <FormHeader
+          title='Noticeboard Item'
+          description='Add tour notice item here. Dont forget to fill the title bar child!'
+        />
+      </div>
+      <TextEditField
+        fieldName='Notice Description'
+        size='large'
+        rows={3}
+        value={data.children[1] ? data.children[1].innerText : ''}
+        onChange={onChange}
+      />
+      <SaveButtonGroup
+        dispatch={dispatch}
+        pageId={props.pageId}
+        activeComponentId={editStore.activeComponentId}
+        data={data}
+        pageJson={editStore.pageJson}
+      />
+    </>
+  )
+}
