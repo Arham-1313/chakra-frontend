@@ -8,16 +8,16 @@ const useStyles = makeStyles({
   layoutContainer: {
     position: 'relative',
     height: '100vh',
-    width: '100vw'
+    width: '100vw',
   },
   childContainer: {
     height: '90vh',
     backgroundColor: colors.ns2,
-    overflowX: 'hidden'
-  }
+    overflowX: 'hidden',
+  },
 })
 
-export default function BasicLayout ({ children }) {
+export default function BasicLayout({ children }) {
   const styles = useStyles()
 
   return (

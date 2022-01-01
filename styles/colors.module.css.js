@@ -16,5 +16,6 @@ export const colors = {
   yellowDraftColor: '#D1B039',
   formFieldbgColor: '#FAFAFA',
   componentPaletteTextColor: '#333333',
-  screensBgColor: '#E5E5E5'
+  screensBgColor: '#E5E5E5',
+  gridItemHeadingColor: '#030D45',
 }
