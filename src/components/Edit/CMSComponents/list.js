@@ -202,6 +202,20 @@ export function NoticeItemEditForm (props) {
       ...newData
     })
   }
+  const onNoticeTitleChange = e => {
+    const newData = data
+    newData.children[0].children[0].innerText = e.target.value
+    setData({
+      ...newData
+    })
+  }
+  const onNoticeDateChange = e => {
+    const newData = data
+    newData.children[0].children[1].innerText = e.target.value
+    setData({
+      ...newData
+    })
+  }
 
   React.useEffect(() => {
     setData({
@@ -219,6 +233,29 @@ export function NoticeItemEditForm (props) {
           description='Add tour notice item here. Dont forget to fill the title bar child!'
         />
       </div>
+
+      <TextEditField
+        fieldName='Notice Title'
+        size='large'
+        rows={3}
+        value={
+          data.children[0].children[0]
+            ? data.children[0].children[0].innerText
+            : ''
+        }
+        onChange={onNoticeTitleChange}
+      />
+      <TextEditField
+        fieldName='Notice Date'
+        size='large'
+        rows={3}
+        value={
+          data.children[0].children[1]
+            ? data.children[0].children[1].innerText
+            : ''
+        }
+        onChange={onNoticeDateChange}
+      />
       <TextEditField
         fieldName='Notice Description'
         size='large'
