@@ -74,7 +74,7 @@ export function GetIcon (props) {
       return <SliderIcon className={className} />
     case 'FlexBox':
       return <FlexBoxIcon className={className} />
-    case 'Accordian':
+    case 'Accordion':
       return <AccordianIcon className={className} />
     case 'List':
       return <ListIcon className={className} />

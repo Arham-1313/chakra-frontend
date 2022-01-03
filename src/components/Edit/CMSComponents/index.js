@@ -38,6 +38,11 @@ import { FullWidthContainerEditForm } from './containers/fullwidth'
 import { HalfWidthContainerEditForm } from './containers/halfwidth'
 import { TableEditForm } from './table'
 import { TitleBarEditForm } from './titlebar'
+import {
+  NormalAccordionEditForm,
+  AccordionItemEditForm,
+  ImageAccordionEditForm
+} from './accordian'
 
 function SelectFormType (props) {
   const editStore = useSelector(state => state.edit)
@@ -166,6 +171,18 @@ function SelectFormType (props) {
         return <CarouselEditForm pageId={props.pageId} data={componentData} />
       case 'Table':
         return <TableEditForm pageId={props.pageId} data={componentData} />
+      case 'NormalAccordion':
+        return (
+          <NormalAccordionEditForm pageId={props.pageId} data={componentData} />
+        )
+      case 'ImageAccordion':
+        return (
+          <ImageAccordionEditForm pageId={props.pageId} data={componentData} />
+        )
+      case 'Item':
+        return (
+          <AccordionItemEditForm pageId={props.pageId} data={componentData} />
+        )
       case 'FullWidthContainer':
         return (
           <FullWidthContainerEditForm

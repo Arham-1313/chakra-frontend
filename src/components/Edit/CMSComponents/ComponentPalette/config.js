@@ -26,6 +26,7 @@ export const components = {
       'PageTitleBox',
       'Table',
       'Accordion',
+      'NormalAccordion',
       'ImageAccordion'
     ]
   },
@@ -360,7 +361,7 @@ export const components = {
       TextCard: {
         dummy_json: {
           label: 'TextCard',
-          innerText: '\\n    ',
+          innerText: '',
           children: [
             { label: 'TypographyText', innerText: '', type: 'sub-heading' },
             { label: 'TypographyText', innerText: '', type: 'intro-text' },
@@ -394,7 +395,7 @@ export const components = {
           children: [
             {
               label: 'Tab',
-              innerText: '\\n        Tab Title\\n        ',
+              innerText: 'Tab Title',
               children: [{ label: 'Content', innerText: '' }]
             }
           ]
@@ -476,24 +477,19 @@ export const components = {
       'TextCard'
     ]
   },
-  Accordian: {
+  Accordion: {
     types: {
-      Accordian: {
+      NormalAccordion: {
         dummy_json: {
-          label: 'Accordion',
-          innerText: '\\n    ',
+          label: 'NormalAccordion',
+          innerText: '',
           children: [
             { label: 'TypographyText', innerText: '', type: 'section-heading' },
             {
               label: 'Item',
-              innerText: '\\n        ',
+              innerText: '',
               children: [
-                { label: 'TypographyText', innerText: '', type: 'sub-heading' },
-                {
-                  label: 'TypographyText',
-                  innerText: '',
-                  type: 'one-liner-captions'
-                }
+                { label: 'TypographyText', innerText: '', type: 'sub-heading' }
               ]
             }
           ]
@@ -509,18 +505,28 @@ export const components = {
           'MultiButton'
         ]
       },
-      ImageAccordian: {
+      ImageAccordion: {
         dummy_json: {
-          label: 'ImageAccordian',
-          innerText: '\\n    ',
+          label: 'ImageAccordion',
+          innerText: '',
           children: [
             { label: 'TypographyText', innerText: '', type: 'section-heading' },
             {
               label: 'Item',
-              innerText: '\\n        ',
+              innerText: '',
               children: [
                 { label: 'Image', innerText: '', src: '#' },
-                { label: 'Content', innerText: '' }
+                {
+                  label: 'Content',
+                  innerText: '',
+                  children: [
+                    {
+                      label: 'TypographyText',
+                      innerText: 'Item Heading',
+                      type: 'sub-heading'
+                    }
+                  ]
+                }
               ]
             }
           ]
@@ -538,16 +544,28 @@ export const components = {
       }
     }
   },
+  Item: {
+    active: [
+      'Description',
+      'List',
+      'BulletedList',
+      'Links',
+      'ArrowLink',
+      'TextLink',
+      'Button',
+      'MultiButton'
+    ]
+  },
   Lists: {
     types: {
       BasicList: {
         dummy_json: {
           label: 'BasicList',
-          innerText: '\\n    ',
+          innerText: '',
           children: [
             {
               label: 'ListItem',
-              innerText: '\\n        ',
+              innerText: '',
               children: [
                 { label: 'Typography', innerText: '', type: 'sub-heading' },
                 { label: 'Typography', innerText: '', type: 'intro-text' }
@@ -559,11 +577,11 @@ export const components = {
       BlueBasicList: {
         dummy_json: {
           label: 'BlueBasicList',
-          innerText: '\\n    ',
+          innerText: '',
           children: [
             {
               label: 'ListItem',
-              innerText: '\\n        ',
+              innerText: '',
               children: [
                 { label: 'Typography', innerText: '', type: 'sub-heading' },
                 { label: 'Typography', innerText: '', type: 'intro-text' }
@@ -575,12 +593,12 @@ export const components = {
       BulletedList: {
         dummy_json: {
           label: 'BulletedList',
-          innerText: '\\n    ',
+          innerText: '',
           'data-icon': 'download',
           children: [
             {
               label: 'BulletedListItem',
-              innerText: '\\n        ',
+              innerText: '',
               children: [
                 {
                   label: 'TypographyText',
