@@ -84,8 +84,6 @@ export function GetIcon (props) {
       return <IframeIcon className={className} />
     case 'TitleBar':
       return <TitleBarIcon classeName={className} />
-    case 'Carousel':
-      return <CarouselIcon classeName={className} />
     default:
       return <></>
   }
@@ -100,7 +98,8 @@ export default function ComponentPalette (props) {
   const dispatch = useDispatch()
 
   React.useEffect(() => {
-    const active = getActive(props.componentLabel)
+    const activeKeyword = props.activeKeyword ? props.activeKeyword : 'active'
+    const active = getActive(props.componentLabel, activeKeyword)
     if (active !== null) {
       setActiveButtons(active)
     }

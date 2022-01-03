@@ -7,7 +7,7 @@ import {
 } from './editFormFields'
 import { SaveButtonGroup } from './saveButtonGroup'
 import ComponentPalette from './ComponentPalette'
-import { addChildComponentJSON } from './utils'
+import { addChildComponentJSON, getParent } from './utils'
 import { useSelector, useDispatch } from 'react-redux'
 import { setPageJson } from '../../../../redux/actions/Edit'
 
@@ -107,6 +107,12 @@ export function TabEditForm (props) {
     )
   }
 
+  const getActiveKeyword = () => {
+    const parent = getParent(editStore.activeComponentId, editStore.pageJson)
+    if (parent.type === 'primary') {
+      return 'active_primary'
+    } else return 'active_secondary'
+  }
   return (
     <>
       <div className={classes.typeSelectHeader}>
@@ -123,6 +129,7 @@ export function TabEditForm (props) {
         onChange={onChange}
       />
       <ComponentPalette
+        activeKeyword={getActiveKeyword()}
         pageId={props.pageId}
         addComponent={addComponent}
         componentLabel='Tab'

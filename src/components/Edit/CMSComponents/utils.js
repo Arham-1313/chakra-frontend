@@ -239,9 +239,9 @@ export const getComponentFromConfig = componentLabel => {
   return getComponent(components, componentLabel)
 }
 
-export const getActive = componentLabel => {
+export const getActive = (componentLabel, activeKeyword) => {
   const conf = getComponentFromConfig(componentLabel)
-  if (conf !== null) return conf.active
+  if (conf !== null) return conf[activeKeyword]
   return null
 }
 
@@ -250,7 +250,6 @@ export const getActive = componentLabel => {
 export const deleteComponent = (componentId, completeJsonData) => {
   for (let i = 0; i < completeJsonData.children.length; ++i) {
     if (componentId === completeJsonData.children[i].id) {
-      console.log
       completeJsonData.children.splice(i, 1)
       return completeJsonData.id
     }
@@ -258,6 +257,21 @@ export const deleteComponent = (componentId, completeJsonData) => {
     if (completeJsonData.children[i].children !== undefined) {
       const b = deleteComponent(componentId, completeJsonData.children[i])
       if (b !== null) return b
+    }
+  }
+  return null
+}
+
+export const getParent = (componentId, completeJsonData) => {
+  for (let i = 0; i < completeJsonData.children.length; i++) {
+    if (completeJsonData.children[i].id === componentId) {
+      return completeJsonData
+    }
+    if (completeJsonData.children[i].children !== undefined) {
+      const b = getParent(componentId, completeJsonData.children[i])
+      if (b !== null) {
+        return b
+      }
     }
   }
   return null
