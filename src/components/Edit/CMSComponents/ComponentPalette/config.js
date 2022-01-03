@@ -3,14 +3,15 @@ export const components = {
     dummy_json: { label: 'FullWidthContainer', innerText: '' },
     active: [
       'Cards',
-      'NumberedCard',
       'DescriptionCard',
+      'ImageDescriptionBox',
       'Slider',
       'FlexBox',
       'List',
       'BasicList',
       'BasicBlueList',
       'BulletedList',
+      'PublicationList',
       'Tabs',
       'PrimaryTab',
       'SecondaryTab',
@@ -19,38 +20,88 @@ export const components = {
       'ArrowLink',
       'TextLink',
       'Button',
+      'MultiButton',
       'Carousel',
-      'TitleBar'
+      'TitleBar',
+      'PageTitleBox',
+      'Table',
+      'Accordion',
+      'ImageAccordion'
     ]
   },
   HalfWidthContainer: {
     dummy_json: { label: 'HalfWidthContainer', innerText: '' },
     active: [
+      'TitleBar',
       'Cards',
       'NumberedCard',
       'DescriptionCard',
+      'QuoteCard',
       'Slider',
       'FlexBox',
       'List',
       'BasicList',
       'BasicBlueList',
       'BulletedList',
-      'Tabs',
-      'PrimaryTab',
-      'SecondaryTab',
       'Description',
       'Links',
       'ArrowLink',
       'TextLink',
-      'Button'
+      'Button',
+      'MultiButton'
     ]
+  },
+  FortySixtyContainer: {
+    dummy_json: {},
+    active_first: [
+      'TitleBar',
+      'Iframe',
+      'List',
+      'BasicList',
+      'BasicBlueList',
+      'BulletedList',
+      'Description',
+      'Links',
+      'ArrowLink',
+      'TextLink',
+      'Button',
+      'MultiButton'
+    ],
+    active_second: ['TitleBar', 'Slider', 'Iframe', 'Description']
+  },
+  SixtyFortyContainer: {
+    dummy_json: {},
+    active_second: [
+      'TitleBar',
+      'Iframe',
+      'List',
+      'BasicList',
+      'BasicBlueList',
+      'BulletedList',
+      'Description',
+      'Links',
+      'ArrowLink',
+      'TextLink',
+      'Button',
+      'MultiButton'
+    ],
+    active_first: ['TitleBar', 'Slider', 'Iframe', 'Description']
+  },
+  EightyTwentyContainer: {
+    dummy_json: {},
+    active_first: ['TitleBar', 'FlexBox', 'Description'],
+    active_second: ['Cards', 'ContactCard']
+  },
+  TwentyEightyContainer: {
+    dummy_json: {},
+    active_second: ['TitleBar', 'FlexBox', 'Description'],
+    active_first: ['Cards', 'ContactCard']
   },
   Description: {
     dummy_json: {
       label: 'Description',
       innerText: ''
-    },
-    active: ['Cards', 'List']
+    }
   },
   Cards: {
     types: {
@@ -357,14 +408,31 @@ export const components = {
       innerText: 'Tab Title',
       children: [{ label: 'Content', innerText: '' }]
     },
-    active: [
-      'Slider',
+    active_primary: [
+      'Tabs',
+      'SecondaryTab',
       'FlexBox',
       'Description',
-      'Lists',
+      'Accordion',
+      'ImageAccordion',
+      'Slider',
+      'List',
       'BasicList',
-      'BlueBasicList',
-      'BulletedList'
+      'BasicBlueList',
+      'BulletedList',
+      'PublicationList'
+    ],
+    active_secondary: [
+      'FlexBox',
+      'Description',
+      'Accordion',
+      'ImageAccordion',
+      'Slider',
+      'List',
+      'BasicList',
+      'BasicBlueList',
+      'BulletedList',
+      'PublicationList'
     ]
   },
   Links: {
@@ -396,7 +464,17 @@ export const components = {
   },
   FlexBox: {
     dummy_json: { label: 'FlexBox', innerText: '' },
-    active: ['Cards', 'SpotlightCard']
+    active: [
+      'Cards',
+      'CompleteInfoCard',
+      'DescriptionCard',
+      'FacultyCard',
+      'IconCard',
+      'NumberedCard',
+      'SpotLightCard',
+      'StatsCard',
+      'TextCard'
+    ]
   },
   Accordian: {
     types: {
@@ -419,7 +497,17 @@ export const components = {
               ]
             }
           ]
-        }
+        },
+        active: [
+          'Description',
+          'List',
+          'BulletedList',
+          'Links',
+          'ArrowLink',
+          'TextLink',
+          'Button',
+          'MultiButton'
+        ]
       },
       ImageAccordian: {
         dummy_json: {
@@ -436,7 +524,17 @@ export const components = {
               ]
             }
           ]
-        }
+        },
+        active: [
+          'Description',
+          'List',
+          'BulletedList',
+          'Links',
+          'ArrowLink',
+          'TextLink',
+          'Button',
+          'MultiButton'
+        ]
       }
     }
   },
