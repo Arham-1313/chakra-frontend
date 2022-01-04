@@ -17,3 +17,10 @@ export const getPreviewPageUrl = pageId => {
 export const getLinkForPageUrl = pageId => {
   return `${BaseAPIUrl()}xml_pages/${pageId}/page_info/`
 }
+
+export const getPageActivityAPI = id => {
+  return `${BaseAPIUrl()}xml_pages/${id}/get_logs/`
+}
+export const getPageMaintainersAPI = id => {
+  return `${BaseAPIUrl()}xml_pages/${id}/get_page_maintainers/`
+}
