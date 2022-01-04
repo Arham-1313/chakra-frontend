@@ -17,6 +17,12 @@ import { ADDPAGE } from '../../utils/backend_urls'
 import { GETNODES } from '../../utils/backend_urls'
 import { USER_SEARCH } from '../../utils/backend_urls'
 
+import {
+  getUserSearchAPIUrl,
+  getValidNodesAPIUrl,
+  getAddPageAPIUrl
+} from '../../../urls'
+
 export default function AddPageModal () {
   const styles = useStyles()
   const [personName, setPersonName] = useState()
@@ -31,7 +37,7 @@ export default function AddPageModal () {
 
   const handleSearchRequest = () => {
     axios
-      .get(`${USER_SEARCH}${searchName}`, {
+      .get(getUserSearchAPIUrl(searchName), {
         withCredentials: true
       })
       .then(function (response) {
@@ -54,7 +60,7 @@ export default function AddPageModal () {
   useEffect(() => {
     async function fetchNodes () {
       await axios
-        .get(`${GETNODES}`, {
+        .get(getValidNodesAPIUrl(), {
           withCredentials: true
         })
         .then(function (response) {
@@ -102,7 +108,7 @@ export default function AddPageModal () {
     }
     console.log(data)
     axios
-      .post(`${ADDPAGE}`, data, {
+      .post(getAddPageAPIUrl(), data, {
         withCredentials: true
       })
       .then(function (response) {
