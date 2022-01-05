@@ -8,7 +8,7 @@ const reducers = {
   login: LoginReducer,
   edit: editReducer,
   home: homeReducer,
-  preview: previewReducer,
+  preview: previewReducer
 }
 
 export default combineReducers(reducers)
