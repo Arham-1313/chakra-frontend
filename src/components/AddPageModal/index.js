@@ -13,15 +13,12 @@ import Dialog from '@material-ui/core/Dialog'
 import Button from '@material-ui/core/Button'
 import Autocomplete from '@material-ui/lab/Autocomplete'
 import axios from 'axios'
-import { ADDPAGE } from '../../utils/backend_urls'
-import { GETNODES } from '../../utils/backend_urls'
-import { USER_SEARCH } from '../../utils/backend_urls'
-
 import {
   getUserSearchAPIUrl,
   getValidNodesAPIUrl,
   getAddPageAPIUrl
 } from '../../../urls'
+import { StyledButton } from '../../../styles/button.module.css'
 
 export default function AddPageModal () {
   const styles = useStyles()
@@ -29,6 +26,7 @@ export default function AddPageModal () {
   const [parentNode, setParentNode] = useState('')
   const [specialNode, setSpecialNode] = useState('')
   const [title, setTitle] = useState('')
+  const [description, setDescription] = useState('')
   const [template, setTemplate] = useState('')
   const [open, setOpen] = useState(false)
   const [nodes, setNode] = useState('')
@@ -90,6 +88,9 @@ export default function AddPageModal () {
   const handleChangeTitle = event => {
     setTitle(event.target.value)
   }
+  const handleChangeDesc = event => {
+    setDescription(event.target.value)
+  }
   const handleChangeTemplate = event => {
     setTemplate(event.target.value)
   }
@@ -102,8 +103,9 @@ export default function AddPageModal () {
   }
   const handleSubmit = event => {
     const data = {
-      filename: `/${title}`,
-      node_path: `/${parentNode}`,
+      title: title,
+      description: description,
+      parent_node_pk: parentNode,
       page_maintainers: personName
     }
     console.log(data)
@@ -124,9 +126,9 @@ export default function AddPageModal () {
 
   return (
     <Box>
-      <Button variant='outlined' onClick={handleClickOpen}>
+      <StyledButton variant='outlined' onClick={handleClickOpen}>
         Add new page
-      </Button>
+      </StyledButton>
       <Dialog open={open} onClose={handleClose} fullScreen>
         <Box className={styles.addpageContainer}>
           <Box className={styles.addpageForm} display='flex'>
@@ -191,8 +193,8 @@ export default function AddPageModal () {
                   >
                     {specialNode != ''
                       ? nodes[specialNode].map(node => (
-                          <MenuItem key={node} value={node}>
-                            {node}
+                          <MenuItem key={node.id} value={node.id}>
+                            {node.name}
                           </MenuItem>
                         ))
                       : null}
@@ -217,6 +219,26 @@ export default function AddPageModal () {
                   value={title}
                   variant='outlined'
                   onChange={handleChangeTitle}
+                />
+              </FormControl>
+
+              <FormControl
+                className={styles.textfieldControl}
+                variant='outlined'
+              >
+                <InputLabel
+                  shrink
+                  htmlFor='textfield-input'
+                  className={styles.textfieldLabel}
+                >
+                  Page description here:
+                </InputLabel>
+                <TextField
+                  className={styles.textfieldInput}
+                  margin='dense'
+                  value={description}
+                  variant='outlined'
+                  onChange={handleChangeDesc}
                 />
               </FormControl>
               <Box
@@ -289,9 +311,13 @@ export default function AddPageModal () {
                 </FormControl>
               </Box>
             </Box>
-            <Button className={styles.createButton} onClick={handleSubmit}>
+            <StyledButton
+              onClick={handleSubmit}
+              variant='contained'
+              style={{ width: '12.5rem' }}
+            >
               Create New Page
-            </Button>
+            </StyledButton>
           </Box>
         </Box>
       </Dialog>

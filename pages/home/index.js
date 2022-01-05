@@ -21,6 +21,7 @@ import {
 } from '../../styles/typography.module.css'
 import { StyledButton } from '../../styles/button.module.css'
 import Router from 'next/router'
+import AddPageModal from '../../src/components/AddPageModal'
 
 export default function Home () {
   const classes = useStyles()
@@ -104,7 +105,7 @@ export default function Home () {
           <StyledTypographyIndigo>
             Craft and maintain the website pages!
           </StyledTypographyIndigo>
-          <StyledButton variant='outlined'>Add new Page</StyledButton>
+          <AddPageModal />
         </Box>
         <Box className={classes.accordionContainer}>
           {nodeData.isLoaded ? (
