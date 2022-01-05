@@ -20,7 +20,8 @@ export const StyledTypographyDark = styled(Typography)(() => ({
   fontFamily: 'Work Sans , sans-serif',
   fontWeight: '500',
   color: colors.ns9,
-  display: 'inline-block'
+  display: 'inline-block',
+  overflow: 'hidden',
 }))
 
 export const StyledTypographyPewterBlue = styled(Typography)(() => ({
