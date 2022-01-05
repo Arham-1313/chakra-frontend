@@ -730,7 +730,7 @@ export const components = {
                 {
                   label: 'TypographyText',
                   innerText: '',
-                  type: 'one-liner-captions'
+                  type: 'intro-text'
                 }
               ]
             }
