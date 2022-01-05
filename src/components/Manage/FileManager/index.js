@@ -1,107 +1,99 @@
-import React from "react";
-import { Box, Grid, Typography } from "@material-ui/core";
-import { colors } from "../../../../styles/colors.module.css";
-import DeleteIcon from "../../../../public/assets/icons/delete.svg";
-import AddImageIcon from "../../../../public/assets/icons/addImage.svg";
-import useStyles from "../../../../pages/manage/index.module.css";
+import React, { useState } from 'react'
+import { Box, Grid, Typography } from '@material-ui/core'
+import { colors } from '../../../../styles/colors.module.css'
+import DeleteIcon from '../../../../public/assets/icons/delete.svg'
+import AddImageIcon from '../../../../public/assets/icons/addImage.svg'
+import useStyles from '../../../../pages/manage/index.module.css'
+import { useDispatch, useSelector } from 'react-redux'
+import {
+  deletePageFile,
+  createPageFile,
+} from '../../../../redux/actions/Manage'
+import UploadFileModal from '../Upload/uploadFileModal'
 
-const ACTIVITY_FEED = [
-    {
-      timestamp: "22 October 2021, 16:00",
-      author: "Yavnika Garg",
-      role: "Maintainer",
-      action: "Draft",
-    },
-    {
-      timestamp: "22 October 2021, 16:00",
-      author: "Yavnika Garg",
-      role: "Maintainer",
-      action: "Published",
-    },
-    {
-      timestamp: "22 October 2021, 16:00",
-      author: "Yavnika Garg",
-      role: "Maintainer",
-      action: "Edited",
-    },
-    {
-      timestamp: "22 October 2021, 16:00",
-      author: "Yavnika Garg",
-      role: "Maintainer",
-      action: "Draft",
-    },
-    {
-      timestamp: "22 October 2021, 16:00",
-      author: "Yavnika Garg",
-      role: "Maintainer",
-      action: "Draft",
-    },
-    {
-      timestamp: "22 October 2021, 16:00",
-      author: "Yavnika Garg",
-      role: "Maintainer",
-      action: "Edited",
-    },
-    {
-      timestamp: "22 October 2021, 16:00",
-      author: "Yavnika Garg",
-      role: "Maintainer",
-      action: "Draft",
-    },
-  ];
-  
 const FileManager = () => {
-  const classes = useStyles();
+  const classes = useStyles()
+  const files = useSelector(state => state.manage.files)
+  const dispatch = useDispatch()
+  const [showModal, setShowModal] = useState(false)
+  const [uploadFiles, setUploadFiles] = useState()
+  const handleUploadFile = () => {
+    uploadFiles.forEach(file => {
+      const formdata = new FormData()
+      formdata.append(`image`, file)
+      formdata.append('xml_page_pk', 1)
+      dispatch(createPageFile(formdata))
+      setUploadFiles([])
+      setShowModal(false)
+    })
+  }
   return (
-    <Box display="flex" flexDirection="column">
+    <Box display='flex' flexDirection='column'>
       <Box className={classes.gridItemContainer}>
-        <Box display="flex" justifyContent="space-between" alignItems="center">
+        <Box display='flex' justifyContent='space-between' alignItems='center'>
           <Typography className={classes.gridItemHeading}>
             File Manager
           </Typography>
-          <Box display="flex">
+          <Box display='flex'>
             <AddImageIcon />
-            <Typography style={{ color: "#2B86E7", marginLeft: "5px" }}>
+            <Typography
+              style={{ color: '#2B86E7', marginLeft: '5px' }}
+              onClick={() => {
+                setShowModal(true)
+              }}
+            >
               Add asset
             </Typography>
           </Box>
         </Box>
         <Box className={classes.gridItemContent}>
           <Grid container spacing={1}>
-            <Grid item xs={5}>
-              <Typography style={{ color: colors.ns7, fontWeight: "500" }}>
+            <Grid item xs={10}>
+              <Typography style={{ color: colors.ns7, fontWeight: '500' }}>
                 File name
               </Typography>
             </Grid>
-            <Grid item xs={5}>
-              <Typography style={{ color: colors.ns7, fontWeight: "500" }}>
-                Size
-              </Typography>
-            </Grid>
             <Grid item xs={2}></Grid>
-            {ACTIVITY_FEED.map((activity) => {
+            {files.map(file => {
+              const filename = file.label
+              if (filename.length > 10) {
+                filename = filename.substr(0, 15)
+                filename += '...'
+              }
               return (
                 <>
-                  <Grid item xs={5}>
+                  <Grid item xs={10}>
                     <Typography style={{ color: colors.ns7 }}>
-                      {activity.timestamp}
-                    </Typography>
-                  </Grid>
-                  <Grid item xs={5}>
-                    <Typography style={{ color: colors.ns6 }}>
-                      {activity.author}
+                      {filename}
                     </Typography>
                   </Grid>
                   <Grid item xs={2}>
-                    <DeleteIcon />
+                    <DeleteIcon
+                      onClick={() => {
+                        dispatch(deletePageFile(file, 1))
+                      }}
+                    />
                   </Grid>
                 </>
-              );
+              )
             })}
           </Grid>
         </Box>
       </Box>
+      {showModal && (
+        <UploadFileModal
+          isMultiple={false}
+          files={uploadFiles}
+          isUploading={false}
+          setFiles={setUploadFiles}
+          show={showModal}
+          onHide={() => {
+            setShowModal(false)
+          }}
+          handleUpload={handleUploadFile}
+        />
+      )}
     </Box>
-  );
-};
-export default FileManager;
+  )
+}
+export default FileManager

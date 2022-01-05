@@ -1,5 +1,5 @@
 export const BaseAPIUrl = () => {
-  return 'http://localhost:8000/generator/'
+  return 'http://localhost:3000/api/generator/'
 }
 
 export const getPageJsonAPI = id => {
@@ -23,4 +23,15 @@ export const getPageActivityAPI = id => {
 }
 export const getPageMaintainersAPI = id => {
   return `${BaseAPIUrl()}xml_pages/${id}/get_page_maintainers/`
+}
+
+export const basePageFileAPI = () => {
+  return `${BaseAPIUrl()}image/`
+}
+
+export const getPageFileAPI = id => {
+  return `${basePageFileAPI()}?xml_page_pk=${id}`
+}
+export const getDeletePageFileAPI = (file, pageId) => {
+  return `${basePageFileAPI()}?xml_page_pk=${pageId}&image_name=${file.label}`
 }

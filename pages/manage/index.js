@@ -12,6 +12,7 @@ import { useEffect } from "react"
 import { useDispatch } from "react-redux"
 import {
   getPageActivities,
+  getPageFiles,
   getPageMaintainers,
 } from "../../redux/actions/Manage"
 
@@ -21,6 +22,7 @@ export default function Home() {
   useEffect(() => {
     dispatch(getPageActivities(1))
     dispatch(getPageMaintainers(1))
+    dispatch(getPageFiles(1))
   }, [])
   return (
     <BasicLayout>
@@ -61,7 +63,7 @@ export default function Home() {
                 <Box display="flex" flexDirection="column">
                   <ActivityFeed />
                   <PageSEO />
-                  <PageAnalytics />
+                  {/* <PageAnalytics /> */}
                 </Box>
               </Grid>
               <Grid item xs={5} className={classes.gridItem}>

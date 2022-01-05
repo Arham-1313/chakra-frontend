@@ -8,7 +8,6 @@ import { getModifiedDate } from "../../../utils/format_date"
 const ActivityFeed = () => {
   const classes = useStyles()
   const activities = useSelector((state) => state.manage.activities)
-  console.log(activities)
   return (
     <Box className={classes.gridItemContainer}>
       <Typography className={classes.gridItemHeading}>Activity Feed</Typography>
