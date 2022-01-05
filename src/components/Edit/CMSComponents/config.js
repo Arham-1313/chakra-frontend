@@ -28,7 +28,20 @@ export const components = {
       'Accordion',
       'NormalAccordion',
       'ImageAccordion'
-    ]
+    ],
+    optional_fields: {
+      background: [
+        { value: 'white', key: 'white', label: 'White' },
+        {
+          value: 'gradient-blue',
+          key: 'gradient-blue',
+          label: 'Gradient Blue'
+        },
+        { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
+        { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
+        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
+      ]
+    }
   },
   HalfWidthContainer: {
     dummy_json: { label: 'HalfWidthContainer', innerText: '' },
@@ -50,10 +63,24 @@ export const components = {
       'TextLink',
       'Button',
       'MultiButton'
-    ]
+    ],
+    optional_fields: {
+      'first-background': [
+        { value: 'white', key: 'white', label: 'White' },
+        { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
+        { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
+        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
+      ],
+      'second-background': [
+        { value: 'white', key: 'white', label: 'White' },
+        { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
+        { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
+        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
+      ]
+    }
   },
   FortySixtyContainer: {
-    dummy_json: {},
+    dummy_json: { label: 'FortySixtyContainer', innerText: '' },
     active_first: [
       'TitleBar',
       'Iframe',
@@ -68,10 +95,24 @@ export const components = {
       'Button',
       'MultiButton'
     ],
-    active_second: ['TitleBar', 'Slider', 'Iframe', 'Description']
+    active_second: ['TitleBar', 'Slider', 'Iframe', 'Description'],
+    optional_fields: {
+      'first-background': [
+        { value: 'white', key: 'white', label: 'White' },
+        { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
+        { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
+        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
+      ],
+      'second-background': [
+        { value: 'white', key: 'white', label: 'White' },
+        { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
+        { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
+        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
+      ]
+    }
   },
   SixtyFortyContainer: {
-    dummy_json: {},
+    dummy_json: { label: 'SixtyFortyContainer', innerText: '' },
     active_second: [
       'TitleBar',
       'Iframe',
@@ -86,22 +127,80 @@ export const components = {
       'Button',
       'MultiButton'
     ],
-    active_first: ['TitleBar', 'Slider', 'Iframe', 'Description']
+    active_first: ['TitleBar', 'Slider', 'Iframe', 'Description'],
+    optional_fields: {
+      'first-background': [
+        { value: 'white', key: 'white', label: 'White' },
+        { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
+        { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
+        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
+      ],
+      'second-background': [
+        { value: 'white', key: 'white', label: 'White' },
+        { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
+        { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
+        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
+      ]
+    }
   },
   EightyTwentyContainer: {
-    dummy_json: {},
+    dummy_json: { label: 'EightyTwentyContainer', innerText: '' },
     active_first: ['TitleBar', 'FlexBox', 'Description'],
-    active_second: ['Cards', 'ContactCard']
+    active_second: ['Cards', 'ContactCard'],
+    optional_fields: {
+      'first-background': [
+        { value: 'white', key: 'white', label: 'White' },
+        { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
+        { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
+        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
+      ],
+      'second-background': [
+        { value: 'white', key: 'white', label: 'White' },
+        { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
+        { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
+        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
+      ]
+    }
   },
   TwentyEightyContainer: {
-    dummy_json: {},
+    dummy_json: { label: 'TwentyEightyContainer', innerText: '' },
     active_second: ['TitleBar', 'FlexBox', 'Description'],
-    active_first: ['Cards', 'ContactCard']
+    active_first: ['Cards', 'ContactCard'],
+    optional_fields: {
+      'first-background': [
+        { value: 'white', key: 'white', label: 'White' },
+        { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
+        { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
+        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
+      ],
+      'second-background': [
+        { value: 'white', key: 'white', label: 'White' },
+        { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
+        { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
+        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
+      ]
+    }
   },
   Description: {
     dummy_json: {
       label: 'Description',
       innerText: ''
+    },
+    optional_fields: {
+      alignment: [
+        { value: 'left', key: 'left', label: 'left' },
+        { value: 'right', key: 'right', label: 'right' },
+        { value: 'center', key: 'center', label: 'center' },
+        {
+          value: 'justify',
+          key: 'justify',
+          label: 'justify-content'
+        }
+      ],
+      text_style: [
+        { value: 'bold', key: 'bold', label: 'bold' },
+        { value: 'italic', key: 'italic', label: 'italic' }
+      ]
     }
   },
   Cards: {
