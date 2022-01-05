@@ -15,6 +15,7 @@ export const footerImg = {
 
 const useStyles = makeStyles({
   footerContainer: {
+    position: 'fixed',
     '&.MuiBox-root': {
       backgroundColor: colors.ns5,
       fontFamily: 'Lato',

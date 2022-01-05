@@ -5,3 +5,7 @@ export const BaseAPIUrl = () => {
 export const getPageJsonAPI = id => {
   return `${BaseAPIUrl()}xml_pages/${id}/`
 }
+
+export const getHomepageAPI = () => {
+  return `${BaseAPIUrl()}home/`
+}

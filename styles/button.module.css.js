@@ -12,6 +12,7 @@ export const StyledButton = styled(Button)(({ theme }) => ({
   paddingTop: '8px',
   paddingBottom: '8px',
   fontFamily: 'Work Sans , sans-serif',
+  textTransform: 'capitalize',
   '&.MuiButton-outlined': {
     paddingTop: '6px',
     paddingBottom: '6px',

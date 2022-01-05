@@ -14,6 +14,7 @@ const sideStyles = makeStyles({
   sideList: {
     position: 'relative',
     display: 'inline-block',
+    paddingTop: '0.938rem',
     margin: 0,
     width: '100%',
     height: '100%',
@@ -40,10 +41,6 @@ const sideStyles = makeStyles({
     marginLeft: '0.688rem',
     marginRight: '0.688rem',
     opacity: 0.7
-  },
-  listItemsFirst: {
-    height: '3rem',
-    marginTop: '0.938rem'
   }
 })
 
