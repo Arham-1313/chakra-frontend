@@ -27,7 +27,7 @@ const PageAccess = () => {
           </Grid>
           {maintainers.map(maintainer => {
             return (
-              <>
+              <React.Fragment key={maintainer.user_pk}>
                 <Grid item xs={6}>
                   <Typography style={{ color: colors.ns7 }}>
                     {maintainer.user_name}
@@ -38,7 +38,7 @@ const PageAccess = () => {
                     {getModifiedDate(maintainer.last_log)}
                   </Typography>
                 </Grid>
-              </>
+              </React.Fragment>
             )
           })}
         </Grid>

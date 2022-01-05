@@ -12,6 +12,7 @@ import { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { useRouter } from 'next/router'
 import {
+  getManagePageJson,
   getPageActivities,
   getPageFiles,
   getPageMaintainers,
@@ -35,6 +36,7 @@ export default function Home() {
     dispatch(getPageActivities(pid))
     dispatch(getPageMaintainers(pid))
     dispatch(getPageFiles(pid))
+    dispatch(getManagePageJson(pid))
   }, [pid, dispatch])
   return (
     <BasicLayout>
@@ -74,7 +76,7 @@ export default function Home() {
               <Grid item xs={7}>
                 <Box display='flex' flexDirection='column'>
                   <ActivityFeed />
-                  <PageSEO />
+                  <PageSEO pid={pid} />
                   {/* <PageAnalytics /> */}
                 </Box>
               </Grid>

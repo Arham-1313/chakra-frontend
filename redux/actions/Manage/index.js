@@ -3,12 +3,14 @@ import {
   GET_PAGE_ACTIVITY,
   GET_PAGE_FILES,
   GET_PAGE_MAINTAINERS,
+  SET_MANAGE_PAGE_JSON,
 } from '../../types'
 import {
   basePageFileAPI,
   getDeletePageFileAPI,
   getPageActivityAPI,
   getPageFileAPI,
+  getPageJsonAPI,
   getPageMaintainersAPI,
 } from '../../urls'
 
@@ -80,5 +82,31 @@ export const deletePageFile = (file, pageId) => {
         dispatch(apiDispatch(GET_PAGE_FILES, newFiles))
       })
       .catch(error => {})
+  }
+}
+
+export const getManagePageJson = (pageId, callback = () => {}) => {
+  return async dispatch => {
+    try {
+      const res = await axios.get(getPageJsonAPI(pageId))
+      dispatch(apiDispatch(SET_MANAGE_PAGE_JSON, res.data.json))
+      callback(res.status)
+    } catch (err) {
+      callback(err)
+    }
+  }
+}
+
+export const updateManagePageJson = (pageId, pageJson, callback = () => {}) => {
+  return async dispatch => {
+    try {
+      const res = await axios.put(getPageJsonAPI(pageId), {
+        page_data: pageJson,
+      })
+      dispatch(apiDispatch(types.SET_PAGE_JSON, res.data.json))
+      callback(res.data)
+    } catch (err) {
+      callback(err)
+    }
   }
 }
