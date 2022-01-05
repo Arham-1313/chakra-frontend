@@ -1,5 +1,5 @@
 export const BaseAPIUrl = () => {
-  return 'http://localhost:3000/api'
+  return '/api'
 }
 
 export const BaseCMSUserAPIUrl = () => {
@@ -27,7 +27,7 @@ export const getValidNodesAPIUrl = () => {
 }
 
 export const getUserSearchAPIUrl = searchKeyword => {
-  return `${BaseCMSUserAPIUrl()}/search_user/?search=${searchKeyword}`
+  return `${BaseCMSUserAPIUrl()}/search_user?search=${searchKeyword}`
 }
 
 export const getAddPageAPIUrl = () => {
