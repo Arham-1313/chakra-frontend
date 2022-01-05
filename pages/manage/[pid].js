@@ -1,0 +1,91 @@
+import BasicLayout from '../../layouts/BasicLayout'
+import { Box, Button, Grid, Typography } from '@material-ui/core'
+import useStyles from './index.module.css'
+import { colors } from '../../styles/colors.module.css'
+import LeftArrowIcon from '../../public/assets/icons/leftArrow.svg'
+import ActivityFeed from '../../src/components/Manage/ActivityFeed'
+import FileManager from '../../src/components/Manage/FileManager'
+import PageSEO from '../../src/components/Manage/PageSEO'
+import PageAccess from '../../src/components/Manage/PageAccess'
+import PageAnalytics from '../../src/components/Manage/PageAnalytics'
+import { useEffect, useState } from 'react'
+import { useDispatch } from 'react-redux'
+import { useRouter } from 'next/router'
+import {
+  getPageActivities,
+  getPageFiles,
+  getPageMaintainers,
+} from '../../redux/actions/Manage'
+
+export default function Home() {
+  const classes = useStyles()
+  const dispatch = useDispatch()
+  const [pid, setPid] = useState(null)
+  const router = useRouter()
+
+  useEffect(() => {
+    const x = router.query
+    const y = x.pid
+    if (typeof y !== 'undefined') {
+      setPid(y)
+    }
+  }, [router])
+
+  useEffect(() => {
+    dispatch(getPageActivities(pid))
+    dispatch(getPageMaintainers(pid))
+    dispatch(getPageFiles(pid))
+  }, [pid, dispatch])
+  return (
+    <BasicLayout>
+      <Box style={{ padding: '40px 50px' }} className={classes.manageContainer}>
+        <Grid container>
+          <Grid item xs={12}>
+            <Box>
+              <Box
+                display='flex'
+                justifyContent='space-between'
+                className={classes.headerFlex}
+              >
+                <Box display='flex'>
+                  <span className={classes.headerIcon}>
+                    <LeftArrowIcon />
+                  </span>
+                  <Box display='flex' flexDirection='column'>
+                    <Typography style={{ color: colors.ns8 }}>
+                      Maintain (Page Title) page <br />
+                      <Typography
+                        style={{ color: colors.ns6, fontSize: '0.875rem' }}
+                      >
+                        Page description here mentioning what exactly the jist
+                        of the page is
+                      </Typography>
+                    </Typography>
+                  </Box>
+                </Box>
+                <Button className={classes.headerButton} variant='outlined'>
+                  Delete Page
+                </Button>
+              </Box>
+            </Box>
+          </Grid>
+          <Grid item xs={12}>
+            <Grid container spacing={3}>
+              <Grid item xs={7}>
+                <Box display='flex' flexDirection='column'>
+                  <ActivityFeed />
+                  <PageSEO />
+                  {/* <PageAnalytics /> */}
+                </Box>
+              </Grid>
+              <Grid item xs={5} className={classes.gridItem}>
+                <FileManager pid={pid} />
+                <PageAccess />
+              </Grid>
+            </Grid>
+          </Grid>
+        </Grid>
+      </Box>
+    </BasicLayout>
+  )
+}

@@ -11,7 +11,7 @@ import {
 } from '../../../../redux/actions/Manage'
 import UploadFileModal from '../Upload/uploadFileModal'
 
-const FileManager = () => {
+const FileManager = ({ pid }) => {
   const classes = useStyles()
   const files = useSelector(state => state.manage.files)
   const dispatch = useDispatch()
@@ -21,7 +21,7 @@ const FileManager = () => {
     uploadFiles.forEach(file => {
       const formdata = new FormData()
       formdata.append(`image`, file)
-      formdata.append('xml_page_pk', 1)
+      formdata.append('xml_page_pk', pid)
       dispatch(createPageFile(formdata))
       setUploadFiles([])
       setShowModal(false)
@@ -70,7 +70,7 @@ const FileManager = () => {
                   <Grid item xs={2}>
                     <DeleteIcon
                       onClick={() => {
-                        dispatch(deletePageFile(file, 1))
+                        dispatch(deletePageFile(file, pid))
                       }}
                     />
                   </Grid>
