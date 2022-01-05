@@ -1,6 +1,5 @@
-import axios from 'axios'
-
 import { setPageJson } from '../../../../redux/actions/Edit'
+import { apiClient } from '../../../utils/apiClient'
 import { components } from './ComponentPalette/config'
 
 // Let's write a linear search too!
@@ -206,9 +205,9 @@ export const saveAndAdd = (
   )
 }
 
-export async function getImages (pageId, callback) {
+export async function getImages(pageId, callback) {
   try {
-    const res = await axios.get(
+    const res = await apiClient.get(
       `http://localhost:8000/generator/image?xml_page_pk=${pageId.toString()}`
     )
     callback(res.data.images)

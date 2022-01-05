@@ -1,8 +1,6 @@
-import axios from 'axios'
-
 import { getPageJsonAPI } from '../../urls'
 import * as types from '../../types'
-
+import { apiClient } from '../../../src/utils/apiClient'
 /*
 Actions for Edit Page of the generator interface. 
 */
@@ -12,7 +10,7 @@ Actions for Edit Page of the generator interface.
 export const getPageJson = (pageId, callback) => {
   return async dispatch => {
     try {
-      const res = await axios.get(getPageJsonAPI(pageId))
+      const res = await apiClient.get(getPageJsonAPI(pageId))
       dispatch({ type: types.GET_PAGE_JSON, payload: res.data })
       callback(res.status)
     } catch (err) {
@@ -32,13 +30,13 @@ export const setActiveComponentId = componentId => {
 export const setPageJson = (pageId, pageJson, callback) => {
   return async dispatch => {
     try {
-      const res = await axios.put(getPageJsonAPI(pageId), {
-        page_data: pageJson
+      const res = await apiClient.put(getPageJsonAPI(pageId), {
+        page_data: pageJson,
       })
       dispatch({
         type: types.SET_PAGE_JSON,
         pageJson: res.data.json,
-        maxIdUsed: res.data.max_id
+        maxIdUsed: res.data.max_id,
       })
       callback(res.status)
     } catch (err) {
@@ -53,7 +51,7 @@ export const addNewComponent = (pageId, completeJsonData, maxComponentId) => {
     dispatch({
       type: types.ADD_NEW_COMPONENT,
       pageJson: completeJsonData,
-      maxComponentId: maxComponentId + 1
+      maxComponentId: maxComponentId + 1,
     })
   }
 }

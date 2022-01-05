@@ -1,10 +1,10 @@
-import axios from 'axios'
 import LogoutActionCreator from './logoutUserAction'
 import { LOGOUT_USER } from '../../../src/utils/backend_urls'
+import { apiClient } from '../../../src/utils/apiClient'
 
 const LogoutApiAction = () => {
   return dispatch => {
-    return axios
+    return apiClient
       .get(`${LOGOUT_USER}`, { withCredentials: true })
       .then(res => {
         dispatch(LogoutActionCreator())
