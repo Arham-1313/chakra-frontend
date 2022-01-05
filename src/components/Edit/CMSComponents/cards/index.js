@@ -8,6 +8,7 @@ import { QuoteCardEditForm } from './quoteCard'
 import { FacultyCardEditForm } from './facultyCard'
 import { DescriptionCardEditForm } from './descriptionCard'
 import { TextCardEditForm } from './textCard'
+import { ImageDescCardEditForm } from './imageDescCard'
 
 export {
   ImageCardEditForm,
@@ -20,5 +21,6 @@ export {
   QuoteCardEditForm,
   FacultyCardEditForm,
   DescriptionCardEditForm,
-  TextCardEditForm
+  TextCardEditForm,
+  ImageDescCardEditForm
 }

@@ -59,6 +59,7 @@ export function DescriptionCardEditForm (props) {
             size='small'
             rows={1}
             value={data.children[0].innerText ? data.children[0].innerText : ''}
+            maxLength={40}
           />
           <TextEditField
             name='description'
@@ -67,11 +68,13 @@ export function DescriptionCardEditForm (props) {
             size='normal'
             rows={1}
             value={data.children[1].innerText ? data.children[1].innerText : ''}
+            maxLength={500}
           />
           <LinkEditField
             innerText={data.children[2].innerText}
             link={data.children[2].link}
             onChange={onChangeLink}
+            maxLength={20}
           />
         </>
       )}

@@ -56,6 +56,7 @@ export function TextCardEditForm (props) {
             size='small'
             rows={1}
             value={data.children[0].innerText ? data.children[0].innerText : ''}
+            maxLength={80}
           />
           <TextEditField
             name='description'
@@ -64,6 +65,7 @@ export function TextCardEditForm (props) {
             size='small'
             rows={1}
             value={data.children[1].innerText ? data.children[1].innerText : ''}
+            maxLength={200}
           />
           <TextEditField
             name='link'
@@ -80,6 +82,7 @@ export function TextCardEditForm (props) {
             size='small'
             rows={1}
             value={data.children[2].innerText ? data.children[2].innerText : ''}
+            maxLength={80}
           />
         </>
       )}

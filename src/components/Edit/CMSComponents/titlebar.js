@@ -50,6 +50,7 @@ export function TitleBarEditForm (props) {
             fieldName='Left Title'
             size='small'
             rows={1}
+            maxLength={80}
             value={data.children[0].innerText ? data.children[0].innerText : ''}
           />
           <TextEditField
@@ -67,6 +68,7 @@ export function TitleBarEditForm (props) {
             size='small'
             rows={1}
             value={data.children[1].innerText ? data.children[1].innerText : ''}
+            maxLength={40}
           />
         </>
       )}

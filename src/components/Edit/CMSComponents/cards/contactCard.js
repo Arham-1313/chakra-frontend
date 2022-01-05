@@ -56,6 +56,7 @@ export function ContactCardEditForm (props) {
             fieldName='Title'
             size='small'
             rows={1}
+            maxLength={80}
             value={data.children[1].innerText ? data.children[1].innerText : ''}
           />
           <TextEditField
@@ -64,6 +65,7 @@ export function ContactCardEditForm (props) {
             fieldName='Address'
             size='normal'
             rows={1}
+            maxLength={200}
             value={data.children[2].innerText ? data.children[2].innerText : ''}
           />
           <TextEditField
@@ -76,6 +78,7 @@ export function ContactCardEditForm (props) {
             fieldName='Phone Number'
             size='normal'
             rows={1}
+            maxLength={25}
             value={data.children[4].innerText ? data.children[4].innerText : ''}
           />
           <TextEditField
@@ -88,6 +91,7 @@ export function ContactCardEditForm (props) {
             fieldName='Email Address'
             size='normal'
             rows={1}
+            maxLength={80}
             value={data.children[6].innerText ? data.children[6].innerText : ''}
           />
           {data.children[7].children.map((socialIcon, index) => (

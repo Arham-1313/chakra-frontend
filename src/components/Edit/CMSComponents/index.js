@@ -29,7 +29,8 @@ import {
   QuoteCardEditForm,
   FacultyCardEditForm,
   DescriptionCardEditForm,
-  TextCardEditForm
+  TextCardEditForm,
+  ImageDescCardEditForm
 } from './cards'
 import { SliderEditForm } from './slider'
 import { FlexBoxEditForm } from './flexbox'
@@ -119,6 +120,10 @@ function SelectFormType (props) {
         return <IconCardEditForm pageId={props.pageId} data={componentData} />
       case 'ImageCard':
         return <ImageCardEditForm pageId={props.pageId} data={componentData} />
+      case 'ImageDescCard':
+        return (
+          <ImageDescCardEditForm pageId={props.pageId} data={componentData} />
+        )
       case 'SpotlightCard':
         return (
           <SpotlightCardEditForm pageId={props.pageId} data={componentData} />

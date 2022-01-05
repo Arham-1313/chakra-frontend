@@ -1,12 +1,7 @@
 import * as React from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 
-import { Typography } from '@material-ui/core'
 import useStyles from '../CMSComponent.module.css'
-import {
-  StyledTypographyLight,
-  StyledTypographyDark
-} from '../../../../../styles/typography.module.css'
 import {
   TextEditField,
   DropdownWithCaptionField,
@@ -77,6 +72,7 @@ export function StatsCardEditForm (props) {
                 ? data.children[1].children[0].innerText
                 : ''
             }
+            maxLength={32}
           />
           <TextEditField
             name='description'
@@ -89,6 +85,7 @@ export function StatsCardEditForm (props) {
                 ? data.children[1].children[1].innerText
                 : ''
             }
+            maxLength={32}
           />
         </>
       )}

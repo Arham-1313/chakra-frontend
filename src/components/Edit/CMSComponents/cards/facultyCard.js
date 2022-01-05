@@ -77,6 +77,7 @@ export function FacultyCardEditForm (props) {
                 ? data.children[1].children[0].innerText
                 : ''
             }
+            maxLength={80}
           />
           <TextEditField
             onChange={e => {
@@ -92,6 +93,7 @@ export function FacultyCardEditForm (props) {
                 ? data.children[1].children[1].innerText
                 : ''
             }
+            maxLength={80}
           />
           <TextEditField
             onChange={e => {
@@ -107,6 +109,7 @@ export function FacultyCardEditForm (props) {
                 ? data.children[1].children[3].innerText
                 : ''
             }
+            maxLength={80}
           />
           <TextEditField
             onChange={e => {
@@ -122,6 +125,7 @@ export function FacultyCardEditForm (props) {
                 ? data.children[1].children[5].innerText
                 : ''
             }
+            maxLength={80}
           />
           <TextEditField
             onChange={e => {
@@ -137,6 +141,7 @@ export function FacultyCardEditForm (props) {
                 ? data.children[1].children[7].innerText
                 : ''
             }
+            maxLength={12}
           />
           {data.children.length < 4 && (
             <StyledButton variant='outlined' onClick={onClickAddDesc}>
@@ -157,6 +162,7 @@ export function FacultyCardEditForm (props) {
                 value={
                   data.children[2].innerText ? data.children[2].innerText : ''
                 }
+                maxLength={500}
               />
               <TextEditField
                 onChange={e => {

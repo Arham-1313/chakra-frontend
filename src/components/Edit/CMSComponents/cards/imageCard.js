@@ -74,6 +74,7 @@ export function ImageCardEditForm (props) {
                 ? data.children[1].children[0].innerText
                 : ''
             }
+            maxLength={80}
           />
           <TextEditField
             name='description'
@@ -86,12 +87,14 @@ export function ImageCardEditForm (props) {
                 ? data.children[1].children[1].innerText
                 : ''
             }
+            maxLength={300}
           />
           {data.children[1].children.length === 3 && (
             <LinkEditField
               innerText={data.children[1].children[2].innerText}
               link={data.children[1].children[2].link}
               onChange={onChangeLink}
+              maxLength={20}
             />
           )}
         </>

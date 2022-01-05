@@ -127,6 +127,7 @@ export function TabEditForm (props) {
         rows={1}
         value={data.innerText}
         onChange={onChange}
+        maxLength={32}
       />
       <ComponentPalette
         activeKeyword={getActiveKeyword()}

@@ -1,14 +1,11 @@
 import * as React from 'react'
 import useStyles from './CMSComponent.module.css'
-import { FormHeader } from './editFormFields'
+import { FormHeader, ImageEditField, TextEditField } from './editFormFields'
 import ComponentPalette from './ComponentPalette'
 import { useDispatch, useSelector } from 'react-redux'
 import { SaveButtonGroup } from './saveButtonGroup'
-import { TextEditField } from './editFormFields'
 
 import { setPageJson } from '../../../../redux/actions/Edit'
-
-import { ImageEditField } from './editFormFields'
 
 import { getParent, addChildComponentJSON } from './utils'
 
@@ -51,6 +48,7 @@ export function NormalAccordionEditForm (props) {
         size='large'
         rows={1}
         value={data.children[0] ? data.children[0].innerText : ''}
+        maxLength={100}
       />
 
       <SaveButtonGroup
@@ -103,6 +101,7 @@ export function ImageAccordionEditForm (props) {
         size='large'
         rows={1}
         value={data.children[0] ? data.children[0].innerText : ''}
+        maxLength={100}
       />
 
       <SaveButtonGroup
@@ -123,8 +122,6 @@ export function ImageAccordionEditForm (props) {
 // Quite a hacky way and I am ashamed to do it :p -- Rishi
 
 export function AccordionItemEditForm (props) {
-  const classes = useStyles()
-
   const [data, setData] = React.useState(props.data)
   const editStore = useSelector(state => state.edit)
   const [isImageItem, setIsImageItem] = React.useState(false)
@@ -251,6 +248,7 @@ export function AccordionItemEditForm (props) {
         size='large'
         rows={1}
         value={getTitle()}
+        maxLength={200}
       />
       {isPalletteVisible() && (
         <ComponentPalette

@@ -27,7 +27,8 @@ export const components = {
       'Table',
       'Accordion',
       'NormalAccordion',
-      'ImageAccordion'
+      'ImageAccordion',
+      'ImageDescCard'
     ],
     optional_fields: {
       background: [
@@ -392,8 +393,29 @@ export const components = {
               ]
             }
           ]
-        },
-        active: ['Tabs', 'List']
+        }
+      },
+      ImageDescCard: {
+        dummy_json: {
+          label: 'ImageDescCard',
+          innerText: '',
+          children: [
+            { label: 'Image', innerText: '', src: '#', alt: 'Alt text' },
+            {
+              label: 'Info',
+              innerText: '',
+              children: [
+                {
+                  label: 'TypographyText',
+                  innerText: '',
+                  type: 'section-heading',
+                  link: '#'
+                },
+                { label: 'Description', innerText: '', alignment: 'left' }
+              ]
+            }
+          ]
+        }
       },
       ImageCardwithoutButton: {
         dummy_json: {
@@ -560,7 +582,13 @@ export const components = {
   },
   Slider: {
     dummy_json: { label: 'Slider', innerText: '' },
-    active: ['Cards', 'ImageCard', 'ImageCardwithoutButton', 'SpotlightCard']
+    active: [
+      'Cards',
+      'ImageCard',
+      'ImageCardwithoutButton',
+      'SpotlightCard',
+      'ImageDescCard'
+    ]
   },
   FlexBox: {
     dummy_json: { label: 'FlexBox', innerText: '' },

@@ -76,6 +76,7 @@ export function IconCardEditForm (props) {
         name='desc'
         value={desc.innerText}
         onChange={onChangeDesc}
+        maxLength={200}
       />
       <SaveButtonGroup
         dispatch={dispatch}

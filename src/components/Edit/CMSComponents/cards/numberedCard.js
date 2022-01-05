@@ -54,6 +54,7 @@ export function NumberedCardEditForm (props) {
             size='small'
             rows={1}
             value={data.title ? data.title : ''}
+            maxLength={80}
           />
           <TextEditField
             name='description'
@@ -62,6 +63,7 @@ export function NumberedCardEditForm (props) {
             size='normal'
             rows={1}
             value={data.children[0].innerText ? data.children[0].innerText : ''}
+            maxLength={400}
           />
         </>
       )}

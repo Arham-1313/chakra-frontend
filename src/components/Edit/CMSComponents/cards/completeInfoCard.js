@@ -78,6 +78,7 @@ export function CompleteInfoCardEditForm (props) {
                 ? data.children[1].children[1].innerText
                 : ''
             }
+            maxLength={40}
           />
           <TextEditField
             name='description'
@@ -86,6 +87,7 @@ export function CompleteInfoCardEditForm (props) {
             size='large'
             rows={3}
             value={data.children[2].innerText ? data.children[2].innerText : ''}
+            maxLength={200}
           />
         </>
       )}

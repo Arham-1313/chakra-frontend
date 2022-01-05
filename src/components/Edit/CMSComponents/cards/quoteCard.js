@@ -52,6 +52,7 @@ export function QuoteCardEditForm (props) {
             size='normal'
             rows={1}
             value={data.children[0].innerText ? data.children[0].innerText : ''}
+            maxLength={700}
           />
           <TextEditField
             name='link'
@@ -89,6 +90,7 @@ export function QuoteCardEditForm (props) {
                 ? data.children[4].children[0].innerText
                 : ''
             }
+            maxLength={80}
           />
           <TextEditField
             onChange={e => {
@@ -104,6 +106,7 @@ export function QuoteCardEditForm (props) {
                 ? data.children[4].children[1].innerText
                 : ''
             }
+            maxLength={80}
           />
         </>
       )}

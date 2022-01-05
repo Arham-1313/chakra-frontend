@@ -31,6 +31,7 @@ export function TextEditField (props) {
         rows={props.rows}
         onChange={props.onChange}
         value={props.value}
+        maxLength={props.maxLength ? props.maxLength : 10000}
       />
     </FormControl>
   )
@@ -110,6 +111,7 @@ export function LinkEditField (props) {
         name='innerText'
         value={props.innerText}
         onChange={props.onChange}
+        maxLength={props.maxLength}
       />
       <TextEditField
         fieldName='Link'
