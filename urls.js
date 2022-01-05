@@ -33,3 +33,15 @@ export const getUserSearchAPIUrl = searchKeyword => {
 export const getAddPageAPIUrl = () => {
   return `${BaseGeneratorAPIUrl()}/xml_pages/`
 }
+
+export const getLogoutAPIUrl = () => {
+  return `${BaseCMSUserAPIUrl()}/logout/`
+}
+
+export const getWhoAmIAPIUrl = () => {
+  return `${BaseCMSUserAPIUrl()}/whoami/`
+}
+
+export const getOauthAPIUrl = code => {
+  return `${BaseCMSUserAPIUrl()}/oauth_redirect/?code=${code}`
+}

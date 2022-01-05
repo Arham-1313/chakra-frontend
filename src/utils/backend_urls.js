@@ -1,6 +1,0 @@
-export const OAUTH = '/api/cms_auth/oauth_redirect/?code='
-export const LOGOUT_USER = 'api/cms_auth/logout'
-export const WHOAMI = '/api/cms_auth/whoami'
-export const ADDPAGE = '/api/generator/xml_pages/'
-export const GETNODES = '/api/generator/valid_nodes'
-export const USER_SEARCH = '/api/cms_auth/search_user?search='

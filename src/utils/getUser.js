@@ -1,12 +1,13 @@
 import { apiClient } from './apiClient'
-import { OAUTH, WHOAMI } from './backend_urls'
+import { getOauthAPIUrl, getWhoAmIAPIUrl } from '../../urls'
+import { CodeOutlined } from '@material-ui/icons'
 
-async function getUser(code) {
+async function getUser (code) {
   let log = false
   let user = null
   if (code !== undefined && code !== null) {
     user = await apiClient
-      .get(`${OAUTH.concat(code)}`, { withCredentials: true })
+      .get(getOauthAPIUrl(code), { withCredentials: true })
       .then(res => {
         return res.data.user
       })
@@ -19,7 +20,7 @@ async function getUser(code) {
     }
   } else {
     await apiClient
-      .get(`${WHOAMI}`, { withCredentials: true })
+      .get(getWhoAmIAPIUrl(), { withCredentials: true })
       .then(res => {
         if (res.status === 200) {
           user = res.data
@@ -37,7 +38,7 @@ async function getUser(code) {
   }
   const payload = {
     user: user,
-    log: log,
+    log: log
   }
   return payload
 }

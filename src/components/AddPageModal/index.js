@@ -108,7 +108,6 @@ export default function AddPageModal () {
       parent_node_pk: parentNode,
       page_maintainers: personName
     }
-    console.log(data)
     axios
       .post(getAddPageAPIUrl(), data, {
         withCredentials: true

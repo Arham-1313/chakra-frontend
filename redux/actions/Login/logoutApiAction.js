@@ -1,11 +1,11 @@
 import LogoutActionCreator from './logoutUserAction'
-import { LOGOUT_USER } from '../../../src/utils/backend_urls'
+import { getLogoutAPIUrl } from '../../../urls'
 import { apiClient } from '../../../src/utils/apiClient'
 
 const LogoutApiAction = () => {
   return dispatch => {
     return apiClient
-      .get(`${LOGOUT_USER}`, { withCredentials: true })
+      .get(getLogoutAPIUrl(), { withCredentials: true })
       .then(res => {
         dispatch(LogoutActionCreator())
       })
