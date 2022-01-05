@@ -71,6 +71,107 @@ const useStyles = makeStyles({
     display: 'flex',
     justifyContent: 'space-between',
     flexDirection: 'row'
+  },
+  // Dialog Styling
+  addpageContainer: {
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  headingClosebutton: {
+    justifyContent: 'space-between'
+  },
+  addpageForm: {
+    width: '50rem',
+    height: '20rem',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
+    margin: 'auto',
+    background: colors.white,
+    boxShadow: '0rem 0.25rem 1.25rem 0rem #0000001f',
+    borderRadius: '0.5rem',
+    paddingLeft: '4rem',
+    paddingRight: '4rem',
+    paddingTop: '2.4rem',
+    paddingBottom: '2.4rem',
+    flexDirection: 'column',
+    justifyContent: 'space-evenly'
+  },
+  formFields: {
+    height: '22.5rem',
+    flexDirection: 'column',
+    justifyContent: 'space-evenly'
+  },
+  headingText: {
+    fontFamily: 'Work Sans, sans-serif',
+    fontSize: '1.5rem',
+    fontStyle: 'normal',
+    fontWeight: 500,
+    lineHeight: '0.082rem',
+    letterSpacing: '0rem',
+    textAlign: 'left',
+    color: colors.ns9
+  },
+  specialParentNode: {
+    justifyContent: 'space-between'
+  },
+  specialnode: {
+    minWidth: '40%',
+    borderRadius: '0.25rem',
+    backgroundColor: colors.formFieldbgColor
+  },
+  selectfield: {
+    border: 'none',
+    backgroundColor: colors.formFieldbgColor
+  },
+  selectfieldLabel: {
+    fontFamily: '"Work Sans", sans-serif',
+    fontSize: '1rem',
+    marginLeft: '-0.25rem',
+    color: colors.ns7
+  },
+  parentnode: {
+    minWidth: '55%',
+    borderRadius: '0.25rem',
+    backgroundColor: colors.formFieldbgColor
+  },
+  textfieldControl: {
+    width: '100%'
+  },
+  textfieldLabel: {
+    marginLeft: '-0.75rem',
+    fontFamily: 'Work Sans, sans-serif',
+    fontSize: '1.2rem',
+    color: colors.ns7
+  },
+  textfieldInput: {
+    marginTop: '0.75rem',
+    backgroundColor: colors.formFieldbgColor
+  },
+  templateAccess: {
+    maxHeight: '2.5rem'
+  },
+  initialtemplate: {
+    minWidth: '40%',
+    borderRadius: '0.25rem'
+  },
+  accessfield: {
+    minWidth: '55%',
+    maxWidth: '59%',
+    borderRadius: '0.25rem',
+    backgroundColor: colors.formFieldbgColor
+  },
+  selectedValues: {
+    borderRadius: '0.25rem',
+    backgroundColor: colors.ns5,
+    height: '1.25rem',
+    margin: 2
+  },
+  boxformultiselect: {
+    marginTop: '0.25rem',
+    flexWrap: 'wrap'
   }
 })
 

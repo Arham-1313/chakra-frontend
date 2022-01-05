@@ -1,5 +1,18 @@
 import SidebarLayout from '../../layouts/SidebarLayout'
-import { Box, Button, SvgIcon, Typography, Grid } from '@material-ui/core'
+import {
+  Box,
+  Button,
+  SvgIcon,
+  Typography,
+  Grid,
+  Dialog,
+  IconButton,
+  FormControl,
+  InputLabel,
+  Select,
+  TextField
+} from '@material-ui/core'
+import CloseIcon from '@material-ui/icons/Close'
 import MuiAccordion from '@material-ui/core/Accordion'
 import MuiAccordionSummary from '@material-ui/core/AccordionSummary'
 import MuiAccordionDetails from '@material-ui/core/AccordionDetails'
@@ -12,7 +25,7 @@ import useStyles from './index.module.css'
 import { colors } from '../../styles/colors.module.css'
 import { useSelector, useDispatch } from 'react-redux'
 import { useEffect, useState } from 'react'
-import { getHomepageNode } from '../../redux/actions/Home'
+import { createDuplicateNode, getHomepageNode } from '../../redux/actions/Home'
 import Loader from '../../src/components/common/Loader'
 import {
   StyledTypographyIndigo,
@@ -31,20 +44,44 @@ export default function Home () {
 
   const [nodes, setNodes] = useState([])
   const [specialNodes, setSpecialNodes] = useState([])
-
-  const callback = res => {
-    if (res !== 200) console.log(res)
-  }
+  const [duplicateNodeTitle, setDuplicateNodeTitle] = useState('')
+  const [selectedPageId, setSelectedPageId] = useState()
+  const [openDialog, setOpenDialog] = useState(false)
 
   useEffect(() => {
-    dispatch(getHomepageNode(callback))
+    dispatch(getHomepageNode())
+  }, [])
+
+  useEffect(() => {
     if (nodeData.data[nodeData.activeSpecialNode]) {
       setSpecialNodes(
         nodeData.data[nodeData.activeSpecialNode].special_leaf_nodes
       )
       setNodes(nodeData.data[nodeData.activeSpecialNode].nodes)
     }
-  }, [nodeData.activeSpecialNode])
+  }, [nodeData])
+
+  const handleDuplicate = () => {
+    if (duplicateNodeTitle !== '' && selectedPageId !== null) {
+      dispatch(
+        createDuplicateNode(selectedPageId, duplicateNodeTitle, () => {
+          dispatch(getHomepageNode())
+        })
+      )
+    }
+    handleCloseDialog()
+  }
+
+  const handleOpenDialog = id => {
+    setOpenDialog(true)
+    setSelectedPageId(id)
+  }
+
+  const handleCloseDialog = () => {
+    setOpenDialog(false)
+    setSelectedPageId()
+    setDuplicateNodeTitle('')
+  }
 
   const renderAccordionDetail = page => {
     return (
@@ -90,7 +127,9 @@ export default function Home () {
                 Router.push(`/preview/${page.id}`)
               }}
             />
-            {page.can_duplicate && <DuplicateIcon />}
+            {page.can_duplicate && (
+              <DuplicateIcon onClick={() => handleOpenDialog(page.id)} />
+            )}
             <SettingIcon
               onClick={() => {
                 Router.push(`/manage/${page.id}`)
@@ -99,6 +138,58 @@ export default function Home () {
           </Box>
         </Grid>
       </Grid>
+    )
+  }
+
+  const renderDialog = () => {
+    return (
+      <Box>
+        <Dialog open={openDialog} onClose={handleCloseDialog}>
+          <Box className={classes.addpageContainer}>
+            <Box className={classes.addpageForm} display='flex'>
+              <Box display='flex' className={classes.headingClosebutton}>
+                <Box>
+                  <p className={classes.headingText}> Duplicate Page:</p>
+                </Box>
+                <Box>
+                  <IconButton aria-label='delete' onClick={handleCloseDialog}>
+                    <CloseIcon />
+                  </IconButton>
+                </Box>
+              </Box>
+              <Box display='flex' className={classes.formFields}>
+                <FormControl
+                  className={classes.textfieldControl}
+                  variant='outlined'
+                >
+                  <InputLabel
+                    shrink
+                    htmlFor='textfield-input'
+                    className={classes.textfieldLabel}
+                  >
+                    Page Title (File Name):
+                  </InputLabel>
+                  <TextField
+                    className={classes.textfieldInput}
+                    margin='dense'
+                    size='small'
+                    value={duplicateNodeTitle}
+                    variant='outlined'
+                    onChange={e => setDuplicateNodeTitle(e.currentTarget.value)}
+                  />
+                </FormControl>
+              </Box>
+              <StyledButton
+                onClick={handleDuplicate}
+                variant='contained'
+                style={{ width: '12.5rem' }}
+              >
+                Create Duplicate Page
+              </StyledButton>
+            </Box>
+          </Box>
+        </Dialog>
+      </Box>
     )
   }
 
@@ -159,6 +250,7 @@ export default function Home () {
           )}
         </Box>
       </Box>
+      {renderDialog()}
     </SidebarLayout>
   )
 }

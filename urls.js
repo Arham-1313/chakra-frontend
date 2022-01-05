@@ -75,3 +75,7 @@ export const getPageFileAPI = id => {
 export const getDeletePageFileAPI = (file, pageId) => {
   return `${basePageFileAPI()}?xml_page_pk=${pageId}&image_name=${file.label}`
 }
+
+export const createDuplicateNodeAPI = id => {
+  return `${BaseGeneratorAPIUrl()}/xml_pages/${id}/duplicate_page/`
+}
