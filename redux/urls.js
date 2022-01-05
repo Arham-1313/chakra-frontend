@@ -9,3 +9,7 @@ export const getPageJsonAPI = id => {
 export const getHomepageAPI = () => {
   return `${BaseAPIUrl()}home/`
 }
+
+export const getPreviewPageUrl = pageId => {
+  return `${BaseAPIUrl()}preview?xml_page_pk=${pageId}`
+}

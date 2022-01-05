@@ -24,15 +24,16 @@ import { StyledButton } from '../../../../styles/button.module.css'
 function Navbar () {
   const [anchorEl, setAnchorEl] = React.useState(null)
   const open = Boolean(anchorEl)
-  const { loggedIn, user } = useSelector(
+  const { loggedIn, user, login } = useSelector(
     state => ({
       loggedIn: state.login.loggedIn,
-      user: state.login.user
+      user: state.login.user,
+      login: state.login
     }),
     shallowEqual
   )
 
-  React.useEffect(() => {}, [loggedIn])
+  React.useEffect(() => {}, [login])
 
   const dispatch = useDispatch()
   const handleClick = event => {
