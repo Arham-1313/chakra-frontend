@@ -3,11 +3,6 @@ import { colors } from '../../../../styles/colors.module.css'
 
 const useStyles = makeStyles({
   editBox: {
-    // display: 'flex',
-    // flexDirection: 'column',
-    // justifyContent: 'space-between',
-    backgroundColor: colors.ns3,
-    borderRadius: '12px',
     height: '100%'
   },
   innerBox: {
@@ -42,8 +37,32 @@ const useStyles = makeStyles({
     flexDirection: 'row',
     justifyContent: 'left',
     alignItems: 'flex-start',
-    width: '400px',
-    margin: '10px'
+    margin: '10px',
+    '& textarea': {
+      border: `1px solid ${colors.ns5}`,
+      borderRadius: '4px',
+      '&:focus-visible': {
+        outline: 'none'
+      }
+    }
+  },
+  dropDownField: {
+    '&:focus-visible': {
+      outline: 'none'
+    },
+    '& .MuiOutlinedInput-input': {
+      padding: '5px 30px 5px 10px',
+      '&:focus': {
+        backgroundColor: colors.white,
+        border: `1px solid ${colors.ns5}`,
+        outline: 'none'
+      },
+      '&:focus-visible': {
+        outline: 'none'
+      }
+    },
+    backgroundColor: colors.white,
+    borderRadius: '4px'
   },
   dropdownWithCaptionFormControl: {
     display: 'flex',

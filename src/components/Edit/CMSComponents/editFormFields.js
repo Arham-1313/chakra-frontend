@@ -13,6 +13,7 @@ import {
   StyledTypographyDark
 } from '../../../../styles/typography.module.css'
 import { getImages } from './utils'
+import clsx from 'clsx'
 
 export function TextEditField (props) {
   const classes = useStyles()
@@ -26,6 +27,7 @@ export function TextEditField (props) {
       <TextareaAutosize
         variant='outlined'
         size={props.size}
+        maxRows={7}
         multiline
         name={props.name}
         rows={props.rows}
@@ -38,17 +40,20 @@ export function TextEditField (props) {
 }
 
 export function DropdownField (props) {
+  const classes = useStyles()
+
   return (
     <TextField
-      id='outlined-select-currency'
+      id='outlined-basic'
       select
+      variant='outlined'
       name={props.name}
       label={props.label}
       value={props.value}
       onChange={props.onChange}
       fullWidth
       size={props.size ? props.size : 'normal'}
-      className={props.className}
+      className={clsx(props.className, classes.dropDownField)}
     >
       {props.menu.map(option => (
         <MenuItem key={option.key} value={option.value}>

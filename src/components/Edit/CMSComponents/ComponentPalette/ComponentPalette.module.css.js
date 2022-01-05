@@ -5,11 +5,12 @@ const useStyles = makeStyles({
   componentPalette: {
     display: 'flex',
     flexDirection: 'row',
-    justifyContent: 'space-evenly',
+    justifyContent: 'flex-start',
     alignItems: 'center',
     backgroundColor: colors.ns5,
     height: '60px',
-    borderRadius: '8px'
+    borderRadius: '8px',
+    width: 'max-content'
   },
   paletteButton: {
     width: '5rem',
@@ -21,8 +22,17 @@ const useStyles = makeStyles({
     '&:hover': {
       height: '60px',
       width: '5rem',
-      backgroundColor: colors.ns7
+      backgroundColor: colors.ns7,
+      '& svg': {
+        fill: colors.buttonText
+      }
     }
+  },
+  paletteDisplayNone: {
+    display: 'none'
+  },
+  palettedDisabled: {
+    backgroundColor: `${colors.ns4} !important`
   },
   paletteButtonOpen: {
     width: '5rem',

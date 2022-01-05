@@ -7,6 +7,7 @@ import useStyles from './Edit.module.css'
 
 import { useSelector, useDispatch } from 'react-redux'
 import { useEffect } from 'react'
+import { Box } from '@material-ui/core'
 
 export default function Edit (props) {
   const classes = useStyles()
@@ -35,28 +36,18 @@ export default function Edit (props) {
       className={classes.editGrid}
       spacing={4}
     >
-      <Grid xs={2} key='0' item className={classes.gridItem}>
+      <Grid xs={3} key='0' item className={classes.gridItem}>
         <ComponentTree pageId={props.pageId} />
       </Grid>
-      <Grid xs={8} key='1' item className={classes.gridItem}>
-        <Grid
-          container
-          direction='column'
-          xs={12}
-          spacing={3}
-          justifyContent='flex-start'
-          className={classes.gridItem}
-        >
-          <Grid key='0' item>
+      <Grid xs={9} key='1' item className={classes.gridItem}>
+        <Box display='flex' flexDirection='column' style={{ height: '100%' }}>
+          <Box style={{ marginBottom: '30px' }}>
             <PublishBar />
-          </Grid>
-          <Grid key='1' item className={classes.gridItemEditForm}>
+          </Box>
+          <Box className={classes.gridItemEditForm}>
             <EditForm pageId={props.pageId} />
-          </Grid>
-        </Grid>
-      </Grid>
-      <Grid xs={2} key='2' item className={classes.gridItem}>
-        <div>Item 3</div>
+          </Box>
+        </Box>
       </Grid>
     </Grid>
   )

@@ -1,4 +1,5 @@
 import { makeStyles } from '@material-ui/core/styles'
+import { colors } from '../../../styles/colors.module.css'
 
 const useStyles = makeStyles({
   editGrid: {
@@ -12,7 +13,10 @@ const useStyles = makeStyles({
     height: '100%'
   },
   gridItemEditForm: {
-    height: '70%'
+    height: '85%',
+    overflowY: 'scroll',
+    backgroundColor: colors.ns3,
+    borderRadius: '12px'
   }
 })
 

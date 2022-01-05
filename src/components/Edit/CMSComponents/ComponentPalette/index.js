@@ -6,7 +6,8 @@ import {
   ListItemText,
   MenuItem,
   Menu,
-  ListItemIcon
+  ListItemIcon,
+  Typography
 } from '@material-ui/core'
 import { withStyles } from '@material-ui/core/styles'
 
@@ -26,8 +27,9 @@ import IframeIcon from '../../../../../public/assets/icons/component-icons/ifram
 import TitleBarIcon from '../../../../../public/assets/icons/component-icons/titlebar.svg'
 import { addChildComponentJSON, getActive } from '../utils'
 import { useSelector, useDispatch } from 'react-redux'
-
+import clsx from 'clsx'
 import { setPageJson } from '../../../../../redux/actions/Edit'
+import { StyledTypographyLight } from '../../../../../styles/typography.module.css'
 
 const StyledMenu = withStyles({
   list: {
@@ -51,6 +53,20 @@ const StyledMenu = withStyles({
     {...props}
   />
 ))
+
+const ICON_LIST = [
+  'Description',
+  'Tabs',
+  'Cards',
+  'Links',
+  'Slider',
+  'FlexBox',
+  'Accordion',
+  'List',
+  'Carousel',
+  'Iframe',
+  'TitleBar'
+]
 
 export function GetIcon (props) {
   const classes = useStyles()
@@ -85,7 +101,7 @@ export function GetIcon (props) {
     case 'TitleBar':
       return <TitleBarIcon classeName={className} />
     default:
-      return <></>
+      return null
   }
 }
 
@@ -132,58 +148,71 @@ export default function ComponentPalette (props) {
     )
   }
   return (
-    <Box className={classes.componentPalette}>
-      {Object.entries(components).map((entry, index) => (
-        <Box key={entry.key}>
-          <IconButton
-            className={
-              open[entry[0]] === true
-                ? classes.paletteButtonOpen
-                : classes.paletteButton
-            }
-            onClick={e => onClick(e, entry)}
-            disabled={!activeButtons.includes(entry[0])}
-          >
-            <GetIcon
-              open={open[entry[0]] ? open[entry[0]] : false}
-              component={entry[0]}
-            />
-          </IconButton>
-          {entry[1].types && (
-            <StyledMenu
-              anchorEl={anchorEl}
-              getContentAnchorEl={null}
-              open={open[entry[0]] ? open[entry[0]] : false}
-              onClose={() => {
-                const newOpen = open
-                newOpen[entry[0]] = false
-                setOpen({ ...newOpen })
-              }}
-              onKeyDown={e => e.stopPropagation()}
+    <Box display='flex' alignItems='center'>
+      <StyledTypographyLight
+        style={{
+          marginLeft: '10px',
+          marginRight: '23px',
+          fontSize: '18px',
+          fontWeight: '400'
+        }}
+      >
+        Content:
+      </StyledTypographyLight>
+      <Box className={classes.componentPalette}>
+        {Object.entries(components).map((entry, index) => (
+          <Box key={entry.key}>
+            <IconButton
+              className={clsx({
+                [classes.paletteButtonOpen]: open[entry[0]],
+                [classes.paletteButton]: !open[entry[0]],
+                [classes.paletteDisplayNone]: !ICON_LIST.includes(entry[0]),
+                [classes.palettedDisabled]: !activeButtons.includes(entry[0])
+              })}
+              onClick={e => onClick(e, entry)}
+              disabled={!activeButtons.includes(entry[0])}
             >
-              {Object.entries(entry[1].types).map(childEntry => (
-                <MenuItem
-                  key={childEntry.key}
-                  disableRipple
-                  onClick={e => {
-                    addComponent(childEntry)
-                    const newOpen = open
-                    newOpen[entry[0]] = false
-                    setOpen({ ...newOpen })
-                  }}
-                  disabled={!activeButtons.includes(childEntry[0])}
-                  className={classes.menuItem}
-                >
-                  <ListItemIcon>
-                    <GetIcon component={childEntry[0]} />
-                  </ListItemIcon>
-                  <ListItemText>{childEntry[0]}</ListItemText>
-                </MenuItem>
-              ))}
-            </StyledMenu>
-          )}
-        </Box>
-      ))}
+              <GetIcon
+                open={open[entry[0]] ? open[entry[0]] : false}
+                component={entry[0]}
+              />
+            </IconButton>
+            {entry[1].types && (
+              <StyledMenu
+                anchorEl={anchorEl}
+                getContentAnchorEl={null}
+                open={open[entry[0]] ? open[entry[0]] : false}
+                onClose={() => {
+                  const newOpen = open
+                  newOpen[entry[0]] = false
+                  setOpen({ ...newOpen })
+                }}
+                onKeyDown={e => e.stopPropagation()}
+              >
+                {Object.entries(entry[1].types).map(childEntry => (
+                  <MenuItem
+                    key={childEntry.key}
+                    disableRipple
+                    onClick={e => {
+                      addComponent(childEntry)
+                      const newOpen = open
+                      newOpen[entry[0]] = false
+                      setOpen({ ...newOpen })
+                    }}
+                    disabled={!activeButtons.includes(childEntry[0])}
+                    className={classes.menuItem}
+                  >
+                    <ListItemIcon>
+                      <GetIcon component={childEntry[0]} />
+                    </ListItemIcon>
+                    <ListItemText>{childEntry[0]}</ListItemText>
+                  </MenuItem>
+                ))}
+              </StyledMenu>
+            )}
+          </Box>
+        ))}
+      </Box>
     </Box>
   )
 }
