@@ -48,7 +48,10 @@ export function ImageDescCardEditForm (props) {
   return (
     <>
       <div className={classes.typeSelectHeader}>
-        <FormHeader title='Image Card' description='This is a desc' />
+        <FormHeader
+          title='Image Description Card'
+          description='This is an Image Description Card'
+        />
       </div>
       {data.children && (
         <>

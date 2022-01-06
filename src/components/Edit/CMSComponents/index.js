@@ -47,6 +47,7 @@ import {
   ImageAccordionEditForm
 } from './accordian'
 import { IframeEditForm } from './iframe'
+import { ProfilePlaceholderEditForm } from './profilePlaceholder'
 
 function SelectFormType (props) {
   const editStore = useSelector(state => state.edit)
@@ -216,6 +217,13 @@ function SelectFormType (props) {
         return <TitleBarEditForm pageId={props.pageId} data={componentData} />
       case 'Iframe':
         return <IframeEditForm pageId={props.pageId} data={componentData} />
+      case 'ProfilePlaceholder':
+        return (
+          <ProfilePlaceholderEditForm
+            pageId={props.pageId}
+            data={componentData}
+          />
+        )
       default:
         return <></>
     }
