@@ -13,3 +13,7 @@ export const getHomepageAPI = () => {
 export const getPreviewPageUrl = pageId => {
   return `${BaseAPIUrl()}preview?xml_page_pk=${pageId}`
 }
+
+export const getLinkForPageUrl = pageId => {
+  return `${BaseAPIUrl()}xml_pages/${pageId}/page_info/`
+}
