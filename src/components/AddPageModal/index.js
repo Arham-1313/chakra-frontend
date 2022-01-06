@@ -10,17 +10,15 @@ import Chip from '@material-ui/core/Chip'
 import useStyles from './index.css'
 import IconButton from '@material-ui/core/IconButton'
 import Dialog from '@material-ui/core/Dialog'
-import Button from '@material-ui/core/Button'
 import Autocomplete from '@material-ui/lab/Autocomplete'
-import axios from 'axios'
-import {
-  getUserSearchAPIUrl,
-  getValidNodesAPIUrl,
-  getAddPageAPIUrl
-} from '../../../urls'
-import { StyledButton } from '../../../styles/button.module.css'
 
-export default function AddPageModal () {
+import { getUserSearchAPIUrl } from '../../../urls'
+import { StyledButton } from '../../../styles/button.module.css'
+import { useDispatch, useSelector } from 'react-redux'
+import { fetchNodes, makeNewPage } from '../../../redux/actions/Home'
+import { apiClient } from '../../utils/apiClient'
+
+export default function AddPageModal() {
   const styles = useStyles()
   const [personName, setPersonName] = useState()
   const [parentNode, setParentNode] = useState('')
@@ -29,20 +27,20 @@ export default function AddPageModal () {
   const [description, setDescription] = useState('')
   const [template, setTemplate] = useState('')
   const [open, setOpen] = useState(false)
-  const [nodes, setNode] = useState('')
+  const nodes = useSelector(state => state.home.nodes)
   const [searchName, setsearchName] = useState('')
   const [options, setOptions] = useState([])
-
+  const dispatch = useDispatch()
   const handleSearchRequest = () => {
-    axios
+    apiClient
       .get(getUserSearchAPIUrl(searchName), {
-        withCredentials: true
+        withCredentials: true,
       })
       .then(function (response) {
         const arr = response.data.map(person => {
           return {
             id: person.id,
-            name: person.username
+            name: person.username,
           }
         })
         setOptions(arr)
@@ -56,19 +54,7 @@ export default function AddPageModal () {
     handleSearchRequest()
   }
   useEffect(() => {
-    async function fetchNodes () {
-      await axios
-        .get(getValidNodesAPIUrl(), {
-          withCredentials: true
-        })
-        .then(function (response) {
-          setNode(response.data)
-        })
-        .catch(function (error) {
-          console.log(error)
-        })
-    }
-    fetchNodes()
+    dispatch(fetchNodes())
     handleSearchRequest()
   }, [open])
   const options1 = [
@@ -76,7 +62,7 @@ export default function AddPageModal () {
     { id: 2, name: 'TEMPLATE 2' },
     { id: 3, name: 'TEMPLATE 3' },
     { id: 4, name: 'TEMPLATE 4' },
-    { id: 3, name: 'TEMPLATE 5' }
+    { id: 3, name: 'TEMPLATE 5' },
   ]
 
   const handleChangeParentNode = event => {
@@ -106,18 +92,13 @@ export default function AddPageModal () {
       title: title,
       description: description,
       parent_node_pk: parentNode,
-      page_maintainers: personName
+      page_maintainers: personName,
     }
-    axios
-      .post(getAddPageAPIUrl(), data, {
-        withCredentials: true
-      })
-      .then(function (response) {
+    dispatch(
+      makeNewPage(data, () => {
         setOpen(false)
       })
-      .catch(function (error) {
-        console.log(error.response)
-      })
+    )
   }
   const handleClickOpen = event => {
     setOpen(true)
@@ -293,7 +274,7 @@ export default function AddPageModal () {
                         placeholder='Search user'
                         InputLabelProps={{
                           shrik: true,
-                          className: styles.selectfieldLabel
+                          className: styles.selectfieldLabel,
                         }}
                       />
                     )}
@@ -301,6 +282,7 @@ export default function AddPageModal () {
                     renderTags={(value, getTagProps) =>
                       value.map((option, index) => (
                         <Chip
+                          key={index}
                           label={option.name}
                           className={styles.selectedValues}
                         />

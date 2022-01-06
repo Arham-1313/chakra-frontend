@@ -10,10 +10,10 @@ import React, { useEffect, useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { fetchData } from '../../../redux/actions/Preview/index'
 import Component404 from '../common/Component404'
-import { getLinkForPageUrl } from '../../../urls'
-import axios from 'axios'
+import { getLinkForPageUrl } from '../../../redux/urls'
+import { apiClient } from '../../utils/apiClient'
 
-function Iframe (props) {
+function Iframe(props) {
   const classes = useStyles()
   useEffect(() => {
     console.log('Iframe rendering', props.src)
@@ -26,7 +26,7 @@ function Iframe (props) {
   )
 }
 
-function PreviewComp (props) {
+function PreviewComp(props) {
   const [errorfetching, setErrorFetching] = React.useState(false)
   const [htmlBlobUrl, setHtmlBlobUrl] = React.useState('')
   const [spNode, setSpNode] = React.useState('')
@@ -38,8 +38,8 @@ function PreviewComp (props) {
 
   const fetchLink = async pageId => {
     try {
-      const res = await axios.get(getLinkForPageUrl(pageId), {
-        withCredentials: true
+      const res = await apiClient.get(getLinkForPageUrl(pageId), {
+        withCredentials: true,
       })
       const data = res.data
       setSpNode(data['special_node'])

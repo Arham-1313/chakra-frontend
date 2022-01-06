@@ -1,4 +1,4 @@
-import axios from 'axios'
+import { apiClient } from '../../../src/utils/apiClient'
 import {
   GET_PAGE_ACTIVITY,
   GET_PAGE_FILES,
@@ -24,7 +24,7 @@ const apiDispatch = (actionType = '', data) => {
 export const getPageActivities = (id, params) => {
   const url = getPageActivityAPI(id)
   return dispatch => {
-    axios
+    apiClient
       .get(url, { withCredentials: true })
       .then(res => {
         dispatch(apiDispatch(GET_PAGE_ACTIVITY, res.data))
@@ -35,7 +35,7 @@ export const getPageActivities = (id, params) => {
 export const getPageMaintainers = id => {
   const url = getPageMaintainersAPI(id)
   return dispatch => {
-    axios
+    apiClient
       .get(url, { withCredentials: true })
       .then(res => {
         dispatch(apiDispatch(GET_PAGE_MAINTAINERS, res.data))
@@ -47,7 +47,7 @@ export const getPageMaintainers = id => {
 export const getPageFiles = id => {
   const url = getPageFileAPI(id)
   return dispatch => {
-    axios
+    apiClient
       .get(url, { withCredentials: true })
       .then(res => {
         dispatch(apiDispatch(GET_PAGE_FILES, res.data.images))
@@ -59,7 +59,7 @@ export const getPageFiles = id => {
 export const createPageFile = (data, callback) => {
   const url = basePageFileAPI()
   return (dispatch, getState) => {
-    axios
+    apiClient
       .post(url, data)
       .then(res => {
         const oldFiles = getState().manage.files
@@ -72,7 +72,7 @@ export const createPageFile = (data, callback) => {
 export const deletePageFile = (file, pageId) => {
   return (dispatch, getState) => {
     const url = getDeletePageFileAPI(file, pageId)
-    axios
+    apiClient
       .delete(url, { withCredentials: true })
       .then(res => {
         const oldFiles = getState().manage.files
@@ -114,7 +114,7 @@ export const updateManagePageJson = (pageId, pageJson, callback = () => {}) => {
 export const deletePage = (id, callback) => {
   return dispatch => {
     axios
-      .delete(getPageJsonAPI(id))
+      .delete(getPageJsonAPIUrl(id))
       .then(res => {
         console.log(res.data)
         callback(res.data)
