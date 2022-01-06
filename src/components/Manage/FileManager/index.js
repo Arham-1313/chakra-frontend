@@ -9,7 +9,7 @@ import {
   deletePageFile,
   createPageFile,
 } from '../../../../redux/actions/Manage'
-import UploadFileModal from '../Upload/uploadFileModal'
+import UploadFilesModal from '../Upload'
 
 const FileManager = ({ pid }) => {
   const classes = useStyles()
@@ -81,7 +81,7 @@ const FileManager = ({ pid }) => {
         </Box>
       </Box>
       {showModal && (
-        <UploadFileModal
+        <UploadFilesModal
           isMultiple={false}
           files={uploadFiles}
           isUploading={false}

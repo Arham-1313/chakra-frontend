@@ -1,6 +1,6 @@
-import { getPageJsonAPI } from '../../urls'
 import * as types from '../../types'
 import { apiClient } from '../../../src/utils/apiClient'
+import { getPageJsonAPI } from '../../../urls'
 /*
 Actions for Edit Page of the generator interface. 
 */

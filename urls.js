@@ -45,3 +45,33 @@ export const getWhoAmIAPIUrl = () => {
 export const getOauthAPIUrl = code => {
   return `${BaseCMSUserAPIUrl()}/oauth_redirect/?code=${code}`
 }
+
+export const getHomepageAPIUrl = () => {
+  return `${BaseGeneratorAPIUrl()}/home/`
+}
+
+export const getPreviewPageUrl = pageId => {
+  return `${BaseGeneratorAPIUrl()}/preview?xml_page_pk=${pageId}`
+}
+
+export const getLinkForPageUrl = pageId => {
+  return `${BaseGeneratorAPIUrl()}/xml_pages/${pageId}/page_info/`
+}
+
+export const getPageActivityAPI = id => {
+  return `${BaseGeneratorAPIUrl()}/xml_pages/${id}/get_logs/`
+}
+export const getPageMaintainersAPI = id => {
+  return `${BaseGeneratorAPIUrl()}/xml_pages/${id}/get_page_maintainers/`
+}
+
+export const basePageFileAPI = () => {
+  return `${BaseGeneratorAPIUrl()}/image/`
+}
+
+export const getPageFileAPI = id => {
+  return `${basePageFileAPI()}?xml_page_pk=${id}`
+}
+export const getDeletePageFileAPI = (file, pageId) => {
+  return `${basePageFileAPI()}?xml_page_pk=${pageId}&image_name=${file.label}`
+}

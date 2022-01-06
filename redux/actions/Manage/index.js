@@ -12,7 +12,7 @@ import {
   getPageFileAPI,
   getPageJsonAPI,
   getPageMaintainersAPI,
-} from '../../urls'
+} from '../../../urls'
 
 const apiDispatch = (actionType = '', data) => {
   return {

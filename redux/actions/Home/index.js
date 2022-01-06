@@ -1,5 +1,5 @@
 import axios from 'axios'
-import { getHomepageAPI } from '../../urls'
+import { getHomepageAPI } from '../../../urls'
 import * as types from '../../types'
 
 export const getHomepageNode = callback => {
