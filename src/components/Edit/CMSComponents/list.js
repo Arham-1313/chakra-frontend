@@ -375,3 +375,119 @@ export function EventItemEditForm (props) {
     </>
   )
 }
+
+export function PublicationItemEditForm (props) {
+  const classes = useStyles()
+  const [data, setData] = useState(props.data)
+  const editStore = useSelector(state => state.edit)
+
+  const onISBNChange = e => {
+    const newData = data
+    newData.children[0].children[0].innerText = e.target.value
+    setData({
+      ...newData
+    })
+  }
+  const onButtonTextChange = e => {
+    const newData = data
+    newData.children[0].children[1].innerText = e.target.value
+    setData({
+      ...newData
+    })
+  }
+  const onAuthorChange = e => {
+    const newData = data
+    newData.children[1].innerText = e.target.value
+    setData({
+      ...newData
+    })
+  }
+  const onTitleChange = e => {
+    const newData = data
+    newData.children[2].innerText = e.target.value
+    setData({
+      ...newData
+    })
+  }
+
+  const onLinkChange = e => {
+    const newData = data
+    newData.children[0].children[1][e.target.name] = e.target.value
+    setData({
+      ...newData
+    })
+  }
+
+  React.useEffect(() => {
+    setData({
+      ...props.data
+    })
+  }, [props.data, editStore])
+
+  const dispatch = useDispatch()
+
+  return (
+    <>
+      <div className={classes.typeSelectHeader}>
+        <FormHeader
+          title='Publication Item'
+          description='Add your Publication here!'
+        />
+      </div>
+
+      <TextEditField
+        fieldName='ISBN Code'
+        size='large'
+        rows={3}
+        value={
+          data.children[0].children[0]
+            ? data.children[0].children[0].innerText
+            : ''
+        }
+        onChange={onISBNChange}
+      />
+      <TextEditField
+        fieldName='Authors'
+        size='large'
+        rows={3}
+        value={data.children[1] ? data.children[1].innerText : ''}
+        onChange={onAuthorChange}
+      />
+      <TextEditField
+        fieldName='Title'
+        size='large'
+        rows={3}
+        value={data.children[2] ? data.children[2].innerText : ''}
+        onChange={onTitleChange}
+      />
+      <TextEditField
+        fieldName='Link Text'
+        size='large'
+        rows={1}
+        value={
+          data.children[0].children[1]
+            ? data.children[0].children[1].innerText
+            : ''
+        }
+        onChange={onButtonTextChange}
+      />
+      <TextEditField
+        fieldName='Link'
+        size='small'
+        rows={1}
+        name='link'
+        value={
+          data.children[0].children[1] ? data.children[0].children[1].link : ''
+        }
+        onChange={onLinkChange}
+      />
+      <SaveButtonGroup
+        dispatch={dispatch}
+        pageId={props.pageId}
+        activeComponentId={editStore.activeComponentId}
+        data={data}
+        pageJson={editStore.pageJson}
+      />
+    </>
+  )
+}
