@@ -47,7 +47,7 @@ export function DescriptionCardEditForm (props) {
     <>
       <div className={classes.typeSelectHeader}>
         <div>
-          <FormHeader title='Numbered Card' description='This is a desc' />
+          <FormHeader title='Description Card' description='This is a desc' />
         </div>
       </div>
       {data.children && (

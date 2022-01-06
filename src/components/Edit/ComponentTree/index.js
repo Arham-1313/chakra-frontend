@@ -43,6 +43,22 @@ function CloseSquare (props) {
     </SvgIcon>
   )
 }
+
+const whitelistChildren = [
+  'DescriptionCard',
+  'ImageDescCard',
+  'NumberedCard',
+  'QuoteCard',
+  'ContactCard',
+  'CompleteInfoCard',
+  'FacultyCard',
+  'IconCard',
+  'SpotLightCard',
+  'StatsCard',
+  'TextCard',
+  'ImageCard'
+]
+const whitelistFirstChild = ['NormalAccordion', 'Item', 'ImageAccordion']
 const StyledTreeItem = withStyles(theme => ({
   iconContainer: {
     '& .close': {
@@ -57,30 +73,34 @@ const StyledTreeItem = withStyles(theme => ({
 }))(props => <TreeItem {...props} />)
 
 const title = props => {
-  const label =
-    props.children && props.children[0] ? props.children[0].label : ''
-  switch (label) {
-    case 'TypographyText':
-      if (props.children[0].innerText === '') {
-        return <StyledTypographyDark>{props.labelText}</StyledTypographyDark>
+  let label = props.labelText
+  if (props.labelText === 'Tab') {
+    label = props.innerText
+  } else if (props.children) {
+    if (props.children[0]) {
+      if (props.children[0].label === 'TypographyText') {
+        label = props.children[0].innerText
+      } else if (
+        props.children[0].label === 'TitleBar' ||
+        props.children[0].label === 'Info'
+      ) {
+        label = props.children[0].children[0].innerText
+      } else if (props.children[0].label === 'Image') {
+        if (props.children[1]) {
+          if (props.children[1].label === 'TypographyText') {
+            label = props.children[1].innerText
+          } else if (
+            props.children[1].label === 'TitleBar' ||
+            props.children[1].label === 'Info'
+          ) {
+            label = props.children[1].children[0].innerText
+          }
+        }
       }
-      return (
-        <StyledTypographyDark>
-          {props.children[0].innerText}
-        </StyledTypographyDark>
-      )
-    case 'TitleBar':
-      if (props.children[0].children[0].innerText === '') {
-        return <StyledTypographyDark>{props.labelText}</StyledTypographyDark>
-      }
-      return (
-        <StyledTypographyDark>
-          {props.children[0].children[0].innerText}
-        </StyledTypographyDark>
-      )
-    default:
-      return <StyledTypographyDark>{props.labelText}</StyledTypographyDark>
+    }
   }
+  label = label === '' ? props.labelText : label
+  return <StyledTypographyDark>{label}</StyledTypographyDark>
 }
 
 const TreeLabel = props => {
@@ -131,6 +151,7 @@ export default function ComponentTree (props) {
       label={
         <TreeLabel
           labelText={nodes.label}
+          innerText={nodes.innerText}
           children={nodes.children}
           onIconClick={e => {
             onDelete(nodes.id)
@@ -141,8 +162,12 @@ export default function ComponentTree (props) {
         setComponentId(e, nodes.id)
       }}
     >
-      {Array.isArray(nodes.children)
-        ? nodes.children.map(node => renderTree(node))
+      {!whitelistChildren.includes(nodes.label) && Array.isArray(nodes.children)
+        ? nodes.children.map(
+            (node, index) =>
+              !(index === 0 && whitelistFirstChild.includes(nodes.label)) &&
+              renderTree(node)
+          )
         : null}
     </StyledTreeItem>
   )
