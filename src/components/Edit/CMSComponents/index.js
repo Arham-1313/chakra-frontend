@@ -46,6 +46,7 @@ import {
   AccordionItemEditForm,
   ImageAccordionEditForm
 } from './accordian'
+import { IframeEditForm } from './iframe'
 
 function SelectFormType (props) {
   const editStore = useSelector(state => state.edit)
@@ -213,6 +214,8 @@ function SelectFormType (props) {
         )
       case 'TitleBar':
         return <TitleBarEditForm pageId={props.pageId} data={componentData} />
+      case 'Iframe':
+        return <IframeEditForm pageId={props.pageId} data={componentData} />
       default:
         return <></>
     }
