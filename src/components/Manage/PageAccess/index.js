@@ -13,7 +13,9 @@ const PageAccess = () => {
       <Box display='flex' justifyContent='space-between' alignItems='center'>
         <Typography className={classes.gridItemHeading}>Page Access</Typography>
       </Box>
-      <Box className={classes.gridItemContent}>
+      <Box
+        className={`${classes.gridItemContent} ${classes.pageAccessContainer}`}
+      >
         <Grid container spacing={1}>
           <Grid item xs={6}>
             <Typography style={{ color: colors.ns7, fontWeight: '500' }}>
@@ -35,7 +37,9 @@ const PageAccess = () => {
                 </Grid>
                 <Grid item xs={6}>
                   <Typography style={{ color: colors.ns6 }}>
-                    {getModifiedDate(maintainer.last_log)}
+                    {maintainer.last_log
+                      ? getModifiedDate(maintainer.last_log)
+                      : 'not edited'}
                   </Typography>
                 </Grid>
               </React.Fragment>

@@ -23,7 +23,8 @@ const useStyles = makeStyles({
     position: 'relative',
     left: '-10px',
     top: '2px',
-    transform: 'scale(0.9)'
+    transform: 'scale(0.9)',
+    cursor: 'pointer'
   },
   gridItemContainer: {
     padding: '20px',
@@ -38,7 +39,18 @@ const useStyles = makeStyles({
     color: colors.gridItemHeadingColor,
     marginBottom: '10px'
   },
-  gridItemContent: {},
+  activityContainer: {
+    height: '15rem',
+    overflowY: 'scroll'
+  },
+  filemanagerContainer: {
+    height: '20rem',
+    overflowY: 'scroll'
+  },
+  pageAccessContainer: {
+    height: '12rem',
+    overflowY: 'scroll'
+  },
   gridItem: {
     marginBottom: '10px'
   },

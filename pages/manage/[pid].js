@@ -12,6 +12,7 @@ import { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { useRouter } from 'next/router'
 import {
+  deletePage,
   getManagePageJson,
   getPageActivities,
   getPageFiles,
@@ -38,6 +39,14 @@ export default function Home() {
     dispatch(getPageFiles(pid))
     dispatch(getManagePageJson(pid))
   }, [pid, dispatch])
+
+  const handleDelete = () => {
+    dispatch(
+      deletePage(pid, () => {
+        router.replace('/home/')
+      })
+    )
+  }
   return (
     <BasicLayout>
       <Box style={{ padding: '40px 50px' }} className={classes.manageContainer}>
@@ -51,7 +60,11 @@ export default function Home() {
               >
                 <Box display='flex'>
                   <span className={classes.headerIcon}>
-                    <LeftArrowIcon />
+                    <LeftArrowIcon
+                      onClick={() => {
+                        router.back()
+                      }}
+                    />
                   </span>
                   <Box display='flex' flexDirection='column'>
                     <Typography style={{ color: colors.ns8 }}>
@@ -65,7 +78,11 @@ export default function Home() {
                     </Typography>
                   </Box>
                 </Box>
-                <Button className={classes.headerButton} variant='outlined'>
+                <Button
+                  className={classes.headerButton}
+                  variant='outlined'
+                  onClick={handleDelete}
+                >
                   Delete Page
                 </Button>
               </Box>

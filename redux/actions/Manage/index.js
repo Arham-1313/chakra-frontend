@@ -110,3 +110,15 @@ export const updateManagePageJson = (pageId, pageJson, callback = () => {}) => {
     }
   }
 }
+
+export const deletePage = (id, callback) => {
+  return dispatch => {
+    axios
+      .delete(getPageJsonAPI(id))
+      .then(res => {
+        console.log(res.data)
+        callback(res.data)
+      })
+      .catch(err => {})
+  }
+}

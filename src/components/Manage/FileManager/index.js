@@ -7,7 +7,7 @@ import useStyles from '../../../../pages/manage/index.module.css'
 import { useDispatch, useSelector } from 'react-redux'
 import {
   deletePageFile,
-  createPageFile,
+  createPageFile
 } from '../../../../redux/actions/Manage'
 import UploadFilesModal from '../Upload'
 
@@ -46,14 +46,18 @@ const FileManager = ({ pid }) => {
             </Typography>
           </Box>
         </Box>
-        <Box className={classes.gridItemContent}>
-          <Grid container spacing={1}>
-            <Grid item xs={10}>
-              <Typography style={{ color: colors.ns7, fontWeight: '500' }}>
-                File name
-              </Typography>
+        <Box
+          className={`${classes.gridItemContent} ${classes.filemanagerContainer}`}
+        >
+          <Box style={{ width: '100%' }}>
+            <Grid container spacing={1}>
+              <Grid item xs={10}>
+                <Typography style={{ color: colors.ns7, fontWeight: '500' }}>
+                  File name
+                </Typography>
+              </Grid>
+              <Grid item xs={2}></Grid>
             </Grid>
-            <Grid item xs={2}></Grid>
             {files.map(file => {
               const filename = file.label
               if (filename.length > 10) {
@@ -61,7 +65,7 @@ const FileManager = ({ pid }) => {
                 filename += '...'
               }
               return (
-                <>
+                <Grid key={file.value} container spacing={1}>
                   <Grid item xs={10}>
                     <Typography style={{ color: colors.ns7 }}>
                       {filename}
@@ -74,10 +78,10 @@ const FileManager = ({ pid }) => {
                       }}
                     />
                   </Grid>
-                </>
+                </Grid>
               )
             })}
-          </Grid>
+          </Box>
         </Box>
       </Box>
       {showModal && (

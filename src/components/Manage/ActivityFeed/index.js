@@ -11,7 +11,7 @@ const ActivityFeed = () => {
   return (
     <Box className={classes.gridItemContainer}>
       <Typography className={classes.gridItemHeading}>Activity Feed</Typography>
-      <Box className={classes.gridItemContent}>
+      <Box className={classes.activityContainer}>
         <Grid container spacing={1}>
           {activities.map(activity => {
             return (
@@ -31,7 +31,7 @@ const ActivityFeed = () => {
                     <Typography
                       style={{
                         background: 'rgb(255, 199, 0, 0.25)',
-                        color: colors.yellowDraftColor,
+                        color: colors.yellowDraftColor
                       }}
                       className={classes.statusInfo}
                     >
@@ -44,7 +44,7 @@ const ActivityFeed = () => {
                     <Typography
                       style={{
                         background: '#5FFB2940',
-                        color: colors.greenCompletedColor,
+                        color: colors.greenCompletedColor
                       }}
                       className={classes.statusInfo}
                     >
