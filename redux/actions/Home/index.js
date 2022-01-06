@@ -1,12 +1,15 @@
 import axios from 'axios'
-import { getHomepageAPI } from '../../../urls'
+import { getHomepageAPIUrl } from '../../../urls'
 import * as types from '../../types'
 
 export const getHomepageNode = callback => {
   return async dispatch => {
     try {
-      const res = await axios.get(getHomepageAPI(), { withCredentials: true })
+      const res = await axios.get(getHomepageAPIUrl(), {
+        withCredentials: true
+      })
       dispatch({ type: types.GET_HOME_DATA, payload: res.data })
+      callback(res.status)
     } catch (err) {
       console.log(err)
     }

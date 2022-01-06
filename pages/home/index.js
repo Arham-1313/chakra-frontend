@@ -32,8 +32,12 @@ export default function Home () {
   const [nodes, setNodes] = useState([])
   const [specialNodes, setSpecialNodes] = useState([])
 
+  const callback = res => {
+    if (res !== 200) console.log(res)
+  }
+
   useEffect(() => {
-    dispatch(getHomepageNode())
+    dispatch(getHomepageNode(callback))
     if (nodeData.data[nodeData.activeSpecialNode]) {
       setSpecialNodes(
         nodeData.data[nodeData.activeSpecialNode].special_leaf_nodes
