@@ -11,6 +11,10 @@ import { useDispatch, useSelector } from 'react-redux'
 import { SaveButtonGroup } from './saveButtonGroup'
 import { iconList } from './icon'
 
+import { setPageJson } from '../../../../redux/actions/Edit'
+import { addChildComponentJSON } from './utils'
+import { StyledTypographyLight } from '../../../../styles/typography.module.css'
+
 export function ListEditForm (props) {
   const [data, setData] = React.useState({})
   const editStore = useSelector(state => state.edit)
@@ -35,11 +39,72 @@ export function ListEditForm (props) {
     })
   }
 
+  const onListItemSelect = e => {
+    let newChildJson = {}
+    switch (e.target.value) {
+      case 'ListItem':
+        newChildJson = {
+          label: 'ListItem',
+          innerText: '',
+          children: [
+            { label: 'Typography', innerText: '', type: 'sub-heading' },
+            { label: 'Typography', innerText: '', type: 'intro-text' }
+          ]
+        }
+        break
+      case 'EventItem':
+        newChildJson = {
+          label: 'EventItem',
+          innerText: '',
+          link: '#',
+          day: '',
+          month: '',
+          children: [
+            {
+              label: '',
+              innerText: '',
+              children: [
+                {
+                  label: 'TypographyText',
+                  innerText: '',
+                  type: 'sub-heading'
+                },
+                {
+                  label: 'TypographyText',
+                  innerText: '',
+                  type: 'one-liner-captions'
+                }
+              ]
+            }
+          ]
+        }
+        break
+    }
+
+    const newJson = addChildComponentJSON(
+      editStore.activeComponentId,
+      newChildJson,
+      editStore.pageJson
+    )
+    dispatch(
+      setPageJson(props.pageId, newJson, status => {
+        if (status !== 200) {
+          console.log('Error setting page JSON')
+        }
+      })
+    )
+  }
+
   React.useEffect(() => {
     setData({
       ...props.data
     })
   }, [props.data, editStore])
+
+  const listItemMenu = [
+    { value: 'EventItem', key: 'EventItem', label: 'Event Item' },
+    { value: 'ListItem', key: 'ListItem', label: 'Basic List Item' }
+  ]
 
   return (
     <>
@@ -54,6 +119,21 @@ export function ListEditForm (props) {
           menu={menu}
           value={data.label}
         />
+      )}
+      {(data.children === undefined || data.children.length === 0) && (
+        <DropdownWithCaptionField
+          name='label'
+          onChange={onListItemSelect}
+          fieldName='List Item select'
+          menu={listItemMenu}
+          value={data.children ? data.children[0].label : ''}
+        />
+      )}
+      {data.children && data.children.length > 0 && (
+        <StyledTypographyLight>
+          To add another {data.children[0].label} use Save and Add another Item
+          in a child item
+        </StyledTypographyLight>
       )}
       <SaveButtonGroup
         dispatch={dispatch}

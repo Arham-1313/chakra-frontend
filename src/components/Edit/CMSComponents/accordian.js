@@ -137,7 +137,6 @@ export function AccordionItemEditForm (props) {
     if (isImageItem) {
       newData.children[1].children[0].innerText = e.target.value
     } else {
-      console.log('Changing Normal AAccordion')
       newData.children[0].innerText = e.target.value
     }
     setData({ ...newData })
@@ -163,9 +162,7 @@ export function AccordionItemEditForm (props) {
     }
   }, [])
 
-  React.useEffect(() => {
-    console.log('Re rendering with ', isImageItem)
-  }, [isImageItem])
+  React.useEffect(() => {}, [isImageItem])
 
   React.useEffect(() => {
     setData({
@@ -211,7 +208,6 @@ export function AccordionItemEditForm (props) {
     if (isImageItem !== true) {
       return data.children[0] ? data.children[0].innerText : ''
     } else {
-      console.log(data.children)
       return data.children[1].children[0]
         ? data.children[1].children[0].innerText
         : ''

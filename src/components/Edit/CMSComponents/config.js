@@ -7,9 +7,9 @@ export const components = {
       'ImageDescriptionBox',
       'Slider',
       'FlexBox',
-      'List',
+      'Lists',
       'BasicList',
-      'BasicBlueList',
+      'BlueBasicList',
       'BulletedList',
       'PublicationList',
       'Tabs',
@@ -690,14 +690,14 @@ export const components = {
           label: 'BasicList',
           innerText: '',
           children: [
-            {
-              label: 'ListItem',
-              innerText: '',
-              children: [
-                { label: 'Typography', innerText: '', type: 'sub-heading' },
-                { label: 'Typography', innerText: '', type: 'intro-text' }
-              ]
-            }
+            // {
+            //   label: 'ListItem',
+            //   innerText: '',
+            //   children: [
+            //     { label: 'Typography', innerText: '', type: 'sub-heading' },
+            //     { label: 'Typography', innerText: '', type: 'intro-text' }
+            //   ]
+            // }
           ]
         }
       },
@@ -705,16 +705,7 @@ export const components = {
         dummy_json: {
           label: 'BlueBasicList',
           innerText: '',
-          children: [
-            {
-              label: 'ListItem',
-              innerText: '',
-              children: [
-                { label: 'Typography', innerText: '', type: 'sub-heading' },
-                { label: 'Typography', innerText: '', type: 'intro-text' }
-              ]
-            }
-          ]
+          children: []
         }
       },
       BulletedList: {
@@ -732,6 +723,34 @@ export const components = {
                   innerText: '',
                   type: 'intro-text'
                 }
+              ]
+            }
+          ]
+        }
+      },
+      PublicationList: {
+        dummy_json: {
+          label: 'PublicationList',
+          innerText: '\\n    ',
+          children: [
+            {
+              label: 'PublicationListItem',
+              innerText: '\\n        ',
+              children: [
+                {
+                  label: 'TitleBar',
+                  innerText: '\\n            ',
+                  children: [
+                    {
+                      label: 'TypographyText',
+                      innerText: '',
+                      type: 'intro-text'
+                    },
+                    { label: 'Button', innerText: '', link: '#' }
+                  ]
+                },
+                { label: 'TypographyText', innerText: '', type: 'intro-text' },
+                { label: 'TypographyText', innerText: '', type: 'intro-text' }
               ]
             }
           ]

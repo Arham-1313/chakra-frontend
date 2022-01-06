@@ -6,8 +6,7 @@ import {
   ListItemText,
   MenuItem,
   Menu,
-  ListItemIcon,
-  Typography
+  ListItemIcon
 } from '@material-ui/core'
 import { withStyles } from '@material-ui/core/styles'
 
@@ -62,7 +61,7 @@ const ICON_LIST = [
   'Slider',
   'FlexBox',
   'Accordion',
-  'List',
+  'Lists',
   'Carousel',
   'Iframe',
   'TitleBar'
@@ -92,7 +91,7 @@ export function GetIcon (props) {
       return <FlexBoxIcon className={className} />
     case 'Accordion':
       return <AccordianIcon className={className} />
-    case 'List':
+    case 'Lists':
       return <ListIcon className={className} />
     case 'Carousel':
       return <CarouselIcon className={className} />
