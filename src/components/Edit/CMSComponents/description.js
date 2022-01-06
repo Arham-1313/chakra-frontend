@@ -4,8 +4,13 @@ import { useDispatch, useSelector } from 'react-redux'
 
 import { FormGroup } from '@material-ui/core'
 import useStyles from './CMSComponent.module.css'
-import { TextEditField, FormHeader } from './editFormFields'
+import {
+  TextEditField,
+  FormHeader,
+  DropdownWithCaptionField
+} from './editFormFields'
 import { SaveButtonGroup } from './saveButtonGroup'
+import { components } from './config'
 
 export function DescriptionEditForm (props) {
   const classes = useStyles()
@@ -38,6 +43,22 @@ export function DescriptionEditForm (props) {
         rows={3}
         value={data.innerText}
         onChange={onChange}
+      />
+      <DropdownWithCaptionField
+        name='label'
+        onChange={e => {
+          setData({
+            ...data,
+            alignment: e.target.value
+          })
+        }}
+        fieldName='Alignment'
+        menu={components.Description.optional_fields.alignment}
+        value={
+          data.alignment
+            ? data.alignment
+            : components.Description.optional_fields.alignment[0]
+        }
       />
       <SaveButtonGroup
         dispatch={dispatch}
