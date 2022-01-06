@@ -13,6 +13,10 @@ module.exports = {
       {
         source: '/api/:path*/',
         destination: 'http://localhost:8000/:path*/' // Proxy to Backend
+      },
+      {
+        source: '/library/path*',
+        destination: 'https://cmsredesign.channeli.in/library/path*'
       }
     ]
   },
