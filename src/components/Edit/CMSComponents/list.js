@@ -47,8 +47,8 @@ export function ListEditForm (props) {
           label: 'ListItem',
           innerText: '',
           children: [
-            { label: 'Typography', innerText: '', type: 'sub-heading' },
-            { label: 'Typography', innerText: '', type: 'intro-text' }
+            { label: 'TypographyText', innerText: '', type: 'sub-heading' },
+            { label: 'TypographyText', innerText: '', type: 'intro-text' }
           ]
         }
         break

@@ -1,6 +1,6 @@
 import * as types from '../../types'
 import { apiClient } from '../../../src/utils/apiClient'
-import { getPageJsonAPI } from '../../../urls'
+import { getPageJsonAPIUrl, getPublishAPIUrl } from '../../../urls'
 /*
 Actions for Edit Page of the generator interface. 
 */
@@ -10,8 +10,22 @@ Actions for Edit Page of the generator interface.
 export const getPageJson = (pageId, callback) => {
   return async dispatch => {
     try {
-      const res = await apiClient.get(getPageJsonAPI(pageId))
+      const res = await apiClient.get(getPageJsonAPIUrl(pageId), {
+        xml_page_pk: pageId
+      })
       dispatch({ type: types.GET_PAGE_JSON, payload: res.data })
+      callback(res.status)
+    } catch (err) {
+      callback(err)
+    }
+  }
+}
+
+export const publishPage = pageId => {
+  return async dispatch => {
+    try {
+      const res = await apiClient.post(getPublishAPIUrl())
+      dispatch({ type: types.PUBLISH_PAGE, payload: res.data })
       callback(res.status)
     } catch (err) {
       callback(err)
@@ -30,13 +44,13 @@ export const setActiveComponentId = componentId => {
 export const setPageJson = (pageId, pageJson, callback) => {
   return async dispatch => {
     try {
-      const res = await apiClient.put(getPageJsonAPI(pageId), {
-        page_data: pageJson,
+      const res = await apiClient.put(getPageJsonAPIUrl(pageId), {
+        page_data: pageJson
       })
       dispatch({
         type: types.SET_PAGE_JSON,
         pageJson: res.data.json,
-        maxIdUsed: res.data.max_id,
+        maxIdUsed: res.data.max_id
       })
       callback(res.status)
     } catch (err) {
@@ -45,13 +59,12 @@ export const setPageJson = (pageId, pageJson, callback) => {
   }
 }
 
-// TODO -- REMOVE
 export const addNewComponent = (pageId, completeJsonData, maxComponentId) => {
   return async dispatch => {
     dispatch({
       type: types.ADD_NEW_COMPONENT,
       pageJson: completeJsonData,
-      maxComponentId: maxComponentId + 1,
+      maxComponentId: maxComponentId + 1
     })
   }
 }

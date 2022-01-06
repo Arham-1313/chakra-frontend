@@ -6,16 +6,35 @@ import {
   StyledButtonGroup
 } from '../../../../styles/button.module.css'
 import { useStyles } from './PublishBar.module.css'
-export default function PublishBar () {
+import Router from 'next/router'
+import { useDispatch, useSelector } from 'react-redux'
+
+export default function PublishBar (props) {
   const classes = useStyles()
+  const dispath = useDispatch()
+  const editStore = useSelector(store => store.edit)
   return (
     <Box className={classes.bar}>
       <Box className={classes.saveAndExitBox}>
-        <StyledButton variant='outlined'>Save and Exit</StyledButton>
+        <StyledButton
+          variant='outlined'
+          onClick={() => {
+            Router.push(`/home/`)
+          }}
+        >
+          Exit
+        </StyledButton>
       </Box>
       <Box className={classes.previewBox}>
         <StyledButtonGroup>
-          <StyledButton variant='outlined'>Preview</StyledButton>
+          <StyledButton
+            onClick={() => {
+              Router.push(`/preview/${props.pageId}`)
+            }}
+            variant='outlined'
+          >
+            Preview
+          </StyledButton>
           <StyledButton variant='contained'>Publish</StyledButton>
         </StyledButtonGroup>
       </Box>

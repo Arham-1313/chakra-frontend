@@ -56,7 +56,8 @@ const whitelistChildren = [
   'SpotLightCard',
   'StatsCard',
   'TextCard',
-  'ImageCard'
+  'ImageCard',
+  'ListItem'
 ]
 const whitelistFirstChild = ['NormalAccordion', 'Item', 'ImageAccordion']
 const StyledTreeItem = withStyles(theme => ({

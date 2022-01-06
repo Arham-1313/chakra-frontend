@@ -42,7 +42,7 @@ export default function Edit (props) {
       <Grid xs={9} key='1' item className={classes.gridItem}>
         <Box display='flex' flexDirection='column' style={{ height: '100%' }}>
           <Box style={{ marginBottom: '30px' }}>
-            <PublishBar />
+            <PublishBar pageId={props.pageId} />
           </Box>
           <Box className={classes.gridItemEditForm}>
             <EditForm pageId={props.pageId} />

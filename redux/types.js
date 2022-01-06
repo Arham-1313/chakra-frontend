@@ -9,6 +9,8 @@ export const SET_COMPOENENT_ID = 'SET COMPONENT ID'
 
 export const SET_PAGE_JSON = 'SET PAGE JSON'
 
+export const PUBLISH_PAGE = 'PUBLISH PAGE'
+
 export const ADD_NEW_COMPONENT = 'ADD NEW COMPONENT'
 
 export const GET_HOME_DATA = 'GET HOME DATA'

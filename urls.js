@@ -17,8 +17,12 @@ export const whoAmiAPIUrl = () => {
 }
 
 // Edit Page URLs
-export const getPageJsonAPI = id => {
+export const getPageJsonAPIUrl = id => {
   return `${BaseGeneratorAPIUrl()}/xml_pages/${id}/`
+}
+
+export const getPublishAPIUrl = () => {
+  return `${BaseGeneratorAPIUrl()}/publish/`
 }
 
 // Add Page Modal URLs

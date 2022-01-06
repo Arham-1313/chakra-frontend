@@ -3,21 +3,21 @@ import {
   GET_PAGE_ACTIVITY,
   GET_PAGE_FILES,
   GET_PAGE_MAINTAINERS,
-  SET_MANAGE_PAGE_JSON,
+  SET_MANAGE_PAGE_JSON
 } from '../../types'
 import {
   basePageFileAPI,
   getDeletePageFileAPI,
   getPageActivityAPI,
   getPageFileAPI,
-  getPageJsonAPI,
-  getPageMaintainersAPI,
+  getPageJsonAPIUrl,
+  getPageMaintainersAPI
 } from '../../../urls'
 
 const apiDispatch = (actionType = '', data) => {
   return {
     type: actionType,
-    payload: data,
+    payload: data
   }
 }
 
@@ -88,7 +88,7 @@ export const deletePageFile = (file, pageId) => {
 export const getManagePageJson = (pageId, callback = () => {}) => {
   return async dispatch => {
     try {
-      const res = await axios.get(getPageJsonAPI(pageId))
+      const res = await axios.get(getPageJsonAPIUrl(pageId))
       dispatch(apiDispatch(SET_MANAGE_PAGE_JSON, res.data.json))
       callback(res.status)
     } catch (err) {
@@ -100,8 +100,8 @@ export const getManagePageJson = (pageId, callback = () => {}) => {
 export const updateManagePageJson = (pageId, pageJson, callback = () => {}) => {
   return async dispatch => {
     try {
-      const res = await axios.put(getPageJsonAPI(pageId), {
-        page_data: pageJson,
+      const res = await axios.put(getPageJsonAPIUrl(pageId), {
+        page_data: pageJson
       })
       dispatch(apiDispatch(types.SET_PAGE_JSON, res.data.json))
       callback(res.data)
