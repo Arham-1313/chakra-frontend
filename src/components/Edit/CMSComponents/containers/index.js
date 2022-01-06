@@ -1,5 +1,9 @@
 import { FullWidthContainerEditForm } from './fullwidth'
-import { HalfWidthContainerEditForm } from './halfwidth'
+import {
+  HalfWidthContainerEditForm,
+  FirstContainerEditForm,
+  SecondContainerEditForm
+} from './halfwidth'
 import { SixtyFortyContainerEditForm } from './sixtyForty'
 import { FortySixtyContainerEditForm } from './sixtyForty'
 import { EightyTwentyContainerEditForm } from './eightyTwenty'
@@ -11,5 +15,7 @@ export {
   SixtyFortyContainerEditForm,
   FortySixtyContainerEditForm,
   EightyTwentyContainerEditForm,
-  TwentyEightyContainerEditForm
+  TwentyEightyContainerEditForm,
+  FirstContainerEditForm,
+  SecondContainerEditForm
 }

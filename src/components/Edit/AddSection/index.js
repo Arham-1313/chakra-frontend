@@ -31,6 +31,7 @@ import TwentyEightyIcon from '../../../../public/assets/icons/container-icons/tw
 import useStyles from './AddSection.module.css'
 import { StyledButton } from '../../../../styles/button.module.css'
 import { colors } from '../../../../styles/colors.module.css'
+import { components } from '../CMSComponents/config'
 
 const Item = styled(Paper)(({ theme }) => ({
   ...theme.typography.body2,
@@ -68,9 +69,8 @@ export default function AddSection (props) {
   }
 
   const handleSubmit = () => {
-    const data = {
-      label: containerIdxMapping[selected]
-    }
+    const data = components[containerIdxMapping[selected]].dummy_json
+    console.log(data)
     const newJson = addNewSection(data, editStore.pageJson)
     dispatch(
       setPageJson(props.pageId, newJson, status => {

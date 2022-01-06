@@ -44,13 +44,133 @@ export const components = {
       ]
     }
   },
+  FirstContainer: {
+    dummy_json: { label: 'FirstContainer', innerText: '' },
+    optional_fields: {
+      background: [
+        { value: 'white', key: 'white', label: 'White' },
+        {
+          value: 'gradient-blue',
+          key: 'gradient-blue',
+          label: 'Gradient Blue'
+        },
+        { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
+        { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
+        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
+      ]
+    },
+    halfwidth: [
+      'TitleBar',
+      'Cards',
+      'NumberedCard',
+      'QuoteCard',
+      'Slider',
+      'FlexBox',
+      'List',
+      'BasicList',
+      'BasicBlueList',
+      'BulletedList',
+      'Description',
+      'Links',
+      'ArrowLink',
+      'TextLink',
+      'Button',
+      'MultiButton'
+    ],
+    sixtyforty: [
+      'TitleBar',
+      'Slider',
+      'Iframe',
+      'Description',
+      'DescriptionCard'
+    ],
+    fortysixty: [
+      'TitleBar',
+      'Iframe',
+      'List',
+      'BasicList',
+      'BasicBlueList',
+      'BulletedList',
+      'Description',
+      'Links',
+      'ArrowLink',
+      'TextLink',
+      'Button',
+      'MultiButton'
+    ],
+    eightytwenty: ['TitleBar', 'FlexBox', 'Description'],
+    twentyeighty: ['Cards', 'ContactCard']
+  },
+  SecondContainer: {
+    dummy_json: { label: 'SecondContainer', innerText: '' },
+    optional_fields: {
+      background: [
+        { value: 'white', key: 'white', label: 'White' },
+        {
+          value: 'gradient-blue',
+          key: 'gradient-blue',
+          label: 'Gradient Blue'
+        },
+        { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
+        { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
+        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
+      ]
+    },
+    halfwidth: [
+      'TitleBar',
+      'Cards',
+      'NumberedCard',
+      'QuoteCard',
+      'Slider',
+      'FlexBox',
+      'List',
+      'BasicList',
+      'BasicBlueList',
+      'BulletedList',
+      'Description',
+      'Links',
+      'ArrowLink',
+      'TextLink',
+      'Button',
+      'MultiButton'
+    ],
+    sixtyforty: [
+      'TitleBar',
+      'Iframe',
+      'List',
+      'BasicList',
+      'BasicBlueList',
+      'BulletedList',
+      'Description',
+      'Links',
+      'ArrowLink',
+      'TextLink',
+      'Button',
+      'MultiButton'
+    ],
+    fortysixty: [
+      'TitleBar',
+      'Slider',
+      'Iframe',
+      'Description',
+      'DescriptionCard'
+    ],
+    eightytwenty: ['Cards', 'ContactCard'],
+    twentyeighty: ['TitleBar', 'FlexBox', 'Description']
+  },
   HalfWidthContainer: {
-    dummy_json: { label: 'HalfWidthContainer', innerText: '' },
+    dummy_json: {
+      label: 'HalfWidthContainer',
+      innerText: '',
+      children: [
+        { label: 'FirstContainer', innerText: '', activeKeyword: 'halfwidth' },
+        { label: 'SecondContainer', innerText: '', activeKeyword: 'halfwidth' }
+      ]
+    },
     active: [
       'TitleBar',
       'Cards',
       'NumberedCard',
-      'DescriptionCard',
       'QuoteCard',
       'Slider',
       'FlexBox',
@@ -81,7 +201,14 @@ export const components = {
     }
   },
   FortySixtyContainer: {
-    dummy_json: { label: 'FortySixtyContainer', innerText: '' },
+    dummy_json: {
+      label: 'FortySixtyContainer',
+      innerText: '',
+      children: [
+        { label: 'FirstContainer', innerText: '', activeKeyword: 'fortysixty' },
+        { label: 'SecondContainer', innerText: '', activeKeyword: 'fortysixty' }
+      ]
+    },
     active_first: [
       'TitleBar',
       'Iframe',
@@ -96,7 +223,13 @@ export const components = {
       'Button',
       'MultiButton'
     ],
-    active_second: ['TitleBar', 'Slider', 'Iframe', 'Description'],
+    active_second: [
+      'TitleBar',
+      'Slider',
+      'Iframe',
+      'Description',
+      'DescriptionCard'
+    ],
     optional_fields: {
       'first-background': [
         { value: 'white', key: 'white', label: 'White' },
@@ -113,7 +246,14 @@ export const components = {
     }
   },
   SixtyFortyContainer: {
-    dummy_json: { label: 'SixtyFortyContainer', innerText: '' },
+    dummy_json: {
+      label: 'SixtyFortyContainer',
+      innerText: '',
+      children: [
+        { label: 'FirstContainer', innerText: '', activeKeyword: 'sixtyforty' },
+        { label: 'SecondContainer', innerText: '', activeKeyword: 'sixtyforty' }
+      ]
+    },
     active_second: [
       'TitleBar',
       'Iframe',
@@ -128,7 +268,13 @@ export const components = {
       'Button',
       'MultiButton'
     ],
-    active_first: ['TitleBar', 'Slider', 'Iframe', 'Description'],
+    active_first: [
+      'TitleBar',
+      'Slider',
+      'Iframe',
+      'Description',
+      'DescriptionCard'
+    ],
     optional_fields: {
       'first-background': [
         { value: 'white', key: 'white', label: 'White' },
@@ -145,7 +291,22 @@ export const components = {
     }
   },
   EightyTwentyContainer: {
-    dummy_json: { label: 'EightyTwentyContainer', innerText: '' },
+    dummy_json: {
+      label: 'EightyTwentyContainer',
+      innerText: '',
+      children: [
+        {
+          label: 'FirstContainer',
+          innerText: '',
+          activeKeyword: 'eightytwenty'
+        },
+        {
+          label: 'SecondContainer',
+          innerText: '',
+          activeKeyword: 'eightytwenty'
+        }
+      ]
+    },
     active_first: ['TitleBar', 'FlexBox', 'Description'],
     active_second: ['Cards', 'ContactCard'],
     optional_fields: {
@@ -164,7 +325,22 @@ export const components = {
     }
   },
   TwentyEightyContainer: {
-    dummy_json: { label: 'TwentyEightyContainer', innerText: '' },
+    dummy_json: {
+      label: 'TwentyEightyContainer',
+      innerText: '',
+      children: [
+        {
+          label: 'FirstContainer',
+          innerText: '',
+          activeKeyword: 'twentyeighty'
+        },
+        {
+          label: 'SecondContainer',
+          innerText: '',
+          activeKeyword: 'twentyeighty'
+        }
+      ]
+    },
     active_second: ['TitleBar', 'FlexBox', 'Description'],
     active_first: ['Cards', 'ContactCard'],
     optional_fields: {
@@ -779,6 +955,13 @@ export const components = {
         { label: 'TypographyText', innerText: '', type: 'section-heading' },
         { label: 'Button', innerText: '', link: '#' }
       ]
+    }
+  },
+  Iframe: {
+    dummy_json: {
+      label: 'Iframe',
+      title: '',
+      src: ''
     }
   }
 }

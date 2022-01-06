@@ -34,59 +34,129 @@ export function HalfWidthContainerEditForm (props) {
           description='Basic Full Width container'
         />
       </div>
+
+      <SaveButtonGroup
+        dispatch={dispatch}
+        pageId={props.pageId}
+        activeComponentId={editStore.activeComponentId}
+        data={data}
+        pageJson={editStore.pageJson}
+      />
+    </>
+  )
+}
+
+export function FirstContainerEditForm (props) {
+  const classes = useStyles()
+
+  const [data, setData] = React.useState(props.data)
+  const editStore = useSelector(state => state.edit)
+
+  React.useEffect(() => {
+    setData({
+      ...props.data
+    })
+  }, [])
+
+  React.useEffect(() => {
+    setData({
+      ...props.data
+    })
+  }, [props.data, editStore])
+
+  const dispatch = useDispatch()
+  return (
+    <>
+      <div className={classes.typeSelectHeader}>
+        <FormHeader
+          title='First Half Container'
+          description='First Half container'
+        />
+      </div>
       <DropdownWithCaptionField
-        name='first-background-color'
+        name='background-color'
         onChange={e => {
           const newJson = data
-          newJson['first-background-color'] = e.target.value
+          newJson['background-color'] = e.target.value
           setData({
             ...newJson
           })
         }}
         fieldName='First Background Color'
-        menu={components.HalfWidthContainer.optional_fields['first-background']}
+        menu={components.FirstContainer.optional_fields['background']}
         value={
-          data['first-background-color']
-            ? data['first-background-color']
-            : components.HalfWidthContainer.optional_fields[
-                'first-background'
-              ][0]
+          data['background-color']
+            ? data['background-color']
+            : components.FirstContainer.optional_fields['background'][0]
         }
       />
 
+      <ComponentPalette
+        componentLabel='FirstContainer'
+        pageId={props.pageId}
+        activeKeyword={data.activeKeyword}
+      />
+
+      <SaveButtonGroup
+        dispatch={dispatch}
+        pageId={props.pageId}
+        activeComponentId={editStore.activeComponentId}
+        data={data}
+        pageJson={editStore.pageJson}
+      />
+    </>
+  )
+}
+
+export function SecondContainerEditForm (props) {
+  const classes = useStyles()
+
+  const [data, setData] = React.useState(props.data)
+  const editStore = useSelector(state => state.edit)
+
+  React.useEffect(() => {
+    setData({
+      ...props.data
+    })
+  }, [])
+
+  React.useEffect(() => {
+    setData({
+      ...props.data
+    })
+  }, [props.data, editStore])
+
+  const dispatch = useDispatch()
+  return (
+    <>
+      <div className={classes.typeSelectHeader}>
+        <FormHeader
+          title='Second Half Container'
+          description='Second Half container'
+        />
+      </div>
       <DropdownWithCaptionField
-        name='second-background-color'
+        name='background-color'
         onChange={e => {
           const newJson = data
-          newJson['second-background-color'] = e.target.value
+          newJson['background-color'] = e.target.value
           setData({
             ...newJson
           })
         }}
-        fieldName='Second Background Color'
-        menu={
-          components.HalfWidthContainer.optional_fields['second-background']
-        }
+        fieldName='First Background Color'
+        menu={components.SecondContainer.optional_fields['background']}
         value={
-          data['second-background-color']
-            ? data['second-background-color']
-            : components.HalfWidthContainer.optional_fields[
-                'second-background'
-              ][0]
+          data['background-color']
+            ? data['background-color']
+            : components.SecondContainer.optional_fields['background'][0]
         }
       />
-
-      {data.children && data.children.length >= 2 && (
-        <StyledTypographyLight>
-          You can only put two componenets in Half Width Containers
-        </StyledTypographyLight>
-      )}
-      {(data.children === undefined || data.children.length < 2) && (
-        <ComponentPalette
-          componentLabel='HalfWidthContainer'
-          pageId={props.pageId}
-        />
-      )}
+      <ComponentPalette
+        componentLabel='SecondContainer'
+        pageId={props.pageId}
+        activeKeyword={data.activeKeyword}
+      />
 
       <SaveButtonGroup
         dispatch={dispatch}

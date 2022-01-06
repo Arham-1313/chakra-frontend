@@ -43,7 +43,9 @@ import {
   SixtyFortyContainerEditForm,
   FortySixtyContainerEditForm,
   EightyTwentyContainerEditForm,
-  TwentyEightyContainerEditForm
+  TwentyEightyContainerEditForm,
+  FirstContainerEditForm,
+  SecondContainerEditForm
 } from './containers'
 import { TableEditForm } from './table'
 import { TitleBarEditForm } from './titlebar'
@@ -246,6 +248,14 @@ function SelectFormType (props) {
             pageId={props.pageId}
             data={componentData}
           />
+        )
+      case 'FirstContainer':
+        return (
+          <FirstContainerEditForm pageId={props.pageId} data={componentData} />
+        )
+      case 'SecondContainer':
+        return (
+          <SecondContainerEditForm pageId={props.pageId} data={componentData} />
         )
       case 'TitleBar':
         return <TitleBarEditForm pageId={props.pageId} data={componentData} />
