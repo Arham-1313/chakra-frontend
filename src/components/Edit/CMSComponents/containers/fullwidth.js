@@ -1,9 +1,11 @@
 import * as React from 'react'
 import useStyles from '../CMSComponent.module.css'
-import { FormHeader } from '../editFormFields'
+import { FormHeader, DropdownWithCaptionField } from '../editFormFields'
 import ComponentPalette from '../ComponentPalette'
 import { useDispatch, useSelector } from 'react-redux'
 import { SaveButtonGroup } from '../saveButtonGroup'
+import { components } from '../config'
+
 export function FullWidthContainerEditForm (props) {
   const classes = useStyles()
 
@@ -31,6 +33,24 @@ export function FullWidthContainerEditForm (props) {
           description='Basic Full Width container'
         />
       </div>
+      <DropdownWithCaptionField
+        name='background-color'
+        onChange={e => {
+          const newJson = data
+          newJson['background-color'] = e.target.value
+          setData({
+            ...newJson
+          })
+        }}
+        fieldName='Background Color'
+        menu={components.FullWidthContainer.optional_fields.background}
+        value={
+          data['background-color']
+            ? data['background-color']
+            : components.FullWidthContainer.optional_fields.background[0]
+        }
+      />
+
       <ComponentPalette
         componentLabel='FullWidthContainer'
         pageId={props.pageId}

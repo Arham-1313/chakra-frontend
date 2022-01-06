@@ -3,7 +3,7 @@ import { Box, Divider } from '@material-ui/core'
 import useStyles from './CMSComponent.module.css'
 
 import { useSelector } from 'react-redux'
-import { getComponentJson } from './utils'
+import { getComponentJson, getParentContainer } from './utils'
 
 import { ContainerInfoHeader } from './editFormFields'
 
@@ -37,8 +37,14 @@ import {
 import { SliderEditForm } from './slider'
 import { FlexBoxEditForm } from './flexbox'
 import { CarouselEditForm } from './carousel'
-import { FullWidthContainerEditForm } from './containers/fullwidth'
-import { HalfWidthContainerEditForm } from './containers/halfwidth'
+import {
+  FullWidthContainerEditForm,
+  HalfWidthContainerEditForm,
+  SixtyFortyContainerEditForm,
+  FortySixtyContainerEditForm,
+  EightyTwentyContainerEditForm,
+  TwentyEightyContainerEditForm
+} from './containers'
 import { TableEditForm } from './table'
 import { TitleBarEditForm } from './titlebar'
 import {
@@ -213,6 +219,34 @@ function SelectFormType (props) {
             data={componentData}
           />
         )
+      case 'SixtyFortyContainer':
+        return (
+          <SixtyFortyContainerEditForm
+            pageId={props.pageId}
+            data={componentData}
+          />
+        )
+      case 'FortySixtyContainer':
+        return (
+          <FortySixtyContainerEditForm
+            pageId={props.pageId}
+            data={componentData}
+          />
+        )
+      case 'EightyTwentyContainer':
+        return (
+          <EightyTwentyContainerEditForm
+            pageId={props.pageId}
+            data={componentData}
+          />
+        )
+      case 'TwentyEightyContainer':
+        return (
+          <TwentyEightyContainerEditForm
+            pageId={props.pageId}
+            data={componentData}
+          />
+        )
       case 'TitleBar':
         return <TitleBarEditForm pageId={props.pageId} data={componentData} />
       case 'Iframe':
@@ -234,9 +268,15 @@ function SelectFormType (props) {
 }
 
 export default function EditForm (props) {
+  const editStore = useSelector(state => state.edit)
   const classes = useStyles()
-  const containerType = 'HalfWidthContainer' // Will come from props
-
+  // const containerType = 'HalfWidthContainer' // Will come from props
+  const [containerType, setContainerType] = React.useState('FullWidthContainer')
+  React.useEffect(() => {
+    setContainerType(
+      getParentContainer(editStore.activeComponentId, editStore.pageJson)
+    )
+  }, [editStore])
   return (
     // <div>
     <Box fullWidth className={classes.editBox}>

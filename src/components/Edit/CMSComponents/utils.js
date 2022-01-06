@@ -275,3 +275,33 @@ export const getParent = (componentId, completeJsonData) => {
   }
   return null
 }
+
+export const getParentContainer = (componentId, completeJsonData) => {
+  const containerLabels = [
+    'FullWidthContainer',
+    'HalfWidthContainer',
+    'EightyTwentyContainer',
+    'TwentyEightyContainer',
+    'SixtyFortyContainer',
+    'FortySixtyContainer'
+  ]
+  try {
+    if (
+      containerLabels.includes(
+        getComponentJson(completeJsonData, componentId).label
+      )
+    ) {
+      return getComponentJson(completeJsonData, componentId).label
+    }
+    const parent = getParent(componentId, completeJsonData)
+    if (parent) {
+      if (containerLabels.includes(parent.label)) {
+        return parent.label
+      }
+      return getParentContainer(parent.id, completeJsonData)
+    }
+  } catch (_err) {
+    return null
+  }
+  return null
+}
