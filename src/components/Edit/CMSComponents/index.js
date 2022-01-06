@@ -16,7 +16,8 @@ import {
   ListItemEditForm,
   ListEditForm,
   BulletedListEditForm,
-  NoticeItemEditForm
+  NoticeItemEditForm,
+  EventItemEditForm
 } from './list'
 import {
   IconCardEditForm,
@@ -170,6 +171,9 @@ function SelectFormType (props) {
         return <ListItemEditForm pageId={props.pageId} data={componentData} />
       case 'NoticeItem':
         return <NoticeItemEditForm pageId={props.pageId} data={componentData} />
+      case 'EventItem':
+        return <EventItemEditForm pageId={props.pageId} data={componentData} />
+
       case 'Slider':
         return <SliderEditForm pageId={props.pageId} data={componentData} />
       case 'Carousel':

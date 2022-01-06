@@ -273,3 +273,105 @@ export function NoticeItemEditForm (props) {
     </>
   )
 }
+
+export function EventItemEditForm (props) {
+  const classes = useStyles()
+  const [data, setData] = useState(props.data)
+  const editStore = useSelector(state => state.edit)
+
+  const onEventTitleChange = e => {
+    const newData = data
+    newData.children[0].children[0].innerText = e.target.value
+    setData({
+      ...newData
+    })
+  }
+  const onEventDescChange = e => {
+    const newData = data
+    newData.children[0].children[1].innerText = e.target.value
+    setData({
+      ...newData
+    })
+  }
+
+  const onEventDateOrLinkChange = e => {
+    const newData = data
+    newData[e.target.name] = e.target.value
+    setData({
+      ...newData
+    })
+  }
+
+  React.useEffect(() => {
+    setData({
+      ...props.data
+    })
+  }, [props.data, editStore])
+
+  const dispatch = useDispatch()
+
+  return (
+    <>
+      <div className={classes.typeSelectHeader}>
+        <FormHeader
+          title='Event Item'
+          description='Add your Event Item here!'
+        />
+      </div>
+
+      <TextEditField
+        fieldName='Event Title'
+        size='large'
+        rows={3}
+        value={
+          data.children[0].children[0]
+            ? data.children[0].children[0].innerText
+            : ''
+        }
+        onChange={onEventTitleChange}
+      />
+      <TextEditField
+        fieldName='Event Description'
+        size='large'
+        rows={3}
+        value={
+          data.children[0].children[1]
+            ? data.children[0].children[1].innerText
+            : ''
+        }
+        onChange={onEventDescChange}
+      />
+      <TextEditField
+        fieldName='Event Day'
+        size='small'
+        rows={1}
+        name='day'
+        value={data.day ? data.day : ''}
+        onChange={onEventDateOrLinkChange}
+      />
+      <TextEditField
+        fieldName='Event Month'
+        size='small'
+        rows={1}
+        name='month'
+        value={data.month ? data.month : ''}
+        onChange={onEventDateOrLinkChange}
+      />
+      <TextEditField
+        fieldName='Event Link'
+        size='large'
+        rows={1}
+        name='link'
+        value={data.link ? data.link : ''}
+        onChange={onEventDateOrLinkChange}
+      />
+      <SaveButtonGroup
+        dispatch={dispatch}
+        pageId={props.pageId}
+        activeComponentId={editStore.activeComponentId}
+        data={data}
+        pageJson={editStore.pageJson}
+      />
+    </>
+  )
+}
