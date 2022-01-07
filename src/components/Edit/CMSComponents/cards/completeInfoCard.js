@@ -5,9 +5,10 @@ import {
   TextEditField,
   LinkEditField,
   FormHeader,
-  ImageEditField
+  DropdownWithCaptionField
 } from '../editFormFields'
 import { SaveButtonGroup } from '../saveButtonGroup'
+import { iconList } from '../icon'
 
 export function CompleteInfoCardEditForm (props) {
   const classes = useStyles()
@@ -15,9 +16,9 @@ export function CompleteInfoCardEditForm (props) {
   const dispatch = useDispatch()
   const editStore = useSelector(state => state.edit)
 
-  const onChangeImage = e => {
+  const onChangeIcon = e => {
     const newData = data
-    newData.children[0].src = e.target.value
+    newData.children[0]['data-icon'] = e.target.value
     setData({ ...newData })
   }
 
@@ -56,12 +57,16 @@ export function CompleteInfoCardEditForm (props) {
       </div>
       {data.children && (
         <>
-          <ImageEditField
-            fieldName='Image Select'
-            src={data.children[0].src}
-            pageId={props.pageId}
-            onChange={onChangeImage}
-          />
+          {data.children[0]['data-icon'] && (
+            <DropdownWithCaptionField
+              fieldName='Select Icon'
+              menu={iconList}
+              name='label'
+              label='Label'
+              onChange={onChangeIcon}
+              value={data.children[0]['data-icon']}
+            />
+          )}
           <LinkEditField
             innerText={data.children[1].children[0].innerText}
             link={data.children[1].children[0].link}

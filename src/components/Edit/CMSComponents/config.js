@@ -12,6 +12,7 @@ export const components = {
       'BlueBasicList',
       'BulletedList',
       'PublicationList',
+      'NumberedList',
       'Tabs',
       'PrimaryTab',
       'SecondaryTab',
@@ -19,7 +20,6 @@ export const components = {
       'Links',
       'ArrowLink',
       'TextLink',
-      'Button',
       'MultiButton',
       'Carousel',
       'TitleBar',
@@ -74,16 +74,10 @@ export const components = {
       'Links',
       'ArrowLink',
       'TextLink',
-      'Button',
-      'MultiButton'
+      'MultiButton',
+      'NumberedList'
     ],
-    sixtyforty: [
-      'TitleBar',
-      'Slider',
-      'Iframe',
-      'Description',
-      'DescriptionCard'
-    ],
+    sixtyforty: ['TitleBar', 'Slider', 'Iframe', 'Description', 'NumberedList'],
     fortysixty: [
       'TitleBar',
       'Iframe',
@@ -95,10 +89,9 @@ export const components = {
       'Links',
       'ArrowLink',
       'TextLink',
-      'Button',
       'MultiButton'
     ],
-    eightytwenty: ['TitleBar', 'FlexBox', 'Description'],
+    eightytwenty: ['TitleBar', 'FlexBox', 'Description', 'NumberedList'],
     twentyeighty: ['Cards', 'ContactCard']
   },
   SecondContainer: {
@@ -131,8 +124,9 @@ export const components = {
       'Links',
       'ArrowLink',
       'TextLink',
-      'Button',
-      'MultiButton'
+
+      'MultiButton',
+      'NumberedList'
     ],
     sixtyforty: [
       'TitleBar',
@@ -145,7 +139,7 @@ export const components = {
       'Links',
       'ArrowLink',
       'TextLink',
-      'Button',
+
       'MultiButton'
     ],
     fortysixty: [
@@ -153,10 +147,11 @@ export const components = {
       'Slider',
       'Iframe',
       'Description',
-      'DescriptionCard'
+      'DescriptionCard',
+      'NumberedList'
     ],
     eightytwenty: ['Cards', 'ContactCard'],
-    twentyeighty: ['TitleBar', 'FlexBox', 'Description']
+    twentyeighty: ['TitleBar', 'FlexBox', 'Description', 'NumberedList']
   },
   HalfWidthContainer: {
     dummy_json: {
@@ -182,7 +177,7 @@ export const components = {
       'Links',
       'ArrowLink',
       'TextLink',
-      'Button',
+
       'MultiButton'
     ],
     optional_fields: {
@@ -220,7 +215,7 @@ export const components = {
       'Links',
       'ArrowLink',
       'TextLink',
-      'Button',
+
       'MultiButton'
     ],
     active_second: [
@@ -265,7 +260,7 @@ export const components = {
       'Links',
       'ArrowLink',
       'TextLink',
-      'Button',
+
       'MultiButton'
     ],
     active_first: [
@@ -386,7 +381,7 @@ export const components = {
         dummy_json: {
           label: 'CompleteInfoCard',
           children: [
-            { label: 'Image', src: 'some_src' },
+            { label: 'Icon', 'data-icon': 'research' },
             {
               label: 'Info',
               children: [
@@ -415,7 +410,11 @@ export const components = {
           label: 'ContactCard',
           innerText: '',
           children: [
-            { label: 'TypographyText', innerText: '', type: 'section-heading' },
+            {
+              label: 'TypographyText',
+              innerText: 'CONTACT US',
+              type: 'section-heading'
+            },
             { label: 'TypographyText', innerText: '', type: 'intro-text' },
             { label: 'TypographyText', innerText: '', type: 'intro-text' },
             { label: 'Icon', innerText: '', 'data-icon': 'phone_contact' },
@@ -613,10 +612,16 @@ export const components = {
 
       NumberedCard: {
         dummy_json: {
-          label: 'NumberedCard',
+          label: 'NumberedCardContainer',
           innerText: '',
-          title: '',
-          children: [{ label: 'Description', innerText: '' }]
+          children: [
+            {
+              label: 'NumberedCard',
+              innerText: '',
+              title: '',
+              children: [{ label: 'Description', innerText: '' }]
+            }
+          ]
         }
       },
 
@@ -744,7 +749,7 @@ export const components = {
       Button: {
         dummy_json: { label: 'Button', innerText: '', link: '#' }
       },
-      ButtonGroup: {
+      MultiButton: {
         dummy_json: {
           label: 'MultiButton',
           innerText: '',
@@ -775,7 +780,7 @@ export const components = {
       'FacultyCard',
       'IconCard',
       'NumberedCard',
-      'SpotLightCard',
+      'SpotlightCard',
       'StatsCard',
       'TextCard'
     ]
@@ -799,12 +804,12 @@ export const components = {
         },
         active: [
           'Description',
-          'List',
+          'Lists',
           'BulletedList',
           'Links',
           'ArrowLink',
           'TextLink',
-          'Button',
+
           'MultiButton'
         ]
       },
@@ -818,7 +823,7 @@ export const components = {
               label: 'Item',
               innerText: '',
               children: [
-                { label: 'Image', innerText: '', src: '#' },
+                { label: 'FluidImage', innerText: '', src: '#' },
                 {
                   label: 'Content',
                   innerText: '',
@@ -841,7 +846,7 @@ export const components = {
           'Links',
           'ArrowLink',
           'TextLink',
-          'Button',
+
           'MultiButton'
         ]
       }
@@ -850,12 +855,12 @@ export const components = {
   Item: {
     active: [
       'Description',
-      'List',
+      'Lists',
       'BulletedList',
       'Links',
       'ArrowLink',
       'TextLink',
-      'Button',
+      'NumberedList',
       'MultiButton'
     ]
   },
@@ -877,6 +882,36 @@ export const components = {
           ]
         }
       },
+      NumberedList: {
+        dummy_json: {
+          label: 'NumberedList',
+          innerText: '',
+          children: [
+            {
+              label: 'ListItem',
+              innerText: '',
+              children: [
+                {
+                  label: 'Content',
+                  innerText: '',
+                  children: [
+                    {
+                      label: 'TypographyText',
+                      innerText: 'Heading',
+                      type: 'sub-heading'
+                    },
+                    {
+                      label: 'TypographyText',
+                      innerText: 'Description',
+                      type: 'one-liner-captions'
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
       BlueBasicList: {
         dummy_json: {
           label: 'BlueBasicList',
@@ -891,7 +926,7 @@ export const components = {
           'data-icon': 'download',
           children: [
             {
-              label: 'BulletedListItem',
+              label: 'ListItem',
               innerText: '',
               children: [
                 {

@@ -178,6 +178,7 @@ function SelectFormType (props) {
         return (
           <BulletedListEditForm pageId={props.pageId} data={componentData} />
         )
+      case 'BulletedListItem':
       case 'ListItem':
         return <ListItemEditForm pageId={props.pageId} data={componentData} />
       case 'NoticeItem':

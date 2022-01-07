@@ -47,13 +47,6 @@ export function ImageEditForm (props) {
       <div className={classes.typeSelectHeader}>
         <FormHeader title='Image' description='This is a desc' />
       </div>
-      <DropdownWithCaptionField
-        name='label'
-        onChange={onChange}
-        fieldName='Option select'
-        menu={menu}
-        value={data.label ? data.label : props.type}
-      />
       <ImageEditField
         fieldName='Image Select'
         src={data.src}

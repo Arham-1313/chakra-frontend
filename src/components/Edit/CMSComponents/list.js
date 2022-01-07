@@ -61,7 +61,7 @@ export function ListEditForm (props) {
           month: '',
           children: [
             {
-              label: '',
+              label: 'Info',
               innerText: '',
               children: [
                 {
@@ -214,15 +214,27 @@ export function ListItemEditForm (props) {
   }
 
   React.useEffect(() => {
-    setData({
-      ...props.data
-    })
+    if (props.data.children && props.data.children[0].label === 'Content') {
+      setData({
+        ...props.data.children[0]
+      })
+    } else {
+      setData({
+        ...props.data
+      })
+    }
   }, [])
 
   React.useEffect(() => {
-    setData({
-      ...props.data
-    })
+    if (props.data.children && props.data.children[0].label === 'Content') {
+      setData({
+        ...props.data.children[0]
+      })
+    } else {
+      setData({
+        ...props.data
+      })
+    }
   }, [props.data, editStore])
 
   const dispatch = useDispatch()
@@ -263,7 +275,16 @@ export function ListItemEditForm (props) {
         dispatch={dispatch}
         pageId={props.pageId}
         activeComponentId={editStore.activeComponentId}
-        data={data}
+        data={
+          props.data.children && props.data.children[0].label === 'Content'
+            ? {
+                label: 'ListItem',
+                id: props.data.id,
+                innerText: '',
+                children: [{ ...data }]
+              }
+            : data
+        }
         pageJson={editStore.pageJson}
       />
     </>
