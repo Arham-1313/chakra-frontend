@@ -443,7 +443,7 @@ export function EventItemEditForm (props) {
         onChange={onEventDescChange}
       />
       <TextEditField
-        fieldName='Event Day'
+        fieldName='Event Date'
         size='small'
         rows={1}
         name='day'

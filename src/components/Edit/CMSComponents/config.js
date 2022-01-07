@@ -66,7 +66,7 @@ export const components = {
       'QuoteCard',
       'Slider',
       'FlexBox',
-      'List',
+      'Lists',
       'BasicList',
       'BasicBlueList',
       'BulletedList',
@@ -81,7 +81,7 @@ export const components = {
     fortysixty: [
       'TitleBar',
       'Iframe',
-      'List',
+      'Lists',
       'BasicList',
       'BasicBlueList',
       'BulletedList',
@@ -116,7 +116,7 @@ export const components = {
       'QuoteCard',
       'Slider',
       'FlexBox',
-      'List',
+      'Lists',
       'BasicList',
       'BasicBlueList',
       'BulletedList',
@@ -131,7 +131,7 @@ export const components = {
     sixtyforty: [
       'TitleBar',
       'Iframe',
-      'List',
+      'Lists',
       'BasicList',
       'BasicBlueList',
       'BulletedList',
@@ -169,7 +169,7 @@ export const components = {
       'QuoteCard',
       'Slider',
       'FlexBox',
-      'List',
+      'Lists',
       'BasicList',
       'BasicBlueList',
       'BulletedList',
@@ -207,7 +207,7 @@ export const components = {
     active_first: [
       'TitleBar',
       'Iframe',
-      'List',
+      'Lists',
       'BasicList',
       'BasicBlueList',
       'BulletedList',
@@ -252,7 +252,7 @@ export const components = {
     active_second: [
       'TitleBar',
       'Iframe',
-      'List',
+      'Lists',
       'BasicList',
       'BasicBlueList',
       'BulletedList',
@@ -719,7 +719,7 @@ export const components = {
       'Accordion',
       'ImageAccordion',
       'Slider',
-      'List',
+      'Lists',
       'BasicList',
       'BasicBlueList',
       'BulletedList',
@@ -731,7 +731,7 @@ export const components = {
       'Accordion',
       'ImageAccordion',
       'Slider',
-      'List',
+      'Lists',
       'BasicList',
       'BasicBlueList',
       'BulletedList',
@@ -842,7 +842,7 @@ export const components = {
         },
         active: [
           'Description',
-          'List',
+          'Lists',
           'BulletedList',
           'Links',
           'ArrowLink',
@@ -989,7 +989,7 @@ export const components = {
       innerText: '',
       children: [
         { label: 'TypographyText', innerText: '', type: 'section-heading' },
-        { label: 'Button', innerText: '', link: '#' }
+        { label: 'TextLink', innerText: '', link: '#' }
       ]
     }
   },
