@@ -1,4 +1,3 @@
-import axios from 'axios'
 import { apiClient } from '../../../src/utils/apiClient'
 import {
   createDuplicateNodeAPI,
@@ -34,7 +33,7 @@ export const setActiveNode = activeNode => {
 export const createDuplicateNode = (pageId, title, callback) => {
   return async dispatch => {
     try {
-      const res = await axios.post(createDuplicateNodeAPI(pageId), {
+      const res = await apiClient.post(createDuplicateNodeAPI(pageId), {
         withCredentials: true,
         title: title
       })

@@ -10,7 +10,7 @@ import React, { useEffect, useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { fetchData } from '../../../redux/actions/Preview/index'
 import Component404 from '../common/Component404'
-import { getLinkForPageUrl } from '../../../redux/urls'
+import { getLinkForPageUrl } from '../../../urls'
 import { apiClient } from '../../utils/apiClient'
 
 function Iframe(props) {
@@ -39,7 +39,7 @@ function PreviewComp(props) {
   const fetchLink = async pageId => {
     try {
       const res = await apiClient.get(getLinkForPageUrl(pageId), {
-        withCredentials: true,
+        withCredentials: true
       })
       const data = res.data
       setSpNode(data['special_node'])
