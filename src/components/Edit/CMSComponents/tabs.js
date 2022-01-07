@@ -109,6 +109,9 @@ export function TabEditForm (props) {
 
   const getActiveKeyword = () => {
     const parent = getParent(editStore.activeComponentId, editStore.pageJson)
+    if (parent === null) {
+      return 'active_primary'
+    }
     if (parent.type === 'primary') {
       return 'active_primary'
     } else return 'active_secondary'

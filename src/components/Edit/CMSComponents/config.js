@@ -124,7 +124,7 @@ export const components = {
       'Links',
       'ArrowLink',
       'TextLink',
-
+      'TextCard',
       'MultiButton',
       'NumberedList'
     ],
@@ -782,7 +782,8 @@ export const components = {
       'NumberedCard',
       'SpotlightCard',
       'StatsCard',
-      'TextCard'
+      'TextCard',
+      'ProfilePlaceholder'
     ]
   },
   Accordion: {

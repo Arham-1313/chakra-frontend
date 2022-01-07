@@ -48,7 +48,7 @@ export function QuoteCardEditForm (props) {
           <TextEditField
             name='description'
             onChange={onChangeDesc}
-            fieldName='Description'
+            fieldName='Quote'
             size='normal'
             rows={1}
             value={data.children[0].innerText ? data.children[0].innerText : ''}

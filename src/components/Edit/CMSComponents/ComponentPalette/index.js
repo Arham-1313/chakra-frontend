@@ -24,6 +24,7 @@ import TabsIcon from '../../../../../public/assets/icons/component-icons/tabs.sv
 import CarouselIcon from '../../../../../public/assets/icons/component-icons/carousel.svg'
 import IframeIcon from '../../../../../public/assets/icons/component-icons/iframe.svg'
 import TitleBarIcon from '../../../../../public/assets/icons/component-icons/titlebar.svg'
+import TableIcon from '../../../../../public/assets/icons/component-icons/table.svg'
 import { addChildComponentJSON, getActive } from '../utils'
 import { useSelector, useDispatch } from 'react-redux'
 import clsx from 'clsx'
@@ -64,7 +65,8 @@ const ICON_LIST = [
   'Lists',
   'Carousel',
   'Iframe',
-  'TitleBar'
+  'TitleBar',
+  'Table'
 ]
 
 export function GetIcon (props) {
@@ -99,6 +101,8 @@ export function GetIcon (props) {
       return <IframeIcon className={className} />
     case 'TitleBar':
       return <TitleBarIcon classeName={className} />
+    case 'Table':
+      return <TableIcon classeName={className} />
     default:
       return null
   }
@@ -193,10 +197,7 @@ export default function ComponentPalette (props) {
                     key={childEntry.key}
                     disableRipple
                     onClick={e => {
-                      addComponent(childEntry)
-                      const newOpen = open
-                      newOpen[entry[0]] = false
-                      setOpen({ ...newOpen })
+                      onClick(e, childEntry)
                     }}
                     disabled={!activeButtons.includes(childEntry[0])}
                     className={classes.menuItem}
