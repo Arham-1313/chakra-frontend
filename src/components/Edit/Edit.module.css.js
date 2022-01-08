@@ -10,7 +10,8 @@ const useStyles = makeStyles({
     height: '100%'
   },
   gridItem: {
-    height: '100%'
+    height: '100%',
+    overflowY: 'scroll'
   },
   gridItemEditForm: {
     height: '85%',
