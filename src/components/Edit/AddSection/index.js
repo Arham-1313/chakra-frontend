@@ -99,7 +99,7 @@ export default function AddSection (props) {
         onClick={handleClickOpen}
         className={classes.button}
       >
-        Open form dialog
+        Add New Section
       </StyledButton>
       <Dialog open={open} onClose={handleClose}>
         <MuiDialogTitle>

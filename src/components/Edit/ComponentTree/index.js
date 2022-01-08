@@ -13,6 +13,7 @@ import useStyles from './ComponentTree.module.css'
 import { StyledTypographyDark } from '../../../../styles/typography.module.css'
 import DeleteIcon from '../../../../public/assets/icons/delete.svg'
 import { deleteComponent } from '../CMSComponents/utils'
+import { getTitle, whitelistChildren, whitelistFirstChild } from './utils'
 
 // TO DO: Add styling and redux
 function MinusSquare (props) {
@@ -44,26 +45,6 @@ function CloseSquare (props) {
   )
 }
 
-const whitelistChildren = [
-  'DescriptionCard',
-  'ImageDescCard',
-  'NumberedCard',
-  'QuoteCard',
-  'ContactCard',
-  'CompleteInfoCard',
-  'FacultyCard',
-  'IconCard',
-  'SpotLightCard',
-  'StatsCard',
-  'TextCard',
-  'ImageCard',
-  'ListItem',
-  'BulletedListItem',
-  'EventItem',
-  'TitleBar',
-  'PublicationListItem'
-]
-const whitelistFirstChild = ['NormalAccordion', 'Item', 'ImageAccordion']
 const StyledTreeItem = withStyles(theme => ({
   iconContainer: {
     '& .close': {
@@ -77,42 +58,11 @@ const StyledTreeItem = withStyles(theme => ({
   }
 }))(props => <TreeItem {...props} />)
 
-const title = props => {
-  let label = props.labelText
-  if (props.labelText === 'Tab') {
-    label = props.innerText
-  } else if (props.children) {
-    if (props.children[0]) {
-      if (props.children[0].label === 'TypographyText') {
-        label = props.children[0].innerText
-      } else if (
-        props.children[0].label === 'TitleBar' ||
-        props.children[0].label === 'Info'
-      ) {
-        label = props.children[0].children[0].innerText
-      } else if (props.children[0].label === 'Image') {
-        if (props.children[1]) {
-          if (props.children[1].label === 'TypographyText') {
-            label = props.children[1].innerText
-          } else if (
-            props.children[1].label === 'TitleBar' ||
-            props.children[1].label === 'Info'
-          ) {
-            label = props.children[1].children[0].innerText
-          }
-        }
-      }
-    }
-  }
-  label = label === '' ? props.labelText : label
-  return <StyledTypographyDark>{label}</StyledTypographyDark>
-}
-
 const TreeLabel = props => {
   const classes = useStyles()
   return (
     <div className={classes.treeLabel}>
-      {Array.isArray(props.children) === true && title(props)}
+      {Array.isArray(props.children) === true && getTitle(props)}
       {Array.isArray(props.children) === false && (
         <StyledTypographyDark>{props.labelText}</StyledTypographyDark>
       )}
@@ -157,11 +107,12 @@ export default function ComponentTree (props) {
         <TreeLabel
           labelText={nodes.label}
           innerText={nodes.innerText}
-          children={nodes.children}
           onIconClick={e => {
             onDelete(nodes.id)
           }}
-        />
+        >
+          {nodes.children}
+        </TreeLabel>
       }
       onClick={e => {
         setComponentId(e, nodes.id)

@@ -54,10 +54,3 @@ If using vscode
   ```
 
 - Override this only in the workspace setting for frontend
-
-## Author
-
-👤 **ayush bansal**
-
-- Website: http://ayu023ban.github.io
-- Github: [@ayu023ban](https://github.com/ayu023ban)
