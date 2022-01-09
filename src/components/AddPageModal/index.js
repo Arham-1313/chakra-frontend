@@ -18,7 +18,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { fetchNodes, makeNewPage } from '../../../redux/actions/Home'
 import { apiClient } from '../../utils/apiClient'
 
-export default function AddPageModal() {
+export default function AddPageModal () {
   const styles = useStyles()
   const [personName, setPersonName] = useState()
   const [parentNode, setParentNode] = useState('')
@@ -34,13 +34,13 @@ export default function AddPageModal() {
   const handleSearchRequest = () => {
     apiClient
       .get(getUserSearchAPIUrl(searchName), {
-        withCredentials: true,
+        withCredentials: true
       })
       .then(function (response) {
         const arr = response.data.map(person => {
           return {
             id: person.id,
-            name: person.username,
+            name: person.username
           }
         })
         setOptions(arr)
@@ -62,7 +62,7 @@ export default function AddPageModal() {
     { id: 2, name: 'TEMPLATE 2' },
     { id: 3, name: 'TEMPLATE 3' },
     { id: 4, name: 'TEMPLATE 4' },
-    { id: 3, name: 'TEMPLATE 5' },
+    { id: 3, name: 'TEMPLATE 5' }
   ]
 
   const handleChangeParentNode = event => {
@@ -88,11 +88,14 @@ export default function AddPageModal() {
     setOpen(false)
   }
   const handleSubmit = event => {
+    if (parentNode === '') {
+      console.log('NULL NODE!')
+    }
     const data = {
       title: title,
       description: description,
       parent_node_pk: parentNode,
-      page_maintainers: personName,
+      page_maintainers: personName
     }
     dispatch(
       makeNewPage(data, () => {
@@ -128,6 +131,7 @@ export default function AddPageModal() {
                   className={styles.specialnode}
                   size='small'
                   variant='outlined'
+                  required
                 >
                   <InputLabel
                     id='labelSpecialNode'
@@ -156,6 +160,7 @@ export default function AddPageModal() {
                   className={styles.parentnode}
                   size='small'
                   variant='outlined'
+                  required
                 >
                   <InputLabel
                     id='labelParentNode'
@@ -184,6 +189,7 @@ export default function AddPageModal() {
               <FormControl
                 className={styles.textfieldControl}
                 variant='outlined'
+                required
               >
                 <InputLabel
                   shrink
@@ -205,6 +211,8 @@ export default function AddPageModal() {
               <FormControl
                 className={styles.textfieldControl}
                 variant='outlined'
+                required
+                displayEmpty
               >
                 <InputLabel
                   shrink
@@ -230,6 +238,7 @@ export default function AddPageModal() {
                   className={styles.initialtemplate}
                   size='small'
                   variant='outlined'
+                  displayEmpty
                 >
                   <InputLabel
                     id='initialtemplate'
@@ -274,7 +283,7 @@ export default function AddPageModal() {
                         placeholder='Search user'
                         InputLabelProps={{
                           shrik: true,
-                          className: styles.selectfieldLabel,
+                          className: styles.selectfieldLabel
                         }}
                       />
                     )}
@@ -296,6 +305,7 @@ export default function AddPageModal() {
               onClick={handleSubmit}
               variant='contained'
               style={{ width: '12.5rem' }}
+              disabled={title === '' || description === '' || parentNode === ''}
             >
               Create New Page
             </StyledButton>

@@ -13,11 +13,9 @@ import Component404 from '../common/Component404'
 import { getLinkForPageUrl } from '../../../urls'
 import { apiClient } from '../../utils/apiClient'
 
-function Iframe(props) {
+function Iframe (props) {
   const classes = useStyles()
-  useEffect(() => {
-    console.log('Iframe rendering', props.src)
-  })
+  useEffect(() => {})
 
   return (
     <div>
@@ -26,7 +24,7 @@ function Iframe(props) {
   )
 }
 
-function PreviewComp(props) {
+function PreviewComp (props) {
   const [errorfetching, setErrorFetching] = React.useState(false)
   const [htmlBlobUrl, setHtmlBlobUrl] = React.useState('')
   const [spNode, setSpNode] = React.useState('')
@@ -72,15 +70,11 @@ function PreviewComp(props) {
 
   useEffect(() => {
     if (previewStore.loading === false) {
-      console.log(`${previewStore.data}`)
       getGeneratedPageURL(`${previewStore.data}`, 'text/html')
     }
   }, [previewStore.loading])
 
-  useEffect(() => {
-    console.log('Iframe src', htmlBlobUrl)
-    console.log('URL', htmlBlobUrl)
-  }, [htmlBlobUrl])
+  useEffect(() => {}, [htmlBlobUrl])
 
   const previewStyles = useStyles()
 

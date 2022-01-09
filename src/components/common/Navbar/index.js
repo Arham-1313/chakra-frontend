@@ -35,9 +35,7 @@ function Navbar () {
 
   const loginStore = useSelector(state => state.login)
 
-  React.useEffect(() => {
-    console.log('STORE', loginStore)
-  }, [loginStore])
+  React.useEffect(() => {}, [loginStore])
 
   const dispatch = useDispatch()
   const handleClick = event => {
