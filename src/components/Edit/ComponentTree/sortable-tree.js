@@ -35,15 +35,7 @@ export default function ComponentTree (props) {
     dispatch(setActiveComponentId(id))
   }
 
-  const canDrop = ({
-    node,
-    // prevPath,
-    prevParent,
-    // prevTreeIndex,
-    // nextPath,
-    nextParent
-    // nextTreeIndex
-  }) => {
+  const canDrop = ({ node, prevParent, nextParent }) => {
     if (nextParent === null) {
       if (prevParent === null) return true
       else return false
@@ -52,7 +44,6 @@ export default function ComponentTree (props) {
       nextParent.label,
       getActiveKeyword(nextParent, pageJson)
     )
-
     if (node.label === 'FirstContainer' || node.label === 'SecondContainer') {
       return prevParent.label === nextParent.label
     }
@@ -64,6 +55,18 @@ export default function ComponentTree (props) {
     }
     if (node.label === 'Tab') {
       return nextParent.label === 'TabContainer'
+    }
+    if (node.label === 'Item') {
+      return (
+        nextParent.label === 'ImageAccordion' ||
+        nextParent.label === 'NormalAccordion'
+      )
+    }
+    if (
+      nextParent.label === 'ImageAccordion' ||
+      nextParent.label === 'NormalAccordion'
+    ) {
+      return node.label === 'Item'
     }
     if (activeLabels === null || activeLabels === undefined) {
       return false
