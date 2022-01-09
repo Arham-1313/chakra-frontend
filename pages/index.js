@@ -30,6 +30,9 @@ export default function Home (props) {
     }
   }, [])
   React.useEffect(() => {
+    if (loggedIn === true) {
+      Router.push('/home')
+    }
     if (gotoLogin()) {
       Router.push('/login')
     }

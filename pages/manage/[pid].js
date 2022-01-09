@@ -1,5 +1,11 @@
 import BasicLayout from '../../layouts/BasicLayout'
-import { Box, Button, Grid, Typography } from '@material-ui/core'
+import {
+  Box,
+  Button,
+  Grid,
+  Typography,
+  CircularProgress
+} from '@material-ui/core'
 import useStyles from './index.module.css'
 import { colors } from '../../styles/colors.module.css'
 import LeftArrowIcon from '../../public/assets/icons/leftArrow.svg'
@@ -7,23 +13,40 @@ import ActivityFeed from '../../src/components/Manage/ActivityFeed'
 import FileManager from '../../src/components/Manage/FileManager'
 import PageSEO from '../../src/components/Manage/PageSEO'
 import PageAccess from '../../src/components/Manage/PageAccess'
+import PromiseAction from '../../redux/actions/Login/promiseAction'
 import PageAnalytics from '../../src/components/Manage/PageAnalytics'
 import { useEffect, useState } from 'react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { useRouter } from 'next/router'
+import Router from 'next/router'
 import {
   deletePage,
   getManagePageJson,
   getPageActivities,
   getPageFiles,
-  getPageMaintainers,
+  getPageMaintainers
 } from '../../redux/actions/Manage'
 
-export default function Home() {
+export default function Home () {
   const classes = useStyles()
   const dispatch = useDispatch()
   const [pid, setPid] = useState(null)
   const router = useRouter()
+
+  const loginStore = useSelector(state => state.login)
+  const loginUser = () => {
+    dispatch(PromiseAction(null))
+  }
+
+  useEffect(() => {
+    loginUser()
+  }, [])
+
+  useEffect(() => {
+    if (loginStore.loggedIn === false) {
+      Router.push('/login')
+    }
+  }, [loginStore])
 
   useEffect(() => {
     const x = router.query
@@ -47,7 +70,7 @@ export default function Home() {
       })
     )
   }
-  return (
+  return loginStore.loggedIn === true ? (
     <BasicLayout>
       <Box style={{ padding: '40px 50px' }} className={classes.manageContainer}>
         <Grid container>
@@ -106,5 +129,9 @@ export default function Home() {
         </Grid>
       </Box>
     </BasicLayout>
+  ) : loginStore.loggedIn === undefined ? (
+    <CircularProgress />
+  ) : (
+    <div></div>
   )
 }

@@ -1,16 +1,14 @@
 import SidebarLayout from '../../layouts/SidebarLayout'
 import {
   Box,
-  Button,
-  SvgIcon,
   Typography,
   Grid,
   Dialog,
   IconButton,
   FormControl,
   InputLabel,
-  Select,
-  TextField
+  TextField,
+  CircularProgress
 } from '@material-ui/core'
 import CloseIcon from '@material-ui/icons/Close'
 import MuiAccordion from '@material-ui/core/Accordion'
@@ -35,6 +33,7 @@ import {
 import { StyledButton } from '../../styles/button.module.css'
 import Router from 'next/router'
 import AddPageModal from '../../src/components/AddPageModal'
+import PromiseAction from '../../redux/actions/Login/promiseAction'
 
 export default function Home () {
   const classes = useStyles()
@@ -47,6 +46,21 @@ export default function Home () {
   const [duplicateNodeTitle, setDuplicateNodeTitle] = useState('')
   const [selectedPageId, setSelectedPageId] = useState()
   const [openDialog, setOpenDialog] = useState(false)
+
+  const loginStore = useSelector(state => state.login)
+  const loginUser = () => {
+    dispatch(PromiseAction(null))
+  }
+
+  useEffect(() => {
+    loginUser()
+  }, [])
+
+  useEffect(() => {
+    if (loginStore.loggedIn === false) {
+      Router.push('/login')
+    }
+  }, [loginStore])
 
   useEffect(() => {
     dispatch(getHomepageNode())
@@ -193,7 +207,7 @@ export default function Home () {
     )
   }
 
-  return (
+  return loginStore.loggedIn === true ? (
     <SidebarLayout>
       <Box className={classes.homeContainer}>
         <Box className={classes.headerFlex}>
@@ -252,5 +266,9 @@ export default function Home () {
       </Box>
       {renderDialog()}
     </SidebarLayout>
+  ) : loginStore.loggedIn === undefined ? (
+    <CircularProgress />
+  ) : (
+    <div></div>
   )
 }

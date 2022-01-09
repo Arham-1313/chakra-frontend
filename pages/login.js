@@ -26,7 +26,7 @@ export default function Authenticate (props) {
 
   React.useEffect(() => {
     if (loggedIn === true) {
-      Router.push('/')
+      Router.push('/home')
     }
   }, [loggedIn])
 

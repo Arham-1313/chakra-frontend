@@ -33,7 +33,11 @@ function Navbar () {
     shallowEqual
   )
 
-  React.useEffect(() => {}, [login])
+  const loginStore = useSelector(state => state.login)
+
+  React.useEffect(() => {
+    console.log('STORE', loginStore)
+  }, [loginStore])
 
   const dispatch = useDispatch()
   const handleClick = event => {
@@ -67,50 +71,52 @@ function Navbar () {
         <Box className={navStyles.rightNavbar}>
           <StyledButton variant='contained'>Explore UI Library</StyledButton>
 
-          {loggedIn === true && user !== null && user !== undefined && (
-            <div>
-              <IconButton className={navStyles.avatar} onClick={handleClick}>
-                <Avatar src={user.display_picture} />
-              </IconButton>
-              <Menu
-                anchorEl={anchorEl}
-                open={open}
-                onClose={handleClose}
-                className={navStyles.menu}
-                onKeyDown={e => e.stopPropagation()}
-                PaperProps={{
-                  style: {
-                    backgroundColor: colors.white,
-                    boxShadow: 'none'
-                  }
-                }}
-              >
-                <MenuItem disableRipple onClick={handleClose}>
-                  <ListItemText className={navStyles.name}>
-                    {user.username}
-                  </ListItemText>
-                </MenuItem>
-                <MenuItem disableRipple onClick={handleClose}>
-                  <ListItemText className={navStyles.role}>
-                    {user.is_cms_admin ? 'CMS-Admin' : 'CMS-User'}
-                  </ListItemText>
-                </MenuItem>
-                <Divider className={navStyles.divider} />
-                <MenuItem
-                  disableRipple
-                  onClick={logout}
-                  className={navStyles.logout}
+          {loginStore.loggedIn === true &&
+            loginStore.user !== null &&
+            loginStore.user !== undefined && (
+              <div>
+                <IconButton className={navStyles.avatar} onClick={handleClick}>
+                  <Avatar src={loginStore.user.display_picture} />
+                </IconButton>
+                <Menu
+                  anchorEl={anchorEl}
+                  open={open}
+                  onClose={handleClose}
+                  className={navStyles.menu}
+                  onKeyDown={e => e.stopPropagation()}
+                  PaperProps={{
+                    style: {
+                      backgroundColor: colors.white,
+                      boxShadow: 'none'
+                    }
+                  }}
                 >
-                  <ListItemIcon>
-                    <ExitToAppIcon />
-                  </ListItemIcon>
-                  <ListItemText className={navStyles.logoutText}>
-                    Logout
-                  </ListItemText>
-                </MenuItem>
-              </Menu>
-            </div>
-          )}
+                  <MenuItem disableRipple onClick={handleClose}>
+                    <ListItemText className={navStyles.name}>
+                      {loginStore.user.username}
+                    </ListItemText>
+                  </MenuItem>
+                  <MenuItem disableRipple onClick={handleClose}>
+                    <ListItemText className={navStyles.role}>
+                      {loginStore.user.is_cms_admin ? 'CMS-Admin' : 'CMS-User'}
+                    </ListItemText>
+                  </MenuItem>
+                  <Divider className={navStyles.divider} />
+                  <MenuItem
+                    disableRipple
+                    onClick={logout}
+                    className={navStyles.logout}
+                  >
+                    <ListItemIcon>
+                      <ExitToAppIcon />
+                    </ListItemIcon>
+                    <ListItemText className={navStyles.logoutText}>
+                      Logout
+                    </ListItemText>
+                  </MenuItem>
+                </Menu>
+              </div>
+            )}
         </Box>
       </Toolbar>
     </AppBar>
