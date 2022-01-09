@@ -7,12 +7,16 @@ import Router from 'next/router'
 import { useSelector, useDispatch } from 'react-redux'
 import CircularProgress from '@material-ui/core/CircularProgress'
 import PromiseAction from '../../redux/actions/Login/promiseAction'
+import { getPageInfo } from '../../redux/actions/Common'
+import Header from '../../src/components/common/Header'
 
-export default function PageEditForm () {
+export default function PageEditForm() {
   const [pageId, setPid] = useState(null)
   const router = useRouter()
   const loginStore = useSelector(state => state.login)
+  const pageInfo = useSelector(state => state.common.pageInfo)
   const dispatch = useDispatch()
+
   const loginUser = () => {
     dispatch(PromiseAction(null))
   }
@@ -33,10 +37,18 @@ export default function PageEditForm () {
       setPid(pid)
     }
   }, [router])
+  useEffect(() => {
+    dispatch(getPageInfo(pageId))
+  }, [pageId, dispatch])
 
-  useEffect(() => {}, [pageId])
   return loginStore.loggedIn === true ? (
     <BasicLayout>
+      <Header
+        special_node={pageInfo.special_node}
+        parent_node={pageInfo.parent_node}
+        title={pageInfo.title}
+        link={pageInfo.link}
+      />
       {pageId && pageId !== undefined && <Edit pageId={pageId} />}
     </BasicLayout>
   ) : loginStore.loggedIn === undefined ? (

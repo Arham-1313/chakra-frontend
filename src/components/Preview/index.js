@@ -1,7 +1,4 @@
 import { Box, Typography, Button } from '@material-ui/core'
-import ArrowBackIcon from '@material-ui/icons/ArrowBack'
-import ArrowForwardIosIcon from '@material-ui/icons/ArrowForwardIos'
-import InsertLinkIcon from '@material-ui/icons/InsertLink'
 import useStyles from './viewComp.module.css'
 import LaptopIcon from '@material-ui/icons/Laptop'
 import TabletAndroidIcon from '@material-ui/icons/TabletAndroid'
@@ -10,8 +7,8 @@ import React, { useEffect, useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { fetchData } from '../../../redux/actions/Preview/index'
 import Component404 from '../common/Component404'
-import { getLinkForPageUrl } from '../../../urls'
-import { apiClient } from '../../utils/apiClient'
+import { getPageInfo } from '../../../redux/actions/Common'
+import Header from '../common/Header'
 
 function Iframe (props) {
   const classes = useStyles()
@@ -27,40 +24,29 @@ function Iframe (props) {
 function PreviewComp (props) {
   const [errorfetching, setErrorFetching] = React.useState(false)
   const [htmlBlobUrl, setHtmlBlobUrl] = React.useState('')
-  const [spNode, setSpNode] = React.useState('')
-  const [pNode, setPNode] = React.useState('')
-  const [link, setLink] = React.useState('')
-  const [title, setTitle] = React.useState('')
   const previewStore = useSelector(state => state.preview)
+  const pageInfo = useSelector(state => state.common.pageInfo)
   const dispatch = useDispatch()
-
-  const fetchLink = async pageId => {
-    try {
-      const res = await apiClient.get(getLinkForPageUrl(pageId), {
-        withCredentials: true
-      })
-      const data = res.data
-      setSpNode(data['special_node'])
-      setPNode(data['parent_node'])
-      setLink(data['link'])
-      setTitle(data['title'])
-    } catch (err) {
-      setErrorFetching(true)
-      console.log(err)
-    }
-  }
 
   useEffect(() => {
     dispatch(
       fetchData(props.pageId, status => {
         if (status !== 200) {
           setErrorFetching(true)
-        } else {
-          fetchLink(props.pageId)
         }
       })
     )
-  }, [props.pageId])
+
+    dispatch(
+      getPageInfo(
+        props.pageId,
+        () => {},
+        err => {
+          setErrorFetching(true)
+        }
+      )
+    )
+  }, [props.pageId, dispatch])
 
   const getGeneratedPageURL = (code, type) => {
     const blob = new Blob([code], { type })
@@ -95,32 +81,12 @@ function PreviewComp (props) {
     case false:
       return (
         <Box className={previewStyles.view}>
-          <Box className={previewStyles.titleBlock}>
-            <Box className={previewStyles.titleLeft}>
-              <ArrowBackIcon className={previewStyles.arrowBack} />
-              <span className={previewStyles.space1} />
-              <Box className={previewStyles.titleGroup}>
-                <Typography className={previewStyles.specialNode}>
-                  {spNode !== '' && spNode}
-                </Typography>
-                <ArrowForwardIosIcon className={previewStyles.arrowFront} />
-                <Typography className={previewStyles.parentNode}>
-                  {pNode !== '' && pNode}
-                </Typography>
-                <ArrowForwardIosIcon className={previewStyles.arrowFront} />
-                <Typography className={previewStyles.pageTitle}>
-                  {title}
-                </Typography>
-              </Box>
-            </Box>
-            <Box className={previewStyles.titleRight}>
-              <InsertLinkIcon className={previewStyles.arrowFront} />
-              <span className={previewStyles.space2} />
-              <Typography className={previewStyles.pageLink}>
-                {link !== '' && link}
-              </Typography>
-            </Box>
-          </Box>
+          <Header
+            special_node={pageInfo.special_node}
+            parent_node={pageInfo.parent_node}
+            title={pageInfo.title}
+            link={pageInfo.link}
+          />
           <Box className={previewStyles.editBlock}>
             <Box className={previewStyles.displayMode}>
               <LaptopIcon

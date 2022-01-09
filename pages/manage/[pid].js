@@ -26,12 +26,14 @@ import {
   getPageFiles,
   getPageMaintainers
 } from '../../redux/actions/Manage'
+import { getPageInfo } from '../../redux/actions/Common'
 
-export default function Home () {
+export default function Home() {
   const classes = useStyles()
   const dispatch = useDispatch()
   const [pid, setPid] = useState(null)
   const router = useRouter()
+  const pageInfo = useSelector(state => state.common.pageInfo)
 
   const loginStore = useSelector(state => state.login)
   const loginUser = () => {
@@ -62,6 +64,7 @@ export default function Home () {
       dispatch(getPageMaintainers(pid))
       dispatch(getPageFiles(pid))
       dispatch(getManagePageJson(pid, status => {}))
+      dispatch(getPageInfo(pid))
     }
   }, [pid, dispatch])
 
@@ -93,7 +96,7 @@ export default function Home () {
                   </span>
                   <Box display='flex' flexDirection='column'>
                     <Typography style={{ color: colors.ns8 }}>
-                      Maintain (Page Title) page <br />
+                      Maintain {pageInfo.title} page <br />
                       <Typography
                         style={{ color: colors.ns6, fontSize: '0.875rem' }}
                       >

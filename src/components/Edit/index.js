@@ -9,10 +9,11 @@ import { useSelector, useDispatch } from 'react-redux'
 import { useEffect } from 'react'
 import { Box } from '@material-ui/core'
 
-export default function Edit (props) {
+export default function Edit(props) {
   const classes = useStyles()
   const dispatch = useDispatch()
   const pageJson = useSelector(state => state.edit.pageJson)
+  const pageInfo = useSelector(state => state.common.pageInfo)
   useEffect(() => {}, [pageJson])
 
   const callback = res => {
