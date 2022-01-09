@@ -35,7 +35,7 @@ import Router from 'next/router'
 import AddPageModal from '../../src/components/AddPageModal'
 import PromiseAction from '../../redux/actions/Login/promiseAction'
 
-export default function Home () {
+export default function Home() {
   const classes = useStyles()
 
   const dispatch = useDispatch()
@@ -132,19 +132,25 @@ export default function Home () {
         <Grid item xs={4}>
           <Box className={classes.iconFlex}>
             <EditIcon
+              style={{ cursor: 'pointer' }}
               onClick={() => {
                 Router.push(`/edit/${page.id}`)
               }}
             />
             <ViewIcon
+              style={{ cursor: 'pointer' }}
               onClick={() => {
                 Router.push(`/preview/${page.id}`)
               }}
             />
             {page.can_duplicate && (
-              <DuplicateIcon onClick={() => handleOpenDialog(page.id)} />
+              <DuplicateIcon
+                style={{ cursor: 'pointer' }}
+                onClick={() => handleOpenDialog(page.id)}
+              />
             )}
             <SettingIcon
+              style={{ cursor: 'pointer' }}
               onClick={() => {
                 Router.push(`/manage/${page.id}`)
               }}
