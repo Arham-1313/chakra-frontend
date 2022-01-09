@@ -3,6 +3,9 @@ import { useEffect } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { TreeView, TreeItem } from '@material-ui/lab'
 import { SvgIcon, Divider, Box } from '@material-ui/core'
+import { HTML5Backend } from 'react-dnd-html5-backend'
+import { DndProvider, useDrop, useDrag } from 'react-dnd'
+
 import { alpha, withStyles } from '@material-ui/core/styles'
 import AddSection from '../AddSection'
 import {
@@ -99,34 +102,45 @@ export default function ComponentTree (props) {
   // Re Render the component every time the global pageJson updates
   useEffect(() => {}, [editStore.pageJson])
 
-  const renderTree = nodes => (
-    <StyledTreeItem
-      key={nodes.id}
-      nodeId={String(nodes.id)}
-      label={
-        <TreeLabel
-          labelText={nodes.label}
-          innerText={nodes.innerText}
-          onIconClick={e => {
-            onDelete(nodes.id)
-          }}
-        >
-          {nodes.children}
-        </TreeLabel>
-      }
-      onClick={e => {
-        setComponentId(e, nodes.id)
-      }}
-    >
-      {!whitelistChildren.includes(nodes.label) && Array.isArray(nodes.children)
-        ? nodes.children.map(
-            (node, index) =>
-              !(index === 0 && whitelistFirstChild.includes(nodes.label)) &&
-              renderTree(node)
-          )
-        : null}
-    </StyledTreeItem>
-  )
+  const renderTree = nodes => {
+    // const [{ isDragging }, drag] = useDrag(() => ({
+    //   type: nodes.label,
+    //   item: { id: nodes.id },
+    //   collect: monitor => ({
+    //     isDragging: !!monitor.isDragging()
+    //   })
+    // }))
+    return (
+      <StyledTreeItem
+        // ref={drag}
+        key={nodes.id}
+        nodeId={String(nodes.id)}
+        label={
+          <TreeLabel
+            labelText={nodes.label}
+            innerText={nodes.innerText}
+            onIconClick={e => {
+              onDelete(nodes.id)
+            }}
+          >
+            {nodes.children}
+          </TreeLabel>
+        }
+        onClick={e => {
+          setComponentId(e, nodes.id)
+        }}
+      >
+        {!whitelistChildren.includes(nodes.label) &&
+        Array.isArray(nodes.children)
+          ? nodes.children.map(
+              (node, index) =>
+                !(index === 0 && whitelistFirstChild.includes(nodes.label)) &&
+                renderTree(node)
+            )
+          : null}
+      </StyledTreeItem>
+    )
+  }
 
   return (
     <div className={classes.box}>
@@ -135,21 +149,23 @@ export default function ComponentTree (props) {
           Page Index
         </StyledTypographyDark>
         <Divider variant='middle' />
-        <TreeView
-          aria-label='customized'
-          defaultCollapseIcon={<MinusSquare />}
-          defaultExpanded={['root']}
-          defaultExpandIcon={<PlusSquare />}
-          defaultEndIcon={<CloseSquare />}
-          style={{ paddingTop: '6%', paddingLeft: '2%' }}
-        >
-          {editStore.isLoaded === true &&
-          Array.isArray(editStore.pageJson.children[1].children)
-            ? editStore.pageJson.children[1].children.map(node =>
-                renderTree(node)
-              )
-            : null}
-        </TreeView>
+        <DndProvider backend={HTML5Backend}>
+          <TreeView
+            aria-label='customized'
+            defaultCollapseIcon={<MinusSquare />}
+            defaultExpanded={['root']}
+            defaultExpandIcon={<PlusSquare />}
+            defaultEndIcon={<CloseSquare />}
+            style={{ paddingTop: '6%', paddingLeft: '2%' }}
+          >
+            {editStore.isLoaded === true &&
+            Array.isArray(editStore.pageJson.children[1].children)
+              ? editStore.pageJson.children[1].children.map(node =>
+                  renderTree(node)
+                )
+              : null}
+          </TreeView>
+        </DndProvider>
       </Box>
       <AddSection pageId={props.pageId} />
     </div>

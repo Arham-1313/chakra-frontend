@@ -239,8 +239,12 @@ export const getComponentFromConfig = componentLabel => {
 }
 
 export const getActive = (componentLabel, activeKeyword) => {
+  const keyword =
+    activeKeyword === null || activeKeyword === undefined
+      ? 'active'
+      : activeKeyword
   const conf = getComponentFromConfig(componentLabel)
-  if (conf !== null) return conf[activeKeyword]
+  if (conf !== null) return conf[keyword]
   return null
 }
 

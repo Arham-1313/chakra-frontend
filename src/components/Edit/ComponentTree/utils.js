@@ -1,4 +1,18 @@
 import { StyledTypographyDark } from '../../../../styles/typography.module.css'
+import { getParent } from '../CMSComponents/utils'
+
+export const getChildren = node => {
+  let kids = []
+  if (node.children) {
+    kids = [...node.children]
+  }
+  if (whitelistChildren.includes(node.label)) {
+    kids = []
+  } else if (whitelistFirstChild.includes(node.label)) {
+    kids.shift()
+  }
+  return kids
+}
 
 export const whitelistChildren = [
   'DescriptionCard',
@@ -22,8 +36,8 @@ export const whitelistChildren = [
 export const whitelistFirstChild = ['NormalAccordion', 'Item', 'ImageAccordion']
 
 export const getTitle = props => {
-  let label = props.labelText
-  if (props.labelText === 'Tab') {
+  let label = props.label
+  if (props.label === 'Tab') {
     label = props.innerText
   } else if (props.children) {
     if (props.children[0]) {
@@ -48,6 +62,39 @@ export const getTitle = props => {
       }
     }
   }
-  label = label === '' ? props.labelText : label
+  label = label === '' ? props.label : label
   return <StyledTypographyDark>{label}</StyledTypographyDark>
+}
+
+export const getActiveKeyword = (parentNode, pageJson) => {
+  const grandParentNode = getParent(parentNode.id, pageJson)
+  switch (parentNode.label) {
+    case 'FirstContainer':
+    case 'SecontContainer':
+      switch (grandParentNode.label) {
+        case 'HalfWidthContainer':
+          return 'halfwidth'
+        case 'SixtyFortyContainer':
+          return 'sixtyforty'
+        case 'FortySixtyContainer':
+          return 'fortysixty'
+        case 'EightyTwentyContainer':
+          return 'eightytwenty'
+        case 'TwentyEightyContainer':
+          return 'twentyeighty'
+        default:
+          return null
+      }
+    case 'Tab':
+      switch (grandParentNode.type) {
+        case 'primary':
+          return 'active_primary'
+        case 'secondary':
+          return 'active_secondary'
+        default:
+          return null
+      }
+    default:
+      return 'active'
+  }
 }

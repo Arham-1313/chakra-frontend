@@ -4,6 +4,7 @@ export const components = {
     active: [
       'Cards',
       'DescriptionCard',
+      'DescriptionCardContainer',
       'ImageDescriptionBox',
       'Slider',
       'FlexBox',
@@ -63,6 +64,7 @@ export const components = {
       'TitleBar',
       'Cards',
       'NumberedCard',
+      'NumberedCardContainer',
       'QuoteCard',
       'Slider',
       'FlexBox',
@@ -113,6 +115,7 @@ export const components = {
       'TitleBar',
       'Cards',
       'NumberedCard',
+      'NumberedCardContainer',
       'QuoteCard',
       'Slider',
       'FlexBox',
@@ -148,6 +151,7 @@ export const components = {
       'Iframe',
       'Description',
       'DescriptionCard',
+      'DescriptionCardContainer',
       'NumberedList'
     ],
     eightytwenty: ['Cards', 'ContactCard'],
@@ -166,6 +170,7 @@ export const components = {
       'TitleBar',
       'Cards',
       'NumberedCard',
+      'NumberedCardContainer',
       'QuoteCard',
       'Slider',
       'FlexBox',
@@ -223,7 +228,8 @@ export const components = {
       'Slider',
       'Iframe',
       'Description',
-      'DescriptionCard'
+      'DescriptionCard',
+      'DescriptionCardContainer'
     ],
     optional_fields: {
       'first-background': [
@@ -268,7 +274,8 @@ export const components = {
       'Slider',
       'Iframe',
       'Description',
-      'DescriptionCard'
+      'DescriptionCard',
+      'DescriptionCardContainer'
     ],
     optional_fields: {
       'first-background': [
@@ -777,9 +784,11 @@ export const components = {
       'Cards',
       'CompleteInfoCard',
       'DescriptionCard',
+      'DescriptionCardContainer',
       'FacultyCard',
       'IconCard',
       'NumberedCard',
+      'NumberedCardContainer',
       'SpotlightCard',
       'StatsCard',
       'TextCard',
