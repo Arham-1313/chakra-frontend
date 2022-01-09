@@ -34,7 +34,14 @@ const Header = ({ special_node, parent_node, title, link }) => {
       <Box className={previewStyles.titleRight}>
         <InsertLinkIcon className={previewStyles.arrowFront} />
         <span className={previewStyles.space2} />
-        <Typography className={previewStyles.pageLink}>{link}</Typography>
+        <Typography
+          className={previewStyles.pageLink}
+          onClick={() => {
+            window.open(link, '_blank')
+          }}
+        >
+          {link}
+        </Typography>
       </Box>
     </Box>
   )

@@ -93,7 +93,8 @@ const useStyles = makeStyles({
     fontSize: '0.875rem',
     lineHeight: '1rem',
     letterSpacing: '0.02rem',
-    color: colors.ns7
+    color: colors.ns7,
+    cursor: 'pointer'
   }
 })
 
