@@ -22,7 +22,7 @@ export const getPageJsonAPIUrl = id => {
 }
 
 export const getPublishAPIUrl = () => {
-  return `${BaseGeneratorAPIUrl()}/publish/`
+  return `${BaseGeneratorAPIUrl()}/publish_page/`
 }
 
 // Add Page Modal URLs

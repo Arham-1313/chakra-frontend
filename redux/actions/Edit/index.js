@@ -21,14 +21,16 @@ export const getPageJson = (pageId, callback) => {
   }
 }
 
-export const publishPage = pageId => {
+export const publishPage = (pageId, callback) => {
   return async dispatch => {
     try {
-      const res = await apiClient.post(getPublishAPIUrl())
+      const res = await apiClient.post(getPublishAPIUrl(), {
+        xml_page_pk: pageId
+      })
       dispatch({ type: types.PUBLISH_PAGE, payload: res.data })
       callback(res.status)
     } catch (err) {
-      callback(err)
+      callback(err.response.status)
     }
   }
 }

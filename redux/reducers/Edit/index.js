@@ -44,6 +44,9 @@ export const editReducer = (state = initialState, action) => {
         maxIdUsed: action.maxComponentId
       }
     }
+    case types.PUBLISH_PAGE: {
+      return state
+    }
 
     default:
       return state
