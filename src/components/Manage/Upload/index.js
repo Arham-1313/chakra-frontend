@@ -6,13 +6,13 @@ import {
   DialogActions,
   DialogContent,
   DialogContentText,
-  DialogTitle,
-} from "@material-ui/core"
-import CloudUploadIcon from "@material-ui/icons/CloudUpload"
-import React, { useEffect, useCallback, useState } from "react"
-import { useDropzone } from "react-dropzone"
+  DialogTitle
+} from '@material-ui/core'
+import CloudUploadIcon from '@material-ui/icons/CloudUpload'
+import React, { useEffect, useCallback, useState } from 'react'
+import { useDropzone } from 'react-dropzone'
 
-function UploadFilesModal(props) {
+function UploadFilesModal (props) {
   const {
     files = [],
     setFiles = () => {},
@@ -21,7 +21,7 @@ function UploadFilesModal(props) {
     handleUpload,
     show,
     onHide,
-    label = "Click or drag files to upload",
+    label = 'Click or drag files to upload'
   } = props
   const [tempFiles, setTempFiles] = useState([])
   useEffect(() => {
@@ -34,11 +34,11 @@ function UploadFilesModal(props) {
     setFiles(tempFiles)
   }, [tempFiles])
 
-  const onDrop = useCallback((acceptedFiles) => {
+  const onDrop = useCallback(acceptedFiles => {
     setTempFiles(
-      acceptedFiles.map((file) => {
+      acceptedFiles.map(file => {
         return Object.assign(file, {
-          preview: URL.createObjectURL(file),
+          preview: URL.createObjectURL(file)
         })
       })
     )
@@ -47,27 +47,27 @@ function UploadFilesModal(props) {
   const { getRootProps, getInputProps } = useDropzone({
     accept: acceptedFiles,
     multiple: isMultiple,
-    onDrop,
+    onDrop
   })
   return (
     <Dialog
       open={show}
       onClose={onHide}
-      aria-labelledby="alert-dialog-title"
-      aria-describedby="alert-dialog-description"
-      width="md"
+      aria-labelledby='alert-dialog-title'
+      aria-describedby='alert-dialog-description'
+      width='md'
       fullWidth
     >
-      <DialogTitle id="alert-dialog-title">{"Upload File"}</DialogTitle>
-      <DialogContent>
-        <DialogContentText id="alert-dialog-description">
+      <DialogTitle id='alert-dialog-title'>{'Upload File'}</DialogTitle>
+      <DialogContent style={{ cursor: 'pointer' }}>
+        <DialogContentText id='alert-dialog-description'>
           <div
             {...getRootProps()}
-            className="dropzone"
-            style={{ display: "flex", justifyContent: "center", gap: "1rem" }}
+            className='dropzone'
+            style={{ display: 'flex', justifyContent: 'center', gap: '1rem' }}
           >
             <input {...getInputProps()} />
-            <CloudUploadIcon color="grey" />
+            <CloudUploadIcon color='grey' />
             {label}
           </div>
           <div>

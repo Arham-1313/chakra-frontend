@@ -57,10 +57,12 @@ export default function Home () {
   }, [router])
 
   useEffect(() => {
-    dispatch(getPageActivities(pid))
-    dispatch(getPageMaintainers(pid))
-    dispatch(getPageFiles(pid))
-    dispatch(getManagePageJson(pid))
+    if (pid !== null) {
+      dispatch(getPageActivities(pid))
+      dispatch(getPageMaintainers(pid))
+      dispatch(getPageFiles(pid))
+      dispatch(getManagePageJson(pid, status => {}))
+    }
   }, [pid, dispatch])
 
   const handleDelete = () => {

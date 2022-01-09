@@ -88,7 +88,7 @@ export const deletePageFile = (file, pageId) => {
 export const getManagePageJson = (pageId, callback = () => {}) => {
   return async dispatch => {
     try {
-      const res = await axios.get(getPageJsonAPIUrl(pageId))
+      const res = await apiClient.get(getPageJsonAPIUrl(pageId))
       dispatch(apiDispatch(SET_MANAGE_PAGE_JSON, res.data.json))
       callback(res.status)
     } catch (err) {
@@ -100,7 +100,7 @@ export const getManagePageJson = (pageId, callback = () => {}) => {
 export const updateManagePageJson = (pageId, pageJson, callback = () => {}) => {
   return async dispatch => {
     try {
-      const res = await axios.put(getPageJsonAPIUrl(pageId), {
+      const res = await apiClient.put(getPageJsonAPIUrl(pageId), {
         page_data: pageJson
       })
       dispatch(apiDispatch(types.SET_PAGE_JSON, res.data.json))

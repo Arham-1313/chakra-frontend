@@ -30,9 +30,11 @@ const PageSEO = ({ pid }) => {
     setData({
       title: newTitle,
       description: newDescription,
-      search: newSearch,
+      search: newSearch
     })
   }, [pageJson])
+
+  useEffect(() => {}, [data])
 
   const handleChange = name => e => {
     const value = e.target.value
@@ -70,7 +72,7 @@ const PageSEO = ({ pid }) => {
       >
         <Box className={classes.inputFieldContainer}>
           <Typography className={classes.inputFieldTitle}>
-            Add meta titles here:
+            Add meta title here:
           </Typography>
           <TextField
             fullWidth
@@ -111,7 +113,9 @@ const PageSEO = ({ pid }) => {
           />
         </Box>
         <Box display='flex' justifyContent='end'>
-          <StyledButton onClick={handleSubmit}>Update</StyledButton>
+          <StyledButton variant='contained' onClick={handleSubmit}>
+            Update
+          </StyledButton>
         </Box>
       </Box>
     </Box>

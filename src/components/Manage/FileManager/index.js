@@ -34,14 +34,15 @@ const FileManager = ({ pid }) => {
           <Typography className={classes.gridItemHeading}>
             File Manager
           </Typography>
-          <Box display='flex'>
+          <Box
+            style={{ cursor: 'pointer' }}
+            display='flex'
+            onClick={() => {
+              setShowModal(true)
+            }}
+          >
             <AddImageIcon />
-            <Typography
-              style={{ color: '#2B86E7', marginLeft: '5px' }}
-              onClick={() => {
-                setShowModal(true)
-              }}
-            >
+            <Typography style={{ color: '#2B86E7', marginLeft: '5px' }}>
               Add asset
             </Typography>
           </Box>

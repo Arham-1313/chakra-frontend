@@ -88,9 +88,6 @@ export default function AddPageModal () {
     setOpen(false)
   }
   const handleSubmit = event => {
-    if (parentNode === '') {
-      console.log('NULL NODE!')
-    }
     const data = {
       title: title,
       description: description,
