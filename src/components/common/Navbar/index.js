@@ -16,12 +16,12 @@ import Divider from '@material-ui/core/Divider'
 import useStyles from './navbar.module.css.js'
 import { useSelector, useDispatch, shallowEqual } from 'react-redux'
 import LogoutApiAction from '../../../../redux/actions/Login/logoutApiAction'
-import Router from 'next/router'
+import Router, { useRouter } from 'next/router'
 import { colors } from '../../../../styles/colors.module.css'
 import { StyledTypographyDark } from '../../../../styles/typography.module.css'
 import { StyledButton } from '../../../../styles/button.module.css'
 
-function Navbar () {
+function Navbar() {
   const [anchorEl, setAnchorEl] = React.useState(null)
   const open = Boolean(anchorEl)
   const { loggedIn, user, login } = useSelector(
@@ -32,7 +32,7 @@ function Navbar () {
     }),
     shallowEqual
   )
-
+  const router = useRouter()
   const loginStore = useSelector(state => state.login)
 
   React.useEffect(() => {}, [loginStore])
@@ -53,7 +53,12 @@ function Navbar () {
   return (
     <AppBar position='static'>
       <Toolbar className={navStyles.navbar}>
-        <Box className={navStyles.leftNavbar}>
+        <Box
+          className={navStyles.leftNavbar}
+          onClick={() => {
+            router.push('/home/')
+          }}
+        >
           <Box className={navStyles.img}>
             <DefaultImage />
           </Box>

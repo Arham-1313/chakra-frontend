@@ -19,7 +19,8 @@ const useStyles = makeStyles({
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: '0.875rem'
+    gap: '0.875rem',
+    cursor: 'pointer'
   },
   img: {
     width: '3rem',
