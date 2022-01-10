@@ -1,15 +1,15 @@
 import * as React from 'react'
 
-import { Box } from '@material-ui/core'
+import { Box, Snackbar } from '@material-ui/core'
 import {
   StyledButton,
   StyledButtonGroup
 } from '../../../../styles/button.module.css'
 import { useStyles } from './PublishBar.module.css'
 import Router from 'next/router'
-import { useDispatch, useSelector } from 'react-redux'
+import { useDispatch } from 'react-redux'
 import { publishPage } from '../../../../redux/actions/Edit'
-import { Snackbar } from '@material-ui/core'
+// import { Snackbar } from '@material-ui/core'
 import MuiAlert from '@material-ui/lab/Alert'
 
 const PUBLISH_SUCCESS = 200
@@ -86,10 +86,10 @@ export default function PublishBar (props) {
         <StyledButton
           variant='outlined'
           onClick={() => {
-            Router.push(`/home/`)
+            Router.push(`/manage/${props.pageId}`)
           }}
         >
-          Exit
+          Manage
         </StyledButton>
       </Box>
       <Box className={classes.previewBox}>
@@ -115,7 +115,7 @@ export default function PublishBar (props) {
             autoHideDuration={3000}
             onClose={handleClose}
           >
-            <Alert onClose={handleClose}></Alert>
+            <Alert onClose={handleClose} />
           </Snackbar>
         </StyledButtonGroup>
       </Box>

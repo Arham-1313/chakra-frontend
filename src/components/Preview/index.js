@@ -1,14 +1,26 @@
-import { Box, Typography, Button } from '@material-ui/core'
+import { Box } from '@material-ui/core'
 import useStyles from './viewComp.module.css'
 import LaptopIcon from '@material-ui/icons/Laptop'
 import TabletAndroidIcon from '@material-ui/icons/TabletAndroid'
 import PhoneAndroidIcon from '@material-ui/icons/PhoneAndroid'
 import React, { useEffect, useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
+import Router from 'next/router'
+import { Snackbar } from '@material-ui/core'
+import MuiAlert from '@material-ui/lab/Alert'
+import { publishPage } from '../../../redux/actions/Edit'
+
 import { fetchData } from '../../../redux/actions/Preview/index'
 import Component404 from '../common/Component404'
 import { getPageInfo } from '../../../redux/actions/Common'
 import Header from '../common/Header'
+import {
+  StyledButton,
+  StyledButtonGroup
+} from '../../../styles/button.module.css'
+
+const PUBLISH_SUCCESS = 200
+const DRAFT_NOT_FOUND = 404
 
 function Iframe (props) {
   const classes = useStyles()
@@ -16,7 +28,11 @@ function Iframe (props) {
 
   return (
     <div>
-      <iframe src={props.src} className={classes.iframe} />
+      <iframe
+        style={{ width: props.size }}
+        src={props.src}
+        className={classes.iframe}
+      />
     </div>
   )
 }
@@ -27,6 +43,64 @@ function PreviewComp (props) {
   const previewStore = useSelector(state => state.preview)
   const pageInfo = useSelector(state => state.common.pageInfo)
   const dispatch = useDispatch()
+  const [publishLoading, setPublishLoading] = React.useState(false)
+  const [publishState, setPublishState] = React.useState(PUBLISH_SUCCESS)
+  const [showToast, setShowToast] = React.useState(false)
+
+  const handlePublish = event => {
+    setPublishLoading(true)
+    dispatch(
+      publishPage(props.pageId, status => {
+        setPublishState(status)
+        setPublishLoading(false)
+        setShowToast(true)
+      })
+    )
+  }
+
+  function Alert (props) {
+    switch (publishState) {
+      case PUBLISH_SUCCESS:
+        return (
+          <MuiAlert
+            onClose={handleClose}
+            severity='success'
+            elevation={6}
+            variant='filled'
+          >
+            Published Page successfully
+          </MuiAlert>
+        )
+      case DRAFT_NOT_FOUND:
+        return (
+          <MuiAlert
+            onClose={handleClose}
+            severity='warning'
+            elevation={6}
+            variant='filled'
+          >
+            Please edit and save something to Publish the page
+          </MuiAlert>
+        )
+      default:
+        return (
+          <MuiAlert
+            onClose={handleClose}
+            severity='error'
+            elevation={6}
+            variant='filled'
+          >
+            Publish Page failed
+          </MuiAlert>
+        )
+    }
+  }
+  const handleClose = () => {
+    setShowToast(false)
+  }
+
+  const vertical = 'center'
+  const horizontal = 'center'
 
   useEffect(() => {
     dispatch(
@@ -64,15 +138,15 @@ function PreviewComp (props) {
 
   const previewStyles = useStyles()
 
-  const [size, setSize] = useState('100%', '0px')
+  const [size, setSize] = useState('1920px', '0px')
   const laptopview = () => {
-    setSize('100%')
+    setSize('1920px')
   }
   const mobileview = () => {
-    setSize('48rem')
+    setSize('768px')
   }
   const tabletview = () => {
-    setSize('64rem')
+    setSize('1024px')
   }
 
   switch (errorfetching) {
@@ -102,31 +176,36 @@ function PreviewComp (props) {
                 onClick={mobileview}
               />
             </Box>
-            <Box className={previewStyles.buttons}>
-              <Button className={previewStyles.button1} variant='contained'>
-                <Typography
-                  className={previewStyles.button1Text}
-                  sx='typography'
-                  component='div'
-                >
-                  Back to edit mode
-                </Typography>
-              </Button>
-              <Button className={previewStyles.button2} variant='contained'>
-                <Typography
-                  className={previewStyles.button2Text}
-                  sx='typography'
-                  component='div'
-                >
-                  Publish
-                </Typography>
-              </Button>
-            </Box>
+            <StyledButtonGroup>
+              <StyledButton
+                onClick={() => {
+                  Router.push(`/edit/${props.pageId}`)
+                }}
+                variant='outlined'
+              >
+                Back to edit mode
+              </StyledButton>
+              <StyledButton
+                disabled={publishLoading}
+                variant='contained'
+                onClick={handlePublish}
+              >
+                Publish
+              </StyledButton>
+              <Snackbar
+                anchorOrigin={{ vertical, horizontal }}
+                open={showToast}
+                autoHideDuration={3000}
+                onClose={handleClose}
+              >
+                <Alert onClose={handleClose} />
+              </Snackbar>
+            </StyledButtonGroup>
           </Box>
           <Box className={previewStyles.htmlParser}>
             {previewStore.loading === false && (
-              <Box sx={{ width: size }} className={previewStyles.htmlbox}>
-                <Iframe src={htmlBlobUrl} />
+              <Box sx={{ width: '100%' }} className={previewStyles.htmlbox}>
+                <Iframe size={size} src={htmlBlobUrl} />
               </Box>
             )}
           </Box>

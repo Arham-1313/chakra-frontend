@@ -169,12 +169,12 @@ export default function ComponentTree (props) {
 
   return (
     <div className={classes.box}>
-      <Box>
+      <Box height='92%'>
         <StyledTypographyDark className={classes.heading}>
           Page Index
         </StyledTypographyDark>
-        <Divider variant='middle' />
-        <div style={{ height: 578, overflowY: 'scroll' }}>
+        <Divider variant='middle' style={{ marginBottom: '3%' }} />
+        <div style={{ height: '90%', overflowY: 'scroll' }}>
           <SortableTree
             theme={CustomTheme}
             treeData={[...data]}
