@@ -1,6 +1,6 @@
 import Grid from '@material-ui/core/Grid'
 import EditForm from './CMSComponents'
-import ComponentTree from './ComponentTree/sortable-tree'
+import ComponentTree from './ComponentTree'
 import PublishBar from './PublishBar'
 import { getPageJson } from '../../../redux/actions/Edit'
 import useStyles from './Edit.module.css'

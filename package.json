@@ -30,6 +30,7 @@
     "redux": "^4.1.2",
     "redux-promise-middleware": "^6.1.2",
     "redux-thunk": "^2.4.1",
+    "sass": "^1.47.0",
     "styled-components": "^5.0.0"
   },
   "devDependencies": {

@@ -63,12 +63,14 @@ function SelectFormType (props) {
 
   React.useEffect(() => {
     if (editStore.isLoaded === true) {
-      setComponentData(
-        getComponentJson(
-          editStore.pageJson,
-          editStore.activeComponentId.toString()
+      if (editStore.activeComponentId) {
+        setComponentData(
+          getComponentJson(
+            editStore.pageJson,
+            editStore.activeComponentId.toString()
+          )
         )
-      )
+      }
     }
   }, [editStore.activeComponentId, editStore.pageJson])
 

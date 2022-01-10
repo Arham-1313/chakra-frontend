@@ -6,15 +6,15 @@ export const getChildren = node => {
   if (node.children) {
     kids = [...node.children]
   }
-  if (whitelistChildren.includes(node.label)) {
+  if (blacklistChildren.includes(node.label)) {
     kids = []
-  } else if (whitelistFirstChild.includes(node.label)) {
+  } else if (blacklistFirstChild.includes(node.label)) {
     kids.shift()
   }
   return kids
 }
 
-export const whitelistChildren = [
+export const blacklistChildren = [
   'DescriptionCard',
   'ImageDescCard',
   'NumberedCard',
@@ -33,7 +33,7 @@ export const whitelistChildren = [
   'TitleBar',
   'PublicationListItem'
 ]
-export const whitelistFirstChild = ['NormalAccordion', 'Item', 'ImageAccordion']
+export const blacklistFirstChild = ['NormalAccordion', 'Item', 'ImageAccordion']
 
 export const getTitle = props => {
   let label = props.label
@@ -63,7 +63,10 @@ export const getTitle = props => {
     }
   }
   label = label === '' ? props.label : label
-  return <StyledTypographyDark>{label}</StyledTypographyDark>
+  if (label !== props.label) {
+    label = `${label} (${props.label})`
+  }
+  return <StyledTypographyDark>{label} </StyledTypographyDark>
 }
 
 export const getActiveKeyword = (parentNode, pageJson) => {
