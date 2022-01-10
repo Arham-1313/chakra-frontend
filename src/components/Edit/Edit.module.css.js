@@ -4,14 +4,13 @@ import { colors } from '../../../styles/colors.module.css'
 const useStyles = makeStyles({
   editGrid: {
     // marginTop: '4%',
-    paddingTop: '2%',
+    // paddingTop: '2%',
     paddingLeft: '2%',
     paddingRight: '2%',
-    height: '100%'
+    height: '93%'
   },
   gridItem: {
-    height: '100%',
-    overflowY: 'scroll'
+    height: '100%'
   },
   gridItemEditForm: {
     height: '85%',

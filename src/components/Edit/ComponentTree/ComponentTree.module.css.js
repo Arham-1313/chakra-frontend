@@ -7,13 +7,13 @@ const useStyles = makeStyles({
     display: 'flex',
     flexDirection: 'column',
     justifyContent: 'space-between',
-    height: '100%'
+    height: '95%'
   },
   treeBox: {
     paddingBottom: '10%'
   },
   heading: {
-    padding: '8%'
+    padding: '3%'
   },
   treeView: {
     paddingTop: '6%',

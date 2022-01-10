@@ -41,15 +41,18 @@ const useStyles = makeStyles({
   },
   activityContainer: {
     height: '15rem',
-    overflowY: 'scroll'
+    overflowY: 'scroll',
+    overflowX: 'hidden'
   },
   filemanagerContainer: {
     height: '20rem',
-    overflowY: 'scroll'
+    overflowY: 'scroll',
+    overflowX: 'hidden'
   },
   pageAccessContainer: {
     height: '12rem',
-    overflowY: 'scroll'
+    overflowY: 'scroll',
+    overflowX: 'hidden'
   },
   gridItem: {
     marginBottom: '10px'

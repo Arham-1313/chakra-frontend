@@ -42,58 +42,6 @@ const useStyles = makeStyles({
     height: '1.5rem',
     color: colors.ns8
   },
-  buttons: {
-    display: 'flex',
-    position: 'relative',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: '0.875rem'
-  },
-  button1: {
-    position: 'relative',
-    width: '11.5rem',
-    height: '2.5rem',
-    alignItems: 'center',
-    verticalAlign: 'middle',
-    border: '2px solid' + colors.ns9,
-    boxSizing: 'border-box',
-    borderRadius: '0.125rem',
-    backgroundColor: 'transparent',
-    textTransform: 'unset !important',
-    '&:hover': {
-      backgroundColor: 'transparent'
-    }
-  },
-  button1Text: {
-    fontFamily: 'Work Sans',
-    fontStyle: 'normal',
-    fontWeight: 'normal',
-    fontSize: '1rem',
-    lineHeight: '1.5rem',
-    color: colors.ns9,
-    textTransform: 'none'
-  },
-  button2: {
-    position: 'relative',
-    width: '6.625rem',
-    height: '2.5rem',
-    alignItems: 'center',
-    verticalAlign: 'middle',
-    backgroundColor: colors.ns9,
-    borderRadius: '0.125rem',
-    textTransform: 'unset !important',
-    '&:hover': {
-      backgroundColor: colors.ns9
-    }
-  },
-  button2Text: {
-    fontFamily: 'Work Sans',
-    fontStyle: 'normal',
-    fontWeight: 'normal',
-    fontSize: '1rem',
-    lineHeight: '1.5rem',
-    color: colors.buttonText
-  },
   htmlParser: {
     display: 'flex',
     position: 'relative',
@@ -107,21 +55,22 @@ const useStyles = makeStyles({
     flexWrap: 'wrap'
   },
   htmlbox: {
-    display: 'block',
-    overflowY: 'scroll',
+    display: 'flex',
+    overflowY: 'hidden',
     scrollbarWidth: 'none',
     msOverflowStyle: 'none',
-    '&::-webkit-scrollbar': {
-      width: '0!important',
-      color: 'transparent'
-    }
+    // '&::-webkit-scrollbar': {
+    //   width: '0!important',
+    //   color: 'transparent'
+    // },
+    alignItems: 'center',
+    justifyContent: 'center'
   },
   iframe: {
-    width: '100%',
-    height: '600px',
+    height: '700px',
     background: colors.white,
     border: 0,
-    overflow: 'hide'
+    overflowY: 'hide'
   }
 })
 

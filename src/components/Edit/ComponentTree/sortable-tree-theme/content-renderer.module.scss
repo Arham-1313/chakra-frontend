@@ -1,7 +1,7 @@
 .rowWrapper {
   height: 100%;
   box-sizing: border-box;
-  cursor: move;
+  cursor: grab;
 
   &:hover {
     opacity: 0.7;
@@ -107,6 +107,7 @@
 
 .toolbarButton {
   @extend %rowItem;
+  cursor: pointer;
 }
 
 .collapseButton,
