@@ -113,12 +113,11 @@ export const updateManagePageJson = (pageId, pageJson, callback = () => {}) => {
 
 export const deletePage = (id, callback) => {
   return dispatch => {
-    axios
+    apiClient
       .delete(getPageJsonAPIUrl(id))
       .then(res => {
-        console.log(res.data)
-        callback(res.data)
+        callback(res.status)
       })
-      .catch(err => {})
+      .catch(err => {callback(err)})
   }
 }

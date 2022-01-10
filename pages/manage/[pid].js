@@ -15,6 +15,7 @@ import PageSEO from '../../src/components/Manage/PageSEO'
 import PageAccess from '../../src/components/Manage/PageAccess'
 import PromiseAction from '../../redux/actions/Login/promiseAction'
 import PageAnalytics from '../../src/components/Manage/PageAnalytics'
+import DeletePageModal from '../../src/components/Manage/DeletePageModal'
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useRouter } from 'next/router'
@@ -28,12 +29,13 @@ import {
 } from '../../redux/actions/Manage'
 import { getPageInfo } from '../../redux/actions/Common'
 
-export default function Home() {
+export default function Home () {
   const classes = useStyles()
   const dispatch = useDispatch()
   const [pid, setPid] = useState(null)
   const router = useRouter()
   const pageInfo = useSelector(state => state.common.pageInfo)
+  const [open, setOpen] = useState(false)
 
   const loginStore = useSelector(state => state.login)
   const loginUser = () => {
@@ -68,13 +70,10 @@ export default function Home() {
     }
   }, [pid, dispatch])
 
-  const handleDelete = () => {
-    dispatch(
-      deletePage(pid, () => {
-        router.replace('/home/')
-      })
-    )
+  const handleClose = () => {
+    setOpen(false)
   }
+
   return loginStore.loggedIn === true ? (
     <BasicLayout>
       <Box style={{ padding: '40px 50px' }} className={classes.manageContainer}>
@@ -109,10 +108,17 @@ export default function Home() {
                 <Button
                   className={classes.headerButton}
                   variant='outlined'
-                  onClick={handleDelete}
+                  onClick={() => {
+                    setOpen(true)
+                  }}
                 >
                   Delete Page
                 </Button>
+                <DeletePageModal
+                  open={open}
+                  onClose={handleClose}
+                  pageId={pid}
+                />
               </Box>
             </Box>
           </Grid>

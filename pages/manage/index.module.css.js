@@ -7,7 +7,8 @@ const useStyles = makeStyles({
     '& .MuiTypography-root': {
       fontFamily: 'Work Sans'
     },
-    marginBottom: '40px'
+    marginBottom: '40px',
+    width: '100%'
   },
   headerButton: {
     color: colors.logout,
