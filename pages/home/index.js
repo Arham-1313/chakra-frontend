@@ -36,6 +36,7 @@ import { StyledButton } from '../../styles/button.module.css'
 import Router from 'next/router'
 import AddPageModal from '../../src/components/AddPageModal'
 import PromiseAction from '../../redux/actions/Login/promiseAction'
+import UserPermissionManagement from '../../src/components/Admin/UserPermission'
 
 export default function Home () {
   const classes = useStyles()
@@ -289,61 +290,67 @@ export default function Home () {
 
   return loginStore.loggedIn === true ? (
     <SidebarLayout>
-      <Box className={classes.homeContainer}>
-        <Box className={classes.headerFlex}>
-          <StyledTypographyIndigo>
-            Craft and maintain the website pages!
-          </StyledTypographyIndigo>
-          <AddPageModal />
+      {nodeData.activeSpecialNode === 'User Permission Management' ? (
+        <UserPermissionManagement />
+      ) : (
+        <Box className={classes.homeContainer}>
+          <Box className={classes.headerFlex}>
+            <StyledTypographyIndigo>
+              Craft and maintain the website pages!
+            </StyledTypographyIndigo>
+            <AddPageModal />
+          </Box>
+          <Box className={classes.accordionContainer}>
+            {nodeData.isLoaded ? (
+              <>
+                {nodes &&
+                  nodes.map((node, index) => {
+                    return (
+                      <MuiAccordion className={classes.accordion} key={index}>
+                        <MuiAccordionSummary
+                          className={classes.accordionSummary}
+                          expandIcon={<ArrowIcon />}
+                          aria-controls='panel1a-content'
+                          id='panel1a-header'
+                        >
+                          <StyledTypographyLight>
+                            {node.parent_node}
+                          </StyledTypographyLight>
+                        </MuiAccordionSummary>
+                        <MuiAccordionDetails
+                          className={classes.accordionDetails}
+                        >
+                          {node.child_node &&
+                            node.child_node.map(page =>
+                              renderAccordionDetail(page)
+                            )}
+                        </MuiAccordionDetails>
+                      </MuiAccordion>
+                    )
+                  })}
+                <MuiAccordion className={classes.accordion}>
+                  <MuiAccordionSummary
+                    className={classes.accordionSummary}
+                    expandIcon={<ArrowIcon />}
+                    aria-controls='panel1a-content'
+                    id='panel1a-header'
+                  >
+                    <StyledTypographyLight>Pages</StyledTypographyLight>
+                  </MuiAccordionSummary>
+                  <MuiAccordionDetails className={classes.accordionDetails}>
+                    {specialNodes &&
+                      specialNodes.map((page, index) =>
+                        renderAccordionDetail(page)
+                      )}
+                  </MuiAccordionDetails>
+                </MuiAccordion>
+              </>
+            ) : (
+              <Loader open={!nodeData.isLoaded} handleClose={() => {}} />
+            )}
+          </Box>
         </Box>
-        <Box className={classes.accordionContainer}>
-          {nodeData.isLoaded ? (
-            <>
-              {nodes &&
-                nodes.map((node, index) => {
-                  return (
-                    <MuiAccordion className={classes.accordion} key={index}>
-                      <MuiAccordionSummary
-                        className={classes.accordionSummary}
-                        expandIcon={<ArrowIcon />}
-                        aria-controls='panel1a-content'
-                        id='panel1a-header'
-                      >
-                        <StyledTypographyLight>
-                          {node.parent_node}
-                        </StyledTypographyLight>
-                      </MuiAccordionSummary>
-                      <MuiAccordionDetails className={classes.accordionDetails}>
-                        {node.child_node &&
-                          node.child_node.map(page =>
-                            renderAccordionDetail(page)
-                          )}
-                      </MuiAccordionDetails>
-                    </MuiAccordion>
-                  )
-                })}
-              <MuiAccordion className={classes.accordion}>
-                <MuiAccordionSummary
-                  className={classes.accordionSummary}
-                  expandIcon={<ArrowIcon />}
-                  aria-controls='panel1a-content'
-                  id='panel1a-header'
-                >
-                  <StyledTypographyLight>Pages</StyledTypographyLight>
-                </MuiAccordionSummary>
-                <MuiAccordionDetails className={classes.accordionDetails}>
-                  {specialNodes &&
-                    specialNodes.map((page, index) =>
-                      renderAccordionDetail(page)
-                    )}
-                </MuiAccordionDetails>
-              </MuiAccordion>
-            </>
-          ) : (
-            <Loader open={!nodeData.isLoaded} handleClose={() => {}} />
-          )}
-        </Box>
-      </Box>
+      )}
       {renderDialog()}
     </SidebarLayout>
   ) : loginStore.loggedIn === undefined ? (

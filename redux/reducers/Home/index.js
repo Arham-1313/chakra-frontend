@@ -4,7 +4,7 @@ const initialState = {
   data: {},
   isLoaded: false,
   activeSpecialNode: '',
-  nodes: {},
+  nodes: {}
 }
 
 export const homeReducer = (state = initialState, action) => {
@@ -13,13 +13,13 @@ export const homeReducer = (state = initialState, action) => {
       return {
         ...state,
         data: action.payload,
-        isLoaded: true,
+        isLoaded: true
       }
     }
     case types.SET_ACTIVE_NODE: {
       return {
         ...state,
-        activeSpecialNode: action.payload,
+        activeSpecialNode: action.payload
       }
     }
     case types.SET_NODES:
