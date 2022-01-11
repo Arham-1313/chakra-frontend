@@ -1017,5 +1017,12 @@ export const components = {
       title: '',
       src: ''
     }
-  }
+  },
+  Image: {
+    dummy_json: {
+      label: 'Image',
+      title: '',
+      src: ''
+    }
+  },
 }

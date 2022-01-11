@@ -30,8 +30,8 @@ export function HalfWidthContainerEditForm (props) {
     <>
       <div className={classes.typeSelectHeader}>
         <FormHeader
-          title='Full Width Container'
-          description='Basic Full Width container'
+          title='Half Width Container'
+          description='Basic Half Width container to put two components parallely in equal partitions'
         />
       </div>
 

@@ -31,7 +31,7 @@ export function SixtyFortyContainerEditForm (props) {
       <div className={classes.typeSelectHeader}>
         <FormHeader
           title='Sixty Forty Width Container'
-          description='Basic Full Width container'
+          description='Basic sixty forty container'
         />
       </div>
       <SaveButtonGroup
