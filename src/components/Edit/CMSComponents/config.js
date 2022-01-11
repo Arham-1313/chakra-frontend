@@ -79,7 +79,14 @@ export const components = {
       'MultiButton',
       'NumberedList'
     ],
-    sixtyforty: ['TitleBar', 'Slider', 'Iframe', 'Description', 'NumberedList'],
+    sixtyforty: [
+      'TitleBar',
+      'Slider',
+      'Iframe',
+      'Description',
+      'NumberedList',
+      'FlexBox'
+    ],
     fortysixty: [
       'TitleBar',
       'Iframe',
@@ -91,7 +98,8 @@ export const components = {
       'Links',
       'ArrowLink',
       'TextLink',
-      'MultiButton'
+      'MultiButton',
+      'Image'
     ],
     eightytwenty: ['TitleBar', 'FlexBox', 'Description', 'NumberedList'],
     twentyeighty: ['Cards', 'ContactCard']
@@ -142,7 +150,7 @@ export const components = {
       'Links',
       'ArrowLink',
       'TextLink',
-
+      'Image',
       'MultiButton'
     ],
     fortysixty: [
@@ -152,7 +160,8 @@ export const components = {
       'Description',
       'DescriptionCard',
       'DescriptionCardContainer',
-      'NumberedList'
+      'NumberedList',
+      'FlexBox'
     ],
     eightytwenty: ['Cards', 'ContactCard'],
     twentyeighty: ['TitleBar', 'FlexBox', 'Description', 'NumberedList']
