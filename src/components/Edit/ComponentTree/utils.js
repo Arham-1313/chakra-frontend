@@ -73,7 +73,7 @@ export const getActiveKeyword = (parentNode, pageJson) => {
   const grandParentNode = getParent(parentNode.id, pageJson)
   switch (parentNode.label) {
     case 'FirstContainer':
-    case 'SecontContainer':
+    case 'SecondContainer':
       switch (grandParentNode.label) {
         case 'HalfWidthContainer':
           return 'halfwidth'
