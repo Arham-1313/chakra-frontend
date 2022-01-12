@@ -81,7 +81,7 @@ export default function AddPageModal () {
     setTemplate(event.target.value)
   }
   const handleChangeAccess = (event, newValue) => {
-    var arr = newValue.map(person => person.id)
+    const arr = newValue.map(person => person.id)
     setPersonName([...new Set(arr)])
   }
   const handleClose = event => {
@@ -173,7 +173,7 @@ export default function AddPageModal () {
                     size='small'
                     label='Parent Node'
                   >
-                    {specialNode != ''
+                    {specialNode !== ''
                       ? nodes[specialNode].map(node => (
                           <MenuItem key={node.id} value={node.id}>
                             {node.name}

@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Box, Button, TextField, Typography } from '@material-ui/core'
-import { colors } from '../../../../styles/colors.module.css'
+import { Box, TextField, Typography } from '@material-ui/core'
 import useStyles from '../../../../pages/manage/index.module.css'
 import { useDispatch, useSelector } from 'react-redux'
 import { updateManagePageJson } from '../../../../redux/actions/Manage'
@@ -16,7 +15,7 @@ const PageSEO = ({ pid }) => {
     let newTitle = ''
     let newDescription = ''
     let newSearch = ''
-    if (!Boolean(pageJson) || Object.keys(pageJson).length === 0) return
+    if (Object.keys(pageJson).length === 0) return
 
     const head = pageJson.children.find(child => child.label === 'Head')
     if (head === undefined) return
@@ -42,7 +41,7 @@ const PageSEO = ({ pid }) => {
   }
 
   const handleSubmit = () => {
-    if (!Boolean(pageJson) || Object.keys(pageJson).length === 0) return
+    if (Object.keys(pageJson).length === 0) return
 
     const head = pageJson.children.find(child => child.label === 'Head')
     if (head === undefined) return
@@ -55,6 +54,21 @@ const PageSEO = ({ pid }) => {
     searchJson.content = data.search
     head.children = [titleJson, descriptionJson, searchJson]
     pageJson.children[0] = head
+    const body = pageJson.children.find(child => child.label === 'Body')
+    if (body === undefined) return
+    if (body.children[0]) {
+      const titleBox = body.children[0].children[0]
+      if (titleBox && titleBox.label === 'TitleBox') {
+        titleBox.children[1].innerText = data.title
+        titleBox.children[2].innerText = data.description
+        // Breadcrumb
+        titleBox.children[0].children[
+          titleBox.children[0].children.length - 1
+        ].innerText = data.title
+        body.children[0].children[0] = titleBox
+        pageJson.children[1] = body
+      }
+    }
     dispatch(updateManagePageJson(pid, pageJson))
   }
 
