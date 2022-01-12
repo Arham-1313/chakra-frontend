@@ -31,7 +31,8 @@ export const blacklistChildren = [
   'BulletedListItem',
   'EventItem',
   'TitleBar',
-  'PublicationListItem'
+  'PublicationListItem',
+  'TitleBox'
 ]
 export const blacklistFirstChild = ['NormalAccordion', 'Item', 'ImageAccordion']
 

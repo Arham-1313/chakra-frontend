@@ -50,10 +50,35 @@ export default function ComponentTree (props) {
     )
   }
 
-  const canDrop = ({ node, prevParent, nextParent }) => {
+  const canDrag = ({ node }) => {
+    if (node.label === 'TitleBox') {
+      return false
+    }
+    if (
+      node.label === 'FullWidthContainer' &&
+      node.children.length > 0 &&
+      node.children[0].label === 'TitleBox'
+    ) {
+      return false
+    }
+    return true
+  }
+
+  const canDrop = ({ node, nextTreeIndex, prevParent, nextParent }) => {
+    if (node.label === 'TitleBox') {
+      return false
+    }
+    if (
+      node.label === 'FullWidthContainer' &&
+      node.children.length > 0 &&
+      node.children[0].label === 'TitleBox'
+    ) {
+      return false
+    }
     if (nextParent === null) {
-      if (prevParent === null) return true
-      else return false
+      if (prevParent === null && nextTreeIndex !== 0) {
+        return true
+      } else return false
     }
     const activeLabels = getActive(
       nextParent.label,
@@ -201,6 +226,7 @@ export default function ComponentTree (props) {
             isVirtualized={false}
             getNodeKey={({ node }) => node.id}
             canDrop={canDrop}
+            canDrag={canDrag}
           />
         </div>
       </Box>
