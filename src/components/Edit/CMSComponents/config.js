@@ -433,9 +433,9 @@ export const components = {
             },
             { label: 'TypographyText', innerText: '', type: 'intro-text' },
             { label: 'TypographyText', innerText: '', type: 'intro-text' },
-            { label: 'Icon', innerText: '', 'data-icon': 'phone_contact' },
+            { label: 'Icon', innerText: '', 'data-icon': 'phone' },
             { label: 'TypographyText', innerText: '', type: 'intro-text' },
-            { label: 'Icon', innerText: '', 'data-icon': 'mail_contact' },
+            { label: 'Icon', innerText: '', 'data-icon': 'email' },
             { label: 'TypographyText', innerText: '', type: 'intro-text' },
             {
               label: 'SocialIconContainer',
@@ -649,7 +649,7 @@ export const components = {
             {
               label: 'Icon',
               innerText: '',
-              'data-icon': 'stats_students_dark'
+              'data-icon': 'convo_hat'
             },
             {
               label: 'Info',
@@ -1024,5 +1024,5 @@ export const components = {
       title: '',
       src: ''
     }
-  },
+  }
 }
