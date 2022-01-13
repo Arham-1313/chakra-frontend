@@ -27,7 +27,7 @@ function Iframe (props) {
   useEffect(() => {})
 
   return (
-    <div>
+    <div style={{ width: props.size }}>
       <iframe
         style={{ width: props.size }}
         src={props.src}
@@ -138,9 +138,9 @@ function PreviewComp (props) {
 
   const previewStyles = useStyles()
 
-  const [size, setSize] = useState('1920px', '0px')
+  const [size, setSize] = useState('100%', '0px')
   const laptopview = () => {
-    setSize('1920px')
+    setSize('100%')
   }
   const mobileview = () => {
     setSize('768px')
