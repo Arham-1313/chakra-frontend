@@ -1,18 +1,25 @@
 /* eslint-disable no-unused-vars */
 /* eslint-disable react/prop-types */
 import {
-  Button,
   Dialog,
   DialogActions,
   DialogContent,
   DialogContentText,
-  DialogTitle
+  Box
 } from '@material-ui/core'
-import CloudUploadIcon from '@material-ui/icons/CloudUpload'
 import React, { useEffect, useCallback, useState } from 'react'
 import { useDropzone } from 'react-dropzone'
+import UploadIcon from '../../../../public/assets/icons/upload.svg'
+import { StyledButton } from '../../../../styles/button.module.css'
+import useStyles from './upload.module.css'
+import AttachFileIcon from '@material-ui/icons/AttachFile'
+import { StyledTypographyDark } from '../../../../styles/typography.module.css'
+import CloseIcon from '@material-ui/icons/Close'
+import IconButton from '@material-ui/core/IconButton'
+import { colors } from '../../../../styles/colors.module.css'
 
 function UploadFilesModal (props) {
+  const styles = useStyles()
   const {
     files = [],
     setFiles = () => {},
@@ -55,35 +62,67 @@ function UploadFilesModal (props) {
       onClose={onHide}
       aria-labelledby='alert-dialog-title'
       aria-describedby='alert-dialog-description'
-      width='md'
-      fullWidth
+      BackdropProps={{ style: { backgroundColor: colors.bgColormodal } }}
+      PaperProps={{ style: { borderRadius: '0.5rem' } }}
     >
-      <DialogTitle id='alert-dialog-title'>{'Upload File'}</DialogTitle>
-      <DialogContent style={{ cursor: 'pointer' }}>
-        <DialogContentText id='alert-dialog-description'>
-          <div
-            {...getRootProps()}
-            className='dropzone'
-            style={{ display: 'flex', justifyContent: 'center', gap: '1rem' }}
+      <Box className={styles.container}>
+        <Box id='alert-dialog-title' className={styles.headingClosebutton}>
+          <StyledTypographyDark style={{ fontSize: '1.125rem' }}>
+            Add Asset
+          </StyledTypographyDark>
+          <IconButton aria-label='delete' onClick={onHide}>
+            <CloseIcon />
+          </IconButton>
+        </Box>
+        <DialogContent className={styles.dialogcontext}>
+          <DialogContentText
+            id='alert-dialog-description'
+            className={styles.dialogcontexttext}
           >
-            <input {...getInputProps()} />
-            <CloudUploadIcon color='grey' />
-            {label}
-          </div>
-          <div>
-            {files.map((file, key) => (
-              <div key={key}>{file.name}</div>
-            ))}
-          </div>
-        </DialogContentText>
-        {files && files.length > 0 && (
-          <DialogActions>
-            <Button autoFocus onClick={handleUpload}>
-              Upload
-            </Button>
-          </DialogActions>
-        )}
-      </DialogContent>
+            <Box
+              {...getRootProps()}
+              className={styles.dropzone}
+              style={{
+                display: 'flex',
+                flexDirection: 'row',
+                justifyContent: 'center',
+                gap: '1rem'
+              }}
+            >
+              <input {...getInputProps()} />
+              <UploadIcon />
+              {label}
+            </Box>
+            <Box className={styles.uploaded}>
+              {files.map((file, key) => (
+                <Box
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'center',
+                    gap: '0.5rem'
+                  }}
+                >
+                  <AttachFileIcon />
+                  <Box key={key}>{file.name}</Box>
+                </Box>
+              ))}
+            </Box>
+          </DialogContentText>
+          {files && files.length > 0 && (
+            <DialogActions
+              style={{ display: 'flex', justifyContent: 'center' }}
+            >
+              <StyledButton
+                variant='contained'
+                onClick={handleUpload}
+                style={{ width: '10rem' }}
+              >
+                Upload
+              </StyledButton>
+            </DialogActions>
+          )}
+        </DialogContent>
+      </Box>
     </Dialog>
   )
 }
