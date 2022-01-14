@@ -85,8 +85,11 @@ export default function PublishBar (props) {
       <Box className={classes.saveAndExitBox}>
         <StyledButton
           variant='outlined'
-          onClick={() => {
-            Router.push(`/manage/${props.pageId}`)
+          onClick={e => {
+            window.open(
+              `/manage/${props.pageId}`,
+              e.ctrlKey ? '_blank' : '_self'
+            )
           }}
         >
           Manage
@@ -95,8 +98,11 @@ export default function PublishBar (props) {
       <Box className={classes.previewBox}>
         <StyledButtonGroup>
           <StyledButton
-            onClick={() => {
-              Router.push(`/preview/${props.pageId}`)
+            onClick={e => {
+              window.open(
+                `/preview/${props.pageId}`,
+                e.ctrlKey ? '_blank' : '_self'
+              )
             }}
             variant='outlined'
           >

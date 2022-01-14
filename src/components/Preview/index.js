@@ -178,8 +178,11 @@ function PreviewComp (props) {
             </Box>
             <StyledButtonGroup>
               <StyledButton
-                onClick={() => {
-                  Router.push(`/edit/${props.pageId}`)
+                onClick={e => {
+                  window.open(
+                    `/edit/${props.pageId}`,
+                    e.ctrlKey ? '_blank' : '_self'
+                  )
                 }}
                 variant='outlined'
               >

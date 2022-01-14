@@ -35,7 +35,7 @@ import Router from 'next/router'
 import AddPageModal from '../../src/components/AddPageModal'
 import PromiseAction from '../../redux/actions/Login/promiseAction'
 
-export default function Home() {
+export default function Home () {
   const classes = useStyles()
 
   const dispatch = useDispatch()
@@ -133,14 +133,18 @@ export default function Home() {
           <Box className={classes.iconFlex}>
             <EditIcon
               style={{ cursor: 'pointer' }}
-              onClick={() => {
-                Router.push(`/edit/${page.id}`)
+              onClick={e => {
+                // Open in a new Tab if ctrl + click is the event
+                window.open(`/edit/${page.id}`, e.ctrlKey ? '_blank' : '_self')
               }}
             />
             <ViewIcon
               style={{ cursor: 'pointer' }}
-              onClick={() => {
-                Router.push(`/preview/${page.id}`)
+              onClick={e => {
+                window.open(
+                  `/preview/${page.id}`,
+                  e.ctrlKey ? '_blank' : '_self'
+                )
               }}
             />
             {page.can_duplicate && (
@@ -151,8 +155,11 @@ export default function Home() {
             )}
             <SettingIcon
               style={{ cursor: 'pointer' }}
-              onClick={() => {
-                Router.push(`/manage/${page.id}`)
+              onClick={e => {
+                window.open(
+                  `/manage/${page.id}`,
+                  e.ctrlKey ? '_blank' : '_self'
+                )
               }}
             />
           </Box>
