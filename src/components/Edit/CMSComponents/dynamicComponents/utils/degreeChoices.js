@@ -1,0 +1,20 @@
+export const degreeChoices = [
+  { value: 'btech', key: 'BACHELOR_OF_TECHNOLOGY(btech)', label: 'B.Tech' },
+  { value: 'idd', key: 'INTEGRATED_DUAL_DEGREE(idd)', label: 'IDD' },
+  { value: 'bsc', key: 'BACHELOR_OF_SCIENCE(bsc)', label: 'B.Sc' },
+  { value: 'barch', key: 'BACHELOR_OF_ARCHITECTURE(barch)', label: 'B.Arch' },
+  { value: 'imsc', key: 'INTEGRATED_MASTER_OF_SCIENCE(imsc)', label: 'IMSC' },
+  { value: 'imt', key: 'INTEGRATED_MASTER_OF_TECHNOLOGY(imt)', label: 'IMT' },
+  { value: 'bsms', key: 'BACHELOR_OF_SCIENCE_MASTER_OF_SCIENCE(bsms)', label: 'BSMS' },
+  { value: 'mtech', key: 'MASTER_OF_TECHNOLOGY(mtech)', label: 'M.Tech' },
+  { value: 'msc', key: 'MASTER_OF_SCIENCES(msc)', label: 'M.Sc' },
+  { value: 'march', key: 'MASTER_OF_ARCHITECTURE(march)', label: 'M.Arch' },
+  { value: 'murp', key: 'MASTER_OF_URBAN_AND_REGIONAL_PLANNING(murp)', label: 'MURP' },
+  { value: 'pgdip', key: 'POSTGRADUATE_DIPLOMA_COURSE(pgdip)', label: 'PGDIP' },
+  { value: 'mba', key: 'MASTER_OF_BUSINESS_ADMINISTRATION(mba)', label: 'MBA' },
+  { value: 'mca', key: 'MASTER_OF_COMPUTER_APPLICATIONS(mca)', label: 'MCA' },
+  { value: 'mdes', key: 'MASTER_OF_DESIGN(mdes)', label: 'M.Des' },
+  { value: 'mim', key: 'MASTER_IN_INNOVATION_MANAGEMENT(mim)', label: 'MIM' },
+  { value: 'phd', key: 'DOCTOR_OF_PHILOSOPHY(phd)', label: 'PHD' },
+  { value: 'pdoc', key: 'POSTDOCTORATE(pdoc)', label: 'PDOC' }
+]

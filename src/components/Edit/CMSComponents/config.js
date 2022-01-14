@@ -29,7 +29,12 @@ export const components = {
       'Accordion',
       'NormalAccordion',
       'ImageAccordion',
-      'ImageDescCard'
+      'ImageDescCard',
+      'FacultyList',
+      'FacultyProfile',
+      'AlumniList',
+      'StudentList',
+      'NoticeList'
     ],
     optional_fields: {
       background: [
@@ -961,15 +966,15 @@ export const components = {
       PublicationList: {
         dummy_json: {
           label: 'PublicationList',
-          innerText: '\\n    ',
+          innerText: '',
           children: [
             {
               label: 'PublicationListItem',
-              innerText: '\\n        ',
+              innerText: '',
               children: [
                 {
                   label: 'TitleBar',
-                  innerText: '\\n            ',
+                  innerText: '',
                   children: [
                     {
                       label: 'TypographyText',
@@ -984,6 +989,50 @@ export const components = {
               ]
             }
           ]
+        }
+      },
+      FacultyList: {
+        dummy_json: {
+          label: 'FacultyList',
+          innerText: '',
+          children: [],
+          department_code: ''
+        }
+      },
+      FacultyProfile: {
+        dummy_json: {
+          label: 'FacultyProfile',
+          innerText: '',
+          children: [],
+          employee_id: ''
+        }
+      },
+      AlumniList: {
+        dummy_json: {
+          label: 'AlumniList',
+          innerText: '',
+          children: [],
+          degree: '',
+          branch: '',
+          pass_year: ''
+        }
+      },
+      StudentList: {
+        dummy_json: {
+          label: 'StudentList',
+          innerText: '',
+          children: [],
+          degree: '',
+          branch: '',
+          year: ''
+        }
+      },
+      NoticeList: {
+        dummy_json: {
+          label: 'NoticeList',
+          innerText: '',
+          children: [],
+          banner_name: ''
         }
       }
     }

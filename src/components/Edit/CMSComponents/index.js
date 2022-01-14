@@ -21,6 +21,13 @@ import {
   PublicationItemEditForm
 } from './list'
 import {
+  FacultyListEditForm,
+  FacultyProfileEditForm,
+  AlumniListEditForm,
+  StudentListEditForm,
+  NoticeListEditForm
+} from './dynamicComponents'
+import {
   IconCardEditForm,
   ImageCardEditForm,
   SpotlightCardEditForm,
@@ -269,6 +276,41 @@ function SelectFormType (props) {
           <ProfilePlaceholderEditForm
             pageId={props.pageId}
             data={componentData}
+          />
+        )
+      case 'FacultyList':
+        return (
+          <FacultyListEditForm
+          pageId={props.pageId}
+          data={componentData}
+          />
+        )
+      case 'FacultyProfile':
+        return (
+          <FacultyProfileEditForm
+          pageId={props.pageId}
+          data={componentData}
+          />
+        )
+      case 'AlumniList':
+        return (
+          <AlumniListEditForm
+          pageId={props.pageId}
+          data={componentData}
+          />
+        )
+      case 'StudentList':
+        return (
+          <StudentListEditForm
+          pageId={props.pageId}
+          data={componentData}
+          />
+        )
+      case 'NoticeList': 
+        return (
+          <NoticeListEditForm
+          pageId={props.pageId}
+          data={componentData}
           />
         )
       default:
