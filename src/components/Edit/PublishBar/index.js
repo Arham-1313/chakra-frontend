@@ -15,14 +15,14 @@ import MuiAlert from '@material-ui/lab/Alert'
 const PUBLISH_SUCCESS = 200
 const DRAFT_NOT_FOUND = 404
 
-export default function PublishBar (props) {
+export default function PublishBar(props) {
   const classes = useStyles()
   const dispatch = useDispatch()
   const [publishLoading, setPublishLoading] = React.useState(false)
   const [publishState, setPublishState] = React.useState(PUBLISH_SUCCESS)
   const [showToast, setShowToast] = React.useState(false)
 
-  function Alert (props) {
+  function Alert(props) {
     switch (publishState) {
       case PUBLISH_SUCCESS:
         return (
@@ -67,10 +67,10 @@ export default function PublishBar (props) {
     setShowToast(false)
   }
 
-  const handlePublish = event => {
+  const handlePublish = (event) => {
     setPublishLoading(true)
     dispatch(
-      publishPage(props.pageId, status => {
+      publishPage(props.pageId, (status) => {
         setPublishState(status)
         setPublishLoading(false)
         setShowToast(true)

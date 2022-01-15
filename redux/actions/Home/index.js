@@ -8,7 +8,7 @@ import {
 import * as types from '../../types'
 
 export const getHomepageNode = () => {
-  return async dispatch => {
+  return async (dispatch) => {
     try {
       const res = await apiClient.get(getHomepageAPIUrl(), {
         withCredentials: true
@@ -20,8 +20,8 @@ export const getHomepageNode = () => {
   }
 }
 
-export const setActiveNode = activeNode => {
-  return async dispatch => {
+export const setActiveNode = (activeNode) => {
+  return async (dispatch) => {
     try {
       dispatch({ type: types.SET_ACTIVE_NODE, payload: activeNode })
     } catch (err) {
@@ -31,15 +31,15 @@ export const setActiveNode = activeNode => {
 }
 
 export const createDuplicateNode = (pageId, title, callback) => {
-  return async dispatch => {
+  return async (dispatch) => {
     try {
       const res = await apiClient.post(createDuplicateNodeAPI(pageId), {
         withCredentials: true,
         title: title
       })
-      callback()
+      callback(res)
     } catch (err) {
-      console.log(err)
+      callback(err.response)
     }
   }
 }
@@ -50,17 +50,17 @@ export const makeNewPage = (data, callback) => {
       .post(getAddPageAPIUrl(), data, {
         withCredentials: true
       })
-      .then(res => {
-        callback(res.data)
+      .then((res) => {
+        callback(res)
       })
-      .catch(error => {
-        console.log(error.response)
+      .catch((error) => {
+        callback(error.response)
       })
   }
 }
 
 export const fetchNodes = () => {
-  return dispatch => {
+  return (dispatch) => {
     apiClient
       .get(getValidNodesAPIUrl(), {
         withCredentials: true

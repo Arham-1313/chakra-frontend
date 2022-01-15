@@ -3,7 +3,8 @@ import {
   GET_PAGE_ACTIVITY,
   GET_PAGE_FILES,
   GET_PAGE_MAINTAINERS,
-  SET_MANAGE_PAGE_JSON
+  SET_MANAGE_PAGE_JSON,
+  SET_PAGE_JSON
 } from '../../types'
 import {
   basePageFileAPI,
@@ -23,36 +24,36 @@ const apiDispatch = (actionType = '', data) => {
 
 export const getPageActivities = (id, params) => {
   const url = getPageActivityAPI(id)
-  return dispatch => {
+  return (dispatch) => {
     apiClient
       .get(url, { withCredentials: true })
-      .then(res => {
+      .then((res) => {
         dispatch(apiDispatch(GET_PAGE_ACTIVITY, res.data))
       })
-      .catch(error => {})
+      .catch((error) => {})
   }
 }
-export const getPageMaintainers = id => {
+export const getPageMaintainers = (id) => {
   const url = getPageMaintainersAPI(id)
-  return dispatch => {
+  return (dispatch) => {
     apiClient
       .get(url, { withCredentials: true })
-      .then(res => {
+      .then((res) => {
         dispatch(apiDispatch(GET_PAGE_MAINTAINERS, res.data))
       })
-      .catch(error => {})
+      .catch((error) => {})
   }
 }
 
-export const getPageFiles = id => {
+export const getPageFiles = (id) => {
   const url = getPageFileAPI(id)
-  return dispatch => {
+  return (dispatch) => {
     apiClient
       .get(url, { withCredentials: true })
-      .then(res => {
+      .then((res) => {
         dispatch(apiDispatch(GET_PAGE_FILES, res.data.images))
       })
-      .catch(error => {})
+      .catch((error) => {})
   }
 }
 
@@ -61,12 +62,12 @@ export const createPageFile = (data, callback) => {
   return (dispatch, getState) => {
     apiClient
       .post(url, data)
-      .then(res => {
+      .then((res) => {
         const oldFiles = getState().manage.files
         const newFiles = [...oldFiles, res.data.image]
         dispatch(apiDispatch(GET_PAGE_FILES, newFiles))
       })
-      .catch(error => {})
+      .catch((error) => {})
   }
 }
 export const deletePageFile = (file, pageId) => {
@@ -74,19 +75,19 @@ export const deletePageFile = (file, pageId) => {
     const url = getDeletePageFileAPI(file, pageId)
     apiClient
       .delete(url, { withCredentials: true })
-      .then(res => {
+      .then((res) => {
         const oldFiles = getState().manage.files
         const newFiles = oldFiles.filter(
-          oldFile => oldFile.label !== file.label
+          (oldFile) => oldFile.label !== file.label
         )
         dispatch(apiDispatch(GET_PAGE_FILES, newFiles))
       })
-      .catch(error => {})
+      .catch((error) => {})
   }
 }
 
 export const getManagePageJson = (pageId, callback = () => {}) => {
-  return async dispatch => {
+  return async (dispatch) => {
     try {
       const res = await apiClient.get(getPageJsonAPIUrl(pageId))
       dispatch(apiDispatch(SET_MANAGE_PAGE_JSON, res.data.json))
@@ -98,13 +99,13 @@ export const getManagePageJson = (pageId, callback = () => {}) => {
 }
 
 export const updateManagePageJson = (pageId, pageJson, callback = () => {}) => {
-  return async dispatch => {
+  return async (dispatch) => {
     try {
       const res = await apiClient.put(getPageJsonAPIUrl(pageId), {
         page_data: pageJson
       })
-      dispatch(apiDispatch(types.SET_PAGE_JSON, res.data.json))
-      callback(res.data)
+      dispatch(apiDispatch(SET_PAGE_JSON, res.data.json))
+      callback(res.status)
     } catch (err) {
       callback(err)
     }
@@ -112,12 +113,14 @@ export const updateManagePageJson = (pageId, pageJson, callback = () => {}) => {
 }
 
 export const deletePage = (id, callback) => {
-  return dispatch => {
+  return (dispatch) => {
     apiClient
       .delete(getPageJsonAPIUrl(id))
-      .then(res => {
+      .then((res) => {
         callback(res.status)
       })
-      .catch(err => {callback(err)})
+      .catch((err) => {
+        callback(err)
+      })
   }
 }
