@@ -70,7 +70,6 @@ export default function AddSection (props) {
 
   const handleSubmit = () => {
     const data = components[containerIdxMapping[selected]].dummy_json
-    console.log(data)
     const newJson = addNewSection(data, editStore.pageJson)
     dispatch(
       setPageJson(props.pageId, newJson, status => {

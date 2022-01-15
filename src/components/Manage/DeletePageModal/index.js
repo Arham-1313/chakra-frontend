@@ -25,11 +25,10 @@ export default function DeletePageModal(props) {
   const [deleteState, setDeleteState] = React.useState(DELETE_SUCCESS)
   const [showToast, setShowToast] = React.useState(false)
 
-  const vertical = 'center'
+  const vertical = 'top'
   const horizontal = 'center'
 
   function Alert(props) {
-    console.log(deleteState)
     switch (deleteState) {
       case DELETE_SUCCESS:
         return (
@@ -63,7 +62,7 @@ export default function DeletePageModal(props) {
   React.useEffect(() => {}, [disabled])
   const handleDelete = () => {
     dispatch(
-      deletePage(props.pageId, (status) => {
+      deletePage(props.pageId, status => {
         setDeleteState(status)
         setDeleteLoading(false)
         setShowToast(true)

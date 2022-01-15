@@ -41,7 +41,7 @@ export default function Home () {
   const classes = useStyles()
 
   const dispatch = useDispatch()
-  const nodeData = useSelector((state) => state.home)
+  const nodeData = useSelector(state => state.home)
 
   const [nodes, setNodes] = useState([])
   const [specialNodes, setSpecialNodes] = useState([])
@@ -49,7 +49,7 @@ export default function Home () {
   const [selectedPageId, setSelectedPageId] = useState()
   const [openDialog, setOpenDialog] = useState(false)
 
-  const loginStore = useSelector((state) => state.login)
+  const loginStore = useSelector(state => state.login)
   const loginUser = () => {
     dispatch(PromiseAction(null))
   }
@@ -80,7 +80,7 @@ export default function Home () {
   const handleDuplicate = () => {
     if (duplicateNodeTitle !== '' && selectedPageId !== null) {
       dispatch(
-        createDuplicateNode(selectedPageId, duplicateNodeTitle, (res) => {
+        createDuplicateNode(selectedPageId, duplicateNodeTitle, res => {
           dispatch(getHomepageNode())
           setCreateState(res.status)
           setCreateMsg(res.data)
@@ -92,7 +92,7 @@ export default function Home () {
     handleCloseDialog()
   }
 
-  const handleOpenDialog = (id) => {
+  const handleOpenDialog = id => {
     setOpenDialog(true)
     setSelectedPageId(id)
   }
@@ -103,7 +103,7 @@ export default function Home () {
     setDuplicateNodeTitle('')
   }
 
-  const renderAccordionDetail = (page) => {
+  const renderAccordionDetail = page => {
     return (
       <Grid container key={page.id} className={classes.pageFlex}>
         <Grid item xs={5}>
@@ -208,7 +208,6 @@ export default function Home () {
             </MuiAlert>
           )
         } else {
-          console.log(createMsg)
           return (
             <MuiAlert
               onClose={handleSnackbarClose}
@@ -261,9 +260,7 @@ export default function Home () {
                     size='small'
                     value={duplicateNodeTitle}
                     variant='outlined'
-                    onChange={(e) =>
-                      setDuplicateNodeTitle(e.currentTarget.value)
-                    }
+                    onChange={e => setDuplicateNodeTitle(e.currentTarget.value)}
                   />
                 </FormControl>
               </Box>
@@ -318,7 +315,7 @@ export default function Home () {
                       </MuiAccordionSummary>
                       <MuiAccordionDetails className={classes.accordionDetails}>
                         {node.child_node &&
-                          node.child_node.map((page) =>
+                          node.child_node.map(page =>
                             renderAccordionDetail(page)
                           )}
                       </MuiAccordionDetails>

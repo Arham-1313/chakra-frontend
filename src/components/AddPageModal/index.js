@@ -17,7 +17,11 @@ import { Snackbar } from '@material-ui/core'
 import { getUserSearchAPIUrl } from '../../../urls'
 import { StyledButton } from '../../../styles/button.module.css'
 import { useDispatch, useSelector } from 'react-redux'
-import { fetchNodes, makeNewPage } from '../../../redux/actions/Home'
+import {
+  fetchNodes,
+  makeNewPage,
+  getHomepageNode
+} from '../../../redux/actions/Home'
 import { apiClient } from '../../utils/apiClient'
 
 export default function AddPageModal() {
@@ -29,7 +33,7 @@ export default function AddPageModal() {
   const [description, setDescription] = useState('')
   const [template, setTemplate] = useState('')
   const [open, setOpen] = useState(false)
-  const nodes = useSelector((state) => state.home.nodes)
+  const nodes = useSelector(state => state.home.nodes)
   const [searchName, setsearchName] = useState('')
   const [options, setOptions] = useState([])
   const dispatch = useDispatch()
@@ -39,7 +43,7 @@ export default function AddPageModal() {
         withCredentials: true
       })
       .then(function (response) {
-        const arr = response.data.map((person) => {
+        const arr = response.data.map(person => {
           return {
             id: person.id,
             name: person.username
@@ -51,14 +55,15 @@ export default function AddPageModal() {
         console.log(error)
       })
   }
-  const handleSearch = (event) => {
+  const handleSearch = event => {
     setsearchName(event.target.value)
     handleSearchRequest()
   }
   useEffect(() => {
     dispatch(fetchNodes())
+    dispatch(getHomepageNode())
     handleSearchRequest()
-  }, [open])
+  }, [open, createState])
   const options1 = [
     { id: 1, name: 'TEMPLATE 1' },
     { id: 2, name: 'TEMPLATE 2' },
@@ -67,26 +72,26 @@ export default function AddPageModal() {
     { id: 3, name: 'TEMPLATE 5' }
   ]
 
-  const handleChangeParentNode = (event) => {
+  const handleChangeParentNode = event => {
     setParentNode(event.target.value)
   }
-  const handleChangeSpeciaLNode = (event) => {
+  const handleChangeSpeciaLNode = event => {
     setSpecialNode(event.target.value)
   }
-  const handleChangeTitle = (event) => {
+  const handleChangeTitle = event => {
     setTitle(event.target.value)
   }
-  const handleChangeDesc = (event) => {
+  const handleChangeDesc = event => {
     setDescription(event.target.value)
   }
-  const handleChangeTemplate = (event) => {
+  const handleChangeTemplate = event => {
     setTemplate(event.target.value)
   }
   const handleChangeAccess = (event, newValue) => {
-    const arr = newValue.map((person) => person.id)
+    const arr = newValue.map(person => person.id)
     setPersonName([...new Set(arr)])
   }
-  const handleClose = (event) => {
+  const handleClose = event => {
     setOpen(false)
   }
 
@@ -97,7 +102,7 @@ export default function AddPageModal() {
   const [createMsg, setCreateMsg] = useState('')
   const [showToast, setShowToast] = useState(false)
 
-  const vertical = 'center'
+  const vertical = 'top'
   const horizontal = 'center'
 
   function Alert(props) {
@@ -114,7 +119,6 @@ export default function AddPageModal() {
           </MuiAlert>
         )
       default:
-        console.log(createMsg['msg'])
         if (createMsg['msg'] === '' || createMsg['msg'] === undefined) {
           return (
             <MuiAlert
@@ -144,7 +148,7 @@ export default function AddPageModal() {
   const handleSnackbarClose = () => {
     setShowToast(false)
   }
-  const handleSubmit = (event) => {
+  const handleSubmit = event => {
     const data = {
       title: title,
       description: description,
@@ -152,8 +156,7 @@ export default function AddPageModal() {
       page_maintainers: personName
     }
     dispatch(
-      makeNewPage(data, (res) => {
-        console.log(res)
+      makeNewPage(data, res => {
         setOpen(false)
         setCreateState(res.status)
         setCreateMsg(res.data)
@@ -162,7 +165,7 @@ export default function AddPageModal() {
       })
     )
   }
-  const handleClickOpen = (event) => {
+  const handleClickOpen = event => {
     setOpen(true)
   }
 
@@ -207,7 +210,7 @@ export default function AddPageModal() {
                     onChange={handleChangeSpeciaLNode}
                   >
                     {nodes
-                      ? Object.keys(nodes).map((node) => (
+                      ? Object.keys(nodes).map(node => (
                           <MenuItem key={node} value={node}>
                             {node}
                           </MenuItem>
@@ -236,7 +239,7 @@ export default function AddPageModal() {
                     label='Parent Node'
                   >
                     {specialNode !== ''
-                      ? nodes[specialNode].map((node) => (
+                      ? nodes[specialNode].map(node => (
                           <MenuItem key={node.id} value={node.id}>
                             {node.name}
                           </MenuItem>
@@ -313,7 +316,7 @@ export default function AddPageModal() {
                     size='small'
                     onChange={handleChangeTemplate}
                   >
-                    {options1.map((node) => (
+                    {options1.map(node => (
                       <MenuItem key={node.name} value={node.id}>
                         {node.name}
                       </MenuItem>
@@ -329,11 +332,11 @@ export default function AddPageModal() {
                     multiple
                     size='small'
                     options={options}
-                    getOptionLabel={(option) => option.name}
+                    getOptionLabel={option => option.name}
                     value={personName}
                     onChange={handleChangeAccess}
                     filterSelectedOptions
-                    renderInput={(params) => (
+                    renderInput={params => (
                       <TextField
                         {...params}
                         variant='outlined'

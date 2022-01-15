@@ -8,7 +8,7 @@ import {
 import * as types from '../../types'
 
 export const getHomepageNode = () => {
-  return async (dispatch) => {
+  return async dispatch => {
     try {
       const res = await apiClient.get(getHomepageAPIUrl(), {
         withCredentials: true
@@ -20,8 +20,8 @@ export const getHomepageNode = () => {
   }
 }
 
-export const setActiveNode = (activeNode) => {
-  return async (dispatch) => {
+export const setActiveNode = activeNode => {
+  return async dispatch => {
     try {
       dispatch({ type: types.SET_ACTIVE_NODE, payload: activeNode })
     } catch (err) {
@@ -31,7 +31,7 @@ export const setActiveNode = (activeNode) => {
 }
 
 export const createDuplicateNode = (pageId, title, callback) => {
-  return async (dispatch) => {
+  return async dispatch => {
     try {
       const res = await apiClient.post(createDuplicateNodeAPI(pageId), {
         withCredentials: true,
@@ -45,31 +45,27 @@ export const createDuplicateNode = (pageId, title, callback) => {
 }
 
 export const makeNewPage = (data, callback) => {
-  return (dispatch, getState) => {
-    apiClient
-      .post(getAddPageAPIUrl(), data, {
+  return async (dispatch, getState) => {
+    try {
+      const res = await apiClient.post(getAddPageAPIUrl(), data, {
         withCredentials: true
       })
-      .then((res) => {
-        callback(res)
-      })
-      .catch((error) => {
-        callback(error.response)
-      })
+      callback(res)
+    } catch (err) {
+      callback(err.response)
+    }
   }
 }
 
 export const fetchNodes = () => {
-  return (dispatch) => {
-    apiClient
-      .get(getValidNodesAPIUrl(), {
+  return async dispatch => {
+    try {
+      const res = await apiClient.get(getValidNodesAPIUrl(), {
         withCredentials: true
       })
-      .then(function (response) {
-        dispatch({ type: types.SET_NODES, payload: response.data })
-      })
-      .catch(function (error) {
-        console.log(error)
-      })
+      dispatch({ type: types.SET_NODES, payload: res.data })
+    } catch (err) {
+      console.log(err)
+    }
   }
 }

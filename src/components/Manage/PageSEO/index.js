@@ -8,7 +8,7 @@ import MuiAlert from '@material-ui/lab/Alert'
 
 const PageSEO = ({ pid }) => {
   const classes = useStyles()
-  const pageJson = useSelector((state) => state.manage.pageJson)
+  const pageJson = useSelector(state => state.manage.pageJson)
   const [data, setData] = useState({ title: '', description: '', search: '' })
   const dispatch = useDispatch()
 
@@ -18,14 +18,12 @@ const PageSEO = ({ pid }) => {
     let newSearch = ''
     if (Object.keys(pageJson).length === 0) return
 
-    const head = pageJson.children.find((child) => child.label === 'Head')
+    const head = pageJson.children.find(child => child.label === 'Head')
     if (head === undefined) return
     const children = head.children
-    const titleJson = children.find((child) => child.name === 'title')
-    const descriptionJson = children.find(
-      (child) => child.name === 'description'
-    )
-    const searchJson = children.find((child) => child.name === 'keywords')
+    const titleJson = children.find(child => child.name === 'title')
+    const descriptionJson = children.find(child => child.name === 'description')
+    const searchJson = children.find(child => child.name === 'keywords')
     if (titleJson) newTitle = titleJson.content
     if (descriptionJson) newDescription = descriptionJson.content
     if (searchJson) newSearch = searchJson.content
@@ -38,7 +36,7 @@ const PageSEO = ({ pid }) => {
 
   useEffect(() => {}, [data])
 
-  const handleChange = (name) => (e) => {
+  const handleChange = name => e => {
     const value = e.target.value
     setData({ ...data, [name]: value })
   }
@@ -50,7 +48,7 @@ const PageSEO = ({ pid }) => {
   const [updateState, setUpdateState] = useState(UPDATE_SUCCESS)
   const [showToast, setShowToast] = useState(false)
 
-  const vertical = 'center'
+  const vertical = 'top'
   const horizontal = 'center'
 
   function Alert(props) {
@@ -98,20 +96,18 @@ const PageSEO = ({ pid }) => {
   const handleSubmit = () => {
     if (Object.keys(pageJson).length === 0) return
 
-    const head = pageJson.children.find((child) => child.label === 'Head')
+    const head = pageJson.children.find(child => child.label === 'Head')
     if (head === undefined) return
     const children = head.children
-    const titleJson = children.find((child) => child.name === 'title')
-    const descriptionJson = children.find(
-      (child) => child.name === 'description'
-    )
-    const searchJson = children.find((child) => child.name === 'keywords')
+    const titleJson = children.find(child => child.name === 'title')
+    const descriptionJson = children.find(child => child.name === 'description')
+    const searchJson = children.find(child => child.name === 'keywords')
     titleJson.content = data.title
     descriptionJson.content = data.description
     searchJson.content = data.search
     head.children = [titleJson, descriptionJson, searchJson]
     pageJson.children[0] = head
-    const body = pageJson.children.find((child) => child.label === 'Body')
+    const body = pageJson.children.find(child => child.label === 'Body')
     if (body === undefined) return
     if (body.children[0]) {
       const titleBox = body.children[0].children[0]
@@ -128,7 +124,7 @@ const PageSEO = ({ pid }) => {
     }
 
     dispatch(
-      updateManagePageJson(pid, pageJson, (status) => {
+      updateManagePageJson(pid, pageJson, status => {
         setUpdateState(status)
         setUpdateLoading(false)
         setShowToast(true)

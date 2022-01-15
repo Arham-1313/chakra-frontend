@@ -67,10 +67,10 @@ export default function PublishBar(props) {
     setShowToast(false)
   }
 
-  const handlePublish = (event) => {
+  const handlePublish = event => {
     setPublishLoading(true)
     dispatch(
-      publishPage(props.pageId, (status) => {
+      publishPage(props.pageId, status => {
         setPublishState(status)
         setPublishLoading(false)
         setShowToast(true)
