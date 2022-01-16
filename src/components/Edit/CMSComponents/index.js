@@ -12,6 +12,7 @@ import { TabEditForm, TabContainerEditForm } from './tabs'
 import { LinkEditForm } from './link'
 import { ImageEditForm } from './image'
 import { IconEditForm } from './icon'
+import { MultiButtonEditForm } from './multiButton'
 import {
   ListItemEditForm,
   ListEditForm,
@@ -309,6 +310,13 @@ function SelectFormType (props) {
       case 'NoticeList': 
         return (
           <NoticeListEditForm
+          pageId={props.pageId}
+          data={componentData}
+          />
+        )
+      case 'MultiButton':
+        return (
+          <MultiButtonEditForm
           pageId={props.pageId}
           data={componentData}
           />

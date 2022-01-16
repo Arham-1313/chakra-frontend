@@ -110,7 +110,7 @@ export function LinkEditField (props) {
   return (
     <span>
       <TextEditField
-        fieldName='Link Text'
+        fieldName={props.linkTitle ? props.linkTitle.concat(' Text') : 'Link Text'}
         size='small'
         rows={1}
         name='innerText'
@@ -119,7 +119,7 @@ export function LinkEditField (props) {
         maxLength={props.maxLength}
       />
       <TextEditField
-        fieldName='Link'
+        fieldName={props.linkTitle ? props.linkTitle : 'Link'}
         size='small'
         rows={1}
         name='link'
