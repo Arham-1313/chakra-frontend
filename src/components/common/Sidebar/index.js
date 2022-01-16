@@ -13,6 +13,7 @@ function Sidebar () {
   const classes = sideStyles()
   const dispatch = useDispatch()
   const nodesData = useSelector(state => state.home)
+  const loginStore = useSelector(state => state.login)
 
   const [sideOpt, setSideOpt] = useState([])
 
@@ -40,6 +41,45 @@ function Sidebar () {
   return (
     <div className={classes.sideList}>
       <List>
+        {loginStore.user && loginStore.user.is_cms_admin && (
+          <>
+            <ListItem
+              button
+              className={clsx({
+                [classes.listItems]: true,
+                [classes.listActive]: activeSpecialNode === 'Grant Permission'
+              })}
+              onClick={() => setActiveSpecialNode('Grant Permission')}
+            >
+              <ListItemText
+                primary={'Grant Permission'}
+                className={clsx({
+                  [classes.listItem]: true,
+                  [classes.listItemActive]:
+                    activeSpecialNode === 'Grant Permission'
+                })}
+              />
+            </ListItem>
+            <ListItem
+              button
+              className={clsx({
+                [classes.listItems]: true,
+                [classes.listActive]: activeSpecialNode === 'Manage Permission'
+              })}
+              onClick={() => setActiveSpecialNode('Manage Permission')}
+            >
+              <ListItemText
+                primary={'Manage Permission'}
+                className={clsx({
+                  [classes.listItem]: true,
+                  [classes.listItemActive]:
+                    activeSpecialNode === 'Manage Permission  '
+                })}
+              />
+            </ListItem>
+            <Divider style={{ margin: '10px 0px' }} />
+          </>
+        )}
         {sideOpt.map((opt, index) => {
           return (
             <ListItem

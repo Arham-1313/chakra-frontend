@@ -12,6 +12,15 @@ const useStyles = makeStyles({
     background: colors.white,
     '& fieldset': {
       borderColor: `${colors.white} !important`
+    },
+    height: '56px',
+    borderRadius: '4px',
+    '& .MuiChip-root': {
+      transform: 'translate(0px, 6px)',
+      backgroundColor: colors.ns3
+    },
+    '& .MuiInputLabel-shrink': {
+      transform: 'translate(12px, 0px) scale(0.75) !important'
     }
   },
   fieldBox: {
@@ -28,10 +37,10 @@ const useStyles = makeStyles({
     width: '100%'
   },
   dropDown: {
-    background: '#B8C4D6',
+    background: colors.dropdownColor,
     borderRadius: '4px',
     '& fieldset': {
-      borderColor: '#B8C4D6 !important'
+      borderColor: `${colors.dropdownColor} !important`
     },
     '& .MuiBox-root': {
       width: '100%'
@@ -49,9 +58,9 @@ const useStyles = makeStyles({
     }
   },
   select: {
-    background: '#EAEFF4',
+    background: colors.ns3,
     '& fieldset': {
-      borderColor: '#EAEFF4 !important'
+      borderColor: `${colors.ns3} !important`
     }
   },
   multipleSelect: {
@@ -77,6 +86,63 @@ const useStyles = makeStyles({
     borderRadius: '4px',
     margin: '5px',
     height: '24px'
+  },
+
+  // Manage Permissions
+  viewPermission: {
+    marginTop: '40px',
+    backgroundColor: colors.ns3,
+    borderRadius: '4px',
+    '& .MuiTypography-root': {
+      fontFamily: 'Work Sans'
+    },
+    '& .MuiIconButton-root': {
+      marginRight: '5px'
+    }
+  },
+  accordion: {
+    boxShadow: 'none',
+    '&:before': {
+      display: 'none'
+    },
+    background: colors.ns3
+  },
+  accordionSummary: {
+    flexDirection: 'row-reverse'
+  },
+  accordionDetails: {
+    display: 'flex',
+    flexDirection: 'column',
+    paddingTop: '0px'
+  },
+  userDetail: {
+    display: 'flex',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: '10px',
+    color: colors.componentPaletteTextColor,
+    paddingLeft: '30px'
+  },
+
+  // Tabs
+  appbar: {
+    marginBottom: '20px',
+    backgroundColor: colors.formFieldbgColor,
+    color: colors.componentPaletteTextColor,
+    textTransform: 'capitalize',
+    borderBottom: '2px solid #B8C9D9'
+  },
+  tabs: {
+    '& .MuiTab-wrapper': {
+      fontFamily: 'Work Sans'
+    },
+    '& .MuiTab-root': {
+      fontSize: '1rem',
+      textTransform: 'capitalize'
+    },
+    '& .MuiTabs-indicator': {
+      backgroundColor: colors.componentPaletteTextColor
+    }
   }
 })
 

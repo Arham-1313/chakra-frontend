@@ -83,3 +83,32 @@ export const getDeletePageFileAPI = (file, pageId) => {
 export const createDuplicateNodeAPI = id => {
   return `${BaseGeneratorAPIUrl()}/xml_pages/${id}/duplicate_page/`
 }
+
+// Permissions URLs
+export const getAllJoshUsersAPI = () => {
+  return `${BaseCMSUserAPIUrl()}/user_permissions/get_josh_folders/`
+}
+
+export const getAllSpecialNodesAPI = () => {
+  return `${BaseCMSUserAPIUrl()}/user_permissions/get_special_nodes/`
+}
+
+export const getParentNodesAPI = id => {
+  return `${BaseCMSUserAPIUrl()}/user_permissions/get_nodes?parent_node_pk=${id}`
+}
+
+export const getRespectivePagesAPI = id => {
+  return `${BaseCMSUserAPIUrl()}/user_permissions/get_pages?parent_node_pk=${id}`
+}
+
+export const addPermissionAPI = () => {
+  return `${BaseCMSUserAPIUrl()}/user_permissions/`
+}
+
+export const getPermissionAPI = (role, pk) => {
+  return `${BaseCMSUserAPIUrl()}/user_permissions/?role=${role}&pk=${pk}`
+}
+
+export const deletePermissionAPI = () => {
+  return `${BaseCMSUserAPIUrl()}/user_permissions/delete/`
+}
