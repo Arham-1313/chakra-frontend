@@ -41,7 +41,7 @@ function Sidebar () {
   return (
     <div className={classes.sideList}>
       <List>
-        {loginStore.user && loginStore.user.is_cms_admin && (
+        {loginStore.user && loginStore.user.is_chakra_admin && (
           <>
             <ListItem
               button

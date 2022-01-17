@@ -24,7 +24,7 @@ function Login () {
             component='div'
             className={classes.loginButtonContainerHeading}
           >
-            Welcome To CMS Generator!
+            Welcome To Chakra!
           </Typography>
 
           <Button

@@ -24,7 +24,7 @@ import {
   getActive,
   getComponentJson,
   deleteComponent
-} from '../CMSComponents/utils'
+} from '../ChakraComponents/utils'
 
 import CustomTheme from './sortable-tree-theme'
 

@@ -1,5 +1,5 @@
 {
-  "name": "cms-generator-frontend",
+  "name": "chakra-frontend",
   "private": true,
   "scripts": {
     "dev": "next dev",

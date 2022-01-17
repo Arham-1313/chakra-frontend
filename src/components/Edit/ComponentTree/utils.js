@@ -1,5 +1,5 @@
 import { StyledTypographyDark } from '../../../../styles/typography.module.css'
-import { getParent } from '../CMSComponents/utils'
+import { getParent } from '../ChakraComponents/utils'
 
 export const getChildren = node => {
   let kids = []

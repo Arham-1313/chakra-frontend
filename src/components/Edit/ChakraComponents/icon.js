@@ -1,0 +1,89 @@
+import * as React from 'react'
+import { useSelector, useDispatch } from 'react-redux'
+
+import useStyles from './ChakraComponent.module.css'
+
+import { DropdownWithCaptionField, FormHeader } from './editFormFields'
+import { SaveButtonGroup } from './saveButtonGroup'
+
+export const iconList = [
+  { label: 'blue_arrow', key: 'blue_arrow', value: 'blue_arrow' },
+  { label: 'bulls_eye', key: 'bulls_eye', value: 'bulls_eye' },
+  { label: 'centres', key: 'centres', value: 'centres' },
+  { label: 'contact', key: 'contact', value: 'contact' },
+  { label: 'convo_hat', key: 'convo_hat', value: 'convo_hat' },
+  { label: 'covid', key: 'covid', value: 'covid' },
+  { label: 'departments', key: 'departments', value: 'departments' },
+  { label: 'download', key: 'download', value: 'download' },
+  { label: 'dropdown', key: 'dropdown', value: 'dropdown' },
+  { label: 'email', key: 'email', value: 'email' },
+  { label: 'filter_list', key: 'filter_list', value: 'filter_list' },
+  { label: 'faculty', key: 'faculty', value: 'faculty' },
+  { label: 'heart', key: 'heart', value: 'heart' },
+  { label: 'hygiene', key: 'hygiene', value: 'hygiene' },
+  { label: 'hospital', key: 'hospital', value: 'hospital' },
+  { label: 'location', key: 'location', value: 'location' },
+  { label: 'microphone', key: 'microphone', value: 'microphone' },
+  { label: 'phone', key: 'phone', value: 'phone' },
+  { label: 'research', key: 'research', value: 'research' },
+  { label: 'right_arrow', key: 'right_arrow', value: 'right_arrow' },
+  { label: 'schools', key: 'schools', value: 'schools' },
+  { label: 'search', key: 'search', value: 'search' },
+  { label: 'share', key: 'share', value: 'share' },
+  { label: 'students', key: 'students', value: 'students' },
+  { label: 'up_arrow', key: 'up_arrow', value: 'up_arrow' },
+  { label: 'visitors', key: 'visitors', value: 'visitors' },
+  { label: 'wellness', key: 'wellness', value: 'wellness' },
+  { label: 'ledger', key: 'ledger', value: 'ledger' },
+  { label: 'id-card', key: 'id-card', value: 'id-card' },
+  { label: 'lecturer', key: 'lecturer', value: 'lecturer' }
+]
+
+export function IconEditForm (props) {
+  const [data, setData] = React.useState({})
+  const editStore = useSelector(state => state.edit)
+  const classes = useStyles()
+  const dispatch = useDispatch()
+  React.useEffect(() => {
+    setData({
+      ...props.data
+    })
+  }, [])
+
+  const onChange = e => {
+    setData({
+      ...data,
+      [e.target.name]: e.target.value
+    })
+  }
+
+  React.useEffect(() => {
+    setData({
+      ...props.data
+    })
+  }, [props.data, editStore])
+
+  return (
+    <>
+      <div className={classes.typeSelectHeader}>
+        <FormHeader title='Icon' description='This is a desc' />
+      </div>
+      {data['data-icon'] && (
+        <DropdownWithCaptionField
+          name='data-icon'
+          onChange={onChange}
+          fieldName='Option select'
+          menu={iconList}
+          value={data['data-icon']}
+        />
+      )}
+      <SaveButtonGroup
+        dispatch={dispatch}
+        pageId={props.pageId}
+        activeComponentId={editStore.activeComponentId}
+        data={data}
+        pageJson={editStore.pageJson}
+      />
+    </>
+  )
+}

@@ -2,8 +2,8 @@ export const BaseAPIUrl = () => {
   return '/api'
 }
 
-export const BaseCMSUserAPIUrl = () => {
-  return `${BaseAPIUrl()}/cms_auth`
+export const BaseChakraUserAPIUrl = () => {
+  return `${BaseAPIUrl()}/chakra_auth`
 }
 
 export const BaseGeneratorAPIUrl = () => {
@@ -13,7 +13,7 @@ export const BaseGeneratorAPIUrl = () => {
 // Login and Auth related URLs
 
 export const whoAmiAPIUrl = () => {
-  return `${BaseCMSUserAPIUrl()}/whoami`
+  return `${BaseChakraUserAPIUrl()}/whoami`
 }
 
 // Edit Page URLs
@@ -31,7 +31,7 @@ export const getValidNodesAPIUrl = () => {
 }
 
 export const getUserSearchAPIUrl = searchKeyword => {
-  return `${BaseCMSUserAPIUrl()}/search_user?search=${searchKeyword}`
+  return `${BaseChakraUserAPIUrl()}/search_user?search=${searchKeyword}`
 }
 
 export const getAddPageAPIUrl = () => {
@@ -39,15 +39,15 @@ export const getAddPageAPIUrl = () => {
 }
 
 export const getLogoutAPIUrl = () => {
-  return `${BaseCMSUserAPIUrl()}/logout/`
+  return `${BaseChakraUserAPIUrl()}/logout/`
 }
 
 export const getWhoAmIAPIUrl = () => {
-  return `${BaseCMSUserAPIUrl()}/whoami/`
+  return `${BaseChakraUserAPIUrl()}/whoami/`
 }
 
 export const getOauthAPIUrl = code => {
-  return `${BaseCMSUserAPIUrl()}/oauth_redirect/?code=${code}`
+  return `${BaseChakraUserAPIUrl()}/oauth_redirect/?code=${code}`
 }
 
 export const getHomepageAPIUrl = () => {
@@ -86,29 +86,29 @@ export const createDuplicateNodeAPI = id => {
 
 // Permissions URLs
 export const getAllJoshUsersAPI = () => {
-  return `${BaseCMSUserAPIUrl()}/user_permissions/get_josh_folders/`
+  return `${BaseChakraUserAPIUrl()}/user_permissions/get_josh_folders/`
 }
 
 export const getAllSpecialNodesAPI = () => {
-  return `${BaseCMSUserAPIUrl()}/user_permissions/get_special_nodes/`
+  return `${BaseChakraUserAPIUrl()}/user_permissions/get_special_nodes/`
 }
 
 export const getParentNodesAPI = id => {
-  return `${BaseCMSUserAPIUrl()}/user_permissions/get_nodes?parent_node_pk=${id}`
+  return `${BaseChakraUserAPIUrl()}/user_permissions/get_nodes?parent_node_pk=${id}`
 }
 
 export const getRespectivePagesAPI = id => {
-  return `${BaseCMSUserAPIUrl()}/user_permissions/get_pages?parent_node_pk=${id}`
+  return `${BaseChakraUserAPIUrl()}/user_permissions/get_pages?parent_node_pk=${id}`
 }
 
 export const addPermissionAPI = () => {
-  return `${BaseCMSUserAPIUrl()}/user_permissions/`
+  return `${BaseChakraUserAPIUrl()}/user_permissions/`
 }
 
 export const getPermissionAPI = (role, pk) => {
-  return `${BaseCMSUserAPIUrl()}/user_permissions/?role=${role}&pk=${pk}`
+  return `${BaseChakraUserAPIUrl()}/user_permissions/?role=${role}&pk=${pk}`
 }
 
 export const deletePermissionAPI = () => {
-  return `${BaseCMSUserAPIUrl()}/user_permissions/delete/`
+  return `${BaseChakraUserAPIUrl()}/user_permissions/delete/`
 }

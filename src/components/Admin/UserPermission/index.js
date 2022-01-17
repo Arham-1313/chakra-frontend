@@ -473,7 +473,7 @@ function UserPermissionManagement ({ activeSpecialNode }) {
                   label='Grant Access To:'
                   placeholder={
                     selectedName && selectedName.length == 0
-                      ? 'Find a user across CMS'
+                      ? 'Find a user across Chakra'
                       : null
                   }
                 />

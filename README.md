@@ -1,4 +1,4 @@
-<h1 align="center"> CMS Generator 👋</h1>
+<h1 align="center"> Chakra Frontend 👋</h1>
 
 It is a generator to output xml from ui components developed by user.
 

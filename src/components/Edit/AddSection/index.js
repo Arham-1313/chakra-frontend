@@ -18,7 +18,7 @@ import { styled } from '@material-ui/core/styles'
 
 import { useSelector, useDispatch } from 'react-redux'
 
-import { addNewSection } from '../CMSComponents/utils'
+import { addNewSection } from '../ChakraComponents/utils'
 import { setPageJson } from '../../../../redux/actions/Edit'
 
 import CloseIcon from '../../../../public/assets/icons/close.svg'
@@ -31,7 +31,7 @@ import TwentyEightyIcon from '../../../../public/assets/icons/container-icons/tw
 import useStyles from './AddSection.module.css'
 import { StyledButton } from '../../../../styles/button.module.css'
 import { colors } from '../../../../styles/colors.module.css'
-import { components } from '../CMSComponents/config'
+import { components } from '../ChakraComponents/config'
 
 const Item = styled(Paper)(({ theme }) => ({
   ...theme.typography.body2,

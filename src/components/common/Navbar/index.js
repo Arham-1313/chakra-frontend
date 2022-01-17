@@ -21,7 +21,7 @@ import { colors } from '../../../../styles/colors.module.css'
 import { StyledTypographyDark } from '../../../../styles/typography.module.css'
 import { StyledButton } from '../../../../styles/button.module.css'
 
-function Navbar() {
+function Navbar () {
   const [anchorEl, setAnchorEl] = React.useState(null)
   const open = Boolean(anchorEl)
   const { loggedIn, user, login } = useSelector(
@@ -49,7 +49,10 @@ function Navbar() {
     Router.push('/login')
   }
   const openLibrary = () => {
-    window.open("https://channeli.in/media/Component_CMS_UI_library.pdf", '_blank')
+    window.open(
+      'https://channeli.in/media/Component_CMS_UI_library.pdf',
+      '_blank'
+    )
   }
 
   const navStyles = useStyles()
@@ -70,12 +73,14 @@ function Navbar() {
               className={navStyles.titleFont}
               component='div'
             >
-              CMS Generator
+              Chakra
             </StyledTypographyDark>
           </Box>
         </Box>
         <Box className={navStyles.rightNavbar}>
-          <StyledButton variant='contained'  onClick={openLibrary}>Explore UI Library</StyledButton>
+          <StyledButton variant='contained' onClick={openLibrary}>
+            Explore UI Library
+          </StyledButton>
 
           {loginStore.loggedIn === true &&
             loginStore.user !== null &&
@@ -104,7 +109,9 @@ function Navbar() {
                   </MenuItem>
                   <MenuItem disableRipple onClick={handleClose}>
                     <ListItemText className={navStyles.role}>
-                      {loginStore.user.is_cms_admin ? 'CMS-Admin' : 'CMS-User'}
+                      {loginStore.user.is_chakra_admin
+                        ? 'Chakra-Admin'
+                        : 'Chakra-User'}
                     </ListItemText>
                   </MenuItem>
                   <Divider className={navStyles.divider} />

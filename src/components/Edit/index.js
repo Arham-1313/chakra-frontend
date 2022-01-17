@@ -1,5 +1,5 @@
 import Grid from '@material-ui/core/Grid'
-import EditForm from './CMSComponents'
+import EditForm from './ChakraComponents'
 import ComponentTree from './ComponentTree'
 import PublishBar from './PublishBar'
 import { getPageJson } from '../../../redux/actions/Edit'
@@ -9,7 +9,7 @@ import { useSelector, useDispatch } from 'react-redux'
 import { useEffect } from 'react'
 import { Box } from '@material-ui/core'
 
-export default function Edit(props) {
+export default function Edit (props) {
   const classes = useStyles()
   const dispatch = useDispatch()
   const pageJson = useSelector(state => state.edit.pageJson)
