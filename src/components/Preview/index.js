@@ -22,7 +22,7 @@ import {
 const PUBLISH_SUCCESS = 200
 const DRAFT_NOT_FOUND = 404
 
-function Iframe (props) {
+function Iframe(props) {
   const classes = useStyles()
   useEffect(() => {})
 
@@ -37,7 +37,7 @@ function Iframe (props) {
   )
 }
 
-function PreviewComp (props) {
+function PreviewComp(props) {
   const [errorfetching, setErrorFetching] = React.useState(false)
   const [htmlBlobUrl, setHtmlBlobUrl] = React.useState('')
   const previewStore = useSelector(state => state.preview)
@@ -58,7 +58,7 @@ function PreviewComp (props) {
     )
   }
 
-  function Alert (props) {
+  function Alert(props) {
     switch (publishState) {
       case PUBLISH_SUCCESS:
         return (
@@ -103,23 +103,25 @@ function PreviewComp (props) {
   const horizontal = 'center'
 
   useEffect(() => {
-    dispatch(
-      fetchData(props.pageId, status => {
-        if (status !== 200) {
-          setErrorFetching(true)
-        }
-      })
-    )
-
-    dispatch(
-      getPageInfo(
-        props.pageId,
-        () => {},
-        err => {
-          setErrorFetching(true)
-        }
+    if (props.pageId !== null) {
+      dispatch(
+        fetchData(props.pageId, status => {
+          if (status !== 200) {
+            setErrorFetching(true)
+          }
+        })
       )
-    )
+
+      dispatch(
+        getPageInfo(
+          props.pageId,
+          () => {},
+          err => {
+            setErrorFetching(true)
+          }
+        )
+      )
+    }
   }, [props.pageId, dispatch])
 
   const getGeneratedPageURL = (code, type) => {

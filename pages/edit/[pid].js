@@ -38,7 +38,9 @@ export default function PageEditForm() {
     }
   }, [router])
   useEffect(() => {
-    dispatch(getPageInfo(pageId))
+    if (pageId !== null) {
+      dispatch(getPageInfo(pageId))
+    }
   }, [pageId, dispatch])
 
   return loginStore.loggedIn === true ? (
