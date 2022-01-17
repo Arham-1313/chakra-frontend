@@ -49,6 +49,10 @@ import IconCardIcon from '../../../../../public/assets/icons/component-icons/ico
 import TextAccordionIcon from '../../../../../public/assets/icons/component-icons/text_accordion.svg'
 import ImageAccordionIcon from '../../../../../public/assets/icons/component-icons/image_accordion.svg'
 import ImageComponentIcon from '../../../../../public/assets/icons/component-icons/image_component.svg'
+import FacultyList from '../../../../../public/assets/icons/component-icons/faculty_list.svg'
+import NoticeList from '../../../../../public/assets/icons/component-icons/notice_list.svg'
+import AlumniList from '../../../../../public/assets/icons/component-icons/alumni_list.svg'
+import StudentList from '../../../../../public/assets/icons/component-icons/student_list.svg'
 import { useSelector, useDispatch } from 'react-redux'
 import { addChildComponentJSON, getActive } from '../utils'
 import clsx from 'clsx'
@@ -172,6 +176,14 @@ export function GetIcon (props) {
       return <BulletedListIcon className={className} />
     case 'PublicationList':
       return <PublicationListIcon className={className} />
+    case 'FacultyList':
+      return <FacultyList className={className} />
+    case 'AlumniList':
+      return <AlumniList className={className} />
+    case 'StudentList':
+      return <StudentList className={className} />
+    case 'NoticeList':
+      return <NoticeList className={className} />
     case 'Carousel':
       return <CarouselIcon className={className} />
     case 'Iframe':

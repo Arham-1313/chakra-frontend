@@ -31,7 +31,6 @@ export const components = {
       'ImageAccordion',
       'ImageDescCard',
       'FacultyList',
-      'FacultyProfile',
       'AlumniList',
       'StudentList',
       'NoticeList'
@@ -997,14 +996,6 @@ export const components = {
           innerText: '',
           children: [],
           department_code: ''
-        }
-      },
-      FacultyProfile: {
-        dummy_json: {
-          label: 'FacultyProfile',
-          innerText: '',
-          children: [],
-          employee_id: ''
         }
       },
       AlumniList: {

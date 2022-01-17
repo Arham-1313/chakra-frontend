@@ -48,6 +48,9 @@ function Navbar() {
     dispatch(LogoutApiAction())
     Router.push('/login')
   }
+  const openLibrary = () => {
+    window.open("https://channeli.in/media/Component_CMS_UI_library.pdf", '_blank')
+  }
 
   const navStyles = useStyles()
   return (
@@ -72,7 +75,7 @@ function Navbar() {
           </Box>
         </Box>
         <Box className={navStyles.rightNavbar}>
-          <StyledButton variant='contained'>Explore UI Library</StyledButton>
+          <StyledButton variant='contained'  onClick={openLibrary}>Explore UI Library</StyledButton>
 
           {loginStore.loggedIn === true &&
             loginStore.user !== null &&
