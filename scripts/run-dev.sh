@@ -43,7 +43,6 @@ start_next_server() {
         --interactive \
         --rm \
         --userns host \
-        --user $(id -u $(whoami)) \
         --network=host \
         --publish ${PORT}:${PORT}/tcp \
         --mount type=bind,src=${CWD},dst=/chakra-frontend \

@@ -10,7 +10,6 @@ NAME=react-$(date +"%s")
 docker run \
     --rm \
     --userns host \
-    --user $(id -u $(whoami)) \
     --mount type=bind,src=${CWD},dst=/chakra-frontend \
     --name ${NAME} \
     chakra-frontend:latest \
