@@ -1,7 +1,7 @@
 import React from 'react'
 import { Box, Grid, Typography } from '@material-ui/core'
 import { colors } from '../../../../styles/colors.module.css'
-import useStyles from '../../../../pages/manage/index.module.css'
+import {useStyles} from '../index.module.css'
 import { getModifiedDate } from '../../../utils/format_date'
 import { useSelector } from 'react-redux'
 

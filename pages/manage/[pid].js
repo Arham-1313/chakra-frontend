@@ -6,7 +6,7 @@ import {
   Typography,
   CircularProgress
 } from '@material-ui/core'
-import useStyles from './index.module.css'
+import { useStyles } from '../../src/components/Manage/index.module.css'
 import { colors } from '../../styles/colors.module.css'
 import LeftArrowIcon from '../../public/assets/icons/leftArrow.svg'
 import ActivityFeed from '../../src/components/Manage/ActivityFeed'

@@ -228,12 +228,12 @@ $highlight-line-size: 6px; // Make it an even number for clean rendering
     content: '';
     position: absolute;
     height: 0;
-    margin-left: -1 * $highlight-line-size / 2;
+    margin-left: -1 *calc( $highlight-line-size / 2);
     left: 50%;
     top: 0;
-    border-left: $highlight-line-size / 2 solid transparent;
-    border-right: $highlight-line-size / 2 solid transparent;
-    border-top: $highlight-line-size / 2 solid white;
+    border-left:calc( $highlight-line-size / 2) solid transparent;
+    border-right:calc( $highlight-line-size / 2) solid transparent;
+    border-top:calc( $highlight-line-size / 2) solid white;
     animation: arrow-pulse 1s infinite linear both;
   }
 }
@@ -253,11 +253,11 @@ $highlight-line-size: 6px; // Make it an even number for clean rendering
     border-top: solid $highlight-line-size $highlight-color;
     border-left: solid $highlight-line-size $highlight-color;
     box-sizing: border-box;
-    height: calc(50% + #{$highlight-line-size / 2});
+    height: calc(50% + #{calc($highlight-line-size / 2)});
     top: 50%;
     margin-top: $highlight-line-size / -2;
     right: 0;
-    width: calc(50% + #{$highlight-line-size / 2});
+    width: calc(50% + #{calc($highlight-line-size / 2)});
   }
 }
 
@@ -278,10 +278,10 @@ $highlight-line-size: 6px; // Make it an even number for clean rendering
     border-bottom: solid $highlight-line-size $highlight-color;
     border-left: solid $highlight-line-size $highlight-color;
     box-sizing: border-box;
-    height: calc(100% + #{$highlight-line-size / 2});
+    height: calc(100% + #{calc($highlight-line-size / 2)});
     top: 0;
     right: $arrow-size;
-    width: calc(50% - #{$arrow-size - ($highlight-line-size / 2)});
+    width: calc(50% - #{$arrow-size - (calc($highlight-line-size / 2))});
   }
 
   &::after {

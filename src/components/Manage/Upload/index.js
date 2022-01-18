@@ -94,8 +94,9 @@ function UploadFilesModal (props) {
               {label}
             </Box>
             <Box className={styles.uploaded}>
-              {files.map((file, key) => (
+              {files.map((file, index) => (
                 <Box
+                  key={index}
                   style={{
                     display: 'flex',
                     justifyContent: 'center',
@@ -103,7 +104,7 @@ function UploadFilesModal (props) {
                   }}
                 >
                   <AttachFileIcon />
-                  <Box key={key}>{file.name}</Box>
+                  <Box key={index}>{file.name}</Box>
                 </Box>
               ))}
             </Box>

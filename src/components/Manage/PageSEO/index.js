@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Box, TextField, Typography, Snackbar } from '@material-ui/core'
-import useStyles from '../../../../pages/manage/index.module.css'
+import {useStyles} from '../index.module.css'
 import { useDispatch, useSelector } from 'react-redux'
 import { updateManagePageJson } from '../../../../redux/actions/Manage'
 import { StyledButton } from '../../../../styles/button.module.css'

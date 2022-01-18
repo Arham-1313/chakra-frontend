@@ -3,7 +3,7 @@ import { Box, Grid, Typography } from '@material-ui/core'
 import { colors } from '../../../../styles/colors.module.css'
 import DeleteIcon from '../../../../public/assets/icons/delete.svg'
 import AddImageIcon from '../../../../public/assets/icons/addImage.svg'
-import useStyles from '../../../../pages/manage/index.module.css'
+import {useStyles} from '../index.module.css'
 import { useDispatch, useSelector } from 'react-redux'
 import {
   deletePageFile,

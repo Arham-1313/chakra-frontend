@@ -1,7 +1,7 @@
 import { makeStyles } from '@material-ui/core/styles'
-import { colors } from '../../styles/colors.module.css'
+import { colors } from '../../../styles/colors.module.css'
 
-const useStyles = makeStyles({
+export const useStyles = makeStyles({
   manageContainer: {},
   headerFlex: {
     '& .MuiTypography-root': {
@@ -95,5 +95,3 @@ const useStyles = makeStyles({
     textAlign: 'center'
   }
 })
-
-export default useStyles
