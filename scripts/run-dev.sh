@@ -16,20 +16,20 @@ while getopts ":d:p:" opt; do
             ;;
         \? )
             printf "Bad command: ${OPTARG} is not a valid flag\n"
-            printf "Usage: ./scripts/start/react.sh -d port [-p <port>]\n"
+            printf "Usage: ./scripts/run-dev.sh -d port [-p <port>]\n"
             ;;
         : )
             printf "Bad command: ${OPTARG} requires an argument\n"
-            printf "Usage: ./scripts/start/react.sh -d port [-p <port>]\n"
+            printf "Usage: ./scripts/run-dev.sh -d port [-p <port>]\n"
             ;;
     esac
 done
 shift $((OPTIND -1))
 
-# Start the React server on the specified port
+# Start the Next server on the specified port
 #
-# Syntax: start_react_server <proxy> <port>
-start_react_server() {
+# Syntax: start_next_server <proxy> <port>
+start_next_server() {
 
     PROXY=$1
     PORT=$2
@@ -49,7 +49,7 @@ start_react_server() {
         --publish ${PORT}:${PORT}/tcp \
         --mount type=bind,src=${CWD},dst=/chakra-frontend \
         --name=${NAME} \
-        --network-alias react${NAME} \
+        --network-alias next${NAME} \
         --env NAME=${NAME} \
         --env PROXY=${PROXY} \
         chakra-frontend:latest \
@@ -61,7 +61,7 @@ if [[ ${DJANGO} -ne -1 ]]; then
         printf "Trying to assign port: ${PREFERRED_PORT}\n"
         docker container ls -a | grep ${PREFERRED_PORT} &> /dev/null
         if [[ $? -ne 0 ]]; then
-            start_react_server ${DJANGO} ${PREFERRED_PORT}
+            start_next_server ${DJANGO} ${PREFERRED_PORT}
         else
             printf "Port ${PREFERRED_PORT} is not available\n"
         fi
@@ -72,12 +72,12 @@ if [[ ${DJANGO} -ne -1 ]]; then
             docker container ls -a | grep ${i} &> /dev/null
             if [[ $? -ne 0 ]]; then
                 printf "\n"
-                start_react_server ${DJANGO} ${i}; break
+                start_next_server ${DJANGO} ${i}; break
             fi
         done
     fi
 else
     printf "The port of the Django server is required\n"
-    printf "Usage: ./scripts/start/react.sh -d port [-p <port>]\n"
+    printf "Usage: ./scripts/run-dev.sh -d port [-p <port>]\n"
 fi
 printf "\nDone\n"
