@@ -14,4 +14,4 @@ docker run \
     --mount type=bind,src=${CWD},dst=/chakra-frontend \
     --name ${NAME} \
     chakra-frontend:latest \
-    yarn --modules-folder /node_modules run build
+    yarn build

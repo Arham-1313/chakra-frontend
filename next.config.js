@@ -1,7 +1,7 @@
 const proxy = process.env.PROXY
 
 module.exports = {
-  reactStrictMode: true,
+  reactStrictMode: false,
   webpack: (config, options) => {
     config.module.rules.push({
       test: /\.svg$/,
@@ -14,7 +14,7 @@ module.exports = {
     return [
       {
         source: '/api/:path*/',
-        destination: `http://django${proxy}:${proxy}/:path*/` // Proxy to Backend
+        destination: `http://${proxy}/:path*/` // Proxy to Backend
       }
     ]
   },

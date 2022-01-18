@@ -44,16 +44,14 @@ start_next_server() {
         --rm \
         --userns host \
         --user $(id -u $(whoami)) \
-        --network=chakra-docker_network \
-        --link 60000:60000 \
+        --network=host \
         --publish ${PORT}:${PORT}/tcp \
         --mount type=bind,src=${CWD},dst=/chakra-frontend \
         --name=${NAME} \
-        --network-alias next${NAME} \
         --env NAME=${NAME} \
-        --env PROXY=${PROXY} \
+        --env PROXY=127.0.0.1:${PROXY} \
         chakra-frontend:latest \
-        yarn --modules-folder ../node_modules dev --port ${PORT}
+        bash -c "yarn dev --port ${PORT}"
 }
 
 if [[ ${DJANGO} -ne -1 ]]; then

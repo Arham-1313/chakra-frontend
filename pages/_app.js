@@ -21,10 +21,6 @@ export default function MyApp (props) {
 
   const [key, setKey] = React.useState(0)
 
-  const generateClassName = createGenerateClassName({
-    productionPrefix: 'myclasses-'
-  })
-
   React.useEffect(() => {
     setKey(1)
   }, [])
@@ -38,7 +34,7 @@ export default function MyApp (props) {
   }, [])
 
   return (
-    <StylesProvider key={key} generateClassName={generateClassName}>
+    <StylesProvider key={key}>
       <Provider store={store}>
         <Head>
           <title>Content Management System</title>
