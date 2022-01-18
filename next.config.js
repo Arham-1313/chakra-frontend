@@ -1,3 +1,5 @@
+const proxy = process.env.PROXY
+
 module.exports = {
   reactStrictMode: true,
   webpack: (config, options) => {
@@ -12,7 +14,7 @@ module.exports = {
     return [
       {
         source: '/api/:path*/',
-        destination: 'http://localhost:8000/:path*/' // Proxy to Backend
+        destination: `http://django${proxy}:${proxy}/:path*/` // Proxy to Backend
       }
     ]
   },
