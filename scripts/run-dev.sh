@@ -43,12 +43,14 @@ start_next_server() {
         --interactive \
         --rm \
         --userns host \
-        --network=host \
+        --link 60000:60000 \
+        --network chakra-dev-network \
         --publish ${PORT}:${PORT}/tcp \
         --mount type=bind,src=${CWD},dst=/chakra-frontend \
         --name=${NAME} \
+        --network-alias next${NAME} \
         --env NAME=${NAME} \
-        --env PROXY=127.0.0.1:${PROXY} \
+        --env PROXY=django${PROXY}:${PROXY} \
         chakra-frontend:latest \
         bash -c "yarn dev --port ${PORT}"
 }
