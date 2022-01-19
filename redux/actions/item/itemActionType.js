@@ -1,0 +1,4 @@
+export const SET_ACTIVE_ITEMS = 'SET_ACTIVE_ITEMS'
+export const SET_ACTIVE_ITEM = 'SET_ACTIVE_ITEM'
+export const ITEM_API_ERROR = 'ITEM_API_ERROR'
+export const SET_CUT_COPY_ITEM = 'SET_CUT_COPY_ITEM'
