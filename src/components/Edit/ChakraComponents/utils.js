@@ -208,7 +208,7 @@ export const saveAndAdd = (
 export async function getImages (pageId, callback) {
   try {
     const res = await apiClient.get(
-      `http://localhost:8000/generator/image?xml_page_pk=${pageId.toString()}`
+      `/api/generator/image?xml_page_pk=${pageId.toString()}`
     )
     callback(res.data.images)
   } catch (err) {
