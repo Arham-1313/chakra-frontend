@@ -148,7 +148,7 @@ function PreviewComp(props) {
     setSize('768px')
   }
   const tabletview = () => {
-    setSize('1024px')
+    setSize('1023px')
   }
 
   switch (errorfetching) {

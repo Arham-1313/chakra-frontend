@@ -123,6 +123,10 @@ export default function ComponentTree (props) {
   const onMoveNode = ({ treeData }) => {
     const newBodyChildren = generateJsonBack([...treeData])
     const newJson = editStore.pageJson
+    if (newJson.children[1].children[0].label === 'Header') {
+      newBodyChildren.unshift(newJson.children[1].children[0])
+    }
+    newBodyChildren.push(newJson.children[1].children[-1])
     newJson.children[1].children = newBodyChildren
     dispatch(
       setPageJson(props.pageId, newJson, status => {
@@ -184,6 +188,7 @@ export default function ComponentTree (props) {
       Array.isArray(editStore.pageJson.children[1].children)
     ) {
       let tree = [...editStore.pageJson.children[1].children]
+      tree = tree.slice(1, -1)
       tree = refactorTree(tree)
       if (editStore.activeComponentId > 0) {
         tree = setExpanded(tree)[0]

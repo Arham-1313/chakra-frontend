@@ -168,7 +168,13 @@ export const addNewSection = (componentJson, completeJsonData) => {
   if (completeJsonData.children[1].children === undefined) {
     completeJsonData.children[1].children = []
   }
+  completeJsonData.children[1].children.pop()
   completeJsonData.children[1].children.push(componentJson)
+  completeJsonData.children[1].children.push({
+    label: 'Footer',
+    innerText: '',
+    children: []
+  })
   return completeJsonData
 }
 
