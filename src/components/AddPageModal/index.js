@@ -24,7 +24,7 @@ import {
 } from '../../../redux/actions/Home'
 import { apiClient } from '../../utils/apiClient'
 
-export default function AddPageModal() {
+export default function AddPageModal () {
   const styles = useStyles()
   const [personName, setPersonName] = useState()
   const [parentNode, setParentNode] = useState('')
@@ -36,6 +36,16 @@ export default function AddPageModal() {
   const nodes = useSelector(state => state.home.nodes)
   const [searchName, setsearchName] = useState('')
   const [options, setOptions] = useState([])
+  const CREATE_SUCCESS = 201
+
+  const [createLoading, setCreateLoading] = useState(false)
+  const [createState, setCreateState] = useState(CREATE_SUCCESS)
+  const [createMsg, setCreateMsg] = useState('')
+  const [showToast, setShowToast] = useState(false)
+
+  const vertical = 'top'
+  const horizontal = 'center'
+
   const dispatch = useDispatch()
   const handleSearchRequest = () => {
     apiClient
@@ -95,17 +105,7 @@ export default function AddPageModal() {
     setOpen(false)
   }
 
-  const CREATE_SUCCESS = 201
-
-  const [createLoading, setCreateLoading] = useState(false)
-  const [createState, setCreateState] = useState(CREATE_SUCCESS)
-  const [createMsg, setCreateMsg] = useState('')
-  const [showToast, setShowToast] = useState(false)
-
-  const vertical = 'top'
-  const horizontal = 'center'
-
-  function Alert(props) {
+  function Alert (props) {
     switch (createState) {
       case CREATE_SUCCESS:
         return (
@@ -119,7 +119,7 @@ export default function AddPageModal() {
           </MuiAlert>
         )
       default:
-        if (createMsg['msg'] === '' || createMsg['msg'] === undefined) {
+        if (createMsg.msg === '' || createMsg.msg === undefined) {
           return (
             <MuiAlert
               onClose={handleSnackbarClose}
@@ -138,7 +138,7 @@ export default function AddPageModal() {
               elevation={6}
               variant='filled'
             >
-              {createMsg['msg']}
+              {createMsg.msg}
             </MuiAlert>
           )
         }
@@ -190,18 +190,28 @@ export default function AddPageModal() {
             <Box display='flex' className={styles.formFields}>
               <Box display='flex' className={styles.specialParentNode}>
                 <FormControl
-                  className={styles.specialnode}
+                  // className={styles.specialnode}
                   size='small'
                   variant='outlined'
                   required
                 >
-                  <InputLabel
-                    id='labelSpecialNode'
-                    className={styles.selectfieldLabel}
-                  >
-                    Special Node
-                  </InputLabel>
-                  <Select
+                  <Autocomplete
+                    id='combo-box-demo'
+                    options={nodes}
+                    getOptionLabel={option => option.path}
+                    style={{ width: 300 }}
+                    renderInput={params => (
+                      <TextField
+                        className={styles.textfieldInput}
+                        margin='dense'
+                        size='medium'
+                        {...params}
+                        label='Folder'
+                        variant='outlined'
+                      />
+                    )}
+                  />
+                  {/* <Select
                     labelId='labelSpecialNode'
                     className={styles.selectfield}
                     value={specialNode}
@@ -216,9 +226,9 @@ export default function AddPageModal() {
                           </MenuItem>
                         ))
                       : null}
-                  </Select>
+                  </Select> */}
                 </FormControl>
-                <FormControl
+                {/* <FormControl
                   className={styles.parentnode}
                   size='small'
                   variant='outlined'
@@ -246,7 +256,7 @@ export default function AddPageModal() {
                         ))
                       : null}
                   </Select>
-                </FormControl>
+                </FormControl> */}
               </Box>
               <FormControl
                 className={styles.textfieldControl}
