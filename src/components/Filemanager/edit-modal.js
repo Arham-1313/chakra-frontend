@@ -57,7 +57,9 @@ const EditModal = ({ showModal, close }) => {
 
   useEffect(() => {
     if (showModal) {
-      inputRef.current.focus()
+      if (inputRef.current) {
+        inputRef.current.focus()
+      }
     }
   }, [showModal])
 
@@ -123,7 +125,11 @@ const EditModal = ({ showModal, close }) => {
           onChange={handleChange}
           placeholder={modeProps[mode].label}
         ></TextField>
-        <StyledButton loading={updateFilePending} type='submit'>
+        <StyledButton
+          loading={updateFilePending}
+          type='submit'
+          onClick={handleSubmit}
+        >
           Submit
         </StyledButton>
       </DialogContent>

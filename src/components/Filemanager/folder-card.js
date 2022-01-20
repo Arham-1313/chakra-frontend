@@ -3,10 +3,11 @@ import { useDispatch, useSelector } from 'react-redux'
 import FolderIcon from '@material-ui/icons/Folder'
 import { setActiveItems } from '../../../redux/actions/item/itemActions'
 import { ITEM_TYPE } from '../../constants'
-import { Router } from 'next/router'
+import { useRouter } from 'next/router'
 
 const FolderCard = ({ folder, index }) => {
   const dispatch = useDispatch()
+  const router = useRouter()
   const gridViewActiveIndex = useSelector(
     state => state.files.gridViewActiveIndex
   )
@@ -47,7 +48,7 @@ const FolderCard = ({ folder, index }) => {
   const handleDoubleClick = () => {
     const url = `/filemanager/${folder.id}`
     dispatch(setActiveItems([]))
-    Router.push(url)
+    router.push(url)
   }
 
   return (

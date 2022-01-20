@@ -6,16 +6,21 @@ import {
   pasteItem,
   setActiveItems
 } from '../../../redux/actions/item/itemActions'
+import InfoIcon from '@material-ui/icons/Info'
+import EditIcon from '@material-ui/icons/Edit'
+import FileCopyIcon from '@material-ui/icons/FileCopy'
 import ConfirmModal from './confirmModal'
 import EditModal from './edit-modal'
 import { deleteFolder } from '../../../redux/actions/folder/folderActions'
-import { deleteFile } from '../../../redux/actions/file/fileActions'
+import { deleteFile, uploadFile } from '../../../redux/actions/file/fileActions'
 import { ITEM_TYPE } from '../../constants'
 import ItemDetailsModal from './item-detail-modal'
-import { handleDownload } from '../../utils/helperFunctions'
 import { useGetIsRoot } from '../../hooks/getIsRoot'
 import { StyledButton } from '../../../styles/button.module.css'
-import { Menu, MenuItem, Paper } from '@material-ui/core'
+import { IconButton, Menu, MenuItem, Paper } from '@material-ui/core'
+import { useHandleDownload } from '../../hooks/handleDownload'
+import UploadFileModal from './uploadFileModal'
+import { checkFilesIfAlreadyExists } from '../../utils/helperFunctions'
 
 const Bar = () => {
   const currentFolder = useSelector(state => state.folders.selectedFolder)
@@ -27,8 +32,37 @@ const Bar = () => {
   const [isDelete, setIsDelete] = useState(false)
   const [showEditModal, setShowEditModal] = useState(false)
   const [showDetailsModal, setShowDetailsModal] = useState(false)
+  const handleDownload = useHandleDownload()
+  const [showModalCreateFileModal, setShowCreateFileModal] = useState(false)
+  const [files, setFiles] = useState([])
+  const uploadFilePending = useSelector(state => state.files.uploadFilePending)
 
-  const handleClick = event => {
+  const handleSubmit = e => {
+    e.preventDefault()
+    if (!checkFilesIfAlreadyExists(files, currentFolder.files, true)) {
+      if (files.length) {
+        const mango = files.map(file => {
+          const formdata = new FormData()
+          formdata.append(`upload`, file)
+          formdata.append('file_name', file.name)
+          formdata.append('folder', parseInt(currentFolder.id))
+          formdata.append('unique_id', file.unique_id)
+          return formdata
+        })
+        dispatch(uploadFile(mango, handleSuccess))
+      }
+    } else {
+      // toast.error('A file already exists with that name')
+    }
+  }
+  const handleSuccess = () => {
+    const id = currentFolder.id
+    dispatch(getFolder(id))
+    setFiles([])
+    setShowCreateFileModal(false)
+  }
+
+  const handleToggle = event => {
     setAnchorEl(event.currentTarget)
   }
 
@@ -69,10 +103,14 @@ const Bar = () => {
         {currentFolder && Object.keys(currentFolder).length > 0 && (
           <div className='crud-icon'>
             <StyledButton
-              aria-controls={open ? 'menu-list-grow' : undefined}
+              id='basic-button'
+              aria-controls={open ? 'basic-menu' : undefined}
               aria-haspopup='true'
+              aria-expanded={open ? 'true' : undefined}
               onClick={handleToggle}
-            />
+            >
+              New
+            </StyledButton>
             <Menu
               id='simple-menu'
               anchorEl={anchorEl}
@@ -80,8 +118,22 @@ const Bar = () => {
               open={Boolean(anchorEl)}
               onClose={handleClose}
             >
-              <MenuItem onClick={handleClose}>Create Folder</MenuItem>
-              <MenuItem onClick={handleClose}>Upload Files</MenuItem>
+              <MenuItem
+                onClick={() => {
+                  setShowEditModal(true)
+                  handleClose()
+                }}
+              >
+                Create Folder
+              </MenuItem>
+              <MenuItem
+                onClick={() => {
+                  setShowCreateFileModal(true)
+                  handleClose()
+                }}
+              >
+                Upload Files
+              </MenuItem>
             </Menu>
           </div>
         )}
@@ -89,100 +141,83 @@ const Bar = () => {
       <div className='navbar-first'>
         {activeItems.length === 1 && (
           <div className='crud-icon'>
-            <StyledButton
+            <IconButton
               onClick={e => {
                 e.stopPropagation()
                 setShowDetailsModal(true)
               }}
-              title='View details'
-              icon='info'
-              color='blue'
-              inverted
-              circular
-            />
+            >
+              <InfoIcon />
+            </IconButton>
           </div>
         )}
         {activeItems.length === 1 && (
           <div className='crud-icon'>
-            <StyledButton
+            <IconButton
               onClick={e => {
                 e.stopPropagation()
                 setShowEditModal(true)
               }}
-              icon='edit'
-              color='blue'
-              inverted
-              circular
-            />
+            >
+              <EditIcon />
+            </IconButton>
           </div>
         )}
         {activeItems.length === 1 && (
           <div className='crud-icon'>
-            <StyledButton
+            <IconButton
               onClick={e => {
                 e.stopPropagation()
                 dispatch(cutActiveItem(activeItems[0]))
               }}
-              icon='cut'
-              color='blue'
-              inverted
-              circular
-            />
+            >
+              <EditIcon />
+            </IconButton>
           </div>
         )}
         {activeItems.length === 1 && (
           <div className='crud-icon'>
-            <StyledButton
+            <IconButton
               onClick={e => {
                 e.stopPropagation()
                 dispatch(copyActiveItem(activeItems[0]))
               }}
-              icon='copy'
-              color='blue'
-              inverted
-              circular
-            />
+            >
+              <FileCopyIcon />
+            </IconButton>
           </div>
         )}
         {isPastableItem && (
           <div className='crud-icon'>
-            <StyledButton
+            <IconButton
               onClick={e => {
                 e.stopPropagation()
                 dispatch(pasteItem())
               }}
-              icon='paste'
-              color='blue'
-              inverted
-              circular
-            />
+            >
+              <FileCopyIcon />
+            </IconButton>
           </div>
         )}
 
         {activeItems.length > 0 &&
           !activeItems.some(item => item.type === ITEM_TYPE.folder) && (
             <div className='crud-icon'>
-              <StyledButton
-                onClick={handleDownload}
-                icon='download'
-                color='blue'
-                inverted
-                circular
-              />
+              <IconButton onClick={handleDownload}>
+                <FileCopyIcon />
+              </IconButton>
             </div>
           )}
         {activeItems.length > 0 && (
           <div className='crud-icon'>
-            <StyledButton
+            <IconButton
               onClick={e => {
                 e.stopPropagation()
                 setIsDelete(true)
               }}
-              icon='trash'
-              color='red'
-              inverted
-              circular
-            />
+            >
+              <FileCopyIcon />
+            </IconButton>
           </div>
         )}
 
@@ -212,6 +247,19 @@ const Bar = () => {
           showModal={showDetailsModal}
           close={() => {
             setShowDetailsModal(false)
+          }}
+        />
+        <UploadFileModal
+          isMultiple={false}
+          files={files}
+          isUploading={uploadFilePending}
+          setFiles={setFiles}
+          show={showModalCreateFileModal}
+          onHide={() => {
+            setShowCreateFileModal(false)
+          }}
+          handleUpload={e => {
+            handleSubmit(e)
           }}
         />
       </div>

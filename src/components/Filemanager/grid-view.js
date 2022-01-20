@@ -1,5 +1,5 @@
-import React, { Component } from 'react'
-import { connect } from 'react-redux'
+import React, { useRef } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
 import Filecard from './file-card'
 
 import FolderCard from './folder-card'
@@ -9,98 +9,58 @@ import { ITEM_TYPE } from '../../constants'
 
 import { handleDownload } from '../../utils/helperFunctions'
 
-class GridView extends Component {
-  constructor(props) {
-    super(props)
-    this.folderRef = React.createRef()
-    this.fileRef = React.createRef()
-    this.state = {
-      showFileEditModal: false,
-      showDeleteModal: false,
-      showFolderFormModal: false
+const GridView = () => {
+  const folderRef = useRef()
+  const fileRef = useRef()
+  const folders = useSelector(state => state.folders.Folders)
+  const files = useSelector(state => state.files.Files)
+  const dispatch = useDispatch()
+  const handleReset = e => {
+    if (e.target === folderRef.current || e.target === fileRef.current) {
+      dispatch(setActiveItems([]))
     }
   }
 
-  handleReset = e => {
-    if (
-      e.target === this.folderRef.current ||
-      e.target === this.fileRef.current
-    ) {
-      this.props.setActiveItems([])
-    }
-  }
-
-  handleFileDoubleClick = file => {
-    const { setActiveItems } = this.props
-    setActiveItems([{ type: ITEM_TYPE.file, obj: file }])
+  const handleFileDoubleClick = file => {
+    dispatch(setActiveItems([{ type: ITEM_TYPE.file, obj: file }]))
     handleDownload()
   }
-
-  render() {
-    const { folders, files } = this.props
-
-    return (
-      <div>
-        <div
-          className='view-parent'
-          ref={this.folderRef}
-          onClick={this.handleReset}
-        >
-          {folders
+  return (
+    <div>
+      <div className='view-parent' ref={folderRef} onClick={handleReset}>
+        {folders
+          .sort(
+            ({ id: previousID }, { id: currentID }) => previousID - currentID
+          )
+          .map((folder, index) => (
+            <FolderCard
+              key={index}
+              index={index}
+              id={folder.id}
+              folderName={folder.folderName}
+              isStarred={folder.starred}
+              folder={folder}
+            />
+          ))}
+      </div>
+      {folders.length === 0 || files.length === 0 ? '' : <hr />}
+      <div className='view-parent' ref={fileRef} onClick={handleReset}>
+        {files &&
+          files
             .sort(
               ({ id: previousID }, { id: currentID }) => previousID - currentID
             )
-            .map((folder, index) => (
-              <FolderCard
+            .map((file, index) => (
+              <Filecard
                 key={index}
                 index={index}
-                id={folder.id}
-                folderName={folder.folderName}
-                isStarred={folder.starred}
-                folder={folder}
+                file={file}
+                handleDoubleClick={handleFileDoubleClick}
               />
             ))}
-        </div>
-        {folders.length === 0 || files.length === 0 ? '' : <hr />}
-        <div
-          className='view-parent'
-          ref={this.fileRef}
-          onClick={this.handleReset}
-        >
-          {files &&
-            files
-              .sort(
-                ({ id: previousID }, { id: currentID }) =>
-                  previousID - currentID
-              )
-              .map((file, index) => (
-                <Filecard
-                  key={index}
-                  index={index}
-                  file={file}
-                  handleDoubleClick={this.handleFileDoubleClick}
-                />
-              ))}
-        </div>
       </div>
-    )
-  }
+    </div>
+  )
 }
 
-const mapStateToProps = state => {
-  return {
-    folders: state.folders.Folders,
-    currentFolder: state.folders.selectedFolder,
-    activeItems: state.items.activeItems,
-    showPublicSharedItems: state.items.showPublicSharedItems,
-    files: state.files.Files
-  }
-}
-
-const mapDispatchToProps = dispatch => {
-  return {
-    setActiveItems: items => dispatch(setActiveItems(items))
-  }
-}
-
-export default connect(mapStateToProps, mapDispatchToProps)(GridView)
+export default GridView

@@ -137,7 +137,7 @@ export const deletePermissionAPIUrl = pk => {
 
 // Backend
 export const FILE_APIS = {
-  fileItem: 'filemanager/files',
+  fileItem: '/api/filemanager/files',
   renameFile: '/rename_file/',
   download: '/download/',
   cut: 'move_file/',
@@ -146,7 +146,7 @@ export const FILE_APIS = {
 }
 
 export const FOLDER_APIS = {
-  folderItem: 'filemanager/folder',
+  folderItem: '/api/filemanager/folder',
   getRootFolders: '/api/filemanager/folder/get_root_folders/',
   parents: 'parents/',
   renameFolder: 'rename_folder/',

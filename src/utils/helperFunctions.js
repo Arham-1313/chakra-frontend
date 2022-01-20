@@ -3,38 +3,6 @@ import store from '../../redux/store'
 import { FILE_APIS } from '../../urls'
 import { apiClient } from './apiClient'
 
-export const createContextFromEvent = e => {
-  const left = e.clientX
-  const top = e.clientY
-  const right = left + 1
-  const bottom = top + 1
-
-  return {
-    getBoundingClientRect: () => ({
-      left,
-      top,
-      right,
-      bottom,
-
-      height: 0,
-      width: 0
-    })
-  }
-}
-
-export const openInNewTab = () => {
-  const activeItems = store.getState().items.activeItems
-  for (const item of activeItems) {
-    if (item.type === ITEM_TYPE.file) {
-      let link = document.createElement('a')
-      link.setAttribute('target', '_blank')
-      link.href = `http://localhost:8000/filemanager${FILE_APIS.fileItem}/${item.obj.id}${FILE_APIS.download}`
-      document.body.appendChild(link)
-      link.click()
-      document.body.removeChild(link)
-    }
-  }
-}
 export const handleDownload = e => {
   const activeItems = store.getState().items.activeItems
   for (const item of activeItems) {

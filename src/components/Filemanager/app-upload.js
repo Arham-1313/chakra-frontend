@@ -14,7 +14,6 @@ class AppUpload extends Component {
       files: []
     }
   }
-  fileInputRef = React.createRef()
 
   handleSubmit = e => {
     e.preventDefault()
@@ -56,21 +55,7 @@ class AppUpload extends Component {
           text='Upload files'
         />
         {showModal && (
-          <UploadFilesModal
-            isMultiple={true}
-            files={files}
-            isUploading={uploadFilePending}
-            setFiles={files => {
-              this.setState({ files: files })
-            }}
-            show={showModal}
-            onHide={() => {
-              this.setState({ showModal: false })
-            }}
-            handleUpload={e => {
-              this.handleSubmit(e)
-            }}
-          />
+          
         )}
       </React.Fragment>
     )
