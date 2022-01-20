@@ -28,7 +28,6 @@ export default function AddPageModal () {
   const styles = useStyles()
   const [personName, setPersonName] = useState()
   const [parentNode, setParentNode] = useState('')
-  const [specialNode, setSpecialNode] = useState('')
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
   const [template, setTemplate] = useState('')
@@ -82,11 +81,8 @@ export default function AddPageModal () {
     { id: 3, name: 'TEMPLATE 5' }
   ]
 
-  const handleChangeParentNode = event => {
-    setParentNode(event.target.value)
-  }
-  const handleChangeSpeciaLNode = event => {
-    setSpecialNode(event.target.value)
+  const handleChangeParentNode = (event, value) => {
+    setParentNode(value.id)
   }
   const handleChangeTitle = event => {
     setTitle(event.target.value)
@@ -101,11 +97,11 @@ export default function AddPageModal () {
     const arr = newValue.map(person => person.id)
     setPersonName([...new Set(arr)])
   }
-  const handleClose = event => {
+  const handleClose = () => {
     setOpen(false)
   }
 
-  function Alert (props) {
+  function Alert () {
     switch (createState) {
       case CREATE_SUCCESS:
         return (
@@ -148,7 +144,7 @@ export default function AddPageModal () {
   const handleSnackbarClose = () => {
     setShowToast(false)
   }
-  const handleSubmit = event => {
+  const handleSubmit = () => {
     const data = {
       title: title,
       description: description,
@@ -165,7 +161,7 @@ export default function AddPageModal () {
       })
     )
   }
-  const handleClickOpen = event => {
+  const handleClickOpen = () => {
     setOpen(true)
   }
 
@@ -188,18 +184,17 @@ export default function AddPageModal () {
               </Box>
             </Box>
             <Box display='flex' className={styles.formFields}>
-              <Box display='flex' className={styles.specialParentNode}>
-                <FormControl
-                  // className={styles.specialnode}
-                  size='small'
-                  variant='outlined'
-                  required
-                >
+              <FormControl
+                className={styles.textfieldControl}
+                size='medium'
+                variant='outlined'
+                required
+              >
+                {nodes && nodes.length > 0 && (
                   <Autocomplete
-                    id='combo-box-demo'
+                    className={styles.textfieldInput}
                     options={nodes}
                     getOptionLabel={option => option.path}
-                    style={{ width: 300 }}
                     renderInput={params => (
                       <TextField
                         className={styles.textfieldInput}
@@ -210,54 +205,10 @@ export default function AddPageModal () {
                         variant='outlined'
                       />
                     )}
-                  />
-                  {/* <Select
-                    labelId='labelSpecialNode'
-                    className={styles.selectfield}
-                    value={specialNode}
-                    label='Special Node'
-                    size='small'
-                    onChange={handleChangeSpeciaLNode}
-                  >
-                    {nodes
-                      ? Object.keys(nodes).map(node => (
-                          <MenuItem key={node} value={node}>
-                            {node}
-                          </MenuItem>
-                        ))
-                      : null}
-                  </Select> */}
-                </FormControl>
-                {/* <FormControl
-                  className={styles.parentnode}
-                  size='small'
-                  variant='outlined'
-                  required
-                >
-                  <InputLabel
-                    id='labelParentNode'
-                    className={styles.selectfieldLabel}
-                  >
-                    Parent Node
-                  </InputLabel>
-                  <Select
-                    labelId='labelParentNode'
-                    className={styles.selectfield}
-                    value={parentNode}
                     onChange={handleChangeParentNode}
-                    size='small'
-                    label='Parent Node'
-                  >
-                    {specialNode !== ''
-                      ? nodes[specialNode].map(node => (
-                          <MenuItem key={node.id} value={node.id}>
-                            {node.name}
-                          </MenuItem>
-                        ))
-                      : null}
-                  </Select>
-                </FormControl> */}
-              </Box>
+                  />
+                )}
+              </FormControl>
               <FormControl
                 className={styles.textfieldControl}
                 variant='outlined'
