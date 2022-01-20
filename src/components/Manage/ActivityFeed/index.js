@@ -23,7 +23,7 @@ const ActivityFeed = () => {
                 </Grid>
                 <Grid item xs={5}>
                   <Typography style={{ color: colors.ns6 }}>
-                    {activity.user.username}
+                    {activity.user.full_name}
                   </Typography>
                 </Grid>
                 {activity.action === 'Modified' && (

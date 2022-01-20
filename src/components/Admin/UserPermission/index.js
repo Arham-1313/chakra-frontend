@@ -94,7 +94,7 @@ function UserPermissionManagement ({ activeSpecialNode }) {
         const arr = response.data.map(person => {
           return {
             id: person.id,
-            name: person.username
+            name: `${person.full_name}, ${person.email}`
           }
         })
         setSearchedOption(arr)

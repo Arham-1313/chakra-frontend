@@ -104,7 +104,7 @@ function Navbar () {
                 >
                   <MenuItem disableRipple onClick={handleClose}>
                     <ListItemText className={navStyles.name}>
-                      {loginStore.user.username}
+                      {loginStore.user.full_name}
                     </ListItemText>
                   </MenuItem>
                   <MenuItem disableRipple onClick={handleClose}>

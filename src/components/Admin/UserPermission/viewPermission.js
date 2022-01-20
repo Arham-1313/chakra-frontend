@@ -76,7 +76,7 @@ export default function ViewPermission ({
   const renderAccordionDetail = (user, pk, type, id) => {
     return (
       <Box className={classes.userDetail}>
-        <Typography>{user.username}</Typography>
+        <Typography>{user.full_name}</Typography>
         <DeleteIcon
           onClick={() => handleDeleteUser(user, pk, type, id)}
           style={{ cursor: 'pointer' }}
