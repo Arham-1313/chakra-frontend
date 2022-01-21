@@ -1,7 +1,7 @@
 import * as types from '../../types'
 
 const initialState = {
-  pageInfo: {}
+  pageInfo: null
 }
 
 const commonReducer = (state = initialState, { type, payload }) => {

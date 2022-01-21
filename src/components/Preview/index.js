@@ -158,10 +158,7 @@ function PreviewComp(props) {
       return (
         <Box className={previewStyles.view}>
           <Header
-            special_node={pageInfo.special_node}
-            parent_node={pageInfo.parent_node}
-            title={pageInfo.title}
-            link={pageInfo.link}
+            pageId={props.pageId}
           />
           <Box className={previewStyles.editBlock}>
             <Box className={previewStyles.displayMode}>

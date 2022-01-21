@@ -10,7 +10,7 @@ import PromiseAction from '../../redux/actions/Login/promiseAction'
 import { getPageInfo } from '../../redux/actions/Common'
 import Header from '../../src/components/common/Header'
 
-export default function PageEditForm() {
+export default function PageEditForm () {
   const [pageId, setPid] = useState(null)
   const router = useRouter()
   const loginStore = useSelector(state => state.login)
@@ -45,13 +45,12 @@ export default function PageEditForm() {
 
   return loginStore.loggedIn === true ? (
     <BasicLayout>
-      <Header
-        special_node={pageInfo.special_node}
-        parent_node={pageInfo.parent_node}
-        title={pageInfo.title}
-        link={pageInfo.link}
-      />
-      {pageId && pageId !== undefined && <Edit pageId={pageId} />}
+      {pageId && pageId !== undefined && (
+        <>
+          <Header pageId={pageId} />
+          <Edit pageId={pageId} />
+        </>
+      )}
     </BasicLayout>
   ) : loginStore.loggedIn === undefined ? (
     <CircularProgress />
