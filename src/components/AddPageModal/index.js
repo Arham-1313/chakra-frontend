@@ -17,7 +17,11 @@ import { Snackbar } from '@material-ui/core'
 import { getUserSearchAPIUrl } from '../../../urls'
 import { StyledButton } from '../../../styles/button.module.css'
 import { useDispatch, useSelector } from 'react-redux'
-import { getAllNodes, createPage } from '../../../redux/actions/Home'
+import {
+  getAllNodes,
+  createPage,
+  getTemplates
+} from '../../../redux/actions/Home'
 import { apiClient } from '../../utils/apiClient'
 
 export default function AddPageModal () {
@@ -67,13 +71,7 @@ export default function AddPageModal () {
   useEffect(() => {
     handleSearchRequest()
   }, [open, createState])
-  const options1 = [
-    { id: 1, name: 'TEMPLATE 1' },
-    { id: 2, name: 'TEMPLATE 2' },
-    { id: 3, name: 'TEMPLATE 3' },
-    { id: 4, name: 'TEMPLATE 4' },
-    { id: 3, name: 'TEMPLATE 5' }
-  ]
+  const [templates, setTemplates] = React.useState([])
 
   const handleChangeParentNode = (event, value) => {
     setParentNode(value.id)
@@ -143,7 +141,8 @@ export default function AddPageModal () {
       title: title,
       description: description,
       parent_node_pk: parentNode,
-      page_maintainers: personName
+      page_maintainers: personName,
+      template_id: template
     }
     dispatch(
       createPage(data, res => {
@@ -162,6 +161,13 @@ export default function AddPageModal () {
         if (res.status === 200) setNodes(res.data)
         else {
           console.log(res)
+        }
+      })
+    )
+    dispatch(
+      getTemplates(res => {
+        if (res.status === 200) {
+          setTemplates(res.data)
         }
       })
     )
@@ -279,7 +285,10 @@ export default function AddPageModal () {
                     size='small'
                     onChange={handleChangeTemplate}
                   >
-                    {options1.map(node => (
+                    <MenuItem value={-1}>
+                      <em>None</em>
+                    </MenuItem>
+                    {templates.map(node => (
                       <MenuItem key={node.name} value={node.id}>
                         {node.name}
                       </MenuItem>

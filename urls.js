@@ -58,6 +58,10 @@ export const getPreviewPageUrl = pageId => {
   return `${BaseGeneratorAPIUrl()}/preview?xml_page_pk=${pageId}`
 }
 
+export const getTemplatesAPIUrl = () => {
+  return `${BaseGeneratorAPIUrl()}/templates/`
+}
+
 export const getLinkForPageUrl = pageId => {
   return `${BaseGeneratorAPIUrl()}/xml_pages/${pageId}/page_info/`
 }

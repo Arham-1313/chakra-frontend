@@ -5,7 +5,8 @@ import {
   getRootNodesAPIUrl,
   duplicatePageAPIUrl,
   getAddPageAPIUrl,
-  getAllNodesAPIUrl
+  getAllNodesAPIUrl,
+  getTemplatesAPIUrl
 } from '../../../urls'
 
 export const getRootNodes = callback => {
@@ -70,6 +71,17 @@ export const createPage = (data, callback) => {
       callback(res)
     } catch (err) {
       callback(err.response)
+    }
+  }
+}
+
+export const getTemplates = callback => {
+  return async dispatch => {
+    try {
+      const res = await apiClient.get(getTemplatesAPIUrl())
+      callback(res)
+    } catch (err) {
+      callback(err)
     }
   }
 }
