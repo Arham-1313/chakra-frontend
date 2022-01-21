@@ -93,17 +93,19 @@ export default function Home () {
                       }}
                     />
                   </span>
-                  <Box display='flex' flexDirection='column'>
-                    <Typography style={{ color: colors.ns8 }}>
-                      Maintain {pageInfo.title} page <br />
-                      <Typography
-                        style={{ color: colors.ns6, fontSize: '0.875rem' }}
-                      >
-                        Page description here mentioning what exactly the jist
-                        of the page is
+                  {pageInfo && (
+                    <Box display='flex' flexDirection='column'>
+                      <Typography style={{ color: colors.ns8 }}>
+                        Maintain {pageInfo.title} page <br />
+                        <Typography
+                          style={{ color: colors.ns6, fontSize: '0.875rem' }}
+                        >
+                          Page description here mentioning what exactly the jist
+                          of the page is
+                        </Typography>
                       </Typography>
-                    </Typography>
-                  </Box>
+                    </Box>
+                  )}
                 </Box>
                 <Button
                   className={classes.headerButton}
