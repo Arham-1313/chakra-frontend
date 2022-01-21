@@ -1,13 +1,13 @@
-import BasicLayout from '../../layouts/BasicLayout'
+import SidebarLayout from '../../layouts/SidebarLayout'
 import { useDispatch, useSelector } from 'react-redux'
 import { useEffect } from 'react'
 import CircularProgress from '@material-ui/core/CircularProgress'
 import React from 'react'
 import Router from 'next/router'
 import PromiseAction from '../../redux/actions/Login/promiseAction'
+import GrantPermissionForm from '../../src/components/Permissions/grant'
 
-
-export default function Manage (props) {
+export default function Grant (props) {
   const loginStore = useSelector(state => state.login)
   const dispatch = useDispatch()
 
@@ -25,11 +25,11 @@ export default function Manage (props) {
     }
   }, [loginStore])
 
-
   return loginStore.loggedIn === true ? (
     <div style={{ position: 'relative', height: '100vh', width: '100vw' }}>
-      <BasicLayout>
-      </BasicLayout>
+      <SidebarLayout>
+        <GrantPermissionForm/>
+      </SidebarLayout>
     </div>
   ) : loginStore.loggedIn === undefined ? (
     <CircularProgress />

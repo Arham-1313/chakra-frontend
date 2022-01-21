@@ -109,10 +109,17 @@ export const getAllNodesAPIUrl = () => {
   return `${BaseChakraAuthAPIUrl()}/user_permissions/get_all_folders/`
 }
 
+export const getPagesAPIUrl = nodeId => {
+  return `${BaseChakraAuthAPIUrl()}/user_permissions/${nodeId}/get_pages/`
+}
+
+export const getJoshFoldersAPIUrl = () => {
+  return `${BaseChakraAuthAPIUrl()}/user_permissions/get_josh_folders/`
+}
 export const getNodeDataUrl = pk => {
   return `${BaseGeneratorAPIUrl()}/node/${pk}/`
 }
-export const addPermissionAPI = () => {
+export const createPermissionAPIUrl = () => {
   return `${BaseChakraAuthAPIUrl()}/user_permissions/`
 }
 

@@ -1,12 +1,12 @@
+import SidebarLayout from '../../layouts/SidebarLayout'
 import { useDispatch, useSelector } from 'react-redux'
 import { useEffect } from 'react'
 import CircularProgress from '@material-ui/core/CircularProgress'
 import React from 'react'
 import Router from 'next/router'
-import BasicLayout from '../../layouts/BasicLayout'
 import PromiseAction from '../../redux/actions/Login/promiseAction'
 
-export default function ManageManagePermission (props) {
+export default function Manage (props) {
   const loginStore = useSelector(state => state.login)
   const dispatch = useDispatch()
 
@@ -26,7 +26,7 @@ export default function ManageManagePermission (props) {
 
   return loginStore.loggedIn === true ? (
     <div style={{ position: 'relative', height: '100vh', width: '100vw' }}>
-      <BasicLayout> </BasicLayout>
+      <SidebarLayout></SidebarLayout>
     </div>
   ) : loginStore.loggedIn === undefined ? (
     <CircularProgress />
