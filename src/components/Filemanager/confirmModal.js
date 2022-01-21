@@ -8,17 +8,14 @@ import {
 import React from 'react'
 import { StyledButton } from '../../../styles/button.module.css'
 import DeleteForeverIcon from '@material-ui/icons/DeleteForever'
+import { red } from '@material-ui/core/colors'
+
 const modalTypes = item => ({
   normal: {},
   remove: {
     header: `Remove ${item}`,
     messeageObject: {
-      main: (
-        <>
-          <DeleteForeverIcon Color='red' />
-          Are you sure you want to remove following {item} ?
-        </>
-      ),
+      main: <div>Are you sure you want to remove following {item} ?</div>,
       extras: ''
     },
     buttonColor: 'negative',
@@ -84,20 +81,14 @@ const ConfirmModal = ({
     >
       <DialogTitle>{stateObject.header}</DialogTitle>
       <DialogContent>
-        <DialogContentText>
-          {dialogMessage ? (
-            <h1>{dialogMessage}</h1>
-          ) : (
-            <>
-              <h1 className='d-inline-block'>
-                {stateObject.messeageObject.main}
-              </h1>
-              <h1 className='pl-1 d-flex justify-content-center fw-bold'>
-                {stateObject.messeageObject.extras}
-              </h1>
-            </>
-          )}
-        </DialogContentText>
+        {dialogMessage ? (
+          <h1>{dialogMessage}</h1>
+        ) : (
+          <>
+            <h1>{stateObject.messeageObject.main}</h1>
+            <h1>{stateObject.messeageObject.extras}</h1>
+          </>
+        )}
         {dialogText ? (
           <p>{dialogText}</p>
         ) : itemList.length ? (
@@ -108,11 +99,7 @@ const ConfirmModal = ({
       </DialogContent>
       <DialogActions>
         <StyledButton onClick={handleClose}>Cancel</StyledButton>
-        <StyledButton
-          onClick={handleSubmit}
-          positive={stateObject.buttonColor === 'positive'}
-          negative={stateObject.buttonColor === 'negative'}
-        >
+        <StyledButton onClick={handleSubmit}>
           {stateObject.buttonLabel}
         </StyledButton>
       </DialogActions>

@@ -1,5 +1,3 @@
-/* eslint-disable no-unused-vars */
-/* eslint-disable react/prop-types */
 import {
   Box,
   Card,
@@ -39,22 +37,20 @@ const MyDropzone = props => {
   }, [])
 
   useEffect(() => {
-    const newArr = [...files, ...tempFiles]
+    const newArr = [...tempFiles]
     setFiles(newArr)
   }, [tempFiles])
 
   const fileNames = files.map(file => {
     const extension = file.name.split('.').pop()
     return (
-      <Card key={file.unique_id} fluid>
-        <CardContent className='card-content'>
-          <Grid container verticalAlign='middle' className='card-row'>
-            <Grid item width='4'>
+      <Card key={file.unique_id}>
+        <CardContent>
+          <Grid container alignItems='center'>
+            <Grid item xs={11}>
               <div style={{ height: '3rem', width: '2.5rem' }}>
                 <FileIcon {...FILE_TYPES[extension]} extension={extension} />
               </div>
-            </Grid>
-            <Grid item width='9'>
               <Box>
                 {file.name}
                 {uploadingFileData[file.unique_id] !== undefined &&
@@ -63,8 +59,6 @@ const MyDropzone = props => {
                   <LinearProgress
                     label={`${uploadingFileData[file.unique_id].progress}%`}
                     value={uploadingFileData[file.unique_id].progress}
-                    size='tiny'
-                    color='blue'
                   />
                 ) : uploadingFileData[file.unique_id] !== undefined &&
                   uploadingFileData[file.unique_id].status ===
@@ -79,22 +73,23 @@ const MyDropzone = props => {
                 ) : null}
               </Box>
             </Grid>
+            <Grid item xs={1}>
+              {!isUploading && (
+                <RemoveCircleOutlineIcon
+                  disabled={isUploading}
+                  onClick={() => {
+                    if (!isUploading) {
+                      const index = files.indexOf(file)
+                      const newFiles = files.slice(0)
+                      newFiles.splice(index, 1)
+                      URL.revokeObjectURL(file.preview)
+                      setFiles(newFiles)
+                    }
+                  }}
+                />
+              )}
+            </Grid>
           </Grid>
-
-          {!isUploading && (
-            <RemoveCircleOutlineIcon
-              disabled={isUploading}
-              onClick={() => {
-                if (!isUploading) {
-                  const index = files.indexOf(file)
-                  const newFiles = files.slice(0)
-                  newFiles.splice(index, 1)
-                  URL.revokeObjectURL(file.preview)
-                  setFiles(newFiles)
-                }
-              }}
-            />
-          )}
         </CardContent>
       </Card>
     )
@@ -121,9 +116,12 @@ const MyDropzone = props => {
     <DialogContent>
       {!isUploading && (
         <Box>
-          <div {...getRootProps()} className='dropzone'>
+          <div
+            {...getRootProps()}
+            style={{ display: 'flex', justifyContent: 'center' }}
+          >
             <input {...getInputProps()} />
-            <CloudIcon name='cloud upload' color='grey' />
+            <CloudIcon />
             {label}
           </div>
         </Box>
@@ -133,21 +131,12 @@ const MyDropzone = props => {
           style={{ overflowY: 'auto', overflowX: 'hidden', maxHeight: '50vh' }}
         >
           <div className='thumb-container'>
-            <div div style={{ width: '100%' }}>
-              {fileNames}
-            </div>
+            <div>{fileNames}</div>
           </div>
         </div>
         {files.length > 0 && (
           <div>
-            <StyledButton
-              loading={isUploading}
-              disabled={isUploading}
-              onClick={handleUpload}
-              label='Upload'
-              icon='upload'
-              primary
-            >
+            <StyledButton disabled={isUploading} onClick={handleUpload}>
               upload
             </StyledButton>
           </div>
@@ -170,13 +159,13 @@ const UploadFilesModal = props => {
   return (
     <Dialog
       open={show}
-      centered
+      fullWidth
+      maxWidth='sm'
       onClose={() => {
         if (!props.isUploading) {
           onHide()
         }
       }}
-      closeIcon={!props.isUploading}
     >
       <MyDropzone
         label={label}

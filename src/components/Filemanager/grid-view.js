@@ -1,13 +1,13 @@
 import React, { useRef } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import Filecard from './file-card'
+import Filecard from './fileCard'
 
-import FolderCard from './folder-card'
+import FolderCard from './folderCard'
 import { setActiveItems } from '../../../redux/actions/item/itemActions'
 
 import { ITEM_TYPE } from '../../constants'
-
-import { handleDownload } from '../../utils/helperFunctions'
+import { useHandleDownload } from '../../hooks/handleDownload'
+import { Box } from '@material-ui/core'
 
 const GridView = () => {
   const folderRef = useRef()
@@ -20,6 +20,7 @@ const GridView = () => {
       dispatch(setActiveItems([]))
     }
   }
+  const handleDownload = useHandleDownload()
 
   const handleFileDoubleClick = file => {
     dispatch(setActiveItems([{ type: ITEM_TYPE.file, obj: file }]))
@@ -27,7 +28,13 @@ const GridView = () => {
   }
   return (
     <div>
-      <div className='view-parent' ref={folderRef} onClick={handleReset}>
+      <Box
+        display='flex'
+        flexWrap='wrap'
+        // className='view-parent'
+        ref={folderRef}
+        onClick={handleReset}
+      >
         {folders
           .sort(
             ({ id: previousID }, { id: currentID }) => previousID - currentID
@@ -42,9 +49,9 @@ const GridView = () => {
               folder={folder}
             />
           ))}
-      </div>
+      </Box>
       {folders.length === 0 || files.length === 0 ? '' : <hr />}
-      <div className='view-parent' ref={fileRef} onClick={handleReset}>
+      <Box display='flex' flexWrap='wrap' ref={fileRef} onClick={handleReset}>
         {files &&
           files
             .sort(
@@ -58,7 +65,7 @@ const GridView = () => {
                 handleDoubleClick={handleFileDoubleClick}
               />
             ))}
-      </div>
+      </Box>
     </div>
   )
 }

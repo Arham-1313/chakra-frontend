@@ -1,21 +1,16 @@
-import React, { useRef } from 'react'
+import React from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import FolderIcon from '@material-ui/icons/Folder'
-import { setActiveItems } from '../../../redux/actions/item/itemActions'
-import { ITEM_TYPE } from '../../constants'
+import { setActiveItems } from '../../../../redux/actions/item/itemActions'
+import { ITEM_TYPE } from '../../../constants'
 import { useRouter } from 'next/router'
-
+import { useStyles } from './index.css'
+import { colors } from '../../../../styles/colors.module.css'
 const FolderCard = ({ folder, index }) => {
   const dispatch = useDispatch()
   const router = useRouter()
-  const gridViewActiveIndex = useSelector(
-    state => state.files.gridViewActiveIndex
-  )
+  const styles = useStyles()
   const activeItems = useSelector(state => state.items.activeItems)
-  const viewingSharedItems = useSelector(
-    state => state.items.viewingSharedItems
-  )
-  const ref = useRef(null)
 
   const folderName =
     folder.folder_name.length > 12
@@ -54,7 +49,7 @@ const FolderCard = ({ folder, index }) => {
   return (
     <div
       id={`grid-card-${index}`}
-      className='file-card'
+      className={styles.folderCard}
       onContextMenu={handleContextSelect}
     >
       <div
@@ -62,19 +57,19 @@ const FolderCard = ({ folder, index }) => {
           activeItems.some(
             elem => elem.obj.id === folder.id && elem.type == 'folder'
           )
-            ? 'folder-active'
-            : 'folder-inactive'
+            ? styles.folderActive
+            : styles.folderInactive
         }
       >
-        <div className='folder-icon' onClick={handleSelect}>
+        <div className={styles.folderIcon} onClick={handleSelect}>
           <FolderIcon
-            size='huge'
-            color='grey'
+            fontSize='large'
+            style={{ color: colors.ns7 }}
             name={'folder open'}
             onDoubleClick={handleDoubleClick}
           />
         </div>
-        <div className='folder-name'>
+        <div className={styles.folderName}>
           <p onDoubleClick={handleDoubleClick}>{folderName}</p>
         </div>
       </div>

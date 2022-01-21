@@ -108,12 +108,8 @@ const EditModal = ({ showModal, close }) => {
       onClick={e => {
         e.stopPropagation()
       }}
-      size='large'
       open={showModal}
-      closeOnEscape={true}
-      closeOnDimmerClick={false}
       onClose={close}
-      closeIcon
     >
       <DialogTitle>{modeProps[mode].heading}</DialogTitle>
       <DialogContent>
@@ -125,11 +121,7 @@ const EditModal = ({ showModal, close }) => {
           onChange={handleChange}
           placeholder={modeProps[mode].label}
         ></TextField>
-        <StyledButton
-          loading={updateFilePending}
-          type='submit'
-          onClick={handleSubmit}
-        >
+        <StyledButton type='submit' onClick={handleSubmit}>
           Submit
         </StyledButton>
       </DialogContent>

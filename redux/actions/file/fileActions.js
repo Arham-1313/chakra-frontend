@@ -148,122 +148,18 @@ export const deleteFile = (id, callback = () => {}) => {
   }
 }
 
-// code to dynamically send file create request and track progress
-
-/**
- * updateProgress: it updates progress of each file being uploading
- */
-const updateProgress = (fileId, dispatch, getState) => progressEvent => {
-  const filesUploading = getState().files.uploadingFileData
-  const newData = Object.assign({}, filesUploading)
-  const newProgressObject = Object.assign({}, newData[fileId])
-  let num = (progressEvent.loaded * 100) / progressEvent.total
-  let newProgress = Math.round(num * 100) / 100
-  newProgressObject.progress = newProgress
-  newData[fileId] = newProgressObject
-  dispatch(apiDispatch(UPLOADING_FILE_DATA, newData))
-}
-
-/**
- * afterRequest: handles after request is completed or error is occured
- */
-const afterRequest = ({
-  getState,
-  status,
-  dispatch,
-  callback,
-  postFileDynamically,
-  nextFile,
-  files
-}) => {
-  const filesUploading = getState().files.uploadingFileData
-  const newData = Object.assign({}, filesUploading)
-  newData[nextFile].status = status
-  dispatch(apiDispatch(UPLOADING_FILE_DATA, newData))
-  if (
-    Object.values(newData).reduce(
-      (a, b) =>
-        a &&
-        (b.status === fileUploadingStatus.FINISHED ||
-          b.status === fileUploadingStatus.ERROR_OCCURED),
-      true
-    )
-  ) {
-    dispatch(apiDispatch(UPLOAD_FILE_PENDING, false))
-    dispatch(apiDispatch(UPLOADING_FILE_DATA, {}))
-    callback()
-  }
-  postFileDynamically(dispatch, getState, files, callback)
-}
-
-/**
- *
- * postFileDynamically: make create request of files which previously has not been made recursively
- */
-const postFileDynamically = (dispatch, getState, files, callback) => {
+export const uploadFile = (file, callback) => {
   const url = `${FILE_APIS.fileItem}/`
-
-  const filesUploading = getState().files.uploadingFileData
-  const nextFile = Object.keys(filesUploading).find(
-    elem => filesUploading[elem].status === fileUploadingStatus.NOT_STARTED
-  )
-
-  if (nextFile !== undefined) {
-    let config = {
-      onUploadProgress: updateProgress(nextFile, dispatch, getState)
-    }
-    let filesUploading = getState().files.uploadingFileData
-    let newData = Object.assign({}, filesUploading)
-    newData[nextFile].status = fileUploadingStatus.STARTED
-    dispatch(apiDispatch(UPLOADING_FILE_DATA, newData))
-    const fileToUpload = files.findIndex(
-      file => file.get('unique_id') === nextFile
-    )
+  return dispatch => {
+    dispatch(apiDispatch(UPLOAD_FILE_PENDING, true))
     apiClient
-      .post(url, files[fileToUpload], config)
-      .then(() => {
-        afterRequest({
-          getState,
-          status: fileUploadingStatus.FINISHED,
-          dispatch,
-          callback,
-          postFileDynamically,
-          nextFile,
-          files
-        })
+      .post(url, file)
+      .then(res => {
+        dispatch(apiDispatch(UPLOAD_FILE_PENDING, false))
+        callback(res.data)
       })
       .catch(() => {
-        afterRequest({
-          getState,
-          status: fileUploadingStatus.ERROR_OCCURED,
-          dispatch,
-          callback,
-          postFileDynamically,
-          nextFile,
-          files
-        })
+        dispatch(apiDispatch(UPLOAD_FILE_PENDING, false))
       })
-  }
-}
-
-/**
- * uploadFiles: Action to upload multiple files
- */
-
-export const uploadFile = (files, callback) => {
-  return (dispatch, getState) => {
-    dispatch(apiDispatch(UPLOAD_FILE_PENDING, true))
-    let initialData = {}
-    files.forEach((elem, index) => {
-      initialData[elem.get('unique_id')] = {
-        progress: 0,
-        status: fileUploadingStatus.NOT_STARTED
-      }
-    })
-    dispatch(apiDispatch(UPLOADING_FILE_DATA, initialData))
-
-    Array.from(Array(Math.min(5, files.length))).forEach(() => {
-      postFileDynamically(dispatch, getState, files, callback)
-    })
   }
 }

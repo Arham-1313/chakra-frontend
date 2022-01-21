@@ -30,29 +30,13 @@ const ItemDetailsModal = ({ showModal, close }) => {
       onClick={e => {
         e.stopPropagation()
       }}
-      size='tiny'
       open={showModal}
-      closeOnEscape={true}
-      closeOnDimmerClick={true}
       onClose={close}
-      closeIcon
     >
-      <DialogTitle>
-        <div className='detail-div'>
-          <div className='detail-icon'>
-            <StyledButton
-              circular
-              icon='info'
-              color='blue'
-              className='detail-icon'
-            />
-          </div>
-          <div>Details</div>
-        </div>
-      </DialogTitle>
+      <DialogTitle>Details</DialogTitle>
       <DialogContent>
         <TableContainer>
-          <Table unstackable>
+          <Table>
             <TableBody>
               <TableRow>
                 <TableCell>Type</TableCell>

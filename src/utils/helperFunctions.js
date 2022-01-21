@@ -1,26 +1,3 @@
-import { ITEM_TYPE } from '../constants'
-import store from '../../redux/store'
-import { FILE_APIS } from '../../urls'
-import { apiClient } from './apiClient'
-
-export const handleDownload = e => {
-  const activeItems = store.getState().items.activeItems
-  for (const item of activeItems) {
-    if (item.type === ITEM_TYPE.file) {
-      const url = `${FILE_APIS.fileItem}/${item.obj.id}${FILE_APIS.download}`
-      apiClient.get(url, { responseType: 'blob' }).then(response => {
-        const url = window.URL.createObjectURL(new Blob([response.data]))
-        const link = document.createElement('a')
-        link.href = url
-        link.setAttribute('download', item.obj.file_name)
-        document.body.appendChild(link)
-        link.click()
-        document.body.removeChild(link)
-      })
-    }
-  }
-}
-
 export const checkFilesIfAlreadyExists = (item, files, upload) => {
   if (upload) {
     for (const object of item) {

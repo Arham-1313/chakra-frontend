@@ -9,19 +9,26 @@ import {
 import InfoIcon from '@material-ui/icons/Info'
 import EditIcon from '@material-ui/icons/Edit'
 import FileCopyIcon from '@material-ui/icons/FileCopy'
+import CloudDownloadIcon from '@material-ui/icons/CloudDownload'
+import DeleteIcon from '@material-ui/icons/Delete'
 import ConfirmModal from './confirmModal'
 import EditModal from './edit-modal'
-import { deleteFolder } from '../../../redux/actions/folder/folderActions'
+import {
+  deleteFolder,
+  getFolder
+} from '../../../redux/actions/folder/folderActions'
 import { deleteFile, uploadFile } from '../../../redux/actions/file/fileActions'
 import { ITEM_TYPE } from '../../constants'
 import ItemDetailsModal from './item-detail-modal'
 import { useGetIsRoot } from '../../hooks/getIsRoot'
 import { StyledButton } from '../../../styles/button.module.css'
-import { IconButton, Menu, MenuItem, Paper } from '@material-ui/core'
+import { Box, IconButton, Menu, MenuItem, Paper } from '@material-ui/core'
 import { useHandleDownload } from '../../hooks/handleDownload'
 import UploadFileModal from './uploadFileModal'
 import { checkFilesIfAlreadyExists } from '../../utils/helperFunctions'
-
+import SvgIcon from '@material-ui/core/SvgIcon'
+import CutIcon from '../../../public/assets/cut.svg'
+import CopyIcon from '../../../public/assets/copy.svg'
 const Bar = () => {
   const currentFolder = useSelector(state => state.folders.selectedFolder)
   const activeItems = useSelector(state => state.items.activeItems)
@@ -41,15 +48,13 @@ const Bar = () => {
     e.preventDefault()
     if (!checkFilesIfAlreadyExists(files, currentFolder.files, true)) {
       if (files.length) {
-        const mango = files.map(file => {
+        files.forEach(file => {
           const formdata = new FormData()
           formdata.append(`upload`, file)
           formdata.append('file_name', file.name)
           formdata.append('folder', parseInt(currentFolder.id))
-          formdata.append('unique_id', file.unique_id)
-          return formdata
+          dispatch(uploadFile(formdata, handleSuccess))
         })
-        dispatch(uploadFile(mango, handleSuccess))
       }
     } else {
       // toast.error('A file already exists with that name')
@@ -98,10 +103,15 @@ const Bar = () => {
   }
   const isPastableItem = getIsPastableItem()
   return (
-    <Paper className='navbar'>
-      <div className='navbar-first'>
+    <Box
+      borderBottom={1}
+      display='flex'
+      height='3rem'
+      justifyContent='space-between'
+    >
+      <Box display='flex'>
         {currentFolder && Object.keys(currentFolder).length > 0 && (
-          <div className='crud-icon'>
+          <div>
             <StyledButton
               id='basic-button'
               aria-controls={open ? 'basic-menu' : undefined}
@@ -137,10 +147,10 @@ const Bar = () => {
             </Menu>
           </div>
         )}
-      </div>
-      <div className='navbar-first'>
+      </Box>
+      <Box display='flex'>
         {activeItems.length === 1 && (
-          <div className='crud-icon'>
+          <div>
             <IconButton
               onClick={e => {
                 e.stopPropagation()
@@ -152,7 +162,7 @@ const Bar = () => {
           </div>
         )}
         {activeItems.length === 1 && (
-          <div className='crud-icon'>
+          <div>
             <IconButton
               onClick={e => {
                 e.stopPropagation()
@@ -163,32 +173,36 @@ const Bar = () => {
             </IconButton>
           </div>
         )}
-        {activeItems.length === 1 && (
-          <div className='crud-icon'>
+        {activeItems.length === 1 && !isRoot && (
+          <div>
             <IconButton
               onClick={e => {
                 e.stopPropagation()
                 dispatch(cutActiveItem(activeItems[0]))
               }}
             >
-              <EditIcon />
+              <SvgIcon>
+                <CutIcon />
+              </SvgIcon>
             </IconButton>
           </div>
         )}
-        {activeItems.length === 1 && (
-          <div className='crud-icon'>
+        {activeItems.length === 1 && !isRoot && (
+          <div>
             <IconButton
               onClick={e => {
                 e.stopPropagation()
                 dispatch(copyActiveItem(activeItems[0]))
               }}
             >
-              <FileCopyIcon />
+              <SvgIcon>
+                <CopyIcon />
+              </SvgIcon>
             </IconButton>
           </div>
         )}
         {isPastableItem && (
-          <div className='crud-icon'>
+          <div>
             <IconButton
               onClick={e => {
                 e.stopPropagation()
@@ -202,21 +216,21 @@ const Bar = () => {
 
         {activeItems.length > 0 &&
           !activeItems.some(item => item.type === ITEM_TYPE.folder) && (
-            <div className='crud-icon'>
+            <div>
               <IconButton onClick={handleDownload}>
-                <FileCopyIcon />
+                <CloudDownloadIcon />
               </IconButton>
             </div>
           )}
         {activeItems.length > 0 && (
-          <div className='crud-icon'>
+          <div>
             <IconButton
               onClick={e => {
                 e.stopPropagation()
                 setIsDelete(true)
               }}
             >
-              <FileCopyIcon />
+              <DeleteIcon />
             </IconButton>
           </div>
         )}
@@ -262,8 +276,8 @@ const Bar = () => {
             handleSubmit(e)
           }}
         />
-      </div>
-    </Paper>
+      </Box>
+    </Box>
   )
 }
 
