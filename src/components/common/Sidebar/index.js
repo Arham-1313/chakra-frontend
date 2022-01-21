@@ -7,36 +7,32 @@ import sideStyles from './Sidebar.module.css'
 import { useSelector, useDispatch } from 'react-redux'
 import clsx from 'clsx'
 import { useEffect, useState } from 'react'
-import { getHomepageNode, setActiveNode } from '../../../../redux/actions/Home'
+import {
+  getRootNodes,
+  setActiveNode,
+  setNodeData
+} from '../../../../redux/actions/Home'
 
 function Sidebar () {
   const classes = sideStyles()
   const dispatch = useDispatch()
-  const nodesData = useSelector(state => state.home)
+  const homeStore = useSelector(state => state.home)
   const loginStore = useSelector(state => state.login)
 
-  const [sideOpt, setSideOpt] = useState([])
-
-  const [activeSpecialNode, setActiveSpecialNode] = useState('')
+  const [folders, setFolders] = useState([])
 
   useEffect(() => {
-    dispatch(getHomepageNode())
-    if (nodesData.data !== {}) {
-      let updatedSideOpt = []
-      for (let specialNode in nodesData.data) {
-        updatedSideOpt.push({ option: specialNode })
-      }
-      if (updatedSideOpt[0]) {
-        setActiveSpecialNode(updatedSideOpt[0].option)
-        dispatch(setActiveNode(updatedSideOpt[0].option))
-      }
-      setSideOpt(updatedSideOpt)
+    console.log(homeStore)
+    if (homeStore.rootNodes === null || homeStore.rootNodes === {}) {
+      dispatch(
+        getRootNodes(status => {
+          console.log(status)
+        })
+      )
+    } else if (homeStore.rootNodes !== {}) {
+      setFolders(homeStore.rootNodes)
     }
-  }, [nodesData.isLoaded])
-
-  useEffect(() => {
-    dispatch(setActiveNode(activeSpecialNode))
-  }, [activeSpecialNode])
+  }, [homeStore])
 
   return (
     <div className={classes.sideList}>
@@ -44,19 +40,27 @@ function Sidebar () {
         {loginStore.user && loginStore.user.is_chakra_admin && (
           <>
             <ListItem
+              key={folders.length + 1}
               button
               className={clsx({
                 [classes.listItems]: true,
-                [classes.listActive]: activeSpecialNode === 'Grant Permission'
+                [classes.listActive]:
+                  homeStore.activeNode === 'Grant Permission'
               })}
-              onClick={() => setActiveSpecialNode('Grant Permission')}
+              onClick={e => {
+                window.open(
+                  '/permissions/grant',
+                  e.ctrlKey ? '_blank' : '_self'
+                )
+              }}
             >
               <ListItemText
+                key={folders.length + 2}
                 primary={'Grant Permission'}
                 className={clsx({
                   [classes.listItem]: true,
                   [classes.listItemActive]:
-                    activeSpecialNode === 'Grant Permission'
+                    homeStore.activeNode === 'Grant Permission'
                 })}
               />
             </ListItem>
@@ -64,38 +68,52 @@ function Sidebar () {
               button
               className={clsx({
                 [classes.listItems]: true,
-                [classes.listActive]: activeSpecialNode === 'Manage Permission'
+                [classes.listActive]:
+                  homeStore.activeNode === 'Manage Permission'
               })}
-              onClick={() => setActiveSpecialNode('Manage Permission')}
+              onClick={e => {
+                window.open(
+                  '/permissions/manage',
+                  e.ctrlKey ? '_blank' : '_self'
+                )
+              }}
             >
               <ListItemText
                 primary={'Manage Permission'}
                 className={clsx({
                   [classes.listItem]: true,
                   [classes.listItemActive]:
-                    activeSpecialNode === 'Manage Permission  '
+                    homeStore.activeNode === 'Manage Permission  '
                 })}
               />
             </ListItem>
             <Divider style={{ margin: '10px 0px' }} />
           </>
         )}
-        {sideOpt.map((opt, index) => {
+        {folders.map((opt, index) => {
           return (
             <ListItem
               button
               key={index}
               className={clsx({
                 [classes.listItems]: true,
-                [classes.listActive]: activeSpecialNode === opt.option
+                [classes.listActive]: homeStore.activeNode === opt.option
               })}
-              onClick={() => setActiveSpecialNode(opt.option)}
+              onClick={() => {
+                dispatch(
+                  setActiveNode(opt.id, status => {
+                    if (status === 200) {
+                      dispatch(setNodeData(opt.id, () => {}))
+                    }
+                  })
+                )
+              }}
             >
               <ListItemText
-                primary={opt.option}
+                primary={opt.folder_name}
                 className={clsx({
                   [classes.listItem]: true,
-                  [classes.listItemActive]: activeSpecialNode === opt.option
+                  [classes.listItemActive]: homeStore.activeNode === opt.option
                 })}
               />
             </ListItem>

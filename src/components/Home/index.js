@@ -1,0 +1,180 @@
+import React, { useEffect } from 'react'
+import { alpha, withStyles } from '@material-ui/core/styles'
+import TreeView from '@material-ui/lab/TreeView'
+import TreeItem from '@material-ui/lab/TreeItem'
+import { useDispatch, useSelector } from 'react-redux'
+import { Box, Typography, Grid } from '@material-ui/core'
+import AddPageModal from '../AddPageModal'
+
+import ExpandIcon from '../../../public/assets/icons/expand.svg'
+import CollapseIcon from '../../../public/assets/icons/collapse.svg'
+import { setNodeData } from '../../../redux/actions/Home'
+import {
+  StyledTypographyDark,
+  StyledTypographyPewterBlue,
+  StyledTypographyIndigo
+} from '../../../styles/typography.module.css'
+import { useStyles } from './index.module.css'
+
+import { colors } from '../../../styles/colors.module.css'
+
+import EditIcon from '../../../public/assets/icons/edit.svg'
+import ViewIcon from '../../../public/assets/icons/view.svg'
+import SettingIcon from '../../../public/assets/icons/setting.svg'
+import DuplicateIcon from '../../../public/assets/icons/duplicate.svg'
+import DuplicatePageModal from './duplicate'
+
+const NodeLabel = props => {
+  const classes = useStyles()
+
+  return (
+    <Grid container key={props.folder.id} className={classes.pageFlex}>
+      <Grid item xs={5}>
+        <StyledTypographyIndigo style={{ fontSize: '0.95rem' }}>
+          {props.folder.folder_name}
+        </StyledTypographyIndigo>
+      </Grid>
+      <Grid item xs={7}></Grid>
+    </Grid>
+  )
+}
+
+const PageLabel = props => {
+  const classes = useStyles()
+  return (
+    <Grid container key={props.page.id} className={classes.pageFlex}>
+      <Grid item xs={5}>
+        <StyledTypographyPewterBlue style={{ fontSize: '0.95rem' }}>
+          {props.page.title}
+        </StyledTypographyPewterBlue>
+      </Grid>
+      <Grid item xs={3}>
+        {props.page.status === 'draft' && (
+          <Typography
+            style={{
+              background: 'rgb(255, 199, 0, 0.25)',
+              color: colors.yellowDraftColor
+            }}
+            className={classes.statusInfo}
+          >
+            {props.page.status}
+          </Typography>
+        )}
+        {props.page.status === 'completed' && (
+          <Typography
+            style={{
+              background: 'rgb(95, 251, 41, 0.25)',
+              color: colors.greenCompletedColor
+            }}
+            className={classes.statusInfo}
+          >
+            {props.page.status}
+          </Typography>
+        )}
+      </Grid>
+      <Grid item xs={4}>
+        <Box className={classes.iconFlex}>
+          <EditIcon
+            style={{ cursor: 'pointer' }}
+            onClick={e => {
+              // Open in a new Tab if ctrl + click is the event
+              window.open(
+                `/edit/${props.page.id}`,
+                e.ctrlKey ? '_blank' : '_self'
+              )
+            }}
+          />
+          <ViewIcon
+            style={{ cursor: 'pointer' }}
+            onClick={e => {
+              window.open(
+                `/preview/${props.page.id}`,
+                e.ctrlKey ? '_blank' : '_self'
+              )
+            }}
+          />
+          {props.page.can_duplicate && (
+            // <DuplicateIcon style={{ cursor: 'pointer' }} />
+            <DuplicatePageModal page={props.page} />
+          )}
+          <SettingIcon
+            style={{ cursor: 'pointer' }}
+            onClick={e => {
+              window.open(
+                `/manage/${props.page.id}`,
+                e.ctrlKey ? '_blank' : '_self'
+              )
+            }}
+          />
+        </Box>
+      </Grid>
+    </Grid>
+  )
+}
+
+const StyledTreeItem = withStyles(theme => ({
+  iconContainer: {
+    '& .close': {
+      opacity: 0.3
+    }
+  },
+  group: {
+    marginLeft: 7,
+    paddingLeft: 18,
+    borderLeft: `1px dashed ${alpha(theme.palette.text.primary, 0.4)}`
+  }
+}))(props => <TreeItem {...props} />)
+
+export default function Home () {
+  const classes = useStyles()
+  const dispatch = useDispatch()
+  const homeStore = useSelector(state => state.home)
+
+  useEffect(() => {
+    if (
+      homeStore.activeNodeId !== null &&
+      homeStore.activeNodeId !== undefined &&
+      homeStore.activeNodeData === null
+    ) {
+      dispatch(setNodeData(homeStore.activeNodeId, status => {}))
+    }
+  }, [homeStore])
+  const renderTree = node => {
+    return (
+      <StyledTreeItem
+        key={node.id}
+        nodeId={`f${node.id}`}
+        label={<NodeLabel folder={node} />}
+      >
+        {node.folders.length > 0 &&
+          node.folders.map(childNode => renderTree(childNode))}
+        {node.pages.map(page => (
+          <StyledTreeItem
+            key={page.id + 10000}
+            nodeId={`p${page.id}`}
+            label={<PageLabel page={page} />}
+          ></StyledTreeItem>
+        ))}
+      </StyledTreeItem>
+    )
+  }
+
+  return (
+    <>
+      <Box className={classes.headerFlex}>
+        <StyledTypographyIndigo>
+          Craft and maintain the website pages!
+        </StyledTypographyIndigo>
+        <AddPageModal />
+      </Box>
+      <TreeView
+        className={classes.root}
+        defaultExpanded={['1']}
+        defaultCollapseIcon={<CollapseIcon />}
+        defaultExpandIcon={<ExpandIcon />}
+      >
+        {homeStore.activeNodeData && renderTree(homeStore.activeNodeData)}
+      </TreeView>
+    </>
+  )
+}

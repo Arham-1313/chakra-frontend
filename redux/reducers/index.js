@@ -1,7 +1,7 @@
 import { combineReducers } from 'redux'
 import LoginReducer from './Login'
 import { editReducer } from './Edit'
-import { homeReducer } from './Home'
+import homeReducer from './Home'
 import previewReducer from './Preview'
 import ManageReducer from './Manage'
 import commonReducer from './Common'

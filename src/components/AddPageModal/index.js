@@ -17,11 +17,7 @@ import { Snackbar } from '@material-ui/core'
 import { getUserSearchAPIUrl } from '../../../urls'
 import { StyledButton } from '../../../styles/button.module.css'
 import { useDispatch, useSelector } from 'react-redux'
-import {
-  fetchNodes,
-  makeNewPage,
-  getHomepageNode
-} from '../../../redux/actions/Home'
+import { getAllNodes, createPage } from '../../../redux/actions/Home'
 import { apiClient } from '../../utils/apiClient'
 
 export default function AddPageModal () {
@@ -32,7 +28,7 @@ export default function AddPageModal () {
   const [description, setDescription] = useState('')
   const [template, setTemplate] = useState('')
   const [open, setOpen] = useState(false)
-  const nodes = useSelector(state => state.home.nodes)
+  const [nodes, setNodes] = useState({})
   const [searchName, setsearchName] = useState('')
   const [options, setOptions] = useState([])
   const CREATE_SUCCESS = 201
@@ -69,8 +65,6 @@ export default function AddPageModal () {
     handleSearchRequest()
   }
   useEffect(() => {
-    dispatch(fetchNodes())
-    dispatch(getHomepageNode())
     handleSearchRequest()
   }, [open, createState])
   const options1 = [
@@ -152,7 +146,7 @@ export default function AddPageModal () {
       page_maintainers: personName
     }
     dispatch(
-      makeNewPage(data, res => {
+      createPage(data, res => {
         setOpen(false)
         setCreateState(res.status)
         setCreateMsg(res.data)
@@ -163,6 +157,14 @@ export default function AddPageModal () {
   }
   const handleClickOpen = () => {
     setOpen(true)
+    dispatch(
+      getAllNodes(res => {
+        if (res.status === 200) setNodes(res.data)
+        else {
+          console.log(res)
+        }
+      })
+    )
   }
 
   return (

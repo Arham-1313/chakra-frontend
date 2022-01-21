@@ -80,7 +80,7 @@ export const getDeletePageFileAPI = (file, pageId) => {
   return `${basePageFileAPI()}?xml_page_pk=${pageId}&image_name=${file.label}`
 }
 
-export const createDuplicateNodeAPI = id => {
+export const duplicatePageAPIUrl = id => {
   return `${BaseGeneratorAPIUrl()}/xml_pages/${id}/duplicate_page/`
 }
 
@@ -101,6 +101,17 @@ export const getRespectivePagesAPI = id => {
   return `${BaseChakraAuthAPIUrl()}/user_permissions/get_pages?parent_node_pk=${id}`
 }
 
+export const getRootNodesAPIUrl = () => {
+  return `${BaseChakraAuthAPIUrl()}/user_permissions/get_folders/`
+}
+
+export const getAllNodesAPIUrl = () => {
+  return `${BaseChakraAuthAPIUrl()}/user_permissions/get_all_folders/`
+}
+
+export const getNodeDataUrl = pk => {
+  return `${BaseGeneratorAPIUrl()}/node/${pk}/`
+}
 export const addPermissionAPI = () => {
   return `${BaseChakraAuthAPIUrl()}/user_permissions/`
 }

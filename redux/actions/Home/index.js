@@ -1,40 +1,59 @@
 import { apiClient } from '../../../src/utils/apiClient'
+import { GET_ROOT_NODES, SET_ACTIVE_NODE, GET_NODE_DATA } from '../../types'
 import {
-  createDuplicateNodeAPI,
-  getHomepageAPIUrl,
+  getNodeDataUrl,
+  getRootNodesAPIUrl,
+  duplicatePageAPIUrl,
   getAddPageAPIUrl,
-  getValidNodesAPIUrl
+  getAllNodesAPIUrl
 } from '../../../urls'
-import * as types from '../../types'
 
-export const getHomepageNode = () => {
+export const getRootNodes = callback => {
   return async dispatch => {
     try {
-      const res = await apiClient.get(getHomepageAPIUrl(), {
-        withCredentials: true
-      })
-      dispatch({ type: types.GET_HOME_DATA, payload: res.data })
+      const res = await apiClient.get(getRootNodesAPIUrl())
+      dispatch({ type: GET_ROOT_NODES, payload: res.data })
+      callback(res.status)
     } catch (err) {
-      console.log(err)
+      callback(err)
     }
   }
 }
 
-export const setActiveNode = activeNode => {
+export const getAllNodes = callback => {
   return async dispatch => {
     try {
-      dispatch({ type: types.SET_ACTIVE_NODE, payload: activeNode })
+      const res = await apiClient.get(getAllNodesAPIUrl())
+      callback(res)
     } catch (err) {
-      console.log(err)
+      callback(err)
     }
   }
 }
 
-export const createDuplicateNode = (pageId, title, callback) => {
+export const setActiveNode = (activeNode, callback) => {
+  return async dispatch => {
+    dispatch({ type: SET_ACTIVE_NODE, payload: activeNode })
+    callback(200)
+  }
+}
+
+export const setNodeData = (activeNode, callback) => {
   return async dispatch => {
     try {
-      const res = await apiClient.post(createDuplicateNodeAPI(pageId), {
-        withCredentials: true,
+      const res = await apiClient.get(getNodeDataUrl(activeNode))
+      dispatch({ type: GET_NODE_DATA, payload: res.data })
+      callback(res.status)
+    } catch (err) {
+      callback(err)
+    }
+  }
+}
+
+export const duplicatePage = (pageId, title, callback) => {
+  return async dispatch => {
+    try {
+      const res = await apiClient.post(duplicatePageAPIUrl(pageId), {
         title: title
       })
       callback(res)
@@ -44,28 +63,13 @@ export const createDuplicateNode = (pageId, title, callback) => {
   }
 }
 
-export const makeNewPage = (data, callback) => {
+export const createPage = (data, callback) => {
   return async (dispatch, getState) => {
     try {
-      const res = await apiClient.post(getAddPageAPIUrl(), data, {
-        withCredentials: true
-      })
+      const res = await apiClient.post(getAddPageAPIUrl(), data)
       callback(res)
     } catch (err) {
       callback(err.response)
-    }
-  }
-}
-
-export const fetchNodes = () => {
-  return async dispatch => {
-    try {
-      const res = await apiClient.get(getValidNodesAPIUrl(), {
-        withCredentials: true
-      })
-      dispatch({ type: types.SET_NODES, payload: res.data })
-    } catch (err) {
-      console.log(err)
     }
   }
 }

@@ -9,6 +9,9 @@ export const useStyles = makeStyles({
     },
     background: colors.ns2
   },
+  root: {
+    paddingLeft: '20px'
+  },
   accordionSummary: {
     flexDirection: 'row-reverse'
   },

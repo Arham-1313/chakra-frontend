@@ -1,80 +1,31 @@
-import * as types from '../../types'
+import { GET_ROOT_NODES, SET_ACTIVE_NODE, GET_NODE_DATA } from '../../types.js'
 
 const initialState = {
-  data: {},
-  isLoaded: false,
-  activeSpecialNode: '',
-  nodes: {},
-  joshUsers: [],
-  allSpecialNodes: [],
-  parentNodes: [],
-  pages: [],
-  permissions: []
+  rootNodes: null,
+  activeNode: null,
+  activeNodeData: null
 }
 
-export const homeReducer = (state = initialState, action) => {
+const homeReducer = (state = initialState, action) => {
   switch (action.type) {
-    case types.GET_HOME_DATA: {
+    case GET_ROOT_NODES:
       return {
         ...state,
-        data: action.payload,
-        isLoaded: true
+        rootNodes: action.payload
       }
-    }
-    case types.SET_ACTIVE_NODE: {
+    case SET_ACTIVE_NODE:
       return {
         ...state,
-        activeSpecialNode: action.payload
+        activeNode: action.payload
       }
-    }
-    case types.SET_NODES:
-      return { ...state, nodes: action.payload }
-    case types.GET_ALL_JOSH_USERS:
+    case GET_NODE_DATA:
       return {
         ...state,
-        joshUsers: action.payload
-      }
-    case types.GET_ALL_SPECIAL_NODES:
-      return {
-        ...state,
-        allSpecialNodes: action.payload
-      }
-    case types.GET_PARENT_NODES:
-      return {
-        ...state,
-        parentNodes: action.payload
-      }
-    case types.GET_RESPECTIVE_PAGES:
-      return {
-        ...state,
-        pages: action.payload
-      }
-    case types.RESET_NODES:
-      return {
-        ...state,
-        parentNodes: [],
-        pages: [],
-        permissions: []
-      }
-    case types.RESET_PERMISSION:
-      return {
-        ...state,
-        permissions: []
-      }
-    case types.GET_PERMISSIONS:
-      return {
-        ...state,
-        permissions: action.payload
-      }
-    case types.DELETE_PERMISSION:
-      let updatedPermissions = state.permissions.filter(permission => {
-        return permission.id !== action.payload
-      })
-      return {
-        ...state,
-        permissions: updatedPermissions
+        activeNodeData: action.payload
       }
     default:
       return state
   }
 }
+
+export default homeReducer
