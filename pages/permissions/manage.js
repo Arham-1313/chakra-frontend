@@ -5,6 +5,7 @@ import CircularProgress from '@material-ui/core/CircularProgress'
 import React from 'react'
 import Router from 'next/router'
 import PromiseAction from '../../redux/actions/Login/promiseAction'
+import ManagePermissionForm from '../../src/components/Permissions/manage'
 
 export default function Manage (props) {
   const loginStore = useSelector(state => state.login)
@@ -26,7 +27,9 @@ export default function Manage (props) {
 
   return loginStore.loggedIn === true ? (
     <div style={{ position: 'relative', height: '100vh', width: '100vw' }}>
-      <SidebarLayout></SidebarLayout>
+      <SidebarLayout>
+        <ManagePermissionForm />
+      </SidebarLayout>
     </div>
   ) : loginStore.loggedIn === undefined ? (
     <CircularProgress />

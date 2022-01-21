@@ -202,7 +202,6 @@ export default function GrantPermissionForm () {
         setGrantStatus(res.status)
         setDisabled(false)
         setShowToast(true)
-        handleReset()
       })
     )
   }

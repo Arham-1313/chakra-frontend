@@ -8,6 +8,24 @@ const useStyles = makeStyles({
     padding: '40px 50px',
     height: '100%'
   },
+  gridItemContainer: {
+    padding: '20px',
+    marginTop: '20px',
+    marginBottom: '20px',
+    backgroundColor: colors.ns3,
+    borderRadius: '8px',
+    '& .MuiTypography-root': {
+      fontFamily: 'Work Sans'
+    }
+  },
+  gridItemHeading: {
+    marginBottom: '10px'
+  },
+  pageAccessContainer: {
+    height: '20rem',
+    overflowY: 'scroll',
+    overflowX: 'hidden'
+  },
   searchField: {
     background: colors.white,
     '& fieldset': {

@@ -1,24 +1,19 @@
 import {
-  AppBar,
   Box,
-  Chip,
   FormControl,
-  Input,
   InputLabel,
   MenuItem,
   Select,
-  Tab,
-  Tabs,
   TextField,
-  Snackbar
+  Snackbar,
+  Grid,
+  Divider
 } from '@material-ui/core'
 import React, { useEffect, useState } from 'react'
 import useStyles from './index.module.css'
-import SearchIcon from '../../../public/assets/icons/search.svg'
 import GrantRoleIcon from '../../../public/assets/icons/grantRole.svg'
 import PageNodeIcon from '../../../public/assets/icons/pageNode.svg'
 import clsx from 'clsx'
-// import CloseIcon from '@material-ui/icons/Close'
 import {
   StyledButton,
   StyledButtonGroup
@@ -30,17 +25,85 @@ import { getAllNodes } from '../../../redux/actions/Home'
 import {
   getPages,
   getJoshFolders,
-  createPermission
+  getPermission,
+  deletePermission
 } from '../../../redux/actions/Permissions'
-import { apiClient } from '../../utils/apiClient'
-import { getUserSearchAPIUrl } from '../../../urls'
-// import { colors } from '../../../styles/colors.module.css'
+import DeleteIcon from '../../../public/assets/icons/delete.svg'
+import {
+  StyledTypographyDark,
+  StyledTypographyPewterBlue
+} from '../../../styles/typography.module.css'
 
 const ROLES = ['Node Maintainer', 'Page Maintainer', 'Josh User']
 
+const NODE_MAINTAINER = 'nod'
+const PAGE_MAINTAINER = 'pag'
+const JOSH_USER = 'jos'
+
 // const GRANT_SUCCESS = 201
 
-export default function GrantPermissionForm () {
+const getRoleDisplayName = role => {
+  switch (role) {
+    case NODE_MAINTAINER:
+      return 'Node Maintainer'
+    case PAGE_MAINTAINER:
+      return 'Page Maintainer'
+    case JOSH_USER:
+      return 'Josh User'
+  }
+}
+
+function PermissionsTable (props) {
+  const classes = useStyles()
+
+  React.useEffect(() => {
+    console.log('Re rendering')
+  }, [props, props.permission])
+
+  return (
+    <Box className={classes.gridItemContainer}>
+      <Box display='flex' justifyContent='space-between' alignItems='center'>
+        <StyledTypographyDark className={classes.gridItemHeading}>
+          Permissions:
+        </StyledTypographyDark>
+      </Box>
+      <Box className={classes.pageAccessContainer}>
+        <Grid container spacing={1}>
+          {props.permissions.map(permission => {
+            return (
+              <React.Fragment key={permission.id}>
+                <Grid item xs={4}>
+                  <StyledTypographyPewterBlue>
+                    {permission.user.full_name}
+                  </StyledTypographyPewterBlue>
+                </Grid>
+                <Grid item xs={4}>
+                  <StyledTypographyPewterBlue>
+                    {permission.user.email}
+                  </StyledTypographyPewterBlue>
+                </Grid>
+                <Grid item xs={3}>
+                  <StyledTypographyPewterBlue>
+                    {getRoleDisplayName(permission.role)}
+                  </StyledTypographyPewterBlue>
+                </Grid>
+                <Grid item xs={1}>
+                  <DeleteIcon
+                    onClick={e => {
+                      props.onDelete(permission.id)
+                    }}
+                  />
+                </Grid>
+              </React.Fragment>
+            )
+          })}
+        </Grid>
+      </Box>
+    </Box>
+  )
+}
+
+export default function ManagePermissionForm () {
   const classes = useStyles()
 
   const [nodes, setNodes] = React.useState({})
@@ -49,17 +112,45 @@ export default function GrantPermissionForm () {
   const [role, setRole] = React.useState('')
   const [selectedFolder, setSelectedFolder] = React.useState('')
   const [selectedPage, setSelectedPage] = React.useState('')
-  const [selectedName, setSelectedName] = useState()
-  const [searchName, setsearchName] = useState('')
-  const [searchedOption, setSearchedOption] = useState([])
   const [disabled, setDisabled] = useState(false)
   const [showToast, setShowToast] = useState(false)
-  const GRANT_SUCCESS = 201
-  const [grantStatus, setGrantStatus] = useState(GRANT_SUCCESS)
+  const [grantStatus, setPermissionListStatus] = useState(GRANT_SUCCESS)
+  const [permissionData, setPermissionData] = useState([])
+
+  const GRANT_SUCCESS = 200
 
   const dispatch = useDispatch()
 
-  const Alert = props => {
+  const handleDelete = id => {
+    dispatch(
+      deletePermission(id, res => {
+        console.log(res)
+        if (res.status === 200) {
+          const data = {}
+          if (role === 'Node Maintainer') data.role = 'nod'
+          else if (role === 'Page Maintainer') data.role = 'pag'
+          else if (role === 'Josh User') data.role = 'jos'
+          if (role === 'Page Maintainer') {
+            data.pk = selectedPage
+          } else data.pk = selectedFolder
+          dispatch(
+            getPermission(data, res => {
+              if (res.status === 200) {
+                setPermissionData(res.data)
+                setDisabled(false)
+                handleReset()
+              } else {
+                setPermissionListStatus(res.status)
+                setShowToast(true)
+              }
+            })
+          )
+        }
+      })
+    )
+  }
+
+  const Alert = () => {
     switch (grantStatus) {
       case GRANT_SUCCESS:
         return (
@@ -99,24 +190,15 @@ export default function GrantPermissionForm () {
       })
     )
   }, [])
-
-  const handleChangeAccess = (event, newValue) => {
-    var arr = newValue.map(person => person.id)
-    setSelectedName([...new Set(arr)])
-  }
+  React.useEffect(() => {}, [permissionData])
 
   const handleReset = event => {
     setSelectedFolder('')
     setSelectedPage('')
-    setSelectedName('')
   }
 
   const isSubmitDisabled = () => {
-    if (
-      selectedName === undefined ||
-      selectedName.length === 0 ||
-      role === ''
-    ) {
+    if (role === '') {
       return true
     } else {
       console.log(selectedFolder)
@@ -151,11 +233,6 @@ export default function GrantPermissionForm () {
     }
   }
 
-  const handleSearch = e => {
-    setsearchName(e.target.value)
-    handleSearchRequest()
-  }
-
   const handleChangePage = (event, value) => {
     if (value) {
       setSelectedPage(value.id)
@@ -168,29 +245,9 @@ export default function GrantPermissionForm () {
     setRole(e.target.value)
   }
 
-  const handleSearchRequest = () => {
-    apiClient
-      .get(getUserSearchAPIUrl(searchName))
-      .then(function (response) {
-        const arr = response.data.map(person => {
-          return {
-            id: person.id,
-            name: `${person.full_name}, ${person.email}`
-          }
-        })
-        setSearchedOption(arr)
-      })
-      .catch(function (error) {
-        console.log(error)
-      })
-  }
   const handleSubmit = () => {
     setDisabled(true)
-    if (
-      selectedName === undefined ||
-      selectedName.length === 0 ||
-      role === ''
-    ) {
+    if (role === '') {
       return
     }
     const data = {}
@@ -198,15 +255,18 @@ export default function GrantPermissionForm () {
     else if (role === 'Page Maintainer') data.role = 'pag'
     else if (role === 'Josh User') data.role = 'jos'
     if (role === 'Page Maintainer') {
-      data.pk = [selectedPage]
-    } else data.pk = [selectedFolder]
-    data.users_pk = selectedName
+      data.pk = selectedPage
+    } else data.pk = selectedFolder
     dispatch(
-      createPermission(data, res => {
-        setGrantStatus(res.status)
-        setDisabled(false)
-        setShowToast(true)
-        handleReset()
+      getPermission(data, res => {
+        if (res.status === 200) {
+          console.log(res)
+          setPermissionData(res.data)
+          setDisabled(false)
+        } else {
+          setPermissionListStatus(res.status)
+          setShowToast(true)
+        }
       })
     )
   }
@@ -218,57 +278,13 @@ export default function GrantPermissionForm () {
   }
   return (
     <Box className={classes.permissionContainer}>
-      <Box className={clsx(classes.fieldBox, classes.searchField)}>
-        <span className={classes.fieldIcon}>
-          <SearchIcon />
-        </span>
-        <FormControl className={clsx(classes.formControl)}>
-          <Autocomplete
-            multiple
-            size='small'
-            options={searchedOption}
-            getOptionLabel={option => option.name}
-            getOptionSelected={(option, value) => option.id === value.id}
-            value={selectedName}
-            onChange={handleChangeAccess}
-            filterSelectedOptions
-            renderInput={params => (
-              <TextField
-                {...params}
-                variant='outlined'
-                value={searchName}
-                label='Grant Access To:'
-                placeholder={
-                  selectedName && selectedName.length === 0
-                    ? 'Find a user across Chakra'
-                    : null
-                }
-              />
-            )}
-            onInputChange={handleSearch}
-            renderTags={(value, getTagProps) =>
-              value.map((option, index) => {
-                return (
-                  <Chip
-                    key={index}
-                    label={option.name}
-                    className={classes.chip}
-                  />
-                )
-              })
-            }
-          />
-        </FormControl>
-      </Box>
       <Box className={clsx(classes.fieldBox, classes.dropDown)}>
         <span className={classes.fieldIcon}>
           <GrantRoleIcon />
         </span>
         <Box>
           <FormControl variant='outlined' className={classes.formControl}>
-            <InputLabel id='demo-simple-select-outlined-label'>
-              Grant Role
-            </InputLabel>
+            <InputLabel>Grant Role</InputLabel>
             <Select
               defaultValue='Node Maintainer'
               value={role}
@@ -347,9 +363,18 @@ export default function GrantPermissionForm () {
           disabled={isSubmitDisabled() || disabled}
           onClick={handleSubmit}
         >
-          Give Access
+          View Access
         </StyledButton>
       </StyledButtonGroup>
+      {permissionData && (
+        <>
+          <Divider style={{ marginTop: '20px' }} />
+          <PermissionsTable
+            permissions={permissionData}
+            onDelete={handleDelete}
+          />
+        </>
+      )}
     </Box>
   )
 }

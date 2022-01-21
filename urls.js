@@ -127,10 +127,10 @@ export const createPermissionAPIUrl = () => {
   return `${BaseChakraAuthAPIUrl()}/user_permissions/`
 }
 
-export const getPermissionAPI = (role, pk) => {
+export const getPermissionAPIUrl = (role, pk) => {
   return `${BaseChakraAuthAPIUrl()}/user_permissions/?role=${role}&pk=${pk}`
 }
 
-export const deletePermissionAPI = () => {
-  return `${BaseChakraAuthAPIUrl()}/user_permissions/delete/`
+export const deletePermissionAPIUrl = pk => {
+  return `${BaseChakraAuthAPIUrl()}/user_permissions/${pk}`
 }
