@@ -12,6 +12,7 @@ import {
   setActiveNode,
   setNodeData
 } from '../../../../redux/actions/Home'
+import { useRouter } from 'next/router'
 
 function Sidebar () {
   const classes = sideStyles()
@@ -21,12 +22,13 @@ function Sidebar () {
 
   const [folders, setFolders] = useState([])
 
+  const router = useRouter()
+
   useEffect(() => {
-    console.log(homeStore)
     if (homeStore.rootNodes === null || homeStore.rootNodes === {}) {
       dispatch(
         getRootNodes(status => {
-          console.log(status)
+          // console.log(status)
         })
       )
     } else if (homeStore.rootNodes !== {}) {
@@ -48,10 +50,7 @@ function Sidebar () {
                   homeStore.activeNode === 'Grant Permission'
               })}
               onClick={e => {
-                window.open(
-                  '/permissions/grant',
-                  e.ctrlKey ? '_blank' : '_self'
-                )
+                router.push('/permissions/grant', undefined, { shallow: true })
               }}
             >
               <ListItemText
@@ -72,10 +71,7 @@ function Sidebar () {
                   homeStore.activeNode === 'Manage Permission'
               })}
               onClick={e => {
-                window.open(
-                  '/permissions/manage',
-                  e.ctrlKey ? '_blank' : '_self'
-                )
+                router.push('/permissions/manage', undefined, { shallow: true })
               }}
             >
               <ListItemText
@@ -97,9 +93,11 @@ function Sidebar () {
               key={index}
               className={clsx({
                 [classes.listItems]: true,
-                [classes.listActive]: homeStore.activeNode === opt.option
+                [classes.listActive]:
+                  window.location.pathname === '/home/' &&
+                  homeStore.activeNode === opt.id
               })}
-              onClick={() => {
+              onClick={e => {
                 dispatch(
                   setActiveNode(opt.id, status => {
                     if (status === 200) {
@@ -107,13 +105,17 @@ function Sidebar () {
                     }
                   })
                 )
+                window.location.pathname !== '/home/' &&
+                  router.push('/home', undefined, { shallow: true })
               }}
             >
               <ListItemText
                 primary={opt.folder_name}
                 className={clsx({
                   [classes.listItem]: true,
-                  [classes.listItemActive]: homeStore.activeNode === opt.option
+                  [classes.listItemActive]:
+                    window.location.pathname === '/home/' &&
+                    homeStore.activeNode === opt.id
                 })}
               />
             </ListItem>

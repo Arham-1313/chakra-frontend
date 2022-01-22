@@ -9,7 +9,10 @@ const sideStyles = makeStyles({
     fontWeight: 'normal',
     fontSize: '1rem',
     lineHeight: '1.5rem',
-    marginLeft: '3.75rem'
+    marginLeft: '3.75rem',
+    '& .MuiTypography-root': {
+      fontFamily: 'Work Sans'
+    }
   },
   sideList: {
     position: 'relative',
