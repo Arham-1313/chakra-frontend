@@ -690,6 +690,18 @@ export const components = {
             { label: 'ArrowLink', innerText: '', link: '#', blue: 'true' }
           ]
         }
+      },
+      ProfilePlaceholder: {
+        dummy_json: {
+          label: 'ProfilePlaceholder',
+          innerText: '',
+          link: '#',
+          children: [
+            { label: 'Icon', innerText: '', 'data-icon': 'student'},
+            { label: 'TypographyText', innerText: '', type: 'sub-heading' },
+            { label: 'TypographyText', innerText: '', type: 'intro-text' }
+          ]
+        }
       }
     }
   },
