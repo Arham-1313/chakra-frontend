@@ -105,7 +105,7 @@ export const components = {
       'MultiButton',
       'Image'
     ],
-    eightytwenty: ['TitleBar', 'FlexBox', 'Description', 'NumberedList'],
+    eightytwenty: ['TitleBar', 'FlexBox', 'Description', 'NumberedList', 'Lists', 'BasicList', 'BasicBlueList', 'BulletedList'],
     twentyeighty: ['Cards', 'ContactCard']
   },
   SecondContainer: {
@@ -168,7 +168,7 @@ export const components = {
       'FlexBox'
     ],
     eightytwenty: ['Cards', 'ContactCard'],
-    twentyeighty: ['TitleBar', 'FlexBox', 'Description', 'NumberedList']
+    twentyeighty: ['TitleBar', 'FlexBox', 'Description', 'NumberedList', 'Lists', 'BasicList', 'BasicBlueList', 'BulletedList']
   },
   HalfWidthContainer: {
     dummy_json: {

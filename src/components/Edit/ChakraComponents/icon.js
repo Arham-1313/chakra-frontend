@@ -35,7 +35,7 @@ export const iconList = [
   { label: 'visitors', key: 'visitors', value: 'visitors' },
   { label: 'wellness', key: 'wellness', value: 'wellness' },
   { label: 'ledger', key: 'ledger', value: 'ledger' },
-  { label: 'id-card', key: 'id-card', value: 'id-card' },
+  { label: 'id_card', key: 'id_card', value: 'id_card' },
   { label: 'lecturer', key: 'lecturer', value: 'lecturer' }
 ]
 
