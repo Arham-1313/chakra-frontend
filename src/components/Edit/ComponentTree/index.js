@@ -126,7 +126,7 @@ export default function ComponentTree (props) {
     if (newJson.children[1].children[0].label === 'Header') {
       newBodyChildren.unshift(newJson.children[1].children[0])
     }
-    newBodyChildren.push(newJson.children[1].children[-1])
+    newBodyChildren.push({'label': 'Footer', 'innerText': ''})
     newJson.children[1].children = newBodyChildren
     dispatch(
       setPageJson(props.pageId, newJson, status => {
