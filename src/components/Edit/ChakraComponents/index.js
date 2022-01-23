@@ -40,7 +40,8 @@ import {
   FacultyCardEditForm,
   DescriptionCardEditForm,
   TextCardEditForm,
-  ImageDescCardEditForm
+  ImageDescCardEditForm,
+  ProfilePlaceholderEditForm
 } from './cards'
 import { SliderEditForm } from './slider'
 import { FlexBoxEditForm } from './flexbox'
@@ -63,7 +64,6 @@ import {
   ImageAccordionEditForm
 } from './accordian'
 import { IframeEditForm } from './iframe'
-import { ProfilePlaceholderEditForm } from './profilePlaceholder'
 
 function SelectFormType (props) {
   const editStore = useSelector(state => state.edit)

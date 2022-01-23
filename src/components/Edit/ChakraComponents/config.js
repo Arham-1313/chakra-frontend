@@ -105,7 +105,16 @@ export const components = {
       'MultiButton',
       'Image'
     ],
-    eightytwenty: ['TitleBar', 'FlexBox', 'Description', 'NumberedList', 'Lists', 'BasicList', 'BasicBlueList', 'BulletedList'],
+    eightytwenty: [
+      'TitleBar',
+      'FlexBox',
+      'Description',
+      'NumberedList',
+      'Lists',
+      'BasicList',
+      'BasicBlueList',
+      'BulletedList'
+    ],
     twentyeighty: ['Cards', 'ContactCard']
   },
   SecondContainer: {
@@ -168,7 +177,16 @@ export const components = {
       'FlexBox'
     ],
     eightytwenty: ['Cards', 'ContactCard'],
-    twentyeighty: ['TitleBar', 'FlexBox', 'Description', 'NumberedList', 'Lists', 'BasicList', 'BasicBlueList', 'BulletedList']
+    twentyeighty: [
+      'TitleBar',
+      'FlexBox',
+      'Description',
+      'NumberedList',
+      'Lists',
+      'BasicList',
+      'BasicBlueList',
+      'BulletedList'
+    ]
   },
   HalfWidthContainer: {
     dummy_json: {
@@ -697,9 +715,15 @@ export const components = {
           innerText: '',
           link: '#',
           children: [
-            { label: 'Icon', innerText: '', 'data-icon': 'student'},
-            { label: 'TypographyText', innerText: '', type: 'sub-heading' },
-            { label: 'TypographyText', innerText: '', type: 'intro-text' }
+            { label: 'Icon', innerText: '', 'data-icon': 'student' },
+            {
+              label: 'Info',
+              innerText: '',
+              children: [
+                { label: 'TypographyText', innerText: '', type: 'sub-heading' },
+                { label: 'TypographyText', innerText: '', type: 'intro-text' }
+              ]
+            }
           ]
         }
       }

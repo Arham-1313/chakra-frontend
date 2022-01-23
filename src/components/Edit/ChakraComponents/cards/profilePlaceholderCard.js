@@ -17,46 +17,31 @@ export function ProfilePlaceholderEditForm (props) {
 
   const [data, setData] = useState(props.data)
   const editStore = useSelector(state => state.edit)
-  const [icon, setIcon] = useState(props.data.children[0])
   const [desc, setDesc] = useState(props.data.children[1])
   const onChangeIcon = e => {
-    setIcon({
-      ...icon,
-      'data-icon': e.target.value
-    })
+    const newJson = data
+    newJson.children[0]['data-icon'] = e.target.value
+    setData({...newJson})
   }
   const onChangeHeading = e => {
     const newJson = data
     newJson.children[1].children[0].innerText = e.target.value
-    setDesc({ ...newJson })
+    setData({ ...newJson })
   }
   const onChangeLink = e => {
     const newJson = data
     newJson.link = e.target.value
-    setDesc({ ...newJson })
+    setData({ ...newJson })
   }
   const onChangeDesc = e => {
     const newJson = data
     newJson.children[1].children[1].innerText = e.target.value
-    setDesc({ ...newJson })
+    setData({ ...newJson })
   }
 
   useEffect(() => {
     setData({
-      ...data,
-      children: [icon, desc]
-    })
-  }, [icon, desc])
-
-  useEffect(() => {
-    setData({
       ...props.data
-    })
-    setIcon({
-      ...props.data.children[0]
-    })
-    setDesc({
-      ...props.data.children[1]
     })
   }, [props.data, editStore])
 
@@ -70,14 +55,14 @@ export function ProfilePlaceholderEditForm (props) {
           description='This is a profile placeholder Form'
         />
       </div>
-      {icon['data-icon'] && (
+      {data.children[0] && (
         <DropdownWithCaptionField
           fieldName='Select Placeholder Icon'
           menu={iconList}
           name='label'
           label='Label'
           onChange={onChangeIcon}
-          value={icon['data-icon']}
+          value={data.children[0]['data-icon']}
         />
       )}
 

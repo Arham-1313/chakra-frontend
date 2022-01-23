@@ -27,6 +27,7 @@ export const blacklistChildren = [
   'StatsCard',
   'TextCard',
   'ImageCard',
+  'ProfilePlaceholder',
   'ListItem',
   'BulletedListItem',
   'EventItem',
