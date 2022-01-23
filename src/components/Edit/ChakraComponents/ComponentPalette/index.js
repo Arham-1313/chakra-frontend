@@ -53,6 +53,7 @@ import FacultyList from '../../../../../public/assets/icons/component-icons/facu
 import NoticeList from '../../../../../public/assets/icons/component-icons/notice_list.svg'
 import AlumniList from '../../../../../public/assets/icons/component-icons/alumni_list.svg'
 import StudentList from '../../../../../public/assets/icons/component-icons/student_list.svg'
+import ProfilePlaceholder from '../../../../../public/assets/icons/component-icons/placeholder_card.svg'
 import { useSelector, useDispatch } from 'react-redux'
 import { addChildComponentJSON, getActive } from '../utils'
 import clsx from 'clsx'
@@ -140,6 +141,8 @@ export function GetIcon (props) {
       return <CompleteInfoCardIcon className={className} />
     case 'TextCard':
       return <TextCardIcon className={className} />
+    case 'ProfilePlaceholder':
+      return <ProfilePlaceholder className={className} />
     case 'ImageDescCard':
       return <ImageDescCardIcon className={className} />
     case 'ImageCardwithoutButton':
