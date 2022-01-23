@@ -841,7 +841,10 @@ export const components = {
       'SpotlightCard',
       'StatsCard',
       'TextCard',
-      'ProfilePlaceholder'
+      'ProfilePlaceholder',
+      'ImageDescCard',
+      'ImageCardwithoutButton',
+      'ImageCard'
     ]
   },
   Accordion: {
