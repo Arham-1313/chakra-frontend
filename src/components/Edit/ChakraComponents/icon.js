@@ -7,6 +7,7 @@ import { DropdownWithCaptionField, FormHeader } from './editFormFields'
 import { SaveButtonGroup } from './saveButtonGroup'
 
 export const iconList = [
+  { label: 'alumni', key: 'alumni', value: 'alumni' },
   { label: 'blue_arrow', key: 'blue_arrow', value: 'blue_arrow' },
   { label: 'bulls_eye', key: 'bulls_eye', value: 'bulls_eye' },
   { label: 'centres', key: 'centres', value: 'centres' },
@@ -22,6 +23,10 @@ export const iconList = [
   { label: 'heart', key: 'heart', value: 'heart' },
   { label: 'hygiene', key: 'hygiene', value: 'hygiene' },
   { label: 'hospital', key: 'hospital', value: 'hospital' },
+  { label: 'id_card', key: 'id_card', value: 'id_card' },
+  { label: 'jigsaw', key: 'jigsaw', value: 'jigsaw' },
+  { label: 'lecturer', key: 'lecturer', value: 'lecturer' },
+  { label: 'ledger', key: 'ledger', value: 'ledger' },
   { label: 'location', key: 'location', value: 'location' },
   { label: 'microphone', key: 'microphone', value: 'microphone' },
   { label: 'phone', key: 'phone', value: 'phone' },
@@ -33,10 +38,7 @@ export const iconList = [
   { label: 'students', key: 'students', value: 'students' },
   { label: 'up_arrow', key: 'up_arrow', value: 'up_arrow' },
   { label: 'visitors', key: 'visitors', value: 'visitors' },
-  { label: 'wellness', key: 'wellness', value: 'wellness' },
-  { label: 'ledger', key: 'ledger', value: 'ledger' },
-  { label: 'id_card', key: 'id_card', value: 'id_card' },
-  { label: 'lecturer', key: 'lecturer', value: 'lecturer' }
+  { label: 'wellness', key: 'wellness', value: 'wellness' }
 ]
 
 export function IconEditForm (props) {
