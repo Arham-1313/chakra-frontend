@@ -9,10 +9,16 @@ import Box from '@material-ui/core/Box'
 
 function Footer () {
   const classes = useStyles()
+  const openGuide = () => {
+    window.open(
+      'https://channeli.in/media/chakra_guide.pdf',
+      '_blank'
+    )
+  }
   return (
     <Box fullwidth='true' className={classes.footerContainer}>
       <Box className={classes.footerItem}>
-        <Box className={classes.footerItemItem}>
+        <Box className={classes.footerItemItem} onClick={openGuide} style={{ cursor: 'pointer' }}>
           <GuideIcon width={20} height={20} />
           <Typography variant='h6' component='p' className={classes.typography}>
             Guide
