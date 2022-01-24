@@ -2,9 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 import {
   Dialog,
-  DialogActions,
   DialogContent,
-  DialogContentText,
   DialogTitle,
   Table,
   TableBody,
@@ -12,7 +10,6 @@ import {
   TableContainer,
   TableRow
 } from '@material-ui/core'
-import { StyledButton } from '../../../styles/button.module.css'
 
 const ItemDetailsModal = ({ showModal, close }) => {
   const [activeItem, setActiveItem] = useState(null)

@@ -54,7 +54,7 @@ export const getAllRootFoldersRequest = () => {
   }
 }
 
-export const getFolder = (id, params) => {
+export const getFolder = id => {
   const url = `${FOLDER_APIS.folderItem}/${id}/`
   return dispatch => {
     dispatch(apiDispatch(GET_FOLDER_PENDING, true))
@@ -180,7 +180,7 @@ export const setActiveFolder = folder => {
   }
 }
 
-export const getParentFolders = (id, callback = () => {}) => {
+export const getParentFolders = id => {
   const url = `${FOLDER_APIS.folderItem}/${id}/${FOLDER_APIS.parents}`
   return dispatch => {
     dispatch(apiDispatch(GET_PARENT_FOLDERS_PENDING, true))
@@ -197,7 +197,7 @@ export const getParentFolders = (id, callback = () => {}) => {
       })
   }
 }
-export const setParentFolders = (data, callback = () => {}) => {
+export const setParentFolders = data => {
   return dispatch => {
     dispatch(apiDispatch(GET_PARENT_FOLDERS, data))
   }

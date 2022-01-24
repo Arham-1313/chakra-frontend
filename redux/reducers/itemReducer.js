@@ -1,5 +1,4 @@
 import {
-  SET_ACTIVE_ITEM,
   SET_ACTIVE_ITEMS,
   SET_CUT_COPY_ITEM,
   ITEM_API_ERROR
@@ -16,8 +15,6 @@ const itemReducer = (state = initialState, action) => {
   switch (type) {
     case SET_ACTIVE_ITEMS:
       return { ...state, activeItems: payload }
-    case SET_ACTIVE_ITEM:
-      return { ...state, activeItem: payload }
     case SET_CUT_COPY_ITEM:
       return { ...state, cutCopyItem: payload }
     case ITEM_API_ERROR:

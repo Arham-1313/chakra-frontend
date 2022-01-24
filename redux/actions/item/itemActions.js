@@ -7,7 +7,6 @@ import { setCurrentFolder } from '../folder/folderActions'
 import { GET_ALL_FOLDERS } from '../folder/folderActionType'
 import {
   ITEM_API_ERROR,
-  SET_ACTIVE_ITEM,
   SET_ACTIVE_ITEMS,
   SET_CUT_COPY_ITEM
 } from './itemActionType'
@@ -22,11 +21,6 @@ const apiDispatch = (actionType = '', data) => {
 export const setActiveItems = items => {
   return dispatch => {
     dispatch(apiDispatch(SET_ACTIVE_ITEMS, items))
-  }
-}
-export const setActiveItem = item => {
-  return dispatch => {
-    dispatch(apiDispatch(SET_ACTIVE_ITEM, item))
   }
 }
 

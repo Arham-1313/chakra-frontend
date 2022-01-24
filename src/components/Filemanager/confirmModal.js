@@ -2,13 +2,10 @@ import {
   Dialog,
   DialogActions,
   DialogContent,
-  DialogContentText,
   DialogTitle
 } from '@material-ui/core'
 import React from 'react'
 import { StyledButton } from '../../../styles/button.module.css'
-import DeleteForeverIcon from '@material-ui/icons/DeleteForever'
-import { red } from '@material-ui/core/colors'
 
 const modalTypes = item => ({
   normal: {},

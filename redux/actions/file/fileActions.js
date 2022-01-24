@@ -1,18 +1,15 @@
 import { apiClient } from '../../../src/utils/apiClient'
-import { FILE_APIS, FOLDER_APIS } from '../../../urls'
+import { FILE_APIS } from '../../../urls'
 import { setCurrentFolder } from '../folder/folderActions'
 import {
   GET_ALL_FILES,
   FILE_API_ERROR,
-  GET_FILE_DETAILS,
   GET_ALL_FILES_PENDING,
   UPLOAD_FILE_PENDING,
-  GET_FILE_DETAILS_PENDING,
   DELETE_FILE_PENDING,
-  UPDATE_FILE_PENDING,
-  UPLOADING_FILE_DATA
+  UPDATE_FILE_PENDING
 } from './fileActionType'
-import { fileUploadingStatus, ITEM_TYPE } from '../../../src/constants'
+import { ITEM_TYPE } from '../../../src/constants'
 import { replaceItemFromArray } from '../../../src/utils/helperFunctions'
 import { setActiveItems } from '../item/itemActions'
 // import toast from 'react-hot-toast'
@@ -44,42 +41,6 @@ export const getAllRootFilesRequest = () => dispatch => {
       dispatch(apiError(err))
       dispatch(apiDispatch(GET_ALL_FILES_PENDING, false))
     })
-}
-
-export const getALLFiles = (id, params) => {
-  const url = `${FOLDER_APIS.folderItem}/${id}/files/`
-  return dispatch => {
-    dispatch(apiDispatch(GET_ALL_FILES_PENDING, true))
-    apiClient
-      .get(url)
-      .then(res => {
-        dispatch(apiDispatch(GET_ALL_FILES_PENDING, false))
-        dispatch(apiDispatch(GET_ALL_FILES, res.data))
-      })
-      .catch(error => {
-        dispatch(apiError(error))
-        dispatch(apiDispatch(GET_ALL_FILES_PENDING, false))
-        // toast.error('error occured in fetching the files')
-      })
-  }
-}
-
-export const getFileDetails = id => {
-  const url = `${FILE_APIS.fileItem}/${id}/`
-  return dispatch => {
-    dispatch(apiDispatch(GET_FILE_DETAILS_PENDING, true))
-    apiClient
-      .get(url)
-      .then(res => {
-        dispatch(apiDispatch(GET_FILE_DETAILS_PENDING, false))
-        dispatch(apiDispatch(GET_FILE_DETAILS, res.data))
-      })
-      .catch(error => {
-        dispatch(apiError(error))
-        dispatch(apiDispatch(GET_FILE_DETAILS_PENDING, false))
-        // toast.error('error occured in fetching the requested file ')
-      })
-  }
 }
 
 export const renameFile = (

@@ -31,7 +31,6 @@ const EditModal = ({ showModal, close }) => {
   const [name, setName] = useState('')
   const activeItems = useSelector(state => state.items.activeItems)
   const currentFolder = useSelector(state => state.folders.selectedFolder)
-  const updateFilePending = useSelector(state => state.files.updateFilePending)
   const files = useSelector(state => state.files.Files)
   const folders = useSelector(state => state.folders.Folders)
 

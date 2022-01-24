@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 
 import CircularProgress from '@material-ui/core/CircularProgress'
 import Router from 'next/router'

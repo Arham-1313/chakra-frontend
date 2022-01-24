@@ -28,13 +28,7 @@ const GridView = () => {
   }
   return (
     <div>
-      <Box
-        display='flex'
-        flexWrap='wrap'
-        // className='view-parent'
-        ref={folderRef}
-        onClick={handleReset}
-      >
+      <Box display='flex' flexWrap='wrap' ref={folderRef} onClick={handleReset}>
         {folders
           .sort(
             ({ id: previousID }, { id: currentID }) => previousID - currentID
