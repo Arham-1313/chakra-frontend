@@ -2,7 +2,7 @@ import { makeStyles } from '@material-ui/core/styles'
 
 export const useStyles = makeStyles({
   fileCard: {
-    width: '85px',
+    width: '95px',
     marginLeft: '3rem',
     marginRight: '3rem',
     padding: '1em',
@@ -14,7 +14,6 @@ export const useStyles = makeStyles({
   fileIcon: {
     margin: 'auto',
     position: 'relative',
-    height: '123px',
     display: 'flex',
     flexDirection: 'column'
   },
@@ -26,15 +25,14 @@ export const useStyles = makeStyles({
   },
   fileInactive: {
     opacity: 0.8,
-    padding: '2px',
+    padding: '7px',
     boxSizing: 'content-box'
   },
   fileActive: {
     opacity: 1,
-    border: '3px solid #e0e0e0',
     borderRadius: '5px',
     backgroundColor: '#eaeaea',
-    padding: '2px',
+    padding: '7px',
     boxSizing: 'content-box'
   }
 })

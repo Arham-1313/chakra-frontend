@@ -18,7 +18,7 @@ import CloseIcon from '@material-ui/icons/Close'
 import IconButton from '@material-ui/core/IconButton'
 import { colors } from '../../../../styles/colors.module.css'
 
-function UploadFilesModal (props) {
+function UploadFilesModal(props) {
   const styles = useStyles()
   const {
     files = [],
@@ -75,7 +75,7 @@ function UploadFilesModal (props) {
           </IconButton>
         </Box>
         <DialogContent className={styles.dialogcontext}>
-          <DialogContentText
+          <Box
             id='alert-dialog-description'
             className={styles.dialogcontexttext}
           >
@@ -108,7 +108,7 @@ function UploadFilesModal (props) {
                 </Box>
               ))}
             </Box>
-          </DialogContentText>
+          </Box>
           {files && files.length > 0 && (
             <DialogActions
               style={{ display: 'flex', justifyContent: 'center' }}

@@ -3,13 +3,14 @@ import { useDispatch, useSelector } from 'react-redux'
 import {
   getParentFolders,
   setParentFolders
-} from '../../../redux/actions/folder/folderActions'
+} from '../../../redux/actions/Filemanager/Folder/folderActions'
 import { Box, Breadcrumbs } from '@material-ui/core'
 import NavigateNextIcon from '@material-ui/icons/NavigateNext'
 import { useRouter } from 'next/router'
 import Link from 'next/link'
+import { StyledTypographyLight } from '../../../styles/typography.module.css'
 
-const Progress = () => {
+const BreadCrumbs = () => {
   const router = useRouter()
   const [id, setId] = useState(null)
   const dispatch = useDispatch()
@@ -39,7 +40,9 @@ const Progress = () => {
         separator={<NavigateNextIcon fontSize='small' />}
       >
         <Link color='inherit' href='/filemanager/'>
-          Filemanager
+          <StyledTypographyLight style={{ cursor: 'pointer' }}>
+            Filemanager
+          </StyledTypographyLight>
         </Link>
 
         {!isParentsPending &&
@@ -47,7 +50,9 @@ const Progress = () => {
           parents.length &&
           parents.map((data, index) => (
             <Link href={`/filemanager/${data.id}/`} color='inherit' key={index}>
-              {data.folder_name}
+              <StyledTypographyLight style={{ cursor: 'pointer' }}>
+                {data.folder_name}
+              </StyledTypographyLight>
             </Link>
           ))}
       </Breadcrumbs>
@@ -55,4 +60,4 @@ const Progress = () => {
   )
 }
 
-export default Progress
+export default BreadCrumbs

@@ -1,6 +1,6 @@
-import { apiClient } from '../../../src/utils/apiClient'
-import { FILE_APIS } from '../../../urls'
-import { setCurrentFolder } from '../folder/folderActions'
+import { apiClient } from '../../../../src/utils/apiClient'
+import { FILE_APIS } from '../../../../urls'
+import { setCurrentFolder } from '../Folder/folderActions'
 import {
   GET_ALL_FILES,
   FILE_API_ERROR,
@@ -9,9 +9,9 @@ import {
   DELETE_FILE_PENDING,
   UPDATE_FILE_PENDING
 } from './fileActionType'
-import { ITEM_TYPE } from '../../../src/constants'
-import { replaceItemFromArray } from '../../../src/utils/helperFunctions'
-import { setActiveItems } from '../item/itemActions'
+import { ITEM_TYPE } from '../../../../src/constants'
+import { replaceItemFromArray } from '../../../../src/utils/helperFunctions'
+import { setActiveItems } from '../Item/itemActions'
 // import toast from 'react-hot-toast'
 
 const apiDispatch = (actionType = '', data) => {

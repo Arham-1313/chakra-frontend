@@ -10,10 +10,9 @@ import {
   UPDATE_FOLDER_PENDING,
   CREATE_FOLDER_PENDING,
   SET_ACTIVE_FOLDER,
-
   GET_PARENT_FOLDERS,
   GET_PARENT_FOLDERS_PENDING
-} from '../actions/folder/folderActionType'
+} from '../actions/Filemanager/Folder/folderActionType'
 
 const initialPendingState = {
   createFolderPending: false,
@@ -32,7 +31,7 @@ const initialState = {
   Folders: [],
   activeFolder: {},
   parents: [],
-  error:{}
+  error: {}
 }
 const folderReducer = (state = initialState, action) => {
   const { type, payload, error } = action

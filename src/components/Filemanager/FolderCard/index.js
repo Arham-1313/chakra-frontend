@@ -1,11 +1,13 @@
 import React from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import FolderIcon from '@material-ui/icons/Folder'
-import { setActiveItems } from '../../../../redux/actions/item/itemActions'
+import { setActiveItems } from '../../../../redux/actions/Filemanager/Item/itemActions'
 import { ITEM_TYPE } from '../../../constants'
 import { useRouter } from 'next/router'
 import { useStyles } from './index.css'
 import { colors } from '../../../../styles/colors.module.css'
+import { StyledTypographyIndigo } from '../../../../styles/typography.module.css'
+
 const FolderCard = ({ folder, index }) => {
   const dispatch = useDispatch()
   const router = useRouter()
@@ -19,7 +21,7 @@ const FolderCard = ({ folder, index }) => {
 
   const handleSelect = e => {
     e.stopPropagation()
-    if (e.ctrlKey) {
+    if (e.ctrlKey || e.metaKey) {
       const newActiveItems = activeItems.some(
         elem => elem.obj.id === folder.id && elem.type === 'folder'
       )
@@ -60,17 +62,17 @@ const FolderCard = ({ folder, index }) => {
             ? styles.folderActive
             : styles.folderInactive
         }
+        onClick={handleSelect}
+        onDoubleClick={handleDoubleClick}
       >
-        <div className={styles.folderIcon} onClick={handleSelect}>
+        <div className={styles.folderIcon}>
           <FolderIcon
-            fontSize='large'
-            style={{ color: colors.ns7 }}
+            style={{ color: colors.ns7, fontSize: 55 }}
             name={'folder open'}
-            onDoubleClick={handleDoubleClick}
           />
         </div>
         <div className={styles.folderName}>
-          <p onDoubleClick={handleDoubleClick}>{folderName}</p>
+          <StyledTypographyIndigo>{folderName}</StyledTypographyIndigo>
         </div>
       </div>
     </div>

@@ -1,5 +1,5 @@
-import { apiClient } from '../../../src/utils/apiClient'
-import { FOLDER_APIS } from '../../../urls'
+import { apiClient } from '../../../../src/utils/apiClient'
+import { FOLDER_APIS } from '../../../../urls'
 import {
   DELETE_FOLDER_PENDING,
   GET_ALL_FOLDERS,
@@ -14,10 +14,10 @@ import {
   GET_PARENT_FOLDERS,
   GET_PARENT_FOLDERS_PENDING
 } from './folderActionType'
-import { GET_ALL_FILES } from '../file/fileActionType'
-import { replaceItemFromArray } from '../../../src/utils/helperFunctions'
-import { ITEM_TYPE } from '../../../src/constants'
-import { setActiveItems } from '../item/itemActions'
+import { GET_ALL_FILES } from '../File/fileActionType'
+import { replaceItemFromArray } from '../../../../src/utils/helperFunctions'
+import { ITEM_TYPE } from '../../../../src/constants'
+import { setActiveItems } from '../Item/itemActions'
 // import toast from 'react-hot-toast'
 
 const apiDispatch = (actionType = '', data) => {

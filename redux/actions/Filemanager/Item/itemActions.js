@@ -1,10 +1,10 @@
 // import toast from 'react-hot-toast'
-import { CUT_COPY_MODE, ITEM_TYPE } from '../../../src/constants'
-import { apiClient } from '../../../src/utils/apiClient'
-import { FILE_APIS, FOLDER_APIS } from '../../../urls'
-import { GET_ALL_FILES } from '../file/fileActionType'
-import { setCurrentFolder } from '../folder/folderActions'
-import { GET_ALL_FOLDERS } from '../folder/folderActionType'
+import { CUT_COPY_MODE, ITEM_TYPE } from '../../../../src/constants'
+import { apiClient } from '../../../../src/utils/apiClient'
+import { FILE_APIS, FOLDER_APIS } from '../../../../urls'
+import { GET_ALL_FILES } from '../File/fileActionType'
+import { setCurrentFolder } from '../Folder/folderActions'
+import { GET_ALL_FOLDERS } from '../Folder/folderActionType'
 import {
   ITEM_API_ERROR,
   SET_ACTIVE_ITEMS,

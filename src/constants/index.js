@@ -396,19 +396,11 @@ export const FILE_TYPES = {
   }
 }
 
-export const IMAGE_EXTENSIONS = ['jpg', 'png', 'jpeg', 'svg', '']
-
-export const BASE_URL = '/'
-
-export const BASE_PROTECTED_URL = '/api/django_filemanager/media_files/'
-
-export const creators = [
-  {
-    name: 'Ayush Bansal',
-    role: 'Frontend & Backend Developer',
-    link: 'https://github.com/ayu023ban'
-  }
-]
+export const fileFolderEditMode = {
+  RENAME_FILE: 1,
+  RENAME_FOLDER: 2,
+  CREATE_FOLDER: 3
+}
 
 export const fileUploadingStatus = Object.freeze({
   NOT_STARTED: 'notStarted',

@@ -1,10 +1,11 @@
 import React from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { FileIcon } from 'react-file-icon'
-import { setActiveItems } from '../../../../redux/actions/item/itemActions'
+import { setActiveItems } from '../../../../redux/actions/Filemanager/Item/itemActions'
 import { useStyles } from './index.css'
 import { getFileExtension } from '../../../utils/helperFunctions'
 import { ITEM_TYPE, FILE_TYPES } from '../../../constants'
+import { StyledTypographyIndigo } from '../../../../styles/typography.module.css'
 
 const Filecard = ({ file, index, handleDoubleClick }) => {
   const styles = useStyles()
@@ -19,6 +20,18 @@ const Filecard = ({ file, index, handleDoubleClick }) => {
   const handleSelect = e => {
     e.stopPropagation()
     dispatch(setActiveItems([{ type: ITEM_TYPE.file, obj: file }]))
+
+    if (e.ctrlKey || e.metaKey) {
+      const newActiveItems = activeItems.some(
+        elem => elem.obj.id === file.id && elem.type == 'file'
+      )
+        ? activeItems.filter(elem => elem.obj.id !== file.id)
+        : [...activeItems, { type: ITEM_TYPE.file, obj: file }]
+      console.log(newActiveItems)
+      dispatch(setActiveItems(newActiveItems))
+    } else {
+      dispatch(setActiveItems([{ type: ITEM_TYPE.file, obj: file }]))
+    }
   }
 
   const handleContextSelect = e => {
@@ -47,7 +60,9 @@ const Filecard = ({ file, index, handleDoubleClick }) => {
         }`}
       >
         <FileIcon {...FILE_TYPES[extension]} extension={extension} />
-        <div className={styles.fileName}>{fileName}</div>
+        <StyledTypographyIndigo className={styles.fileName}>
+          {fileName}
+        </StyledTypographyIndigo>
       </div>
     </div>
   )

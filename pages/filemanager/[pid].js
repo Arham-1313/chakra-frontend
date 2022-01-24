@@ -5,8 +5,8 @@ import Router, { useRouter } from 'next/router'
 import { useSelector, useDispatch } from 'react-redux'
 import PromiseAction from '../../redux/actions/Login/promiseAction'
 import { Box } from '@material-ui/core'
-import { getFolder } from '../../redux/actions/folder/folderActions'
-import Filemanager from '../../src/components/Filemanager/filemanager'
+import { getFolder } from '../../redux/actions/Filemanager/Folder/folderActions'
+import Filemanager from '../../src/components/Filemanager/Filemanager'
 
 export default function FilemanagerView() {
   const [pid, setPid] = useState(null)

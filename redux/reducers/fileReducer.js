@@ -4,7 +4,7 @@ import {
   UPLOAD_FILE_PENDING,
   DELETE_FILE_PENDING,
   UPDATE_FILE_PENDING
-} from '../actions/file/fileActionType'
+} from '../actions/Filemanager/File/fileActionType'
 
 const initialPendingState = {
   uploadFilePending: false,

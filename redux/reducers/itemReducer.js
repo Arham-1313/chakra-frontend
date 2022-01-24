@@ -2,7 +2,7 @@ import {
   SET_ACTIVE_ITEMS,
   SET_CUT_COPY_ITEM,
   ITEM_API_ERROR
-} from '../actions/item/itemActionType'
+} from '../actions/Filemanager/Item/itemActionType'
 
 const initialState = {
   activeItem: {},

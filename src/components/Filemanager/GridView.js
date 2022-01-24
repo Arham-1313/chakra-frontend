@@ -1,9 +1,9 @@
 import React, { useRef } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import Filecard from './fileCard'
+import Filecard from './FileCard'
 
-import FolderCard from './folderCard'
-import { setActiveItems } from '../../../redux/actions/item/itemActions'
+import FolderCard from './FolderCard'
+import { setActiveItems } from '../../../redux/actions/Filemanager/Item/itemActions'
 
 import { ITEM_TYPE } from '../../constants'
 import { useHandleDownload } from '../../hooks/handleDownload'
@@ -39,12 +39,11 @@ const GridView = () => {
               index={index}
               id={folder.id}
               folderName={folder.folderName}
-              isStarred={folder.starred}
               folder={folder}
             />
           ))}
       </Box>
-      {folders.length === 0 || files.length === 0 ? '' : <hr />}
+      {/* {folders.length === 0 || files.length === 0 ? '' : <Divider />} */}
       <Box display='flex' flexWrap='wrap' ref={fileRef} onClick={handleReset}>
         {files &&
           files

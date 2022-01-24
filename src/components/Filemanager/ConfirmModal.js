@@ -6,6 +6,11 @@ import {
 } from '@material-ui/core'
 import React from 'react'
 import { StyledButton } from '../../../styles/button.module.css'
+import {
+  StyledTypographyIndigo,
+  StyledTypographyLight,
+  StyledTypographyPewterBlue
+} from '../../../styles/typography.module.css'
 
 const modalTypes = item => ({
   normal: {},
@@ -76,27 +81,41 @@ const ConfirmModal = ({
       open={show}
       onClose={handleClose}
     >
-      <DialogTitle>{stateObject.header}</DialogTitle>
+      <DialogTitle>
+        <StyledTypographyLight>{stateObject.header}</StyledTypographyLight>
+      </DialogTitle>
       <DialogContent>
         {dialogMessage ? (
-          <h1>{dialogMessage}</h1>
+          <StyledTypographyIndigo>{dialogMessage}</StyledTypographyIndigo>
         ) : (
-          <>
-            <h1>{stateObject.messeageObject.main}</h1>
-            <h1>{stateObject.messeageObject.extras}</h1>
-          </>
+          <div>
+            <StyledTypographyIndigo>
+              {stateObject.messeageObject.main}
+            </StyledTypographyIndigo>
+            <StyledTypographyLight>
+              {stateObject.messeageObject.extras}
+            </StyledTypographyLight>
+          </div>
         )}
         {dialogText ? (
-          <p>{dialogText}</p>
+          <StyledTypographyPewterBlue>{dialogText}</StyledTypographyPewterBlue>
         ) : itemList.length ? (
-          itemList.map((elem, index) => <p key={index}>{elem}</p>)
+          itemList.map((elem, index) => (
+            <div>
+              <StyledTypographyPewterBlue key={index}>
+                {elem}
+              </StyledTypographyPewterBlue>
+            </div>
+          ))
         ) : (
           ''
         )}
       </DialogContent>
       <DialogActions>
-        <StyledButton onClick={handleClose}>Cancel</StyledButton>
-        <StyledButton onClick={handleSubmit}>
+        <StyledButton onClick={handleClose} variant='outlined'>
+          Cancel
+        </StyledButton>
+        <StyledButton onClick={handleSubmit} variant='contained'>
           {stateObject.buttonLabel}
         </StyledButton>
       </DialogActions>

@@ -6,9 +6,9 @@ import { useSelector, useDispatch } from 'react-redux'
 import PromiseAction from '../../redux/actions/Login/promiseAction'
 
 import { Box } from '@material-ui/core'
-import { getAllRootFilesRequest } from '../../redux/actions/file/fileActions'
-import { getAllRootFoldersRequest } from '../../redux/actions/folder/folderActions'
-import Filemanager from '../../src/components/Filemanager/filemanager'
+import { getAllRootFilesRequest } from '../../redux/actions/Filemanager/File/fileActions'
+import { getAllRootFoldersRequest } from '../../redux/actions/Filemanager/Folder/folderActions'
+import Filemanager from '../../src/components/Filemanager/Filemanager'
 
 export default function FilemanagerRootView() {
   const loggedIn = useSelector(state => state.login)

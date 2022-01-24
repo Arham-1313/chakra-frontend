@@ -1,0 +1,87 @@
+import React, { useEffect, useState } from 'react'
+import { useSelector } from 'react-redux'
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableRow
+} from '@material-ui/core'
+import {
+  StyledTypographyDark,
+  StyledTypographyIndigo,
+  StyledTypographyPewterBlue
+} from '../../../styles/typography.module.css'
+
+const ItemDetailsModal = ({ showModal, close }) => {
+  const [activeItem, setActiveItem] = useState(null)
+  const activeItems = useSelector(state => state.items.activeItems)
+  const currentFolder = useSelector(state => state.folders.selectedFolder)
+
+  useEffect(() => {
+    if (activeItems.length === 1) {
+      setActiveItem(activeItems[0])
+    }
+  }, [activeItems])
+
+  return (
+    <Dialog
+      onClick={e => {
+        e.stopPropagation()
+      }}
+      open={showModal}
+      onClose={close}
+    >
+      <DialogTitle>
+        <StyledTypographyDark> Details</StyledTypographyDark>
+      </DialogTitle>
+      <DialogContent>
+        <TableContainer>
+          <Table>
+            <TableBody>
+              <TableRow>
+                <TableCell>
+                  <StyledTypographyIndigo>Type</StyledTypographyIndigo>
+                </TableCell>
+                <TableCell>
+                  <StyledTypographyPewterBlue>
+                    {activeItem ? activeItem.type : ''}
+                  </StyledTypographyPewterBlue>
+                </TableCell>
+              </TableRow>
+              <TableRow>
+                <TableCell>
+                  <StyledTypographyIndigo>Name</StyledTypographyIndigo>
+                </TableCell>
+                <TableCell>
+                  <StyledTypographyPewterBlue>
+                    {activeItem
+                      ? activeItem.type === 'file'
+                        ? activeItem.obj.file_name
+                        : activeItem.obj.folder_name
+                      : ''}
+                  </StyledTypographyPewterBlue>
+                </TableCell>
+              </TableRow>
+              <TableRow>
+                <TableCell>
+                  <StyledTypographyIndigo>Location</StyledTypographyIndigo>
+                </TableCell>
+                <TableCell>
+                  <StyledTypographyPewterBlue>
+                    {currentFolder ? currentFolder.folder_name : ''}
+                  </StyledTypographyPewterBlue>
+                </TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
+        </TableContainer>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+export default ItemDetailsModal
