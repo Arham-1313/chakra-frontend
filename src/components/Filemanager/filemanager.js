@@ -2,10 +2,10 @@ import React, { useRef } from 'react'
 import Bar from './bar'
 import GridView from './grid-view'
 import Progress from './progress'
-import BasicLayout from '../../../layouts/BasicLayout'
 import { useDispatch } from 'react-redux'
 import { setActiveItems } from '../../../redux/actions/item/itemActions'
-import { Divider } from '@material-ui/core'
+import { Box, Divider } from '@material-ui/core'
+import SidebarLayout from '../../../layouts/SidebarLayout'
 
 const Filemanager = () => {
   const dispatch = useDispatch()
@@ -17,17 +17,19 @@ const Filemanager = () => {
     }
   }
   return (
-    <BasicLayout>
-      <div>
-        <Bar />
-        <Progress />
-        <Divider />
-      </div>
+    <SidebarLayout>
+      <Box display='flex' flexDirection='column' height='100%'>
+        <div>
+          <Bar />
+          <Progress />
+          <Divider />
+        </div>
 
-      <div ref={ref} onClick={handleReset}>
-        <GridView />
-      </div>
-    </BasicLayout>
+        <div ref={ref} onClick={handleReset} style={{ flexGrow: 2 }}>
+          <GridView />
+        </div>
+      </Box>
+    </SidebarLayout>
   )
 }
 export default Filemanager

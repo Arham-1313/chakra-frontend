@@ -14,7 +14,7 @@ import {
 } from '../../../../redux/actions/Home'
 import { useRouter } from 'next/router'
 
-function Sidebar () {
+function Sidebar() {
   const classes = sideStyles()
   const dispatch = useDispatch()
   const homeStore = useSelector(state => state.home)
@@ -80,6 +80,32 @@ function Sidebar () {
                   [classes.listItem]: true,
                   [classes.listItemActive]:
                     homeStore.activeNode === 'Manage Permission  '
+                })}
+              />
+            </ListItem>
+            <Divider style={{ margin: '10px 0px' }} />
+          </>
+        )}
+        {loginStore.user && loginStore.user.is_josh_user && (
+          <>
+            <ListItem
+              key={folders.length + 3}
+              button
+              className={clsx({
+                [classes.listItems]: true,
+                [classes.listActive]: homeStore.activeNode === 'Filemanager'
+              })}
+              onClick={e => {
+                router.push('/filemanager/', undefined, { shallow: true })
+              }}
+            >
+              <ListItemText
+                key={folders.length + 2}
+                primary={'Filemanager'}
+                className={clsx({
+                  [classes.listItem]: true,
+                  [classes.listItemActive]:
+                    homeStore.activeNode === 'Filemanager'
                 })}
               />
             </ListItem>
