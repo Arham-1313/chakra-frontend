@@ -87,14 +87,14 @@ export const renameFile = (
 export const deleteFile = (id, callback = () => {}) => {
   const url = `${FILE_APIS.fileItem}/${id}/`
   return (dispatch, getState) => {
-    const parentFolder = getState().folders.selectedFolder
     dispatch(apiDispatch(DELETE_FILE_PENDING, true))
     apiClient
       .delete(url)
       .then(() => {
+        const parentFolder = getState().folders.selectedFolder
+        const oldfiles = getState().files.Files
         dispatch(apiDispatch(DELETE_FILE_PENDING, false))
         const oldCurrentFolder = Object.assign({}, parentFolder)
-        const oldfiles = oldCurrentFolder.files
         const newfiles = oldfiles.filter(file => id !== file.id)
         oldCurrentFolder.files = newfiles
         dispatch(setCurrentFolder(oldCurrentFolder))

@@ -27,7 +27,6 @@ const Filecard = ({ file, index, handleDoubleClick }) => {
       )
         ? activeItems.filter(elem => elem.obj.id !== file.id)
         : [...activeItems, { type: ITEM_TYPE.file, obj: file }]
-      console.log(newActiveItems)
       dispatch(setActiveItems(newActiveItems))
     } else {
       dispatch(setActiveItems([{ type: ITEM_TYPE.file, obj: file }]))

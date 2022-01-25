@@ -150,12 +150,12 @@ export const renameFolder = (
 export const deleteFolder = (id, callback = () => {}) => {
   const url = `${FOLDER_APIS.folderItem}/${id}`
   return (dispatch, getState) => {
-    const parentFolder = getState().folders.selectedFolder
-    const folders = getState().folders.Folders
     dispatch(apiDispatch(DELETE_FOLDER_PENDING, true))
     apiClient
       .delete(url)
       .then(() => {
+        const parentFolder = getState().folders.selectedFolder
+        const folders = getState().folders.Folders
         dispatch(apiDispatch(DELETE_FOLDER_PENDING, false))
         const newFolders = folders.filter(folder => id !== folder.id)
         if (parentFolder && parentFolder.folders) {

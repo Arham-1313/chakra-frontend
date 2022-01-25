@@ -55,7 +55,7 @@ const Header = () => {
       marginBottom='0'
     >
       <StyledTypographyIndigo>
-        Craft and maintain the website pages!
+        Add and manage your hosted files
       </StyledTypographyIndigo>
       {currentFolder && Object.keys(currentFolder).length > 0 && (
         <div>
