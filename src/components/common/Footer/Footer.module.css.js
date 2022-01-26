@@ -5,7 +5,6 @@ import { colors } from '../../../../styles/colors.module.css'
 export const typography = {
   fontWeight: 400,
   fontFamily: 'Lato',
-  fontSize: 16,
   marginLeft: '1rem'
 }
 export const footerImg = {
@@ -20,10 +19,9 @@ const useStyles = makeStyles({
     '&.MuiBox-root': {
       backgroundColor: colors.ns5,
       fontFamily: 'Lato',
-      fontSize: 16,
       fontStyle: 'normal',
       fontWeight: 400,
-      height: '4rem',
+      height: '6vh',
       width: '100%',
       display: 'flex',
       alignItems: 'center',
@@ -49,7 +47,7 @@ const useStyles = makeStyles({
     '&.MuiTypography-root': {
       fontWeight: 400,
       fontFamily: 'Lato',
-      fontSize: 18,
+      fontSize: '1.125rem',
       marginLeft: '1rem'
     }
   },

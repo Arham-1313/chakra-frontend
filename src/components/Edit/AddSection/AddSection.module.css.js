@@ -1,5 +1,4 @@
 import { makeStyles } from '@material-ui/core/styles'
-
 import { colors } from '../../../../styles/colors.module.css'
 const useStyles = makeStyles({
   dialogTitle: {
@@ -13,7 +12,7 @@ const useStyles = makeStyles({
   dialogContentText: {
     font: 'Work Sans',
     fontColor: colors.ns7,
-    fontSize: '14px',
+    fontSize: '0.875rem',
     fontWeight: '400',
     marginBottom: '8px'
   },

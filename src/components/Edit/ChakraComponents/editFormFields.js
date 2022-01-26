@@ -20,7 +20,7 @@ export function TextEditField (props) {
   return (
     <FormControl className={classes.textEditFormControl}>
       <StyledTypographyLight
-        style={{ marginRight: '23px', fontSize: '18px', fontWeight: '400' }}
+        style={{ marginRight: '23px', fontSize: '1.125rem', fontWeight: '400' }}
       >
         {props.fieldName}:
       </StyledTypographyLight>
@@ -71,7 +71,7 @@ export function DropdownWithCaptionField (props) {
   return (
     <FormControl className={styles.dropdownWithCaptionFormControl}>
       <StyledTypographyLight
-        style={{ marginRight: '23px', fontSize: '18px', fontWeight: '400' }}
+        style={{ marginRight: '23px', fontSize: '1.125rem', fontWeight: '400' }}
       >
         {' '}
         {props.fieldName}:
@@ -93,7 +93,7 @@ export function ContainerInfoHeader (props) {
   const classes = useStyles()
   return (
     <Box component='span' className={classes.containerInfoHeader}>
-      <span>
+      <span style={{ display: 'flex', alignItems: 'center' }}>
         <StyledTypographyLight variant='subtitle1'>
           Section Type:
         </StyledTypographyLight>

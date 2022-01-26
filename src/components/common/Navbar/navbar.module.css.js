@@ -6,7 +6,7 @@ const useStyles = makeStyles({
     backgroundColor: colors.white,
     boxShadow: '0 0 0 0 rgba(0, 0, 0 ,0)',
     display: 'flex',
-    height: '5rem',
+    height: '5vh',
     width: '100%',
     left: ' 0rem',
     top: '0rem',

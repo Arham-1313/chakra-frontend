@@ -10,6 +10,7 @@ export const StyledButton = styled(Button)(({ theme }) => ({
   paddingLeft: '20px',
   paddingRight: '20px',
   paddingTop: '8px',
+  fontSize: '0.9rem',
   paddingBottom: '8px',
   fontFamily: 'Work Sans , sans-serif',
   textTransform: 'capitalize',

@@ -13,7 +13,7 @@ const useStyles = makeStyles({
     width: 'max-content'
   },
   paletteButton: {
-    width: '5rem',
+    width: '4rem',
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
@@ -21,11 +21,14 @@ const useStyles = makeStyles({
     borderRadius: '4px',
     '&:hover': {
       height: '60px',
-      width: '5rem',
+      width: '4rem',
       backgroundColor: colors.ns7,
       '& svg': {
         fill: colors.buttonText
       }
+    },
+    '&.MuiIconButton-root': {
+      padding: '0px'
     }
   },
   paletteDisplayNone: {
@@ -35,7 +38,7 @@ const useStyles = makeStyles({
     backgroundColor: `${colors.ns4} !important`
   },
   paletteButtonOpen: {
-    width: '5rem',
+    width: '4rem',
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
@@ -44,7 +47,7 @@ const useStyles = makeStyles({
     backgroundColor: colors.ns7,
     '&:hover': {
       height: '60px',
-      width: '5rem',
+      width: '4rem',
       backgroundColor: colors.ns7
     }
   },
@@ -53,6 +56,7 @@ const useStyles = makeStyles({
   },
   paletteIcon: {
     fill: colors.ns7,
+    transform: 'scale(0.8)',
     '&:hover': {
       fill: colors.buttonText
     }

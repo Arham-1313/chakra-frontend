@@ -150,13 +150,13 @@ export function GetIcon (props) {
     case 'Links':
       return <LinkIcon className={className} />
     case 'TextLink':
-      return <TextLinkIcon className={className}/>
+      return <TextLinkIcon className={className} />
     case 'ArrowLink':
-      return <ArrowLinkIcon className={className}/>
+      return <ArrowLinkIcon className={className} />
     case 'Button':
-      return <ButtonIcon className={className}/>
+      return <ButtonIcon className={className} />
     case 'MultiButton':
-     return <ButtonIcon className={className}/>
+      return <ButtonIcon className={className} />
     case 'Slider':
       return <SliderIcon className={className} />
     case 'FlexBox':
@@ -250,7 +250,7 @@ export default function ComponentPalette (props) {
         style={{
           marginLeft: '10px',
           marginRight: '23px',
-          fontSize: '18px',
+          fontSize: '1.125rem',
           fontWeight: '400'
         }}
       >

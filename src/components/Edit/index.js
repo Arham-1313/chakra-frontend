@@ -4,7 +4,6 @@ import ComponentTree from './ComponentTree'
 import PublishBar from './PublishBar'
 import { getPageJson } from '../../../redux/actions/Edit'
 import useStyles from './Edit.module.css'
-
 import { useSelector, useDispatch } from 'react-redux'
 import { useEffect } from 'react'
 import { Box } from '@material-ui/core'
@@ -35,13 +34,17 @@ export default function Edit (props) {
       container
       direction='row'
       className={classes.editGrid}
-      spacing={4}
+      // spacing={4}
     >
       <Grid xs={3} key='0' item className={classes.gridItem}>
         <ComponentTree pageId={props.pageId} />
       </Grid>
       <Grid xs={9} key='1' item className={classes.gridItem}>
-        <Box display='flex' flexDirection='column' style={{ height: '100%' }}>
+        <Box
+          display='flex'
+          flexDirection='column'
+          style={{ height: '100%', marginLeft: '2rem' }}
+        >
           <Box style={{ marginBottom: '30px' }}>
             <PublishBar pageId={props.pageId} />
           </Box>
