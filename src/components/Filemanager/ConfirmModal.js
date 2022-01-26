@@ -101,8 +101,8 @@ const ConfirmModal = ({
           <StyledTypographyPewterBlue>{dialogText}</StyledTypographyPewterBlue>
         ) : itemList.length ? (
           itemList.map((elem, index) => (
-            <div>
-              <StyledTypographyPewterBlue key={index}>
+            <div key={index}>
+              <StyledTypographyPewterBlue>
                 {elem}
               </StyledTypographyPewterBlue>
             </div>
