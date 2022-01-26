@@ -39,8 +39,8 @@ export function NoticeListEditForm (props) {
         fieldName='Banner name'
         size='small'
         rows={1}
-        name='banner_name'
-        value={data.banner_name}
+        name='banner-name'
+        value={data['banner-name']}
         onChange={onChange}
         maxLength={5}
       />

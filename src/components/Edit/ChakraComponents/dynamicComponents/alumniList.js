@@ -62,8 +62,8 @@ export function AlumniListEditForm (props) {
         fieldName='Year of Passing'
         size='small'
         rows={1}
-        name='pass_year'
-        value={data.pass_year}
+        name='year'
+        value={data.year}
         onChange={onChange}
         maxLength={5}
       />
