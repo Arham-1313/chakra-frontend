@@ -41,7 +41,7 @@ const ROLES = ['Node Maintainer', 'Page Maintainer', 'Josh User']
 
 const GRANT_SUCCESS = 201
 
-export default function GrantPermissionForm () {
+export default function GrantPermissionForm() {
   const classes = useStyles()
 
   const [nodes, setNodes] = React.useState({})
@@ -109,7 +109,7 @@ export default function GrantPermissionForm () {
   const handleReset = event => {
     setSelectedFolder('')
     setSelectedPage('')
-    setSelectedName('')
+    setRole('')
   }
 
   const isSubmitDisabled = () => {
@@ -120,12 +120,11 @@ export default function GrantPermissionForm () {
     ) {
       return true
     } else {
-      console.log(selectedFolder)
-      if (selectedFolder === null || selectedFolder === undefined) {
+      if (selectedFolder === null || selectedFolder === undefined || selectedFolder === '') {
         return true
       } else {
         if (role === 'Page Maintainer') {
-          if (selectedPage === undefined || selectedPage === null) return true
+          if (selectedPage === undefined || selectedPage === null || selectedPage === '') return true
         }
       }
     }
@@ -167,6 +166,7 @@ export default function GrantPermissionForm () {
 
   const handleRoleChange = e => {
     setRole(e.target.value)
+    setSelectedFolder('')
   }
 
   const handleSearchRequest = () => {
@@ -289,6 +289,7 @@ export default function GrantPermissionForm () {
           <Autocomplete
             options={role === 'Josh User' ? joshFolders : nodes}
             getOptionLabel={option => option.path}
+            key={role === '' ? true : false}
             renderInput={params => (
               <TextField
                 margin='dense'

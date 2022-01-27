@@ -53,7 +53,7 @@ const getRoleDisplayName = role => {
   }
 }
 
-function PermissionsTable (props) {
+function PermissionsTable(props) {
   const classes = useStyles()
 
   React.useEffect(() => {
@@ -103,7 +103,7 @@ function PermissionsTable (props) {
   )
 }
 
-export default function ManagePermissionForm () {
+export default function ManagePermissionForm() {
   const classes = useStyles()
 
   const [nodes, setNodes] = React.useState({})
@@ -190,11 +190,13 @@ export default function ManagePermissionForm () {
       })
     )
   }, [])
-  React.useEffect(() => {}, [permissionData])
+  React.useEffect(() => { }, [permissionData])
 
   const handleReset = event => {
-    setSelectedFolder('')
     setSelectedPage('')
+    setRole('')
+    setSelectedFolder('')
+    setPermissionData([])
   }
 
   const isSubmitDisabled = () => {
@@ -202,11 +204,11 @@ export default function ManagePermissionForm () {
       return true
     } else {
       console.log(selectedFolder)
-      if (selectedFolder === null || selectedFolder === undefined) {
+      if (selectedFolder === null || selectedFolder === undefined || selectedFolder === '') {
         return true
       } else {
         if (role === 'Page Maintainer') {
-          if (selectedPage === undefined || selectedPage === null) return true
+          if (selectedPage === undefined || selectedPage === null || selectedPage === '') return true
         }
       }
     }
@@ -243,6 +245,7 @@ export default function ManagePermissionForm () {
 
   const handleRoleChange = e => {
     setRole(e.target.value)
+    setSelectedFolder('')
   }
 
   const handleSubmit = () => {
@@ -310,6 +313,7 @@ export default function ManagePermissionForm () {
           <Autocomplete
             options={role === 'Josh User' ? joshFolders : nodes}
             getOptionLabel={option => option.path}
+            key={role === '' ? true : false}
             renderInput={params => (
               <TextField
                 margin='dense'
