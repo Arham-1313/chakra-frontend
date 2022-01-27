@@ -15,6 +15,11 @@ const useStyles = makeStyles({
   heading: {
     padding: '3%'
   },
+  treeBox: {
+    height: '90%',
+    overflowY: 'auto',
+    overflowX: 'auto'
+  },
   treeView: {
     paddingTop: '6%',
     paddingLeft: '2%'

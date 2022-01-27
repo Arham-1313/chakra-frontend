@@ -126,7 +126,7 @@ export default function ComponentTree (props) {
     if (newJson.children[1].children[0].label === 'Header') {
       newBodyChildren.unshift(newJson.children[1].children[0])
     }
-    newBodyChildren.push({'label': 'Footer', 'innerText': ''})
+    newBodyChildren.push({ label: 'Footer', innerText: '' })
     newJson.children[1].children = newBodyChildren
     dispatch(
       setPageJson(props.pageId, newJson, status => {
@@ -204,7 +204,7 @@ export default function ComponentTree (props) {
           Page Index
         </StyledTypographyDark>
         <Divider variant='middle' style={{ marginBottom: '3%' }} />
-        <div style={{ height: '90%', overflowY: 'scroll' }}>
+        <div className={classes.treeBox}>
           <SortableTree
             theme={CustomTheme}
             treeData={[...data]}

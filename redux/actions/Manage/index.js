@@ -28,6 +28,12 @@ export const getPageActivities = (id, params) => {
     apiClient
       .get(url, { withCredentials: true })
       .then(res => {
+        const getTime = activity => {
+          return new Date(activity.time).getTime()
+        }
+        res.data.sort((a, b) =>
+          getTime(a) > getTime(b) ? -1 : getTime(a) > getTime(b) ? 1 : 0
+        )
         dispatch(apiDispatch(GET_PAGE_ACTIVITY, res.data))
       })
       .catch(error => {})
