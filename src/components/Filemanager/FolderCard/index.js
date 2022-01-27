@@ -43,7 +43,7 @@ const FolderCard = ({ folder, index }) => {
   }
 
   const handleDoubleClick = () => {
-    const url = `/filemanager/${folder.id}`
+    const url = `/fman/${folder.id}`
     dispatch(setActiveItems([]))
     router.push(url)
   }

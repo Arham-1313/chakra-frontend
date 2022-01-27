@@ -39,7 +39,7 @@ const BreadCrumbs = () => {
         size='huge'
         separator={<NavigateNextIcon fontSize='small' />}
       >
-        <Link color='inherit' href='/filemanager/'>
+        <Link color='inherit' href='/fman/'>
           <StyledTypographyLight style={{ cursor: 'pointer' }}>
             Filemanager
           </StyledTypographyLight>
@@ -49,7 +49,7 @@ const BreadCrumbs = () => {
           parents &&
           parents.length &&
           parents.map((data, index) => (
-            <Link href={`/filemanager/${data.id}/`} color='inherit' key={index}>
+            <Link href={`/fman/${data.id}/`} color='inherit' key={index}>
               <StyledTypographyLight style={{ cursor: 'pointer' }}>
                 {data.folder_name}
               </StyledTypographyLight>

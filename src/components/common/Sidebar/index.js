@@ -96,7 +96,7 @@ function Sidebar() {
                 [classes.listActive]: homeStore.activeNode === 'Filemanager'
               })}
               onClick={e => {
-                router.push('/filemanager/', undefined, { shallow: true })
+                router.push('/fman/', undefined, { shallow: true })
               }}
             >
               <ListItemText
