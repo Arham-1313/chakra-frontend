@@ -117,6 +117,14 @@ export const addSiblingComponentJSON = (
 ) => {
   for (let i = 0; i < completeJsonData.children.length; i++) {
     if (completeJsonData.children[i].id === componentId) {
+      if (getParent(componentId, completeJsonData).label === 'Body') {
+        completeJsonData.children.splice(
+          completeJsonData.children.length - 1,
+          0,
+          componentJSON
+        ) // add before footer
+        return completeJsonData
+      }
       completeJsonData.children.push(componentJSON)
       return completeJsonData
     }
@@ -211,7 +219,7 @@ export const saveAndAdd = (
   )
 }
 
-export async function getImages (pageId, callback) {
+export async function getImages(pageId, callback) {
   try {
     const res = await apiClient.get(
       `/api/generator/image?xml_page_pk=${pageId.toString()}`

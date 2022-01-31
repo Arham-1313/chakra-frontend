@@ -7,7 +7,9 @@ import { save, saveAndAdd } from './utils'
 import { useEffect } from 'react'
 import useStyles from './ChakraComponent.module.css'
 
-export function SaveButtonGroup (props) {
+const saveAndAddBlackList = ['FirstContainer', 'SecondContainer']
+
+export function SaveButtonGroup(props) {
   const classes = useStyles()
   useEffect(() => {}, [props])
   return (
@@ -26,21 +28,29 @@ export function SaveButtonGroup (props) {
       >
         Save Item
       </StyledButton>
-      <StyledButton
-        variant='contained'
-        disabled={props.disableSaveAndAdd}
-        onClick={() => {
-          saveAndAdd(
-            props.dispatch,
-            props.pageId,
-            props.activeComponentId,
-            props.data,
-            props.pageJson
-          )
-        }}
-      >
-        Save and add new Item
-      </StyledButton>
+      {!saveAndAddBlackList.includes(props.data.label) &&
+        !(
+          props.data.label === 'FullWidthContainer' &&
+          props.data['children'] !== undefined &&
+          props.data.children.length > 0 &&
+          props.data.children[0].label === 'TitleBox'
+        ) && (
+          <StyledButton
+            variant='contained'
+            disabled={props.disableSaveAndAdd}
+            onClick={() => {
+              saveAndAdd(
+                props.dispatch,
+                props.pageId,
+                props.activeComponentId,
+                props.data,
+                props.pageJson
+              )
+            }}
+          >
+            Save and add new Item
+          </StyledButton>
+        )}
     </StyledButtonGroup>
   )
 }

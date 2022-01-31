@@ -6,7 +6,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { SaveButtonGroup } from '../saveButtonGroup'
 import { components } from '../config'
 
-export function FullWidthContainerEditForm (props) {
+export function FullWidthContainerEditForm(props) {
   const classes = useStyles()
 
   const [data, setData] = React.useState(props.data)
@@ -50,12 +50,17 @@ export function FullWidthContainerEditForm (props) {
             : components.FullWidthContainer.optional_fields.background[0]
         }
       />
-
-      <ComponentPalette
-        componentLabel='FullWidthContainer'
-        pageId={props.pageId}
-      />
-
+      {!(
+        props.data.label === 'FullWidthContainer' &&
+        props.data['children'] !== undefined &&
+        props.data.children.length > 0 &&
+        props.data.children[0].label === 'TitleBox'
+      ) && (
+        <ComponentPalette
+          componentLabel='FullWidthContainer'
+          pageId={props.pageId}
+        />
+      )}
       <SaveButtonGroup
         dispatch={dispatch}
         pageId={props.pageId}

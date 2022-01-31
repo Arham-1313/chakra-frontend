@@ -23,7 +23,7 @@ export const blacklistChildren = [
   'CompleteInfoCard',
   'FacultyCard',
   'IconCard',
-  'SpotLightCard',
+  'SpotlightCard',
   'StatsCard',
   'TextCard',
   'ImageCard',
@@ -74,6 +74,7 @@ export const getTitle = props => {
 
 export const getActiveKeyword = (parentNode, pageJson) => {
   const grandParentNode = getParent(parentNode.id, pageJson)
+  const grandGrandParentNode = getParent(grandParentNode.id, pageJson)
   switch (parentNode.label) {
     case 'FirstContainer':
     case 'SecondContainer':
@@ -91,8 +92,8 @@ export const getActiveKeyword = (parentNode, pageJson) => {
         default:
           return null
       }
-    case 'Tab':
-      switch (grandParentNode.type) {
+    case 'Content':
+      switch (grandGrandParentNode.type) {
         case 'primary':
           return 'active_primary'
         case 'secondary':
@@ -100,6 +101,8 @@ export const getActiveKeyword = (parentNode, pageJson) => {
         default:
           return null
       }
+    case 'Tab':
+      return null
     default:
       return 'active'
   }

@@ -794,6 +794,39 @@ export const components = {
       'PublicationList'
     ]
   },
+  //Items added in Content hence same labels as
+  Content: {
+    dummy_json: {
+      label: 'Content',
+      innerText: ''
+    },
+    active_primary: [
+      'Tabs',
+      'SecondaryTab',
+      'FlexBox',
+      'Description',
+      'Accordion',
+      'ImageAccordion',
+      'Slider',
+      'Lists',
+      'BasicList',
+      'BasicBlueList',
+      'BulletedList',
+      'PublicationList'
+    ],
+    active_secondary: [
+      'FlexBox',
+      'Description',
+      'Accordion',
+      'ImageAccordion',
+      'Slider',
+      'Lists',
+      'BasicList',
+      'BasicBlueList',
+      'BulletedList',
+      'PublicationList'
+    ]
+  },
   Links: {
     types: {
       TextLink: {

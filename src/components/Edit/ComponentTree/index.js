@@ -23,14 +23,20 @@ import {
 import {
   getActive,
   getComponentJson,
-  deleteComponent
+  deleteComponent,
+  getParent
 } from '../ChakraComponents/utils'
 
 import CustomTheme from './sortable-tree-theme'
 
-const deleteBlacklist = ['FirstContainer', 'SecondContainer', 'Content']
+const deleteBlacklist = [
+  'FirstContainer',
+  'SecondContainer',
+  'Content',
+  'TitleBox'
+]
 
-export default function ComponentTree (props) {
+export default function ComponentTree(props) {
   const classes = useStyles()
   const editStore = useSelector(state => state.edit)
   const [data, setData] = React.useState([])
@@ -51,6 +57,14 @@ export default function ComponentTree (props) {
   }
 
   const canDrag = ({ node }) => {
+    const jsonCopy = { ...editStore.pageJson }
+    const parentNode = getParent(node.id, jsonCopy)
+    let parentLabel = null
+    let parentChildrenLength = null
+    if (parentNode !== null) {
+      parentLabel = parentNode.label
+      parentChildrenLength = parentNode.children.length
+    }
     if (node.label === 'TitleBox') {
       return false
     }
@@ -59,6 +73,71 @@ export default function ComponentTree (props) {
       node.children.length > 0 &&
       node.children[0].label === 'TitleBox'
     ) {
+      return false
+    }
+    if (node.label === 'FirstContainer' || node.label === 'SecondContainer') {
+      return false
+    }
+    if (node.label === 'Content') {
+      return false
+    }
+    if (
+      node.label === 'Item' &&
+      (parentLabel === 'NormalAccordion' || parentLabel === 'ImageAccordion') &&
+      parentChildrenLength <= 2
+    ) {
+      return false
+    }
+    if (
+      node.label === 'Tab' &&
+      parentLabel === 'TabContainer' &&
+      parentChildrenLength <= 1
+    ) {
+      return false
+    }
+    if (
+      node.label === 'DescriptionCard' &&
+      parentLabel === 'DescriptionCardContainer' &&
+      parentChildrenLength <= 1
+    ) {
+      return false
+    }
+    if (
+      node.label === 'NumberedCard' &&
+      parentLabel === 'NumberedCardContainer' &&
+      parentChildrenLength <= 1
+    ) {
+      return false
+    }
+    if (
+      node.label === 'Image' &&
+      parentLabel === 'SpotlightCard' &&
+      parentChildrenLength <= 1
+    ) {
+      return false
+    }
+    if (
+      node.label === 'FluidImage' &&
+      parentLabel === 'Carousel' &&
+      parentChildrenLength <= 1
+    ) {
+      return false
+    }
+    if (
+      node.label === 'ListItem' &&
+      (parentLabel === 'NumberedList' || parentLabel === 'BulletedList') &&
+      parentChildrenLength <= 1
+    ) {
+      return false
+    }
+    if (
+      node.label === 'PublicationListItem' &&
+      parentLabel === 'PublicationList' &&
+      parentChildrenLength <= 1
+    ) {
+      return false
+    }
+    if (node.label === 'TypographyText' && parentLabel === 'Content') {
       return false
     }
     return true
@@ -75,6 +154,41 @@ export default function ComponentTree (props) {
     ) {
       return false
     }
+    if (
+      nextParent !== null &&
+      nextParent.label === 'FullWidthContainer' &&
+      ((nextParent.children.length > 0 &&
+        nextParent.children[0].label === 'TitleBox') ||
+        (nextParent.children.length > 1 &&
+          nextParent.children[1].label === 'TitleBox'))
+    ) {
+      return false
+    }
+    if (
+      nextParent !== null &&
+      (nextParent.label === 'HalfWidthContainer' ||
+        nextParent.label === 'SixtyFortyContainer' ||
+        nextParent.label === 'FortySixtyContainer' ||
+        nextParent.label === 'EightyTwentyContainer' ||
+        nextParent.label === 'TwentyEightyContainer')
+    ) {
+      return false
+    }
+    if (
+      prevParent !== null &&
+      prevParent.label === 'FlexBox' &&
+      nextParent !== null
+    ) {
+      return prevParent.id === nextParent.id
+    }
+    if (
+      nextParent !== null &&
+      nextParent.label === 'FlexBox' &&
+      prevParent !== null &&
+      nextParent.children.length > 1 //as when we drop into empty flexbox instantaneous length is 1
+    ) {
+      return prevParent.id === nextParent.id
+    }
     if (nextParent === null) {
       if (prevParent === null && nextTreeIndex !== 0) {
         return true
@@ -84,8 +198,11 @@ export default function ComponentTree (props) {
       nextParent.label,
       getActiveKeyword(nextParent, editStore.pageJson)
     )
-    if (node.label === 'FirstContainer' || node.label === 'SecondContainer') {
-      return prevParent.label === nextParent.label
+    if (
+      nextParent.label === 'Item' &&
+      (node.label === 'NumberedList' || node.label === 'BulletedList')
+    ) {
+      return nextParent.children.length === 1 //the only 1 child is TypographyText of the Item Label
     }
     if (node.label === 'DescriptionCard') {
       return nextParent.label === 'DescriptionCardContainer'
@@ -197,6 +314,74 @@ export default function ComponentTree (props) {
     }
   }, [editStore.pageJson])
 
+  const button = node => {
+    const jsonCopy = { ...editStore.pageJson }
+    const parentNode = getParent(node.id, jsonCopy)
+    let parentLabel = null
+    let parentChildrenLength = null
+    if (parentNode !== null) {
+      parentLabel = parentNode.label
+      parentChildrenLength = parentNode.children.length
+    }
+    return [
+      !deleteBlacklist.includes(node.label) &&
+        !(
+          node.label === 'FullWidthContainer' &&
+          node.children.length > 0 &&
+          node.children[0].label === 'TitleBox'
+        ) &&
+        !(
+          node.label === 'Item' &&
+          (parentLabel === 'NormalAccordion' ||
+            parentLabel === 'ImageAccordion') &&
+          parentChildrenLength <= 2
+        ) &&
+        !(
+          node.label === 'Tab' &&
+          parentLabel === 'TabContainer' &&
+          parentChildrenLength <= 1
+        ) &&
+        !(
+          node.label === 'DescriptionCard' &&
+          parentLabel === 'DescriptionCardContainer' &&
+          parentChildrenLength <= 1
+        ) &&
+        !(
+          node.label === 'NumberedCard' &&
+          parentLabel === 'NumberedCardContainer' &&
+          parentChildrenLength <= 1
+        ) &&
+        !(
+          node.label === 'Image' &&
+          parentLabel === 'SpotlightCard' &&
+          parentChildrenLength <= 1
+        ) &&
+        !(
+          node.label === 'FluidImage' &&
+          parentLabel === 'Carousel' &&
+          parentChildrenLength <= 1
+        ) &&
+        !(
+          node.label === 'ListItem' &&
+          (parentLabel === 'NumberedList' || parentLabel === 'BulletedList') &&
+          parentChildrenLength <= 1
+        ) &&
+        !(
+          node.label === 'PublicationListItem' &&
+          parentLabel === 'PublicationList' &&
+          parentChildrenLength <= 1
+        ) &&
+        !(node.label === 'TypographyText' && parentLabel === 'Content') && (
+          <DeleteIcon
+            key={node.id}
+            onClick={e => {
+              onDelete(node.id)
+            }}
+          />
+        )
+    ]
+  }
+
   return (
     <div className={classes.box}>
       <Box height='92%'>
@@ -215,16 +400,7 @@ export default function ComponentTree (props) {
               onClick: () => {
                 setComponentId(node.id)
               },
-              buttons: [
-                !deleteBlacklist.includes(node.label) && (
-                  <DeleteIcon
-                    key={node.id}
-                    onClick={e => {
-                      onDelete(node.id)
-                    }}
-                  />
-                )
-              ]
+              buttons: button(node)
             })}
             className={classes.sortableTree}
             onMoveNode={onMoveNode}
