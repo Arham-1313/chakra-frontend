@@ -8,6 +8,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { StyledTypographyIndigo } from '../../../styles/typography.module.css'
 import UploadFilesModal from '../Manage/Upload'
 import { useEditModal } from '../../hooks/editModalProvider'
+import { VALID_STATIC_FILE_TYPES } from '../../constants'
 
 const Header = () => {
   const [anchorEl, setAnchorEl] = useState(null)
@@ -99,6 +100,11 @@ const Header = () => {
             isMultiple={false}
             handleUpload={handleSubmit}
             show={showModalCreateFileModal}
+            acceptedFiles={
+              !currentFolder.is_website_uploadable
+                ? VALID_STATIC_FILE_TYPES.join(', ')
+                : undefined
+            }
             onHide={() => {
               setShowCreateFileModal(false)
             }}

@@ -1,12 +1,6 @@
 /* eslint-disable no-unused-vars */
 /* eslint-disable react/prop-types */
-import {
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogContentText,
-  Box
-} from '@material-ui/core'
+import { Dialog, DialogActions, DialogContent, Box } from '@material-ui/core'
 import React, { useEffect, useCallback, useState } from 'react'
 import { useDropzone } from 'react-dropzone'
 import UploadIcon from '../../../../public/assets/icons/upload.svg'
@@ -18,18 +12,17 @@ import CloseIcon from '@material-ui/icons/Close'
 import IconButton from '@material-ui/core/IconButton'
 import { colors } from '../../../../styles/colors.module.css'
 
-function UploadFilesModal(props) {
+function UploadFilesModal({
+  files = [],
+  setFiles = () => {},
+  isMultiple = false,
+  acceptedFiles,
+  handleUpload,
+  show,
+  onHide,
+  label = 'Click or drag files to upload'
+}) {
   const styles = useStyles()
-  const {
-    files = [],
-    setFiles = () => {},
-    isMultiple = false,
-    acceptedFiles,
-    handleUpload,
-    show,
-    onHide,
-    label = 'Click or drag files to upload'
-  } = props
   const [tempFiles, setTempFiles] = useState([])
   useEffect(() => {
     return () => {
