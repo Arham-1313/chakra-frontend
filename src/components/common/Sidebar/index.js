@@ -14,7 +14,7 @@ import {
 } from '../../../../redux/actions/Home'
 import { useRouter } from 'next/router'
 
-function Sidebar() {
+function Sidebar () {
   const classes = sideStyles()
   const dispatch = useDispatch()
   const homeStore = useSelector(state => state.home)
@@ -106,6 +106,32 @@ function Sidebar() {
                   [classes.listItem]: true,
                   [classes.listItemActive]:
                     homeStore.activeNode === 'Filemanager'
+                })}
+              />
+            </ListItem>
+            <Divider style={{ margin: '10px 0px' }} />
+          </>
+        )}
+        {loginStore.user && (
+          <>
+            <ListItem
+              key={folders.length + 5}
+              button
+              className={clsx({
+                [classes.listItems]: true,
+                [classes.listActive]: homeStore.activeNode === 'MenuEditor'
+              })}
+              onClick={e => {
+                router.push('/menu/', undefined, { shallow: true })
+              }}
+            >
+              <ListItemText
+                key={folders.length + 6}
+                primary={'MenuEditor'}
+                className={clsx({
+                  [classes.listItem]: true,
+                  [classes.listItemActive]:
+                    homeStore.activeNode === 'MenuEditor'
                 })}
               />
             </ListItem>

@@ -279,12 +279,12 @@ export default function ManagePermissionForm () {
         </span>
         <Box>
           <FormControl variant='outlined' className={classes.formControl}>
-            <InputLabel>Grant Role</InputLabel>
+            <InputLabel>Role</InputLabel>
             <Select
               defaultValue='Node Maintainer'
               value={role}
               onChange={handleRoleChange}
-              label='Grant Role'
+              label='Role'
             >
               {ROLES.map((role, index) => {
                 return (
