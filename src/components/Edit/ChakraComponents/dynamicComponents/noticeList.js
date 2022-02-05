@@ -42,7 +42,7 @@ export function NoticeListEditForm (props) {
         name='banner-name'
         value={data['banner-name']}
         onChange={onChange}
-        maxLength={5}
+        maxLength={100}
       />
       <SaveButtonGroup
         dispatch={dispatch}
