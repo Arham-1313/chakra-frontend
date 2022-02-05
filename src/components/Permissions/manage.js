@@ -5,7 +5,6 @@ import {
   MenuItem,
   Select,
   TextField,
-  Snackbar,
   Grid,
   Divider
 } from '@material-ui/core'
@@ -19,7 +18,6 @@ import {
   StyledButtonGroup
 } from '../../../styles/button.module.css'
 import { useDispatch } from 'react-redux'
-import MuiAlert from '@material-ui/lab/Alert'
 import { Autocomplete } from '@material-ui/lab'
 import { getAllNodes } from '../../../redux/actions/Home'
 import {
@@ -33,6 +31,7 @@ import {
   StyledTypographyDark,
   StyledTypographyPewterBlue
 } from '../../../styles/typography.module.css'
+import { useToast } from '../../hooks/toastProvider'
 
 const ROLES = ['Node Maintainer', 'Page Maintainer', 'Josh User']
 
@@ -40,7 +39,7 @@ const NODE_MAINTAINER = 'nod'
 const PAGE_MAINTAINER = 'pag'
 const JOSH_USER = 'jos'
 
-// const GRANT_SUCCESS = 201
+const GRANT_SUCCESS = 201
 
 const getRoleDisplayName = role => {
   switch (role) {
@@ -53,7 +52,7 @@ const getRoleDisplayName = role => {
   }
 }
 
-function PermissionsTable(props) {
+function PermissionsTable (props) {
   const classes = useStyles()
 
   React.useEffect(() => {
@@ -89,6 +88,7 @@ function PermissionsTable(props) {
                 </Grid>
                 <Grid item xs={1}>
                   <DeleteIcon
+                    style={{ cursor: 'pointer' }}
                     onClick={e => {
                       props.onDelete(permission.id)
                     }}
@@ -103,8 +103,9 @@ function PermissionsTable(props) {
   )
 }
 
-export default function ManagePermissionForm() {
+export default function ManagePermissionForm () {
   const classes = useStyles()
+  const { generateToast } = useToast()
 
   const [nodes, setNodes] = React.useState({})
   const [joshFolders, setJoshFolders] = React.useState({})
@@ -113,7 +114,6 @@ export default function ManagePermissionForm() {
   const [selectedFolder, setSelectedFolder] = React.useState('')
   const [selectedPage, setSelectedPage] = React.useState('')
   const [disabled, setDisabled] = useState(false)
-  const [showToast, setShowToast] = useState(false)
   const [grantStatus, setPermissionListStatus] = useState(GRANT_SUCCESS)
   const [permissionData, setPermissionData] = useState([])
 
@@ -124,7 +124,6 @@ export default function ManagePermissionForm() {
   const handleDelete = id => {
     dispatch(
       deletePermission(id, res => {
-        console.log(res)
         if (res.status === 200) {
           const data = {}
           if (role === 'Node Maintainer') data.role = 'nod'
@@ -135,13 +134,18 @@ export default function ManagePermissionForm() {
           } else data.pk = selectedFolder
           dispatch(
             getPermission(data, res => {
-              if (res.status === 200) {
-                setPermissionData(res.data)
-                setDisabled(false)
-                handleReset()
-              } else {
-                setPermissionListStatus(res.status)
-                setShowToast(true)
+              switch (res.status) {
+                case GRANT_SUCCESS:
+                  setPermissionData(res.data)
+                  generateToast('success', 'Permission Deleted')
+                  setDisabled(false)
+                  handleReset()
+                  break
+                default:
+                  generateToast('error', 'Unable to delete Permission')
+                  setPermissionListStatus(res.status)
+                  showToast(res.status)
+                  break
               }
             })
           )
@@ -150,32 +154,16 @@ export default function ManagePermissionForm() {
     )
   }
 
-  const Alert = () => {
-    switch (grantStatus) {
+  const showToast = status => {
+    switch (status) {
       case GRANT_SUCCESS:
-        return (
-          <MuiAlert
-            onClose={handleCloseToast}
-            severity='success'
-            elevation={6}
-            variant='filled'
-          >
-            Permission Granted Successfully
-          </MuiAlert>
-        )
+        break
       default:
-        return (
-          <MuiAlert
-            onClose={handleCloseToast}
-            severity='error'
-            elevation={6}
-            variant='filled'
-          >
-            Permission Grant Failed
-          </MuiAlert>
-        )
+        generateToast('error', 'Something went wrong!')
+        break
     }
   }
+
   React.useEffect(() => {
     dispatch(
       getAllNodes(res => {
@@ -190,7 +178,7 @@ export default function ManagePermissionForm() {
       })
     )
   }, [])
-  React.useEffect(() => { }, [permissionData])
+  React.useEffect(() => {}, [permissionData])
 
   const handleReset = event => {
     setSelectedPage('')
@@ -204,11 +192,20 @@ export default function ManagePermissionForm() {
       return true
     } else {
       console.log(selectedFolder)
-      if (selectedFolder === null || selectedFolder === undefined || selectedFolder === '') {
+      if (
+        selectedFolder === null ||
+        selectedFolder === undefined ||
+        selectedFolder === ''
+      ) {
         return true
       } else {
         if (role === 'Page Maintainer') {
-          if (selectedPage === undefined || selectedPage === null || selectedPage === '') return true
+          if (
+            selectedPage === undefined ||
+            selectedPage === null ||
+            selectedPage === ''
+          )
+            return true
         }
       }
     }
@@ -274,11 +271,6 @@ export default function ManagePermissionForm() {
     )
   }
 
-  const vertical = 'center'
-  const horizontal = 'center'
-  const handleCloseToast = () => {
-    setShowToast(false)
-  }
   return (
     <Box className={classes.permissionContainer}>
       <Box className={clsx(classes.fieldBox, classes.dropDown)}>
@@ -350,14 +342,6 @@ export default function ManagePermissionForm() {
           </FormControl>
         </Box>
       )}
-      <Snackbar
-        anchorOrigin={{ vertical, horizontal }}
-        open={showToast}
-        autoHideDuration={3000}
-        onClose={handleCloseToast}
-      >
-        <Alert onClose={handleCloseToast} />
-      </Snackbar>
       <StyledButtonGroup>
         <StyledButton variant='outlined' onClick={handleReset}>
           Reset

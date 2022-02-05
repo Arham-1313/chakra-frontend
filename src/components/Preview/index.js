@@ -6,10 +6,7 @@ import PhoneAndroidIcon from '@material-ui/icons/PhoneAndroid'
 import React, { useEffect, useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import Router from 'next/router'
-import { Snackbar } from '@material-ui/core'
-import MuiAlert from '@material-ui/lab/Alert'
 import { publishPage } from '../../../redux/actions/Edit'
-
 import { fetchData } from '../../../redux/actions/Preview/index'
 import Component404 from '../common/Component404'
 import { getPageInfo } from '../../../redux/actions/Common'
@@ -18,11 +15,12 @@ import {
   StyledButton,
   StyledButtonGroup
 } from '../../../styles/button.module.css'
+import { useToast } from '../../hooks/toastProvider'
 
 const PUBLISH_SUCCESS = 200
 const DRAFT_NOT_FOUND = 404
 
-function Iframe(props) {
+function Iframe (props) {
   const classes = useStyles()
   useEffect(() => {})
 
@@ -37,15 +35,16 @@ function Iframe(props) {
   )
 }
 
-function PreviewComp(props) {
+function PreviewComp (props) {
+  const dispatch = useDispatch()
+  const { generateToast } = useToast()
+
   const [errorfetching, setErrorFetching] = React.useState(false)
   const [htmlBlobUrl, setHtmlBlobUrl] = React.useState('')
   const previewStore = useSelector(state => state.preview)
   const pageInfo = useSelector(state => state.common.pageInfo)
-  const dispatch = useDispatch()
   const [publishLoading, setPublishLoading] = React.useState(false)
   const [publishState, setPublishState] = React.useState(PUBLISH_SUCCESS)
-  const [showToast, setShowToast] = React.useState(false)
 
   const handlePublish = event => {
     setPublishLoading(true)
@@ -53,54 +52,26 @@ function PreviewComp(props) {
       publishPage(props.pageId, status => {
         setPublishState(status)
         setPublishLoading(false)
-        setShowToast(true)
+        showToast(status)
       })
     )
   }
 
-  function Alert(props) {
-    switch (publishState) {
+  const showToast = status => {
+    switch (status) {
       case PUBLISH_SUCCESS:
-        return (
-          <MuiAlert
-            onClose={handleClose}
-            severity='success'
-            elevation={6}
-            variant='filled'
-          >
-            Published Page successfully
-          </MuiAlert>
-        )
+        generateToast('success', 'Published Page successfully')
+        break
       case DRAFT_NOT_FOUND:
-        return (
-          <MuiAlert
-            onClose={handleClose}
-            severity='warning'
-            elevation={6}
-            variant='filled'
-          >
-            Please edit and save something to Publish the page
-          </MuiAlert>
+        generateToast(
+          'warning',
+          'Please edit and save something to Publish the page'
         )
       default:
-        return (
-          <MuiAlert
-            onClose={handleClose}
-            severity='error'
-            elevation={6}
-            variant='filled'
-          >
-            Publish Page failed
-          </MuiAlert>
-        )
+        generateToast('error', 'Publish Page failed')
+        break
     }
   }
-  const handleClose = () => {
-    setShowToast(false)
-  }
-
-  const vertical = 'center'
-  const horizontal = 'center'
 
   useEffect(() => {
     if (props.pageId !== null) {
@@ -157,9 +128,7 @@ function PreviewComp(props) {
     case false:
       return (
         <Box className={previewStyles.view}>
-          <Header
-            pageId={props.pageId}
-          />
+          <Header pageId={props.pageId} />
           <Box className={previewStyles.editBlock}>
             <Box className={previewStyles.displayMode}>
               <LaptopIcon
@@ -194,14 +163,6 @@ function PreviewComp(props) {
               >
                 Publish
               </StyledButton>
-              <Snackbar
-                anchorOrigin={{ vertical, horizontal }}
-                open={showToast}
-                autoHideDuration={3000}
-                onClose={handleClose}
-              >
-                <Alert onClose={handleClose} />
-              </Snackbar>
             </StyledButtonGroup>
           </Box>
           <Box className={previewStyles.htmlParser}>

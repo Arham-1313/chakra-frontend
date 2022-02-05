@@ -44,11 +44,11 @@ export const copyActiveItem = item => {
   }
 }
 
-export const pasteItem = () => {
+export const pasteItem = callback => {
   return (dispatch, getState) => {
     const parentFolder = getState().folders.selectedFolder
     if (Object.keys(parentFolder).length === 0) {
-      // toast.error('cannot paste to root position')
+      callback('error')
       return
     }
     const item = getState().items.cutCopyItem

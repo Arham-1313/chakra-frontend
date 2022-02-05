@@ -9,10 +9,12 @@ import NavigateNextIcon from '@material-ui/icons/NavigateNext'
 import { useRouter } from 'next/router'
 import Link from 'next/link'
 import { StyledTypographyLight } from '../../../styles/typography.module.css'
+import { useToast } from '../../hooks/toastProvider'
 
 const BreadCrumbs = () => {
   const router = useRouter()
   const [id, setId] = useState(null)
+  const { generateToast } = useToast()
   const dispatch = useDispatch()
   const isParentsPending = useSelector(state => state.folders.getParentsPending)
   const parents = useSelector(state => state.folders.parents)
@@ -27,7 +29,12 @@ const BreadCrumbs = () => {
 
   useEffect(() => {
     if (id) {
-      dispatch(getParentFolders(id))
+      dispatch(
+        getParentFolders(id, status => {
+          status === 'error' &&
+            generateToast('error', 'Error in fetching parent folders')
+        })
+      )
     } else {
       dispatch(setParentFolders([]))
     }

@@ -4,6 +4,7 @@ import { Grid } from '@material-ui/core'
 import { makeStyles } from '@material-ui/core/styles'
 import { colors } from '../styles/colors.module.css'
 import { useWindowDimensions } from '../src/utils/getWindowDimensions'
+import ToastProvider from '../src/hooks/toastProvider'
 
 const useStyles = makeStyles({
   layoutContainer: {
@@ -28,17 +29,19 @@ export default function BasicLayout ({ children }) {
 
   return (
     <div className={styles.layoutContainer}>
-      <Grid container>
-        <Grid item xs={12}>
-          <Navbar />
+      <ToastProvider>
+        <Grid container>
+          <Grid item xs={12}>
+            <Navbar />
+          </Grid>
+          <Grid className={styles.childContainer} item xs={12}>
+            {children}
+          </Grid>
+          <Grid item xs={12}>
+            <Footer />
+          </Grid>
         </Grid>
-        <Grid className={styles.childContainer} item xs={12}>
-          {children}
-        </Grid>
-        <Grid item xs={12}>
-          <Footer />
-        </Grid>
-      </Grid>
+      </ToastProvider>
     </div>
   )
 }

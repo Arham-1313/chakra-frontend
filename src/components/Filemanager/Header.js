@@ -9,9 +9,11 @@ import { StyledTypographyIndigo } from '../../../styles/typography.module.css'
 import UploadFilesModal from '../Manage/Upload'
 import { useEditModal } from '../../hooks/editModalProvider'
 import { VALID_STATIC_FILE_TYPES } from '../../constants'
+import { useToast } from '../../hooks/toastProvider'
 
 const Header = () => {
   const [anchorEl, setAnchorEl] = useState(null)
+  const { generateToast } = useToast()
   const [showModalCreateFileModal, setShowCreateFileModal] = useState(false)
   const [files, setFiles] = useState([])
   const currentFolder = useSelector(state => state.folders.selectedFolder)
@@ -31,12 +33,17 @@ const Header = () => {
         })
       }
     } else {
-      // toast.error('A file already exists with that name')
+      generateToast('error', 'A file already exists with that name')
     }
   }
   const handleSuccess = () => {
     const id = currentFolder.id
-    dispatch(getFolder(id))
+    dispatch(
+      getFolder(id, status => {
+        status === 'error' &&
+          generateToast('error', 'Error occured in fetching requested folder')
+      })
+    )
     setFiles([])
     setShowCreateFileModal(false)
   }

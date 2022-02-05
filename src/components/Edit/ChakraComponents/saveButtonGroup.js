@@ -6,12 +6,15 @@ import {
 import { save, saveAndAdd } from './utils'
 import { useEffect } from 'react'
 import useStyles from './ChakraComponent.module.css'
+import { useToast } from '../../../hooks/toastProvider'
 
 const saveAndAddBlackList = ['FirstContainer', 'SecondContainer']
 
-export function SaveButtonGroup(props) {
+export function SaveButtonGroup (props) {
   const classes = useStyles()
+  const { generateToast } = useToast()
   useEffect(() => {}, [props])
+
   return (
     <StyledButtonGroup className={classes.saveButtonGroup}>
       <StyledButton
@@ -22,7 +25,8 @@ export function SaveButtonGroup(props) {
             props.pageId,
             props.activeComponentId,
             props.data,
-            props.pageJson
+            props.pageJson,
+            generateToast
           )
         }}
       >
@@ -44,7 +48,8 @@ export function SaveButtonGroup(props) {
                 props.pageId,
                 props.activeComponentId,
                 props.data,
-                props.pageJson
+                props.pageJson,
+                generateToast
               )
             }}
           >

@@ -4,6 +4,7 @@ import Sidebar from '../src/components/common/Sidebar'
 import { Grid } from '@material-ui/core'
 import { makeStyles } from '@material-ui/core/styles'
 import { useWindowDimensions } from '../src/utils/getWindowDimensions'
+import ToastProvider from '../src/hooks/toastProvider'
 
 const useStyles = makeStyles({
   layoutContainer: {
@@ -26,24 +27,26 @@ export default function SidebarLayout ({ children }) {
 
   return (
     <div className={styles.layoutContainer}>
-      <Grid container>
-        <Grid item xs={12}>
-          <Navbar />
-        </Grid>
-        <Grid item xs={12}>
-          <Grid className={styles.childContainer} container>
-            <Grid item xs={3}>
-              <Sidebar />
-            </Grid>
-            <Grid item xs={9}>
-              {children}
+      <ToastProvider>
+        <Grid container>
+          <Grid item xs={12}>
+            <Navbar />
+          </Grid>
+          <Grid item xs={12}>
+            <Grid className={styles.childContainer} container>
+              <Grid item xs={3}>
+                <Sidebar />
+              </Grid>
+              <Grid item xs={9}>
+                {children}
+              </Grid>
             </Grid>
           </Grid>
+          <Grid item xs={12}>
+            <Footer />
+          </Grid>
         </Grid>
-        <Grid item xs={12}>
-          <Footer />
-        </Grid>
-      </Grid>
+      </ToastProvider>
     </div>
   )
 }

@@ -34,7 +34,7 @@ const apiError = error => {
   }
 }
 
-export const getAllRootFoldersRequest = () => {
+export const getAllRootFoldersRequest = callback => {
   const url = FOLDER_APIS.getRootFolders
   return dispatch => {
     dispatch(apiDispatch(GET_FOLDERS_PENDING, true))
@@ -49,12 +49,12 @@ export const getAllRootFoldersRequest = () => {
       .catch(error => {
         dispatch(apiError(error))
         dispatch(apiDispatch(GET_FOLDERS_PENDING, false))
-        // toast.error('error occured in fetching root folders ')
+        callback('error')
       })
   }
 }
 
-export const getFolder = id => {
+export const getFolder = (id, callback) => {
   const url = `${FOLDER_APIS.folderItem}/${id}/`
   return dispatch => {
     dispatch(apiDispatch(GET_FOLDER_PENDING, true))
@@ -70,7 +70,7 @@ export const getFolder = id => {
       .catch(error => {
         dispatch(apiError(error))
         dispatch(apiDispatch(GET_FOLDER_PENDING, false))
-        // toast.error('error occured in fetching requested folder ')
+        callback('error')
       })
   }
 }
@@ -81,7 +81,7 @@ export const setCurrentFolder = data => {
   }
 }
 
-export const createFolder = (data, callback = () => {}) => {
+export const createFolder = (data, callback) => {
   const url = `${FOLDER_APIS.folderItem}/`
   return (dispatch, getState) => {
     const parentFolder = getState().folders.selectedFolder
@@ -102,17 +102,11 @@ export const createFolder = (data, callback = () => {}) => {
       .catch(error => {
         dispatch(apiError(error))
         dispatch(apiDispatch(CREATE_FOLDER_PENDING, false))
-        // toast.error('error occured in creating folder')
+        callback('error')
       })
   }
 }
-export const renameFolder = (
-  id,
-  data,
-  callback = () => {
-    return
-  }
-) => {
+export const renameFolder = (id, data, callback) => {
   const url = `${FOLDER_APIS.folderItem}/${id}/${FOLDER_APIS.renameFolder}`
   return (dispatch, getState) => {
     dispatch(apiDispatch(UPDATE_FOLDER_PENDING, true))
@@ -142,12 +136,12 @@ export const renameFolder = (
       .catch(error => {
         dispatch(apiError(error))
         dispatch(apiDispatch(UPDATE_FOLDER_PENDING, false))
-        // toast.error('error occured in updating folder')
+        callback('error')
       })
   }
 }
 
-export const deleteFolder = (id, callback = () => {}) => {
+export const deleteFolder = (id, callback) => {
   const url = `${FOLDER_APIS.folderItem}/${id}`
   return (dispatch, getState) => {
     dispatch(apiDispatch(DELETE_FOLDER_PENDING, true))
@@ -169,7 +163,7 @@ export const deleteFolder = (id, callback = () => {}) => {
       .catch(error => {
         dispatch(apiError(error))
         dispatch(apiDispatch(DELETE_FOLDER_PENDING, false))
-        // toast.error('error occured in deleting folder')
+        callback('error')
       })
   }
 }
@@ -180,7 +174,7 @@ export const setActiveFolder = folder => {
   }
 }
 
-export const getParentFolders = id => {
+export const getParentFolders = (id, callback) => {
   const url = `${FOLDER_APIS.folderItem}/${id}/${FOLDER_APIS.parents}`
   return dispatch => {
     dispatch(apiDispatch(GET_PARENT_FOLDERS_PENDING, true))
@@ -193,7 +187,7 @@ export const getParentFolders = id => {
       .catch(err => {
         dispatch(apiError(err))
         dispatch(apiDispatch(GET_PARENT_FOLDERS_PENDING, false))
-        // toast.error('error in fetching parent folders')
+        callback('error')
       })
   }
 }

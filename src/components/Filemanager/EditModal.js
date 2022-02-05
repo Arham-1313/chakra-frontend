@@ -14,6 +14,7 @@ import {
 // import toast from 'react-hot-toast'
 import { StyledButton } from '../../../styles/button.module.css'
 import { StyledTypographyIndigo } from '../../../styles/typography.module.css'
+import { useToast } from '../../hooks/toastProvider'
 
 const modeProps = {
   [fileFolderEditMode.RENAME_FILE]: {
@@ -34,6 +35,8 @@ const modeProps = {
 }
 
 const EditModal = ({ showModal, close }) => {
+  const { generateToast } = useToast()
+
   const [mode, setMode] = useState(fileFolderEditMode.RENAME_FILE)
   const [name, setName] = useState('')
   const activeItems = useSelector(state => state.items.activeItems)
@@ -81,9 +84,9 @@ const EditModal = ({ showModal, close }) => {
       mode === fileFolderEditMode.RENAME_FILE &&
       checkFilesIfAlreadyExists(name, files, false)
     ) {
-      // toast.error('A file already exists with that name')
+      generateToast('error', 'A file already exists with that name')
     } else if (checkFolderIfAlreadyExists(name, folders)) {
-      // toast.error('A folder already exists with that name')
+      generateToast('error', 'A folder already exists with that name')
     } else {
       if (name) {
         var formdata = new FormData()
@@ -94,12 +97,30 @@ const EditModal = ({ showModal, close }) => {
           name
         )
         if (mode === fileFolderEditMode.RENAME_FILE) {
-          dispatch(renameFile(activeItems[0].obj.id, formdata))
+          dispatch(
+            renameFile(activeItems[0].obj.id, formdata, status => {
+              status === 'error' &&
+                generateToast(
+                  'error',
+                  'Error occured in updating the requested file'
+                )
+            })
+          )
         } else if (mode === fileFolderEditMode.RENAME_FOLDER) {
-          dispatch(renameFolder(activeItems[0].obj.id, formdata))
+          dispatch(
+            renameFolder(activeItems[0].obj.id, formdata, status => {
+              status === 'error' &&
+                generateToast('error', 'Error occured in updating folder')
+            })
+          )
         } else {
           formdata.append('parent', currentFolder.id)
-          dispatch(createFolder(formdata))
+          dispatch(
+            createFolder(formdata, status => {
+              status === 'error' &&
+                generateToast('error', 'Error occured in creating folder')
+            })
+          )
         }
         handleSuccess()
       }

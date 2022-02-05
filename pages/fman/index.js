@@ -9,9 +9,11 @@ import { Box } from '@material-ui/core'
 import { getAllRootFilesRequest } from '../../redux/actions/Filemanager/File/fileActions'
 import { getAllRootFoldersRequest } from '../../redux/actions/Filemanager/Folder/folderActions'
 import Filemanager from '../../src/components/Filemanager/Filemanager'
+import { useToast } from '../../src/hooks/toastProvider'
 
-export default function FilemanagerRootView() {
+export default function FilemanagerRootView () {
   const loggedIn = useSelector(state => state.login)
+  const { generateToast } = useToast()
   const dispatch = useDispatch()
   const folder = useSelector(state => state.folders.selectedFolder)
   const folders = useSelector(state => state.folders.Folders)
@@ -33,7 +35,12 @@ export default function FilemanagerRootView() {
   useEffect(() => {
     dispatch(PromiseAction(null))
     dispatch(getAllRootFilesRequest())
-    dispatch(getAllRootFoldersRequest())
+    dispatch(
+      getAllRootFoldersRequest(status => {
+        status === 'error' &&
+          generateToast('error', 'Error occured in fetching root folders')
+      })
+    )
   }, [])
 
   useEffect(() => {

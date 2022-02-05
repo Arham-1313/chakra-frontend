@@ -2,6 +2,8 @@ import { setPageJson } from '../../../../redux/actions/Edit'
 import { apiClient } from '../../../utils/apiClient'
 import { components } from './config'
 
+const SUCCESS = 200
+
 // Let's write a linear search too!
 export const componentSearchLinear = (childrenArray, componentId) => {
   let component
@@ -186,14 +188,26 @@ export const addNewSection = (componentJson, completeJsonData) => {
   return completeJsonData
 }
 
-export const save = (dispatch, pageId, activeComponentId, data, pageJson) => {
+export const save = (
+  dispatch,
+  pageId,
+  activeComponentId,
+  data,
+  pageJson,
+  generateToast
+) => {
   dispatch(
     setPageJson(
       pageId,
       setComponentJSON(activeComponentId, data, pageJson),
       status => {
-        if (status !== 200) {
-          console.log('Error setting page JSON')
+        switch (status) {
+          case SUCCESS:
+            generateToast('success', 'Saved Successfully', 1000)
+            break
+          default:
+            generateToast('error', 'Error setting page', 1000)
+            break
         }
       }
     )
@@ -205,21 +219,27 @@ export const saveAndAdd = (
   pageId,
   activeComponentId,
   data,
-  pageJson
+  pageJson,
+  generateToast
 ) => {
   let newJson = setComponentJSON(activeComponentId, data, pageJson)
   const newDesc = data
   newJson = addSiblingComponentJSON(activeComponentId, newDesc, newJson)
   dispatch(
     setPageJson(pageId, newJson, status => {
-      if (status !== 200) {
-        console.log('Error setting page JSON')
+      switch (status) {
+        case SUCCESS:
+          generateToast('success', 'Saved Successfully', 1000)
+          break
+        default:
+          generateToast('error', 'Error setting page', 1000)
+          break
       }
     })
   )
 }
 
-export async function getImages(pageId, callback) {
+export async function getImages (pageId, callback) {
   try {
     const res = await apiClient.get(
       `/api/generator/image?xml_page_pk=${pageId.toString()}`

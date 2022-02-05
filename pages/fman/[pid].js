@@ -7,10 +7,12 @@ import PromiseAction from '../../redux/actions/Login/promiseAction'
 import { Box } from '@material-ui/core'
 import { getFolder } from '../../redux/actions/Filemanager/Folder/folderActions'
 import Filemanager from '../../src/components/Filemanager/Filemanager'
+import { useToast } from '../../src/hooks/toastProvider'
 
-export default function FilemanagerView() {
+export default function FilemanagerView () {
   const [pid, setPid] = useState(null)
   const router = useRouter()
+  const { generateToast } = useToast()
 
   const loggedIn = useSelector(state => state.login)
   const dispatch = useDispatch()
@@ -34,7 +36,12 @@ export default function FilemanagerView() {
 
   useEffect(() => {
     if (pid !== null) {
-      dispatch(getFolder(pid))
+      dispatch(
+        getFolder(pid, status => {
+          status === 'error' &&
+            generateToast('error', 'Error occured in fetching requested folder')
+        })
+      )
     }
   }, [pid, dispatch])
 

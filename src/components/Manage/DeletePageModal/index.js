@@ -3,8 +3,7 @@ import {
   Dialog,
   DialogActions,
   DialogContent,
-  DialogTitle,
-  Snackbar
+  DialogTitle
 } from '@material-ui/core'
 import {
   StyledButton,
@@ -13,50 +12,27 @@ import {
 import { deletePage } from '../../../../redux/actions/Manage'
 import Router from 'next/router'
 import { useDispatch } from 'react-redux'
-import MuiAlert from '@material-ui/lab/Alert'
+import { useToast } from '../../../hooks/toastProvider'
 
-export default function DeletePageModal(props) {
+export default function DeletePageModal (props) {
   const dispatch = useDispatch()
+  const { generateToast } = useToast()
   const [disabled, setDisabled] = React.useState(false)
 
   const DELETE_SUCCESS = 200
 
   const [deleteLoading, setDeleteLoading] = React.useState(false)
   const [deleteState, setDeleteState] = React.useState(DELETE_SUCCESS)
-  const [showToast, setShowToast] = React.useState(false)
 
-  const vertical = 'top'
-  const horizontal = 'center'
-
-  function Alert(props) {
-    switch (deleteState) {
+  const showToast = status => {
+    switch (status) {
       case DELETE_SUCCESS:
-        return (
-          <MuiAlert
-            onClose={handleClose}
-            severity='success'
-            elevation={6}
-            variant='filled'
-          >
-            Deleted Page successfully
-          </MuiAlert>
-        )
+        generateToast('success', 'Deleted Page successfully')
+        break
       default:
-        return (
-          <MuiAlert
-            onClose={handleClose}
-            severity='error'
-            elevation={6}
-            variant='filled'
-          >
-            Delete Page failed
-          </MuiAlert>
-        )
+        generateToast('error', 'Delete Page failed')
+        break
     }
-  }
-
-  const handleClose = () => {
-    setShowToast(false)
   }
 
   React.useEffect(() => {}, [disabled])
@@ -65,7 +41,7 @@ export default function DeletePageModal(props) {
       deletePage(props.pageId, status => {
         setDeleteState(status)
         setDeleteLoading(false)
-        setShowToast(true)
+        showToast(status)
         if (status === 200) {
           Router.push('/home/')
         } else {
@@ -92,14 +68,6 @@ export default function DeletePageModal(props) {
           >
             YES
           </StyledButton>
-          <Snackbar
-            anchorOrigin={{ vertical, horizontal }}
-            open={showToast}
-            autoHideDuration={3000}
-            onClose={handleClose}
-          >
-            <Alert onClose={handleClose} />
-          </Snackbar>
           <StyledButton variant='contained' onClick={props.onClose}>
             NO
           </StyledButton>

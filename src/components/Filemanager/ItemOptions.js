@@ -24,8 +24,10 @@ import SvgIcon from '@material-ui/core/SvgIcon'
 import CutIcon from '../../../public/assets/cut.svg'
 import CopyIcon from '../../../public/assets/copy.svg'
 import { useEditModal } from '../../hooks/editModalProvider'
+import { useToast } from '../../hooks/toastProvider'
 
 const ItemOptions = () => {
+  const { generateToast } = useToast()
   const currentFolder = useSelector(state => state.folders.selectedFolder)
   const activeItems = useSelector(state => state.items.activeItems)
   const cutCopyItem = useSelector(state => state.items.cutCopyItem)
@@ -39,9 +41,22 @@ const ItemOptions = () => {
   const handleDelete = () => {
     activeItems.forEach(item => {
       if (item.type === ITEM_TYPE.file) {
-        dispatch(deleteFile(item.obj.id))
+        dispatch(
+          deleteFile(item.obj.id, status => {
+            status === 'error' &&
+              generateToast(
+                'error',
+                'Error occured in deleting the request file'
+              )
+          })
+        )
       } else {
-        dispatch(deleteFolder(item.obj.id))
+        dispatch(
+          deleteFolder(item.obj.id, status => {
+            status === 'error' &&
+              generateToast('error', 'Error occured in deleting folder')
+          })
+        )
       }
     })
     dispatch(setActiveItems([]))
@@ -125,7 +140,12 @@ const ItemOptions = () => {
           <IconButton
             onClick={e => {
               e.stopPropagation()
-              dispatch(pasteItem())
+              dispatch(
+                pasteItem(status => {
+                  status === 'error' &&
+                    generateToast('error', 'Cannot paste to root position')
+                })
+              )
             }}
           >
             <FileCopyIcon />

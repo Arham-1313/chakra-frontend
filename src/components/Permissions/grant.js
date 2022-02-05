@@ -25,7 +25,6 @@ import {
   StyledButtonGroup
 } from '../../../styles/button.module.css'
 import { useDispatch, useSelector } from 'react-redux'
-import MuiAlert from '@material-ui/lab/Alert'
 import { Autocomplete } from '@material-ui/lab'
 import { getAllNodes } from '../../../redux/actions/Home'
 import {
@@ -36,13 +35,15 @@ import {
 import { apiClient } from '../../utils/apiClient'
 import { getUserSearchAPIUrl } from '../../../urls'
 import { colors } from '../../../styles/colors.module.css'
+import { useToast } from '../../hooks/toastProvider'
 
 const ROLES = ['Node Maintainer', 'Page Maintainer', 'Josh User']
 
 const GRANT_SUCCESS = 201
 
-export default function GrantPermissionForm() {
+export default function GrantPermissionForm () {
   const classes = useStyles()
+  const { generateToast } = useToast()
 
   const [nodes, setNodes] = React.useState({})
   const [joshFolders, setJoshFolders] = React.useState({})
@@ -54,38 +55,10 @@ export default function GrantPermissionForm() {
   const [searchName, setsearchName] = useState('')
   const [searchedOption, setSearchedOption] = useState([])
   const [disabled, setDisabled] = useState(false)
-  const [showToast, setShowToast] = useState(false)
   const [grantStatus, setGrantStatus] = useState(GRANT_SUCCESS)
   const GRANT_SUCCESS = 201
 
   const dispatch = useDispatch()
-
-  const Alert = props => {
-    switch (grantStatus) {
-      case GRANT_SUCCESS:
-        return (
-          <MuiAlert
-            onClose={handleCloseToast}
-            severity='success'
-            elevation={6}
-            variant='filled'
-          >
-            Permission Granted Successfully
-          </MuiAlert>
-        )
-      default:
-        return (
-          <MuiAlert
-            onClose={handleCloseToast}
-            severity='error'
-            elevation={6}
-            variant='filled'
-          >
-            Permission Grant Failed
-          </MuiAlert>
-        )
-    }
-  }
   React.useEffect(() => {
     dispatch(
       getAllNodes(res => {
@@ -120,11 +93,20 @@ export default function GrantPermissionForm() {
     ) {
       return true
     } else {
-      if (selectedFolder === null || selectedFolder === undefined || selectedFolder === '') {
+      if (
+        selectedFolder === null ||
+        selectedFolder === undefined ||
+        selectedFolder === ''
+      ) {
         return true
       } else {
         if (role === 'Page Maintainer') {
-          if (selectedPage === undefined || selectedPage === null || selectedPage === '') return true
+          if (
+            selectedPage === undefined ||
+            selectedPage === null ||
+            selectedPage === ''
+          )
+            return true
         }
       }
     }
@@ -185,6 +167,18 @@ export default function GrantPermissionForm() {
         console.log(error)
       })
   }
+
+  const showToast = status => {
+    switch (status) {
+      case GRANT_SUCCESS:
+        generateToast('success', 'Permission Granted Successfully')
+        break
+      default:
+        generateToast('error', 'Permission Grant Failed')
+        break
+    }
+  }
+
   const handleSubmit = () => {
     setDisabled(true)
     if (selectedName === undefined || selectedName.length === 0 || role === '')
@@ -200,17 +194,12 @@ export default function GrantPermissionForm() {
     dispatch(
       createPermission(data, res => {
         setGrantStatus(res.status)
+        showToast(res.status)
         setDisabled(false)
-        setShowToast(true)
       })
     )
   }
 
-  const vertical = 'center'
-  const horizontal = 'center'
-  const handleCloseToast = () => {
-    setShowToast(false)
-  }
   return (
     <Box className={classes.permissionContainer}>
       <Box className={clsx(classes.fieldBox, classes.searchField)}>
@@ -326,14 +315,6 @@ export default function GrantPermissionForm() {
           </FormControl>
         </Box>
       )}
-      <Snackbar
-        anchorOrigin={{ vertical, horizontal }}
-        open={showToast}
-        autoHideDuration={3000}
-        onClose={handleCloseToast}
-      >
-        <Alert onClose={handleCloseToast} />
-      </Snackbar>
       <StyledButtonGroup>
         <StyledButton variant='outlined' onClick={handleReset}>
           Reset

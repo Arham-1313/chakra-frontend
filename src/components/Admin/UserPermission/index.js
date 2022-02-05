@@ -25,7 +25,6 @@ import {
   StyledButtonGroup
 } from '../../../../styles/button.module.css'
 import { useDispatch, useSelector } from 'react-redux'
-import MuiAlert from '@material-ui/lab/Alert'
 import { Autocomplete } from '@material-ui/lab'
 import {
   addUserPermission,
@@ -39,6 +38,7 @@ import { apiClient } from '../../../utils/apiClient'
 import { getUserSearchAPIUrl } from '../../../../urls'
 import { getNodePermission } from '../../../../redux/actions/Home/Permissions'
 import ViewPermission from './viewPermission'
+import { useToast } from '../../../hooks/toastProvider'
 
 const ROLES = ['Node Maintainer', 'Page Maintainer', 'Josh User']
 
@@ -46,6 +46,7 @@ const GRANT_SUCCESS = 201
 
 function UserPermissionManagement ({ activeSpecialNode }) {
   const classes = useStyles()
+  const { generateToast } = useToast()
 
   const [searchName, setsearchName] = useState('')
   const [selectedName, setSelectedName] = useState()
@@ -71,7 +72,6 @@ function UserPermissionManagement ({ activeSpecialNode }) {
   // Grant Request states
   const [grantStatus, setGrantStatus] = useState(GRANT_SUCCESS)
   const [grantLoading, setGrantLoading] = useState(false)
-  const [showToast, setShowToast] = useState(false)
 
   // Manage Permission
   const [selectedPage, setSelectedPage] = useState({})
@@ -304,17 +304,21 @@ function UserPermissionManagement ({ activeSpecialNode }) {
       addUserPermission(data, status => {
         setGrantStatus(status)
         setGrantLoading(false)
-        setShowToast(true)
+        showToast(status)
         handleReset()
       })
     )
   }
 
-  const vertical = 'center'
-  const horizontal = 'center'
-
-  const handleCloseToast = () => {
-    setShowToast(false)
+  const showToast = status => {
+    switch (status) {
+      case GRANT_SUCCESS:
+        generateToast('success', 'Permission Granted Successfully')
+        break
+      default:
+        generateToast('error', 'Permission Grant Failed')
+        break
+    }
   }
 
   const handleViewAccess = () => {
@@ -339,33 +343,6 @@ function UserPermissionManagement ({ activeSpecialNode }) {
         pk: selectedFolder.id
       }
       dispatch(getNodePermission(data))
-    }
-  }
-
-  const Alert = props => {
-    switch (grantStatus) {
-      case GRANT_SUCCESS:
-        return (
-          <MuiAlert
-            onClose={handleCloseToast}
-            severity='success'
-            elevation={6}
-            variant='filled'
-          >
-            Permission Granted Successfully
-          </MuiAlert>
-        )
-      default:
-        return (
-          <MuiAlert
-            onClose={handleCloseToast}
-            severity='error'
-            elevation={6}
-            variant='filled'
-          >
-            Permission Grant Failed
-          </MuiAlert>
-        )
     }
   }
 
@@ -681,16 +658,6 @@ function UserPermissionManagement ({ activeSpecialNode }) {
             </Box>
           </Box>
         )}
-
-        <Snackbar
-          anchorOrigin={{ vertical, horizontal }}
-          open={showToast}
-          autoHideDuration={3000}
-          onClose={handleCloseToast}
-        >
-          <Alert onClose={handleCloseToast} />
-        </Snackbar>
-
         <StyledButtonGroup>
           <StyledButton variant='outlined' onClick={handleReset}>
             Reset

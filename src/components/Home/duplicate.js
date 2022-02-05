@@ -2,8 +2,6 @@ import React, { useState } from 'react'
 import { useStyles } from './index.module.css'
 import { useDispatch, useSelector } from 'react-redux'
 import CloseIcon from '@material-ui/icons/Close'
-import MuiAlert from '@material-ui/lab/Alert'
-
 import {
   Box,
   Dialog,
@@ -17,8 +15,11 @@ import DuplicateIcon from '../../../public/assets/icons/duplicate.svg'
 import { setNodeData } from '../../../redux/actions/Home'
 import { StyledButton } from '../../../styles/button.module.css'
 import { duplicatePage } from '../../../redux/actions/Home'
+import { useToast } from '../../hooks/toastProvider'
+
 export default function DuplicatePageModal (props) {
   const classes = useStyles()
+  const { generateToast } = useToast()
 
   const dispatch = useDispatch()
   const [duplicateNodeTitle, setDuplicateNodeTitle] = useState('')
@@ -33,7 +34,7 @@ export default function DuplicatePageModal (props) {
           setCreateState(res.status)
           setCreateMsg(res.data)
           setCreateLoading(false)
-          setShowToast(true)
+          showToast(res)
         })
       )
     }
@@ -53,52 +54,20 @@ export default function DuplicatePageModal (props) {
   const [createLoading, setCreateLoading] = useState(false)
   const [createState, setCreateState] = useState(CREATE_SUCCESS)
   const [createMsg, setCreateMsg] = useState('')
-  const [showToast, setShowToast] = useState(false)
-  const vertical = 'top'
-  const horizontal = 'center'
 
-  function Alert (props) {
-    switch (createState) {
+  const showToast = res => {
+    switch (res.status) {
       case CREATE_SUCCESS:
-        return (
-          <MuiAlert
-            onClose={handleSnackbarClose}
-            severity='success'
-            elevation={6}
-            variant='filled'
-          >
-            Page Duplicated successfully
-          </MuiAlert>
-        )
+        generateToast('success', 'Page Duplicated successfully')
+        break
       default:
-        if (createMsg['msg'] === '' || createMsg['msg'] === undefined) {
-          return (
-            <MuiAlert
-              onClose={handleSnackbarClose}
-              severity='error'
-              elevation={6}
-              variant='filled'
-            >
-              Page Duplication failed
-            </MuiAlert>
-          )
+        if (res.data.msg === '' || res.data.msg === undefined) {
+          generateToast('error', 'Page Duplication failed')
         } else {
-          return (
-            <MuiAlert
-              onClose={handleSnackbarClose}
-              severity='error'
-              elevation={6}
-              variant='filled'
-            >
-              {createMsg['msg']}
-            </MuiAlert>
-          )
+          generateToast('error', res.data.msg)
         }
+        break
     }
-  }
-
-  const handleSnackbarClose = () => {
-    setShowToast(false)
   }
 
   return (
@@ -152,14 +121,6 @@ export default function DuplicatePageModal (props) {
           </Box>
         </Box>
       </Dialog>
-      <Snackbar
-        anchorOrigin={{ vertical, horizontal }}
-        open={showToast}
-        autoHideDuration={3000}
-        onClose={handleSnackbarClose}
-      >
-        <Alert onClose={handleSnackbarClose} />
-      </Snackbar>
     </>
   )
 }

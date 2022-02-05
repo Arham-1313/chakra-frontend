@@ -11,9 +11,6 @@ import useStyles from './index.css'
 import IconButton from '@material-ui/core/IconButton'
 import Dialog from '@material-ui/core/Dialog'
 import Autocomplete from '@material-ui/lab/Autocomplete'
-import MuiAlert from '@material-ui/lab/Alert'
-import { Snackbar } from '@material-ui/core'
-
 import { getUserSearchAPIUrl } from '../../../urls'
 import { StyledButton } from '../../../styles/button.module.css'
 import { useDispatch, useSelector } from 'react-redux'
@@ -23,9 +20,12 @@ import {
   getTemplates
 } from '../../../redux/actions/Home'
 import { apiClient } from '../../utils/apiClient'
+import { useToast } from '../../hooks/toastProvider'
 
 export default function AddPageModal () {
   const styles = useStyles()
+  const { generateToast } = useToast()
+
   const [personName, setPersonName] = useState()
   const [parentNode, setParentNode] = useState('')
   const [title, setTitle] = useState('')
@@ -40,10 +40,6 @@ export default function AddPageModal () {
   const [createLoading, setCreateLoading] = useState(false)
   const [createState, setCreateState] = useState(CREATE_SUCCESS)
   const [createMsg, setCreateMsg] = useState('')
-  const [showToast, setShowToast] = useState(false)
-
-  const vertical = 'top'
-  const horizontal = 'center'
 
   const dispatch = useDispatch()
   const handleSearchRequest = () => {
@@ -93,49 +89,21 @@ export default function AddPageModal () {
     setOpen(false)
   }
 
-  function Alert () {
-    switch (createState) {
+  const showToast = res => {
+    switch (res.status) {
       case CREATE_SUCCESS:
-        return (
-          <MuiAlert
-            onClose={handleSnackbarClose}
-            severity='success'
-            elevation={6}
-            variant='filled'
-          >
-            Created Page successfully
-          </MuiAlert>
-        )
+        generateToast('success', 'Created Page successfully')
+        break
       default:
-        if (createMsg.msg === '' || createMsg.msg === undefined) {
-          return (
-            <MuiAlert
-              onClose={handleSnackbarClose}
-              severity='error'
-              elevation={6}
-              variant='filled'
-            >
-              Create Page failed
-            </MuiAlert>
-          )
+        if (res.data.msg === '' || res.data.msg === undefined) {
+          generateToast('error', 'Create Page failed')
         } else {
-          return (
-            <MuiAlert
-              onClose={handleSnackbarClose}
-              severity='error'
-              elevation={6}
-              variant='filled'
-            >
-              {createMsg.msg}
-            </MuiAlert>
-          )
+          generateToast('error', res.data.msg)
         }
+        break
     }
   }
 
-  const handleSnackbarClose = () => {
-    setShowToast(false)
-  }
   const handleSubmit = () => {
     const data = {
       title: title,
@@ -150,7 +118,7 @@ export default function AddPageModal () {
         setCreateState(res.status)
         setCreateMsg(res.data)
         setCreateLoading(false)
-        setShowToast(true)
+        showToast(res)
       })
     )
   }
@@ -351,14 +319,6 @@ export default function AddPageModal () {
           </Box>
         </Box>
       </Dialog>
-      <Snackbar
-        anchorOrigin={{ vertical, horizontal }}
-        open={showToast}
-        autoHideDuration={3000}
-        onClose={handleSnackbarClose}
-      >
-        <Alert onClose={handleSnackbarClose} />
-      </Snackbar>
     </Box>
   )
 }
