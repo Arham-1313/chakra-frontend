@@ -8,6 +8,7 @@ import commonReducer from './Common'
 import fileReducer from './fileReducer'
 import itemReducer from './itemReducer'
 import folderReducer from './folderReducer'
+import menuReducer from './Menu'
 
 const reducers = {
   login: LoginReducer,
@@ -18,7 +19,8 @@ const reducers = {
   common: commonReducer,
   files: fileReducer,
   folders: folderReducer,
-  items: itemReducer
+  items: itemReducer,
+  menu: menuReducer
 }
 
 export default combineReducers(reducers)

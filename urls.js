@@ -135,6 +135,16 @@ export const deletePermissionAPIUrl = pk => {
   return `${BaseChakraAuthAPIUrl()}/user_permissions/${pk}`
 }
 
+// Menu URLs
+
+export const getAllMenusAPIUrl = () => {
+  return `${BaseGeneratorAPIUrl()}/menu/`
+}
+
+export const getMenuAPIUrl = id => {
+  return `${BaseGeneratorAPIUrl()}/menu/${id}`
+}
+
 // Backend
 export const FILE_APIS = {
   fileItem: '/api/filemanager/files',

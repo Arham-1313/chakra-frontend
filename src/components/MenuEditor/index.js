@@ -9,7 +9,7 @@ import {
   TextField,
   Typography
 } from '@material-ui/core'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { StyledButton } from '../../../styles/button.module.css'
 import {
   StyledTypographyDark,
@@ -20,71 +20,275 @@ import DeleteIcon from '../../../public/assets/icons/delete.svg'
 import EditIcon from '../../../public/assets/icons/edit.svg'
 import { colors } from '../../../styles/colors.module.css'
 import SaveIcon from '@material-ui/icons/Save'
-
-const ITEMS = [
-  {
-    title: 'Faculty',
-    link: 'https://iitr.ac.in/department/faculty'
-  },
-  {
-    title: 'Students',
-    link: 'iitr.ac.in/departments/students'
-  },
-  {
-    title: 'Alumni',
-    link: 'iitr.ac.in/departments/students'
-  }
-]
+import { useDispatch, useSelector } from 'react-redux'
+import { getAllMenus, getMenu, updateMenu } from '../../../redux/actions/Menu'
+import { useToast } from '../../hooks/toastProvider'
 
 export default function MenuEditor () {
   const classes = useStyles()
+  const dispatch = useDispatch()
+  const { generateToast } = useToast()
+  const menuStore = useSelector(state => state.menu)
 
-  const [specialNode, setSpecialNode] = useState('')
+  const [availableMenus, setAvailableMenus] = useState([])
+  const [specialNode, setSpecialNode] = useState({})
+  const [menu, setMenu] = useState({})
+
+  const [availableNodes, setAvailableNodes] = useState([])
   const [parentNode, setParentNode] = useState('')
+  const [selectedNode, setSelectedNode] = useState({ node: '', subNode: '' })
+
+  const [menuItems, setMenuItems] = useState([])
+
   const [editItem, setEditItem] = useState()
-  const [editedNode, setEditedNode] = useState({ title: '', link: '' })
-  const [newNode, setNewNode] = useState({ title: '', link: '' })
+  const [editedNode, setEditedNode] = useState({
+    title: '',
+    link: '',
+    orig_title: ''
+  })
+  const [newNode, setNewNode] = useState({
+    title: '',
+    link: ''
+  })
 
   const handleSpecialNodeChange = e => {
+    setEditItem()
     setSpecialNode(e.target.value)
   }
 
   const handleParentNodeChange = e => {
-    setParentNode(e.target.value)
+    let node = e.target.value
+    setEditItem()
+    setParentNode(node)
+    setMenuItems([])
+    if (node !== '') {
+      setSelectedNode({ node: node.split('/')[0], subNode: node.split('/')[1] })
+    }
   }
 
   const handleEdit = title => {
     if (editItem) {
-      let oldIndex = ITEMS.findIndex(item => item.title === editItem)
+      let oldIndex = menuItems.findIndex(item => item.title === editItem)
       handleSave(oldIndex)
     }
-    let currIndex = ITEMS.findIndex(item => item.title === title)
+    let currIndex = menuItems.findIndex(item => item.title === title)
     setEditItem(title)
     setEditedNode({
       ...editedNode,
-      title: ITEMS[currIndex].title,
-      link: ITEMS[currIndex].link
+      title: menuItems[currIndex].title,
+      link: menuItems[currIndex].link,
+      orig_title: menuItems[currIndex].orig_title
     })
   }
 
   const handleSave = index => {
-    ITEMS[index].title = editedNode.title
-    ITEMS[index].link = editedNode.link
+    if (menuItems[index]) {
+      menuItems[index].title = editedNode.title
+      menuItems[index].link = editedNode.link
+      menuItems[index].orig_title = editedNode.orig_title
+    }
     setEditItem()
+    handleUpdate()
+  }
+
+  const handleDelete = async title => {
+    let updatedMenuItems = await menuItems.filter(item => {
+      return item.title !== title
+    })
+    setMenuItems(updatedMenuItems)
+    handleUpdate(updatedMenuItems)
   }
 
   const handleCreate = () => {
-    console.log(newNode)
+    setEditItem()
+    if (newNode.title === '' || newNode.link === '') return
+    let isTitleAvailable = true
+    menuItems.map(item => {
+      if (item.title === newNode.title) {
+        isTitleAvailable = false
+        generateToast('error', 'Node with same name already exists')
+        return
+      }
+    })
+    if (isTitleAvailable) {
+      menuItems.push({ ...newNode, orig_title: newNode.title })
+      setNewNode({ title: '', link: '' })
+      handleUpdate()
+    }
+  }
+
+  const handleUpdate = (updatedMenuItems = menuItems) => {
+    menuItems = updatedMenuItems
+    // console.log('selectedNode', selectedNode)
+    // console.log('menu', menu)
+    // console.log('menuItems', menuItems)
+    if (menuItems.length === 0 || menu === {}) return
+    if (
+      selectedNode.node !== '' &&
+      selectedNode.subNode !== '' &&
+      selectedNode.subNode !== undefined
+    ) {
+      let updatedMenu = menu
+      let rootIndex = menuItems.findIndex(
+        item => item.title === selectedNode.subNode
+      )
+      let subMenu =
+        updatedMenu.menu[selectedNode.node].sub_menu[selectedNode.subNode]
+      subMenu.link = menuItems[rootIndex].link
+      let newObj = {}
+
+      for (var i = 0; i < menuItems.length; i++) {
+        if (i === rootIndex) continue
+        if (subMenu.sub_menu && subMenu.sub_menu[menuItems[i].orig_title]) {
+          newObj[menuItems[i].title] = {
+            ...subMenu.sub_menu[menuItems[i].orig_title],
+            link: menuItems[i].link
+          }
+        } else {
+          newObj[menuItems[i].title] = { link: menuItems[i].link }
+        }
+      }
+      subMenu.sub_menu = newObj
+      dispatch(
+        updateMenu(menu.id, updatedMenu.menu, status => {
+          // console.log('SubMenu updated', status, updatedMenu)
+          if (status === 200) generateToast('success', 'Menu updated')
+          else generateToast('error', 'Menu updation failed')
+        })
+      )
+    } else if (selectedNode.node !== '' && selectedNode.node !== undefined) {
+      let updatedMenu = menu
+      let rootIndex = menuItems.findIndex(
+        item => item.title === selectedNode.node
+      )
+      let tMenu = updatedMenu.menu[selectedNode.node]
+      tMenu.link = menuItems[rootIndex].link
+      let newObj = {}
+      for (var i = 0; i < menuItems.length; i++) {
+        if (i === rootIndex) continue
+        if (tMenu.sub_menu[menuItems[i].orig_title]) {
+          newObj[menuItems[i].title] = {
+            ...tMenu.sub_menu[menuItems[i].orig_title],
+            link: menuItems[i].link
+          }
+        } else {
+          newObj[menuItems[i].title] = { link: menuItems[i].link, sub_menu: {} }
+        }
+      }
+      tMenu.sub_menu = newObj
+      dispatch(
+        updateMenu(menu.id, updatedMenu.menu, status => {
+          // console.log('Menu updated', status, updatedMenu)
+          if (status === 200) generateToast('success', 'Menu updated')
+          else generateToast('error', 'Menu updation failed')
+        })
+      )
+    }
+  }
+
+  useEffect(() => {
+    dispatch(
+      getAllMenus(status => {
+        // console.log(status)
+      })
+    )
+  }, [])
+
+  useEffect(() => {
+    setAvailableNodes([])
+    if (specialNode.id) {
+      dispatch(
+        getMenu(specialNode.id, status => {
+          // console.log(status)
+        })
+      )
+    }
+  }, [specialNode])
+
+  useEffect(() => {
+    // console.log('menuStore', menuStore)
+    if (menuStore) {
+      if (menuStore.availableMenus.length > 0) {
+        setAvailableMenus(menuStore.availableMenus)
+      }
+      if (menuStore.menu !== {} || menuStore.menu !== undefined) {
+        setMenu(menuStore.menu)
+        let updatedMenu = menuStore.menu.menu
+        let updatedNodes = []
+        if (updatedMenu) {
+          const keys = Object.keys(updatedMenu)
+          for (let i = 0; i < keys.length; i++) {
+            const key = keys[i]
+            updatedNodes.push(key)
+            let subMenu = updatedMenu[key].sub_menu
+            const subKeys = Object.keys(subMenu)
+            for (let j = 0; j < subKeys.length; j++) {
+              const subKey = subKeys[j]
+              updatedNodes.push(`${key}/${subKey}`)
+              if (subMenu[subKey].sub_menu) {
+              }
+            }
+          }
+          setAvailableNodes(updatedNodes)
+        }
+      }
+    }
+  }, [menuStore])
+
+  const handleViewItems = () => {
+    if (
+      selectedNode.node !== '' &&
+      selectedNode.subNode !== '' &&
+      selectedNode.subNode !== undefined
+    ) {
+      let updatedItems = []
+      let node = menu.menu[selectedNode.node].sub_menu[selectedNode.subNode]
+      updatedItems.push({
+        title: selectedNode.subNode,
+        link: node.link,
+        orig_title: selectedNode.subNode
+      })
+      if (node.sub_menu) {
+        const keys = Object.keys(node.sub_menu)
+        for (let i = 0; i < keys.length; i++) {
+          let key = keys[i]
+          let link = node.sub_menu[key].link
+          updatedItems.push({ title: key, link: link, orig_title: key })
+        }
+      }
+      setMenuItems(updatedItems)
+    } else if (selectedNode.node !== '') {
+      let updatedItems = []
+      let node = menu.menu[selectedNode.node]
+      updatedItems.push({
+        title: selectedNode.node,
+        link: node.link,
+        orig_title: selectedNode.node
+      })
+      if (node.sub_menu) {
+        const keys = Object.keys(node.sub_menu)
+        for (let i = 0; i < keys.length; i++) {
+          let key = keys[i]
+          let link = node.sub_menu[key].link
+          updatedItems.push({ title: key, link: link, orig_title: key })
+        }
+      }
+      setMenuItems(updatedItems)
+    }
   }
 
   const renderMenuItems = props => {
     return (
       <Box className={classes.menuItems}>
         <Grid container spacing={1}>
-          {ITEMS.map((item, index) => (
+          {menuItems.map((item, index) => (
             <React.Fragment key={item.id}>
               <Grid item xs={5}>
-                {item.title === editItem ? (
+                {item.title === editItem &&
+                (selectedNode.subNode !== '' &&
+                selectedNode.subNode !== undefined
+                  ? item.title !== selectedNode.subNode
+                  : item.title !== selectedNode.node) ? (
                   <FormControl variant='outlined' style={{ width: '80%' }}>
                     <TextField
                       className={classes.editField}
@@ -125,13 +329,27 @@ export default function MenuEditor () {
               </Grid>
               <Grid item xs={1}>
                 {item.title === editItem ? (
-                  <SaveIcon onClick={e => handleSave(index)} />
+                  <SaveIcon
+                    style={{ cursor: 'pointer' }}
+                    onClick={e => handleSave(index)}
+                  />
                 ) : (
-                  <EditIcon onClick={() => handleEdit(item.title)} />
+                  <EditIcon
+                    style={{ cursor: 'pointer' }}
+                    onClick={() => handleEdit(item.title)}
+                  />
                 )}
               </Grid>
               <Grid item xs={1}>
-                <DeleteIcon />
+                {(selectedNode.subNode !== '' &&
+                selectedNode.subNode !== undefined
+                  ? item.title !== selectedNode.subNode
+                  : item.title !== selectedNode.node) && (
+                  <DeleteIcon
+                    style={{ cursor: 'pointer' }}
+                    onClick={() => handleDelete(item.title)}
+                  />
+                )}
               </Grid>
             </React.Fragment>
           ))}
@@ -139,17 +357,22 @@ export default function MenuEditor () {
         <Box className={classes.createNodeBox}>
           <TextField
             className={classes.textField}
-            id='outlined-basic'
+            id='filled-basic'
             label='Enter the node you wish to add within:'
-            variant='outlined'
-            onChange={e => setNewNode({ ...newNode, title: e.target.value })}
+            variant='filled'
+            onChange={e =>
+              setNewNode({
+                ...newNode,
+                title: e.target.value
+              })
+            }
             value={newNode.title}
           />
           <TextField
             className={classes.textField}
-            id='outlined-basic'
+            id='filled-basic'
             label='The corresponding URL:'
-            variant='outlined'
+            variant='filled'
             onChange={e => setNewNode({ ...newNode, link: e.target.value })}
             value={newNode.link}
           />
@@ -173,15 +396,15 @@ export default function MenuEditor () {
         <FormControl variant='outlined' className={classes.formControl}>
           <InputLabel>{label}</InputLabel>
           <Select
-            defaultValue='Node Maintainer'
+            defaultValue=''
             value={value}
             onChange={handleChange}
             label={label}
           >
-            {options.map((role, index) => {
+            {options.map((menu, index) => {
               return (
-                <MenuItem key={index} value={role}>
-                  {role}
+                <MenuItem key={index} value={menu}>
+                  {options === availableMenus ? menu.folder : menu}
                 </MenuItem>
               )
             })}
@@ -198,34 +421,23 @@ export default function MenuEditor () {
       </StyledTypographyDark>
       {renderSelect(
         'Select Special Node to edit within: ',
-        ['A', 'B'],
-        specialNode,
+        availableMenus,
+        specialNode.folder,
         handleSpecialNodeChange
       )}
       {renderSelect(
         'Select the parent node to modify: ',
-        ['A', 'B'],
+        availableNodes,
         parentNode,
         handleParentNodeChange
       )}
       <Box>
-        <StyledButton variant='contained'>View menu items</StyledButton>
+        <StyledButton variant='contained' onClick={handleViewItems}>
+          View menu items
+        </StyledButton>
       </Box>
       <Divider style={{ marginTop: '20px' }} />
-      {renderMenuItems([
-        {
-          title: 'Faculty',
-          link: 'https://iitr.ac.in/department/faculty'
-        },
-        {
-          title: 'Students',
-          link: 'iitr.ac.in/departments/students'
-        },
-        {
-          title: 'Alumni',
-          link: 'iitr.ac.in/departments/students'
-        }
-      ])}
+      {renderMenuItems()}
     </Box>
   )
 }

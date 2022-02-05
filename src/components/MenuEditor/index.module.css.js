@@ -75,10 +75,16 @@ export const useStyles = makeStyles({
       width: '100%'
     },
     '& .MuiInputLabel-outlined.MuiInputLabel-shrink': {
-      transform: 'translate(14px, 2px) scale(0.75) !important'
+      transform: 'translate(11px, 2px) scale(0.75) !important'
     },
     '& .MuiSelect-outlined.MuiSelect-outlined': {
       transform: 'translate(0px, 5px)'
+    },
+    '& .MuiFilledInput-underline:before': {
+      borderBottom: 'none'
+    },
+    '& .MuiFilledInput-underline:after': {
+      borderBottom: 'none'
     }
   },
   editField: {

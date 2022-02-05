@@ -34,3 +34,8 @@ export const GET_ROOT_NODES = 'GET ROOT NODES'
 export const SET_ACTIVE_NODE = 'SET ACTIVE NODE'
 export const GET_NODE_DATA = 'GET NODE DATA'
 export const SET_ACTIVE_NODE_DATA = 'SET ACTIVE NODE DATA'
+
+export const GET_ALL_MENUS = 'GET ALL MENUS'
+export const GET_MENU = 'GET MENU'
+export const UPDATE_MENU = 'UPDATE MENU'
+export const RESET_MENU = 'RESET MENU'
