@@ -25,12 +25,6 @@ const menuReducer = (state = initialState, action) => {
         menu: action.payload
       }
       break
-    case RESET_MENU:
-      return {
-        ...state,
-        menu: {}
-      }
-      break
     default:
       return state
       break

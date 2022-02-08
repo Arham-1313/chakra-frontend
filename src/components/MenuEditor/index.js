@@ -6,8 +6,7 @@ import {
   InputLabel,
   MenuItem,
   Select,
-  TextField,
-  Typography
+  TextField
 } from '@material-ui/core'
 import React, { useEffect, useState } from 'react'
 import { StyledButton } from '../../../styles/button.module.css'
@@ -21,7 +20,12 @@ import EditIcon from '../../../public/assets/icons/edit.svg'
 import { colors } from '../../../styles/colors.module.css'
 import SaveIcon from '@material-ui/icons/Save'
 import { useDispatch, useSelector } from 'react-redux'
-import { getAllMenus, getMenu, updateMenu } from '../../../redux/actions/Menu'
+import {
+  getAllMenus,
+  getMenu,
+  resetMenu,
+  updateMenu
+} from '../../../redux/actions/Menu'
 import { useToast } from '../../hooks/toastProvider'
 
 export default function MenuEditor () {
@@ -30,14 +34,9 @@ export default function MenuEditor () {
   const { generateToast } = useToast()
   const menuStore = useSelector(state => state.menu)
 
-  const [availableMenus, setAvailableMenus] = useState([])
   const [specialNode, setSpecialNode] = useState({})
-  const [menu, setMenu] = useState({})
-
   const [availableNodes, setAvailableNodes] = useState([])
-  const [parentNode, setParentNode] = useState('')
   const [selectedNode, setSelectedNode] = useState({ node: '', subNode: '' })
-
   const [menuItems, setMenuItems] = useState([])
 
   const [editItem, setEditItem] = useState()
@@ -54,12 +53,24 @@ export default function MenuEditor () {
   const handleSpecialNodeChange = e => {
     setEditItem()
     setSpecialNode(e.target.value)
+    setAvailableNodes([])
+    setSelectedNode({ node: '', subNode: '' })
+    setMenuItems([])
+    setEditedNode({
+      title: '',
+      link: '',
+      orig_title: ''
+    })
+    setNewNode({
+      title: '',
+      link: ''
+    })
+    dispatch(resetMenu())
   }
 
   const handleParentNodeChange = e => {
     let node = e.target.value
     setEditItem()
-    setParentNode(node)
     setMenuItems([])
     if (node !== '') {
       setSelectedNode({ node: node.split('/')[0], subNode: node.split('/')[1] })
@@ -67,10 +78,7 @@ export default function MenuEditor () {
   }
 
   const handleEdit = title => {
-    if (editItem) {
-      let oldIndex = menuItems.findIndex(item => item.title === editItem)
-      handleSave(oldIndex)
-    }
+    setEditItem()
     let currIndex = menuItems.findIndex(item => item.title === title)
     setEditItem(title)
     setEditedNode({
@@ -119,100 +127,64 @@ export default function MenuEditor () {
 
   const handleUpdate = (updatedMenuItems = menuItems) => {
     menuItems = updatedMenuItems
-    // console.log('selectedNode', selectedNode)
-    // console.log('menu', menu)
-    // console.log('menuItems', menuItems)
-    if (menuItems.length === 0 || menu === {}) return
+    if (menuItems.length === 0 || menuStore.menu === {}) return
+    let updatedMenu = menuStore.menu
+    let rootIndex
+    let subMenu = {}
     if (
       selectedNode.node !== '' &&
       selectedNode.subNode !== '' &&
       selectedNode.subNode !== undefined
     ) {
-      let updatedMenu = menu
-      let rootIndex = menuItems.findIndex(
+      rootIndex = menuItems.findIndex(
         item => item.title === selectedNode.subNode
       )
-      let subMenu =
+      subMenu =
         updatedMenu.menu[selectedNode.node].sub_menu[selectedNode.subNode]
       subMenu.link = menuItems[rootIndex].link
-      let newObj = {}
-
-      for (var i = 0; i < menuItems.length; i++) {
-        if (i === rootIndex) continue
-        if (subMenu.sub_menu && subMenu.sub_menu[menuItems[i].orig_title]) {
-          newObj[menuItems[i].title] = {
-            ...subMenu.sub_menu[menuItems[i].orig_title],
-            link: menuItems[i].link
-          }
-        } else {
-          newObj[menuItems[i].title] = { link: menuItems[i].link }
-        }
-      }
-      subMenu.sub_menu = newObj
-      dispatch(
-        updateMenu(menu.id, updatedMenu.menu, status => {
-          // console.log('SubMenu updated', status, updatedMenu)
-          if (status === 200) generateToast('success', 'Menu updated')
-          else generateToast('error', 'Menu updation failed')
-        })
-      )
     } else if (selectedNode.node !== '' && selectedNode.node !== undefined) {
-      let updatedMenu = menu
-      let rootIndex = menuItems.findIndex(
+      rootIndex = menuItems.findIndex(
         item => item.title === selectedNode.node
       )
-      let tMenu = updatedMenu.menu[selectedNode.node]
-      tMenu.link = menuItems[rootIndex].link
-      let newObj = {}
-      for (var i = 0; i < menuItems.length; i++) {
-        if (i === rootIndex) continue
-        if (tMenu.sub_menu[menuItems[i].orig_title]) {
-          newObj[menuItems[i].title] = {
-            ...tMenu.sub_menu[menuItems[i].orig_title],
-            link: menuItems[i].link
-          }
-        } else {
-          newObj[menuItems[i].title] = { link: menuItems[i].link, sub_menu: {} }
-        }
-      }
-      tMenu.sub_menu = newObj
-      dispatch(
-        updateMenu(menu.id, updatedMenu.menu, status => {
-          // console.log('Menu updated', status, updatedMenu)
-          if (status === 200) generateToast('success', 'Menu updated')
-          else generateToast('error', 'Menu updation failed')
-        })
-      )
+      subMenu = updatedMenu.menu[selectedNode.node]
+      subMenu.link = menuItems[rootIndex].link
     }
+    let newObj = {}
+
+    for (var i = 0; i < menuItems.length; i++) {
+      if (i === rootIndex) continue
+      if (subMenu.sub_menu && subMenu.sub_menu[menuItems[i].orig_title]) {
+        newObj[menuItems[i].title] = {
+          ...subMenu.sub_menu[menuItems[i].orig_title],
+          link: menuItems[i].link
+        }
+      } else {
+        newObj[menuItems[i].title] = { link: menuItems[i].link }
+      }
+    }
+    subMenu.sub_menu = newObj
+    dispatch(
+      updateMenu(menuStore.menu.id, updatedMenu.menu, status => {
+        if (status === 200) generateToast('success', 'Menu updated')
+        else generateToast('error', 'Menu updation failed')
+      })
+    )
   }
 
   useEffect(() => {
-    dispatch(
-      getAllMenus(status => {
-        // console.log(status)
-      })
-    )
+    dispatch(getAllMenus(() => {}))
   }, [])
 
   useEffect(() => {
     setAvailableNodes([])
     if (specialNode.id) {
-      dispatch(
-        getMenu(specialNode.id, status => {
-          // console.log(status)
-        })
-      )
+      dispatch(getMenu(specialNode.id, () => {}))
     }
   }, [specialNode])
 
   useEffect(() => {
-    // console.log('menuStore', menuStore)
     if (menuStore) {
-      if (menuStore.availableMenus.length > 0) {
-        setAvailableMenus(menuStore.availableMenus)
-      }
       if (menuStore.menu !== {} || menuStore.menu !== undefined) {
-        setMenu(menuStore.menu)
         let updatedMenu = menuStore.menu.menu
         let updatedNodes = []
         if (updatedMenu) {
@@ -236,45 +208,37 @@ export default function MenuEditor () {
   }, [menuStore])
 
   const handleViewItems = () => {
+    let updatedItems = []
+    let node = {}
     if (
       selectedNode.node !== '' &&
       selectedNode.subNode !== '' &&
       selectedNode.subNode !== undefined
     ) {
-      let updatedItems = []
-      let node = menu.menu[selectedNode.node].sub_menu[selectedNode.subNode]
+      node =
+        menuStore.menu.menu[selectedNode.node].sub_menu[selectedNode.subNode]
       updatedItems.push({
         title: selectedNode.subNode,
         link: node.link,
         orig_title: selectedNode.subNode
       })
-      if (node.sub_menu) {
-        const keys = Object.keys(node.sub_menu)
-        for (let i = 0; i < keys.length; i++) {
-          let key = keys[i]
-          let link = node.sub_menu[key].link
-          updatedItems.push({ title: key, link: link, orig_title: key })
-        }
-      }
-      setMenuItems(updatedItems)
     } else if (selectedNode.node !== '') {
-      let updatedItems = []
-      let node = menu.menu[selectedNode.node]
+      node = menuStore.menu.menu[selectedNode.node]
       updatedItems.push({
         title: selectedNode.node,
         link: node.link,
         orig_title: selectedNode.node
       })
-      if (node.sub_menu) {
-        const keys = Object.keys(node.sub_menu)
-        for (let i = 0; i < keys.length; i++) {
-          let key = keys[i]
-          let link = node.sub_menu[key].link
-          updatedItems.push({ title: key, link: link, orig_title: key })
-        }
-      }
-      setMenuItems(updatedItems)
     }
+    if (node.sub_menu) {
+      const keys = Object.keys(node.sub_menu)
+      for (let i = 0; i < keys.length; i++) {
+        let key = keys[i]
+        let link = node.sub_menu[key].link
+        updatedItems.push({ title: key, link: link, orig_title: key })
+      }
+    }
+    setMenuItems(updatedItems)
   }
 
   const renderMenuItems = props => {
@@ -401,10 +365,10 @@ export default function MenuEditor () {
             onChange={handleChange}
             label={label}
           >
-            {options.map((menu, index) => {
+            {options.map((item, index) => {
               return (
-                <MenuItem key={index} value={menu}>
-                  {options === availableMenus ? menu.folder : menu}
+                <MenuItem key={index} value={item}>
+                  {options === menuStore.availableMenus ? item.folder : item}
                 </MenuItem>
               )
             })}
@@ -421,14 +385,16 @@ export default function MenuEditor () {
       </StyledTypographyDark>
       {renderSelect(
         'Select Special Node to edit within: ',
-        availableMenus,
+        menuStore.availableMenus,
         specialNode.folder,
         handleSpecialNodeChange
       )}
       {renderSelect(
         'Select the parent node to modify: ',
         availableNodes,
-        parentNode,
+        selectedNode.subNode === undefined || selectedNode.subNode === ''
+          ? `${selectedNode.node}`
+          : `${selectedNode.node}/${selectedNode.subNode}`,
         handleParentNodeChange
       )}
       <Box>

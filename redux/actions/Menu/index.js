@@ -1,6 +1,6 @@
 import { apiClient } from '../../../src/utils/apiClient'
 import { getAllMenusAPIUrl, getMenuAPIUrl } from '../../../urls'
-import { GET_ALL_MENUS, GET_MENU, RESET_MENU, UPDATE_MENU } from '../../types'
+import { GET_ALL_MENUS, GET_MENU, UPDATE_MENU } from '../../types'
 
 const apiDispatch = (actionType = '', data) => {
   return {
@@ -9,7 +9,7 @@ const apiDispatch = (actionType = '', data) => {
   }
 }
 
-export const getAllMenus = callback => {
+export const getAllMenus = (callback = () => {}) => {
   return async dispatch => {
     try {
       const res = await apiClient.get(getAllMenusAPIUrl())
@@ -21,7 +21,7 @@ export const getAllMenus = callback => {
   }
 }
 
-export const getMenu = (id, callback) => {
+export const getMenu = (id, callback = () => {}) => {
   return async dispatch => {
     try {
       const res = await apiClient.get(getMenuAPIUrl(id))
@@ -47,10 +47,10 @@ export const updateMenu = (id, menu, callback = () => {}) => {
   }
 }
 
-export const resetMenu = callback => {
+export const resetMenu = (callback = () => {}) => {
   return async dispatch => {
     try {
-      dispatch(apiDispatch(RESET_MENU))
+      dispatch(apiDispatch(UPDATE_MENU, {}))
       callback(res.status)
     } catch (err) {
       callback(err)
