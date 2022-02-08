@@ -54,6 +54,7 @@ import NoticeList from '../../../../../public/assets/icons/component-icons/notic
 import AlumniList from '../../../../../public/assets/icons/component-icons/alumni_list.svg'
 import StudentList from '../../../../../public/assets/icons/component-icons/student_list.svg'
 import ProfilePlaceholder from '../../../../../public/assets/icons/component-icons/placeholder_card.svg'
+import GalleryIcon from '../../../../../public/assets/icons/component-icons/gallery.svg'
 import { useSelector, useDispatch } from 'react-redux'
 import { addChildComponentJSON, getActive } from '../utils'
 import clsx from 'clsx'
@@ -96,7 +97,8 @@ const ICON_LIST = [
   'Iframe',
   'TitleBar',
   'Table',
-  'Image'
+  'Image',
+  'Gallery'
 ]
 
 export function GetIcon (props) {
@@ -197,6 +199,8 @@ export function GetIcon (props) {
       return <TableIcon className={className} />
     case 'Image':
       return <ImageComponentIcon className={className} />
+    case 'Gallery':
+      return <GalleryIcon className={className} />
     default:
       return null
   }

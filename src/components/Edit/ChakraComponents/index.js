@@ -46,6 +46,7 @@ import {
 import { SliderEditForm } from './slider'
 import { FlexBoxEditForm } from './flexbox'
 import { CarouselEditForm } from './carousel'
+import { GalleryEditForm} from './gallery'
 import {
   FullWidthContainerEditForm,
   HalfWidthContainerEditForm,
@@ -204,6 +205,8 @@ function SelectFormType (props) {
         return <SliderEditForm pageId={props.pageId} data={componentData} />
       case 'Carousel':
         return <CarouselEditForm pageId={props.pageId} data={componentData} />
+      case 'Gallery':
+        return <GalleryEditForm pageId={props.pageId} data={componentData} />
       case 'Table':
         return <TableEditForm pageId={props.pageId} data={componentData} />
       case 'NormalAccordion':

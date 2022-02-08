@@ -33,7 +33,8 @@ export const components = {
       'FacultyList',
       'AlumniList',
       'StudentList',
-      'NoticeList'
+      'NoticeList',
+      'Gallery'
     ],
     optional_fields: {
       background: [
@@ -1103,6 +1104,13 @@ export const components = {
   Carousel: {
     dummy_json: {
       label: 'Carousel',
+      innerText: '',
+      children: [{ label: 'FluidImage', innerText: '', src: '#', alt: 'Alt' }]
+    }
+  },
+  Gallery: {
+    dummy_json: {
+      label: 'Gallery',
       innerText: '',
       children: [{ label: 'FluidImage', innerText: '', src: '#', alt: 'Alt' }]
     }
