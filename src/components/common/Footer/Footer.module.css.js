@@ -9,7 +9,8 @@ export const typography = {
 }
 export const footerImg = {
   ...typography,
-  color: colors.ns7
+  color: colors.ns7,
+  cursor: 'pointer'
 }
 
 const useStyles = makeStyles({

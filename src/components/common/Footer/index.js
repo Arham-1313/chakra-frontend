@@ -47,6 +47,9 @@ function Footer () {
           variant='h6'
           component='p'
           className={clsx(classes.footerImg, classes.typography)}
+          onClick={() =>
+            (window.location = 'mailto:img@iitr.ac.in')
+          }
         >
           Contact IMG
         </Typography>
