@@ -69,6 +69,10 @@ export const getTitle = props => {
   if (label !== props.label) {
     label = `${label} (${props.label})`
   }
+  // Trim the title if its too long
+  if (label.length >= 40) {
+    label = `${label.slice(0,32)}...`
+  }
   return <StyledTypographyDark>{label} </StyledTypographyDark>
 }
 
