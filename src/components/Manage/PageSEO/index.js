@@ -83,7 +83,7 @@ const PageSEO = ({ pid }) => {
     const body = pageJson.children.find(child => child.label === 'Body')
     if (body === undefined) return
     if (body.children[0]) {
-      const titleBox = body.children[1].children[0]
+      const titleBox = body.children[2].children[0]
       if (titleBox && titleBox.label === 'TitleBox') {
         titleBox.children[1].innerText = data.title
         titleBox.children[2].innerText = data.description
@@ -91,7 +91,7 @@ const PageSEO = ({ pid }) => {
         titleBox.children[0].children[
           titleBox.children[0].children.length - 1
         ].innerText = data.title
-        body.children[1].children[0] = titleBox
+        body.children[2].children[0] = titleBox
         pageJson.children[1] = body
       }
     }
