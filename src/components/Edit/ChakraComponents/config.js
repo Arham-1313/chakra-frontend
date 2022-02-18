@@ -34,7 +34,8 @@ export const components = {
       'AlumniList',
       'StudentList',
       'NoticeList',
-      'Gallery'
+      'Gallery',
+      'Image'
     ],
     optional_fields: {
       background: [
@@ -89,8 +90,13 @@ export const components = {
       'Slider',
       'Iframe',
       'Description',
+      'Lists',
+      'BasicList',
+      'BasicBlueList',
+      'BulletedList',
       'NumberedList',
-      'FlexBox'
+      'FlexBox',
+      'Image'
     ],
     fortysixty: [
       'TitleBar',
@@ -174,8 +180,13 @@ export const components = {
       'Description',
       'DescriptionCard',
       'DescriptionCardContainer',
+      'Lists',
+      'BasicList',
+      'BasicBlueList',
+      'BulletedList',
       'NumberedList',
-      'FlexBox'
+      'FlexBox',
+      'Image'
     ],
     eightytwenty: ['Cards', 'ContactCard'],
     twentyeighty: [
@@ -780,7 +791,9 @@ export const components = {
       'BasicList',
       'BasicBlueList',
       'BulletedList',
-      'PublicationList'
+      'PublicationList',
+      'Table',
+      'TitleBar'
     ],
     active_secondary: [
       'FlexBox',
@@ -792,7 +805,9 @@ export const components = {
       'BasicList',
       'BasicBlueList',
       'BulletedList',
-      'PublicationList'
+      'PublicationList',
+      'Table',
+      'TitleBar'
     ]
   },
   //Items added in Content hence same labels as
