@@ -1144,6 +1144,13 @@ export const components = {
         { label: 'TypographyText', innerText: '', type: 'section-heading' },
         { label: 'TextLink', innerText: '', link: '#' }
       ]
+    },
+    optional_fields: {
+      title_type: [
+        {key: 'section-heading', value: 'section-heading', label: 'Section Heading (h1)'},
+        {key: 'sub-heading', value: 'sub-heading', label: 'Sub Heading (h3)'},
+        {key: 'intro-text', value: 'intro-text', label: 'Intro Text (h5)'},
+      ]
     }
   },
   Iframe: {

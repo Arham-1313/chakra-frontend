@@ -2,8 +2,13 @@ import * as React from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 
 import useStyles from './ChakraComponent.module.css'
-import { TextEditField, FormHeader } from './editFormFields'
+import {
+  TextEditField,
+  FormHeader,
+  DropdownWithCaptionField
+} from './editFormFields'
 import { SaveButtonGroup } from './saveButtonGroup'
+import { components } from './config'
 
 export function TitleBarEditForm (props) {
   const classes = useStyles()
@@ -52,6 +57,20 @@ export function TitleBarEditForm (props) {
             rows={1}
             maxLength={80}
             value={data.children[0].innerText ? data.children[0].innerText : ''}
+          />
+          <DropdownWithCaptionField
+            fieldName='Select the type of Title'
+            label='Title type'
+            name='label'
+            menu={components.TitleBar.optional_fields.title_type}
+            onChange = {(e) => {
+              const newData = data
+              newData.children[0].type = e.target.value
+              setData({ ...newData })
+            }}
+            value={
+              data.children[0] ? data.children[0].type: components.TitleBar.optional_fields.title_type[0].value
+            }
           />
           <TextEditField
             name='link'
