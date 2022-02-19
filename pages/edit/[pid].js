@@ -39,7 +39,13 @@ export default function PageEditForm () {
   }, [router])
   useEffect(() => {
     if (pageId !== null) {
-      dispatch(getPageInfo(pageId))
+      dispatch(
+        getPageInfo(pageId, res => {
+          if (res.status && res.status === 404) {
+            router.push('/404', undefined, { shallow: true })
+          }
+        })
+      )
     }
   }, [pageId, dispatch])
 

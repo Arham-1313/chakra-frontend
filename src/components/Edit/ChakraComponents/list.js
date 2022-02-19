@@ -213,6 +213,12 @@ export function ListItemEditForm (props) {
     setData({ ...newData })
   }
 
+  const onChangeLink = e => {
+    const newData = data
+    newData.link = e.target.value
+    setData({ ...newData })
+  }
+
   React.useEffect(() => {
     if (props.data.children && props.data.children[0].label === 'Content') {
       setData({
@@ -236,7 +242,6 @@ export function ListItemEditForm (props) {
       })
     }
   }, [props.data, editStore])
-
   const dispatch = useDispatch()
 
   return (
@@ -255,6 +260,14 @@ export function ListItemEditForm (props) {
             size='small'
             rows={1}
             value={data.children[0].innerText ? data.children[0].innerText : ''}
+          />
+          <TextEditField
+            name='link'
+            onChange={onChangeLink}
+            fieldName='Link'
+            size='small'
+            rows={1}
+            value={data.link ? data.link : ''}
           />
           {data.children[1] && data.children[1] !== undefined && (
             <TextEditField

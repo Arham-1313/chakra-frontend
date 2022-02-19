@@ -1005,6 +1005,7 @@ export const components = {
             {
               label: 'ListItem',
               innerText: '',
+              link: '#',
               children: [
                 {
                   label: 'Content',
@@ -1043,6 +1044,7 @@ export const components = {
             {
               label: 'ListItem',
               innerText: '',
+              link: '#',
               children: [
                 {
                   label: 'TypographyText',
@@ -1151,9 +1153,13 @@ export const components = {
     },
     optional_fields: {
       title_type: [
-        {key: 'section-heading', value: 'section-heading', label: 'Section Heading (h1)'},
-        {key: 'sub-heading', value: 'sub-heading', label: 'Sub Heading (h3)'},
-        {key: 'intro-text', value: 'intro-text', label: 'Intro Text (h5)'},
+        {
+          key: 'section-heading',
+          value: 'section-heading',
+          label: 'Section Heading (h1)'
+        },
+        { key: 'sub-heading', value: 'sub-heading', label: 'Sub Heading (h3)' },
+        { key: 'intro-text', value: 'intro-text', label: 'Intro Text (h5)' }
       ]
     }
   },

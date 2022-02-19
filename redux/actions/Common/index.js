@@ -15,7 +15,8 @@ export const getPageInfo = (
         callback(res.data)
       })
       .catch(err => {
-        fallback(err)
+        callback(err.response)
+        // fallback(err)
       })
   }
 }
