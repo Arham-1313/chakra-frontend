@@ -924,7 +924,7 @@ export const components = {
           'Links',
           'ArrowLink',
           'TextLink',
-
+          'Table',
           'MultiButton'
         ]
       },
