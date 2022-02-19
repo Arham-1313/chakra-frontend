@@ -84,7 +84,8 @@ export const components = {
       'TextLink',
       'MultiButton',
       'NumberedList',
-      'NoticeList'
+      'NoticeList',
+      'Image'
     ],
     sixtyforty: [
       'TitleBar',
@@ -159,7 +160,8 @@ export const components = {
       'TextCard',
       'MultiButton',
       'NumberedList',
-      'NoticeList'
+      'NoticeList',
+      'Image'
     ],
     sixtyforty: [
       'TitleBar',
