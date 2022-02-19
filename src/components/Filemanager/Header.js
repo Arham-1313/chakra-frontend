@@ -19,7 +19,6 @@ const Header = () => {
   const currentFolder = useSelector(state => state.folders.selectedFolder)
   const dispatch = useDispatch()
   const { setShowEditModal } = useEditModal()
-
   const handleSubmit = e => {
     e.preventDefault()
     if (!checkFilesIfAlreadyExists(files, currentFolder.files, true)) {
