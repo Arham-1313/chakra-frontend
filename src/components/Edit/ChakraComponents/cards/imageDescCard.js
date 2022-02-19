@@ -30,7 +30,7 @@ export function ImageDescCardEditForm (props) {
 
   const onChangeLink = e => {
     const newData = data
-    newData.children[1].children[0][e.target.name] = e.target.value
+    newData.children[1].children[0].link = e.target.value
     setData({ ...newData })
   }
   React.useEffect(() => {
@@ -90,8 +90,6 @@ export function ImageDescCardEditForm (props) {
           <TextEditField
             value={
               data.children[1].children[0].link
-                ? data.children[1].children[0].link
-                : '#'
             }
             onChange={onChangeLink}
             maxLength={80}
