@@ -41,6 +41,23 @@ export const iconList = [
   { label: 'wellness', key: 'wellness', value: 'wellness' }
 ]
 
+export const bulletedIconList = [
+  { label: 'blue_arrow', key: 'blue_arrow', value: 'blue_arrow' },
+  { label: 'bulls_eye', key: 'bulls_eye', value: 'bulls_eye' },
+  { label: 'contact', key: 'contact', value: 'contact' },
+  { label: 'download', key: 'download', value: 'download' },
+  { label: 'dropdown', key: 'dropdown', value: 'dropdown' },
+  { label: 'email', key: 'email', value: 'email' },
+  { label: 'heart', key: 'heart', value: 'heart' },
+  { label: 'location', key: 'location', value: 'location' },
+  { label: 'microphone', key: 'microphone', value: 'microphone' },
+  { label: 'phone', key: 'phone', value: 'phone' },
+  { label: 'right_arrow', key: 'right_arrow', value: 'right_arrow' },
+  { label: 'search', key: 'search', value: 'search' },
+  { label: 'share', key: 'share', value: 'share' },
+  { label: 'up_arrow', key: 'up_arrow', value: 'up_arrow' },
+]
+
 export function IconEditForm (props) {
   const [data, setData] = React.useState({})
   const editStore = useSelector(state => state.edit)

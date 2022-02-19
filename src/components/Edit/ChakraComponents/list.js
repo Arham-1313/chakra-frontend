@@ -9,7 +9,7 @@ import {
 import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { SaveButtonGroup } from './saveButtonGroup'
-import { iconList } from './icon'
+import { bulletedIconList } from './icon'
 
 import { setPageJson } from '../../../../redux/actions/Edit'
 import { addChildComponentJSON } from './utils'
@@ -180,7 +180,7 @@ export function BulletedListEditForm (props) {
           name='data-icon'
           onChange={onChange}
           fieldName='Option select'
-          menu={iconList}
+          menu={bulletedIconList}
           value={data['data-icon']}
         />
       )}
