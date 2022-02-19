@@ -28,6 +28,7 @@ import {
   getPageMaintainers
 } from '../../redux/actions/Manage'
 import { getPageInfo } from '../../redux/actions/Common'
+import Component404 from '../../src/components/common/Component404'
 
 export default function Home () {
   const classes = useStyles()
@@ -36,6 +37,7 @@ export default function Home () {
   const router = useRouter()
   const pageInfo = useSelector(state => state.common.pageInfo)
   const [open, setOpen] = useState(false)
+  const [errorFetching, setErrorFetching] = useState(false)
 
   const loginStore = useSelector(state => state.login)
   const loginUser = () => {
@@ -66,7 +68,13 @@ export default function Home () {
       dispatch(getPageMaintainers(pid))
       dispatch(getPageFiles(pid))
       dispatch(getManagePageJson(pid, status => {}))
-      dispatch(getPageInfo(pid))
+      dispatch(
+        getPageInfo(pid, res => {
+          if (res.status && res.status === 404) {
+            setErrorFetching(true)
+          }
+        })
+      )
     }
   }, [pid, dispatch])
 
@@ -76,71 +84,78 @@ export default function Home () {
 
   return loginStore.loggedIn === true ? (
     <BasicLayout>
-      <Box style={{ padding: '40px 50px' }} className={classes.manageContainer}>
-        <Grid container>
-          <Grid item xs={12}>
-            <Box>
-              <Box
-                display='flex'
-                justifyContent='space-between'
-                className={classes.headerFlex}
-              >
-                <Box display='flex'>
-                  <span className={classes.headerIcon}>
-                    <LeftArrowIcon
-                      onClick={() => {
-                        router.back()
-                      }}
-                    />
-                  </span>
-                  {pageInfo && (
-                    <Box display='flex' flexDirection='column'>
-                      <Typography style={{ color: colors.ns8 }}>
-                        Maintain {pageInfo.title} page <br />
-                        <Typography
-                          style={{ color: colors.ns6, fontSize: '0.875rem' }}
-                        >
-                          Page description here mentioning what exactly the jist
-                          of the page is
-                        </Typography>
-                      </Typography>
-                    </Box>
-                  )}
-                </Box>
-                <Button
-                  className={classes.headerButton}
-                  variant='outlined'
-                  onClick={() => {
-                    setOpen(true)
-                  }}
+      {!errorFetching ? (
+        <Box
+          style={{ padding: '40px 50px' }}
+          className={classes.manageContainer}
+        >
+          <Grid container>
+            <Grid item xs={12}>
+              <Box>
+                <Box
+                  display='flex'
+                  justifyContent='space-between'
+                  className={classes.headerFlex}
                 >
-                  Delete Page
-                </Button>
-                <DeletePageModal
-                  open={open}
-                  onClose={handleClose}
-                  pageId={pid}
-                />
-              </Box>
-            </Box>
-          </Grid>
-          <Grid item xs={12}>
-            <Grid container spacing={3}>
-              <Grid item xs={7}>
-                <Box display='flex' flexDirection='column'>
-                  <ActivityFeed />
-                  <PageSEO pid={pid} />
-                  {/* <PageAnalytics /> */}
+                  <Box display='flex'>
+                    <span className={classes.headerIcon}>
+                      <LeftArrowIcon
+                        onClick={() => {
+                          router.back()
+                        }}
+                      />
+                    </span>
+                    {pageInfo && (
+                      <Box display='flex' flexDirection='column'>
+                        <Typography style={{ color: colors.ns8 }}>
+                          Maintain {pageInfo.title} page <br />
+                          <Typography
+                            style={{ color: colors.ns6, fontSize: '0.875rem' }}
+                          >
+                            Page description here mentioning what exactly the
+                            jist of the page is
+                          </Typography>
+                        </Typography>
+                      </Box>
+                    )}
+                  </Box>
+                  <Button
+                    className={classes.headerButton}
+                    variant='outlined'
+                    onClick={() => {
+                      setOpen(true)
+                    }}
+                  >
+                    Delete Page
+                  </Button>
+                  <DeletePageModal
+                    open={open}
+                    onClose={handleClose}
+                    pageId={pid}
+                  />
                 </Box>
-              </Grid>
-              <Grid item xs={5} className={classes.gridItem}>
-                <FileManager pid={pid} />
-                <PageAccess />
+              </Box>
+            </Grid>
+            <Grid item xs={12}>
+              <Grid container spacing={3}>
+                <Grid item xs={7}>
+                  <Box display='flex' flexDirection='column'>
+                    <ActivityFeed />
+                    <PageSEO pid={pid} />
+                    {/* <PageAnalytics /> */}
+                  </Box>
+                </Grid>
+                <Grid item xs={5} className={classes.gridItem}>
+                  <FileManager pid={pid} />
+                  <PageAccess />
+                </Grid>
               </Grid>
             </Grid>
           </Grid>
-        </Grid>
-      </Box>
+        </Box>
+      ) : (
+        <Component404 />
+      )}
     </BasicLayout>
   ) : loginStore.loggedIn === undefined ? (
     <CircularProgress />

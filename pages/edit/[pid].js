@@ -9,11 +9,13 @@ import CircularProgress from '@material-ui/core/CircularProgress'
 import PromiseAction from '../../redux/actions/Login/promiseAction'
 import { getPageInfo } from '../../redux/actions/Common'
 import Header from '../../src/components/common/Header'
+import Component404 from '../../src/components/common/Component404'
 
 export default function PageEditForm () {
   const [pageId, setPid] = useState(null)
   const router = useRouter()
   const loginStore = useSelector(state => state.login)
+  const [errorFetching, setErrorFetching] = useState(false)
   const pageInfo = useSelector(state => state.common.pageInfo)
   const dispatch = useDispatch()
 
@@ -42,7 +44,7 @@ export default function PageEditForm () {
       dispatch(
         getPageInfo(pageId, res => {
           if (res.status && res.status === 404) {
-            router.push('/404', undefined, { shallow: true })
+            setErrorFetching(true)
           }
         })
       )
@@ -51,11 +53,13 @@ export default function PageEditForm () {
 
   return loginStore.loggedIn === true ? (
     <BasicLayout>
-      {pageId && pageId !== undefined && (
+      {pageId && pageId !== undefined && !errorFetching ? (
         <>
           <Header pageId={pageId} />
           <Edit pageId={pageId} />
         </>
+      ) : (
+        <Component404 />
       )}
     </BasicLayout>
   ) : loginStore.loggedIn === undefined ? (

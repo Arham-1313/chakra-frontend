@@ -8,6 +8,8 @@ import { Box } from '@material-ui/core'
 import { getFolder } from '../../redux/actions/Filemanager/Folder/folderActions'
 import Filemanager from '../../src/components/Filemanager/Filemanager'
 import { useToast } from '../../src/hooks/toastProvider'
+import BasicLayout from '../../layouts/BasicLayout'
+import Component404 from '../../src/components/common/Component404'
 
 export default function FilemanagerView () {
   const [pid, setPid] = useState(null)
@@ -71,9 +73,9 @@ export default function FilemanagerView () {
     error.response.status === 403 ? (
     <Box textAlign='center'>You are not allowed to access this filemanager</Box>
   ) : Object.keys(folder).length === 0 && folders.length === 0 ? (
-    <Box textAlign='center'>
-      This url is Invalid. Please check your url again.
-    </Box>
+    <BasicLayout>
+      <Component404 />
+    </BasicLayout>
   ) : (
     <Filemanager />
   )
