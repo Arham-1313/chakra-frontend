@@ -124,7 +124,7 @@ export const components = {
       'BasicBlueList',
       'BulletedList'
     ],
-    twentyeighty: ['Cards', 'ContactCard']
+    twentyeighty: ['Cards', 'ContactCard', 'Image']
   },
   SecondContainer: {
     dummy_json: { label: 'SecondContainer', innerText: '' },
@@ -192,7 +192,7 @@ export const components = {
       'FlexBox',
       'Image'
     ],
-    eightytwenty: ['Cards', 'ContactCard'],
+    eightytwenty: ['Cards', 'ContactCard', 'Image'],
     twentyeighty: [
       'TitleBar',
       'FlexBox',
@@ -357,7 +357,7 @@ export const components = {
       ]
     },
     active_first: ['TitleBar', 'FlexBox', 'Description'],
-    active_second: ['Cards', 'ContactCard'],
+    active_second: ['Cards', 'ContactCard','Image'],
     optional_fields: {
       'first-background': [
         { value: 'white', key: 'white', label: 'White' },
@@ -391,7 +391,7 @@ export const components = {
       ]
     },
     active_second: ['TitleBar', 'FlexBox', 'Description'],
-    active_first: ['Cards', 'ContactCard'],
+    active_first: ['Cards', 'ContactCard', 'Image'],
     optional_fields: {
       'first-background': [
         { value: 'white', key: 'white', label: 'White' },
