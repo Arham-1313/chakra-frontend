@@ -1057,7 +1057,8 @@ export const components = {
               ]
             }
           ]
-        }
+        },
+        active: ['ListItem']
       },
       PublicationList: {
         dummy_json: {
