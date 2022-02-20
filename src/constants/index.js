@@ -414,7 +414,7 @@ export const OAUTH_URL = `https://stage.channeli.in/oauth/authorise?client_id=${
 export const VALID_STATIC_FILE_TYPES = [
   'application/pdf',
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-  'text/csv',
+  '.csv',
   'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
   'video/mp4',
   '.mkv'
