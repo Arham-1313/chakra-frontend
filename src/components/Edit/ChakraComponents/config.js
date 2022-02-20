@@ -796,6 +796,7 @@ export const components = {
       'BasicBlueList',
       'BulletedList',
       'PublicationList',
+      'NumberedList',
       'Table',
       'TitleBar',
       'NormalAccordion'
@@ -811,6 +812,7 @@ export const components = {
       'BasicBlueList',
       'BulletedList',
       'PublicationList',
+      'NumberedList',
       'Table',
       'TitleBar',
       'NormalAccordion'
@@ -998,7 +1000,10 @@ export const components = {
             //   ]
             // }
           ]
-        }
+        },
+        active: [
+          'ListItem'
+        ]
       },
       NumberedList: {
         dummy_json: {
