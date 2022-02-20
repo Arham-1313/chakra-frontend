@@ -797,7 +797,8 @@ export const components = {
       'BulletedList',
       'PublicationList',
       'Table',
-      'TitleBar'
+      'TitleBar',
+      'NormalAccordion'
     ],
     active_secondary: [
       'FlexBox',
@@ -811,7 +812,8 @@ export const components = {
       'BulletedList',
       'PublicationList',
       'Table',
-      'TitleBar'
+      'TitleBar',
+      'NormalAccordion'
     ]
   },
   //Items added in Content hence same labels as
