@@ -976,7 +976,8 @@ export const components = {
       'ArrowLink',
       'TextLink',
       'NumberedList',
-      'MultiButton'
+      'MultiButton',
+      'Table'
     ]
   },
   Lists: {
