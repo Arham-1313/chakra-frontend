@@ -1034,7 +1034,8 @@ export const components = {
               ]
             }
           ]
-        }
+        },
+        active: ['ListItem']
       },
       BlueBasicList: {
         dummy_json: {
