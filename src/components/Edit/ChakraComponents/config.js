@@ -799,7 +799,11 @@ export const components = {
       'NumberedList',
       'Table',
       'TitleBar',
-      'NormalAccordion'
+      'NormalAccordion',
+      'Links',
+      'ArrowLink',
+      'TextLink',
+      'MultiButton'
     ],
     active_secondary: [
       'FlexBox',
@@ -815,7 +819,11 @@ export const components = {
       'NumberedList',
       'Table',
       'TitleBar',
-      'NormalAccordion'
+      'NormalAccordion',
+      'Links',
+      'ArrowLink',
+      'TextLink',
+      'MultiButton'
     ]
   },
   //Items added in Content hence same labels as
