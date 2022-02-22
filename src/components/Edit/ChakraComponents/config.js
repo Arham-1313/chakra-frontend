@@ -803,7 +803,8 @@ export const components = {
       'Links',
       'ArrowLink',
       'TextLink',
-      'MultiButton'
+      'MultiButton',
+      'Gallery'
     ],
     active_secondary: [
       'FlexBox',
@@ -823,7 +824,8 @@ export const components = {
       'Links',
       'ArrowLink',
       'TextLink',
-      'MultiButton'
+      'MultiButton',
+      'Gallery'
     ]
   },
   //Items added in Content hence same labels as
