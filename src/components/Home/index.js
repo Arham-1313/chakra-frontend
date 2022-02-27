@@ -1,10 +1,11 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { alpha, withStyles } from '@material-ui/core/styles'
 import TreeView from '@material-ui/lab/TreeView'
 import TreeItem from '@material-ui/lab/TreeItem'
 import { useDispatch, useSelector } from 'react-redux'
 import { Box, Typography, Grid } from '@material-ui/core'
 import AddPageModal from '../AddPageModal'
+import InsertLinkIcon from '@material-ui/icons/InsertLink'
 
 import ExpandIcon from '../../../public/assets/icons/expand.svg'
 import CollapseIcon from '../../../public/assets/icons/collapse.svg'
@@ -19,6 +20,7 @@ import { useStyles } from './index.module.css'
 import { colors } from '../../../styles/colors.module.css'
 
 import EditIcon from '../../../public/assets/icons/edit.svg'
+import CopyIcon from '../../../public/assets/icons/copy.svg'
 import ViewIcon from '../../../public/assets/icons/view.svg'
 import SettingIcon from '../../../public/assets/icons/setting.svg'
 import DuplicateIcon from '../../../public/assets/icons/duplicate.svg'
@@ -41,6 +43,25 @@ const NodeLabel = props => {
 
 const PageLabel = props => {
   const classes = useStyles()
+  const [isCopied, setIsCopied] = useState('')
+
+  const handleCopyToClipboard = text => {
+    try {
+      var input = document.createElement('textarea')
+      input.innerHTML = text
+      document.body.appendChild(input)
+      input.select()
+      var result = document.execCommand('copy')
+      document.body.removeChild(input)
+      setIsCopied(text)
+      setTimeout(() => {
+        setIsCopied('')
+      }, 1500)
+    } catch (error) {
+      console.log(error)
+    }
+  }
+
   return (
     <Grid container key={props.page.id} className={classes.pageFlex}>
       <Grid item xs={5}>
@@ -60,7 +81,7 @@ const PageLabel = props => {
             {props.page.status}
           </Typography>
         )}
-        {props.page.status === 'completed' && (
+        {props.page.status === 'published' && (
           <Typography
             style={{
               background: 'rgb(95, 251, 41, 0.25)',
@@ -74,6 +95,16 @@ const PageLabel = props => {
       </Grid>
       <Grid item xs={4}>
         <Box className={classes.iconFlex}>
+          {isCopied === props.page.link
+            ? 'Copied!'
+            : props.page.link && (
+                <InsertLinkIcon
+                  style={{ cursor: 'pointer' }}
+                  onClick={e => {
+                    handleCopyToClipboard(props.page.link)
+                  }}
+                />
+              )}
           <EditIcon
             style={{ cursor: 'pointer' }}
             onClick={e => {

@@ -70,7 +70,7 @@ export const useStyles = makeStyles({
     textTransform: 'capitalize'
   },
   iconFlex: {
-    width: '150px',
+    width: '180px',
     display: 'flex',
     justifyContent: 'space-between',
     flexDirection: 'row'
