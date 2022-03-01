@@ -7,6 +7,7 @@ import {
 } from '../editFormFields'
 
 import { degreeChoices } from './utils/degreeChoices'
+import { branchChoices } from './utils/branchChoices'
 
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
@@ -50,21 +51,12 @@ export function StudentListEditForm (props) {
         />
       </div>
       <DropdownWithCaptionField
-        fieldName='Select degree'
-        menu={degreeChoices}
-        name='degree'
-        label='degree'
-        onChange={onChange}
-        value={data.degree}
-      />
-      <TextEditField
-        fieldName='Branch'
-        size='small'
-        rows={1}
-        name='branch'
-        value={data.branch}
-        onChange={onChange}
-        maxLength={80}
+      fieldName='Select Branch'
+      menu={branchChoices}
+      name='branch'
+      label='branch'
+      onChange={onChange}
+      value={data.branch}
       />
       <DropdownWithCaptionField
         fieldName='Select year'
