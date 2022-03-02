@@ -49,7 +49,7 @@ export function LinkEditForm (props) {
         name='innerText'
         value={data.innerText}
         onChange={onChange}
-        maxLength={80}
+        maxLength={85}
       />
       <TextEditField
         fieldName='Link'
