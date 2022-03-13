@@ -32,7 +32,7 @@ export function TableEditForm (props) {
       <div className={classes.typeSelectHeader}>
         <FormHeader
           title='Table'
-          description='This is a table component. Add your CSV (supported-type, without UTF characters) here'
+          description='Add your CSV (supported-type, without UTF characters) here. To add links in the table, use this format [TEXT](url).'
         />
       </div>
       <TextEditField

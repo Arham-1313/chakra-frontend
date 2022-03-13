@@ -38,7 +38,7 @@ export function DescriptionEditForm (props) {
   return (
     <FormGroup>
       <div className={classes.typeSelectHeader}>
-        <FormHeader title='Description' description='This is a desc' />
+        <FormHeader title='Description' description='To change a paragraph in descriptiob, currently you need to add a new description component. We are working on styling within the description.' />
       </div>
       <div data-color-mode='dark'></div>
       <Editor

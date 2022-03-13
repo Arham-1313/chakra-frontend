@@ -85,7 +85,7 @@ export function IconEditForm (props) {
   return (
     <>
       <div className={classes.typeSelectHeader}>
-        <FormHeader title='Icon' description='This is a desc' />
+        <FormHeader title='Icon' description='You can choose from our set of icons.' />
       </div>
       {data['data-icon'] && (
         <DropdownWithCaptionField

@@ -41,8 +41,8 @@ export function IframeEditForm (props) {
     <>
       <div className={classes.typeSelectHeader}>
         <FormHeader
-          title='FlexBox'
-          description='Allows you to add things in a flexbox'
+          title='Iframe'
+          description='Allows you to add previews of Google Maps, PDFs, Youtube videos, and Social Media pages by using their embed link.'
         />
       </div>
       <TextEditField

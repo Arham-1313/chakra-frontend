@@ -39,7 +39,7 @@ export function MultiButtonEditForm (props) {
   return (
     <>
       <div className={classes.typeSelectHeader}>
-        <FormHeader title='MultiButton' description='This is MultiButton' />
+        <FormHeader title='MultiButton' description='This is MultiButton for the primary and secondary action.' />
       </div>
       <LinkEditField
         linkTitle='First Link'

@@ -40,7 +40,7 @@ export function LinkEditForm (props) {
   return (
     <>
       <div className={classes.typeSelectHeader}>
-        <FormHeader title='Links' description=' Allows you to insert links' />
+        <FormHeader title='Links' description=' Allows you to insert links and buttons. Can be used for inter-linking of pages.' />
       </div>
       <TextEditField
         fieldName='Link Text'

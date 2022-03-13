@@ -29,7 +29,7 @@ export function FlexBoxEditForm (props) {
       <div className={classes.typeSelectHeader}>
         <FormHeader
           title='FlexBox'
-          description='Allows you to add things in a flexbox'
+          description='Allows you to add things in a flexbox, which makes it responsive and gives the layout on its own.'
         />
       </div>
       {data.children && data.children.length > 0 && (

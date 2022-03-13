@@ -29,7 +29,7 @@ export function SliderEditForm (props) {
       <div className={classes.typeSelectHeader}>
         <FormHeader
           title='Slider'
-          description='Allows you to add multiple cards in a slider'
+          description='Allows you to add multiple cards in a slider. There is no default size of images here.'
         />
       </div>
       {data.children && data.children.length > 0 && (

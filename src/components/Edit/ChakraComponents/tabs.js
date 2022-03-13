@@ -121,7 +121,7 @@ export function TabEditForm (props) {
       <div className={classes.typeSelectHeader}>
         <FormHeader
           title='Tabs'
-          description='Allows you to divide similar content into different factions'
+          description='Allows you to divide similar content into different factions. After adding a tab ontainer, click the contents within and after selecting tab title, "save and add new item" to get horizontal tabs.'
         />
       </div>
       <TextEditField

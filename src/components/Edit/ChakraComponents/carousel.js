@@ -28,7 +28,7 @@ export function CarouselEditForm (props) {
       <div className={classes.typeSelectHeader}>
         <FormHeader
           title='Carousel'
-          description='Allows you to add a carousel of Images'
+          description='This can only be added in a full-width container. There is no standard size of images. We do not support gif or videos in the carousel.'
         />
       </div>
 

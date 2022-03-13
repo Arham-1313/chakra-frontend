@@ -109,7 +109,7 @@ export function ListEditForm (props) {
   return (
     <>
       <div className={classes.typeSelectHeader}>
-        <FormHeader title='Icon' description='This is a desc' />
+        <FormHeader title='List' description='Different lists are suited for different purposes. A bulleted list can be used to add important links.' />
       </div>
       {data.label && (
         <DropdownWithCaptionField
@@ -173,7 +173,7 @@ export function BulletedListEditForm (props) {
   return (
     <>
       <div className={classes.typeSelectHeader}>
-        <FormHeader title='Icon' description='This is a desc' />
+        <FormHeader title='List' description='Different lists are suited for different purposes. A bulleted list can be used to add important links.' />
       </div>
       {data['data-icon'] && (
         <DropdownWithCaptionField
@@ -248,7 +248,7 @@ export function ListItemEditForm (props) {
     <>
       <div className={classes.typeSelectHeader}>
         <div>
-          <FormHeader title='List Item' description='This is a desc' />
+          <FormHeader title='List Item' description='One pointer within a list is a list item.' />
         </div>
       </div>
       {data.children && (

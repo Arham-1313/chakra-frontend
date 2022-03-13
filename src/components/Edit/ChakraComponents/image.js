@@ -45,7 +45,7 @@ export function ImageEditForm (props) {
   return (
     <>
       <div className={classes.typeSelectHeader}>
-        <FormHeader title='Image' description='This is a desc' />
+        <FormHeader title='Image' description='First go to the manage page and through add assets, add the image you wish to. Then select it here.' />
       </div>
       <ImageEditField
         fieldName='Image Select'

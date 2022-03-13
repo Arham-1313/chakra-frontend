@@ -38,8 +38,8 @@ export function NormalAccordionEditForm (props) {
     <>
       <div className={classes.typeSelectHeader}>
         <FormHeader
-          title='Accordian'
-          description='Allows you to add things in an accordian'
+          title='Accordion'
+          description='Helps you to create lists in lists'
         />
       </div>
       <TextEditField
