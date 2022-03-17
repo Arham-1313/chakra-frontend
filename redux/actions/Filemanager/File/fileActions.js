@@ -7,7 +7,7 @@ import {
   GET_ALL_FILES_PENDING,
   UPLOAD_FILE_PENDING,
   DELETE_FILE_PENDING,
-  UPDATE_FILE_PENDING
+  UPDATE_FILE_PENDING,
 } from './fileActionType'
 import { ITEM_TYPE } from '../../../../src/constants'
 import { replaceItemFromArray } from '../../../../src/utils/helperFunctions'
@@ -17,14 +17,14 @@ import { setActiveItems } from '../Item/itemActions'
 const apiDispatch = (actionType = '', data) => {
   return {
     type: actionType,
-    payload: data
+    payload: data,
   }
 }
 
 const apiError = error => {
   return {
     type: FILE_API_ERROR,
-    error
+    error,
   }
 }
 
@@ -103,8 +103,8 @@ export const deleteFile = (id, callback) => {
   }
 }
 
-export const uploadFile = (file, callback) => {
-  const url = `${FILE_APIS.fileItem}/`
+export const uploadFile = (file, unzip = false, callback = () => {}) => {
+  const url = unzip?`${FILE_APIS.zip}`:`${FILE_APIS.fileItem}/`
   return dispatch => {
     dispatch(apiDispatch(UPLOAD_FILE_PENDING, true))
     apiClient

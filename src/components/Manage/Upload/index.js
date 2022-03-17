@@ -1,6 +1,13 @@
 /* eslint-disable no-unused-vars */
 /* eslint-disable react/prop-types */
-import { Dialog, DialogActions, DialogContent, Box } from '@material-ui/core'
+import {
+  Dialog,
+  DialogActions,
+  DialogContent,
+  Box,
+  FormControlLabel,
+  Checkbox,
+} from '@material-ui/core'
 import React, { useEffect, useCallback, useState } from 'react'
 import { useDropzone } from 'react-dropzone'
 import UploadIcon from '../../../../public/assets/icons/upload.svg'
@@ -11,6 +18,7 @@ import { StyledTypographyDark } from '../../../../styles/typography.module.css'
 import CloseIcon from '@material-ui/icons/Close'
 import IconButton from '@material-ui/core/IconButton'
 import { colors } from '../../../../styles/colors.module.css'
+import { getFileExtension } from '../../../utils/helperFunctions'
 
 function UploadFilesModal({
   files = [],
@@ -20,7 +28,10 @@ function UploadFilesModal({
   handleUpload,
   show,
   onHide,
-  label = 'Click or drag files to upload'
+  label = 'Click or drag files to upload',
+  showUnZippingOption = false,
+  isUnzip = false,
+  setIsUnzip = () => {},
 }) {
   const styles = useStyles()
   const [tempFiles, setTempFiles] = useState([])
@@ -38,7 +49,7 @@ function UploadFilesModal({
     setTempFiles(
       acceptedFiles.map(file => {
         return Object.assign(file, {
-          preview: URL.createObjectURL(file)
+          preview: URL.createObjectURL(file),
         })
       })
     )
@@ -47,7 +58,7 @@ function UploadFilesModal({
   const { getRootProps, getInputProps } = useDropzone({
     accept: acceptedFiles,
     multiple: isMultiple,
-    onDrop
+    onDrop,
   })
   return (
     <Dialog
@@ -79,7 +90,7 @@ function UploadFilesModal({
                 display: 'flex',
                 flexDirection: 'row',
                 justifyContent: 'center',
-                gap: '1rem'
+                gap: '1rem',
               }}
             >
               <input {...getInputProps()} />
@@ -93,7 +104,7 @@ function UploadFilesModal({
                   style={{
                     display: 'flex',
                     justifyContent: 'center',
-                    gap: '0.5rem'
+                    gap: '0.5rem',
                   }}
                 >
                   <AttachFileIcon />
@@ -102,6 +113,22 @@ function UploadFilesModal({
               ))}
             </Box>
           </Box>
+          {showUnZippingOption &&
+            files &&
+            files.length > 0 &&
+            files.some(file => getFileExtension(file.path) === 'zip') && (
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={isUnzip}
+                    onChange={(e, f) => {
+                      setIsUnzip(f)
+                    }}
+                  />
+                }
+                label='Want to unzip?'
+              />
+            )}
           {files && files.length > 0 && (
             <DialogActions
               style={{ display: 'flex', justifyContent: 'center' }}

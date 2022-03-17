@@ -152,7 +152,8 @@ export const FILE_APIS = {
   download: '/download/',
   cut: 'move_file/',
   copy: 'copy_file/',
-  getRootFiles: '/api/filemanager/files/get_root_files/'
+  getRootFiles: '/api/filemanager/files/get_root_files/',
+  zip: '/api/filemanager/files/zip/'
 }
 
 export const FOLDER_APIS = {
