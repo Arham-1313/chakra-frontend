@@ -8,6 +8,7 @@ import {
   UPLOAD_FILE_PENDING,
   DELETE_FILE_PENDING,
   UPDATE_FILE_PENDING,
+  SET_FILE_CONTENT,
 } from './fileActionType'
 import { ITEM_TYPE } from '../../../../src/constants'
 import { replaceItemFromArray } from '../../../../src/utils/helperFunctions'
@@ -104,7 +105,7 @@ export const deleteFile = (id, callback) => {
 }
 
 export const uploadFile = (file, unzip = false, callback = () => {}) => {
-  const url = unzip?`${FILE_APIS.zip}`:`${FILE_APIS.fileItem}/`
+  const url = unzip ? `${FILE_APIS.zip}` : `${FILE_APIS.fileItem}/`
   return dispatch => {
     dispatch(apiDispatch(UPLOAD_FILE_PENDING, true))
     apiClient
@@ -116,5 +117,23 @@ export const uploadFile = (file, unzip = false, callback = () => {}) => {
       .catch(() => {
         dispatch(apiDispatch(UPLOAD_FILE_PENDING, false))
       })
+  }
+}
+
+export const getFileContent = id => {
+  const url = `${FILE_APIS.fileItem}/${id}${FILE_APIS.download}`
+  return dispatch => {
+    apiClient.get(url).then(res => {
+      dispatch(apiDispatch(SET_FILE_CONTENT, res.data))
+    })
+  }
+}
+export const updateFileContent = (id, data, successCallback = () => {}) => {
+  const url = `${FILE_APIS.fileItem}/${id}${FILE_APIS.update_content}`
+  return dispatch => {
+    apiClient.post(url, data).then(res => {
+      dispatch(apiDispatch(SET_FILE_CONTENT, data.new_content))
+      successCallback()
+    })
   }
 }

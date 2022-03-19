@@ -4,10 +4,11 @@ import {
   copyActiveItem,
   cutActiveItem,
   pasteItem,
-  setActiveItems
+  setActiveItems,
 } from '../../../redux/actions/Filemanager/Item/itemActions'
 import InfoIcon from '@material-ui/icons/Info'
 import EditIcon from '@material-ui/icons/Edit'
+import DescriptionIcon from '@material-ui/icons/Description'
 import FileCopyIcon from '@material-ui/icons/FileCopy'
 import CloudDownloadIcon from '@material-ui/icons/CloudDownload'
 import DeleteIcon from '@material-ui/icons/Delete'
@@ -17,7 +18,7 @@ import { deleteFile } from '../../../redux/actions/Filemanager/File/fileActions'
 import { ITEM_TYPE } from '../../constants'
 import ItemDetailsModal from './ItemDetailModal'
 import { useGetIsRoot } from '../../hooks/getIsRoot'
-import { Box, IconButton } from '@material-ui/core'
+import { Box, IconButton, Tooltip } from '@material-ui/core'
 import { useHandleDownload } from '../../hooks/handleDownload'
 
 import SvgIcon from '@material-ui/core/SvgIcon'
@@ -25,6 +26,7 @@ import CutIcon from '../../../public/assets/cut.svg'
 import CopyIcon from '../../../public/assets/copy.svg'
 import { useEditModal } from '../../hooks/editModalProvider'
 import { useToast } from '../../hooks/toastProvider'
+import ContentEditModal from './ContentEditModal'
 
 const ItemOptions = () => {
   const { generateToast } = useToast()
@@ -37,7 +39,7 @@ const ItemOptions = () => {
   const [showDetailsModal, setShowDetailsModal] = useState(false)
   const handleDownload = useHandleDownload()
   const { setShowEditModal } = useEditModal()
-
+  const [showContentModal, setShowContentModal] = useState(false)
   const handleDelete = () => {
     activeItems.forEach(item => {
       if (item.type === ITEM_TYPE.file) {
@@ -83,52 +85,73 @@ const ItemOptions = () => {
       {activeItems.length === 1 && (
         <>
           <div>
-            <IconButton
-              onClick={e => {
-                e.stopPropagation()
-                setShowDetailsModal(true)
-              }}
-            >
-              <InfoIcon />
-            </IconButton>
+            <Tooltip title='Info'>
+              <IconButton
+                onClick={e => {
+                  e.stopPropagation()
+                  setShowDetailsModal(true)
+                }}
+              >
+                <InfoIcon />
+              </IconButton>
+            </Tooltip>
           </div>
-
+          {activeItems[0].type === ITEM_TYPE.file && (
+            <div>
+              <Tooltip title='Edit content'>
+                <IconButton
+                  onClick={e => {
+                    e.stopPropagation()
+                    setShowContentModal(true)
+                  }}
+                >
+                  <EditIcon />
+                </IconButton>
+              </Tooltip>
+            </div>
+          )}
           <div>
-            <IconButton
-              onClick={e => {
-                e.stopPropagation()
-                setShowEditModal(true)
-              }}
-            >
-              <EditIcon />
-            </IconButton>
+            <Tooltip title='Rename'>
+              <IconButton
+                onClick={e => {
+                  e.stopPropagation()
+                  setShowEditModal(true)
+                }}
+              >
+                <DescriptionIcon />
+              </IconButton>
+            </Tooltip>
           </div>
           {!isRoot && (
             <>
               <div>
-                <IconButton
-                  onClick={e => {
-                    e.stopPropagation()
-                    dispatch(cutActiveItem(activeItems[0]))
-                  }}
-                >
-                  <SvgIcon>
-                    <CutIcon />
-                  </SvgIcon>
-                </IconButton>
+                <Tooltip title='Cut'>
+                  <IconButton
+                    onClick={e => {
+                      e.stopPropagation()
+                      dispatch(cutActiveItem(activeItems[0]))
+                    }}
+                  >
+                    <SvgIcon>
+                      <CutIcon />
+                    </SvgIcon>
+                  </IconButton>
+                </Tooltip>
               </div>
 
               <div>
-                <IconButton
-                  onClick={e => {
-                    e.stopPropagation()
-                    dispatch(copyActiveItem(activeItems[0]))
-                  }}
-                >
-                  <SvgIcon>
-                    <CopyIcon />
-                  </SvgIcon>
-                </IconButton>
+                <Tooltip title='Copy'>
+                  <IconButton
+                    onClick={e => {
+                      e.stopPropagation()
+                      dispatch(copyActiveItem(activeItems[0]))
+                    }}
+                  >
+                    <SvgIcon>
+                      <CopyIcon />
+                    </SvgIcon>
+                  </IconButton>
+                </Tooltip>
               </div>
             </>
           )}
@@ -137,40 +160,46 @@ const ItemOptions = () => {
 
       {isPastableItem && (
         <div>
-          <IconButton
-            onClick={e => {
-              e.stopPropagation()
-              dispatch(
-                pasteItem(status => {
-                  status === 'error' &&
-                    generateToast('error', 'Cannot paste to root position')
-                })
-              )
-            }}
-          >
-            <FileCopyIcon />
-          </IconButton>
+          <Tooltip title='Paste'>
+            <IconButton
+              onClick={e => {
+                e.stopPropagation()
+                dispatch(
+                  pasteItem(status => {
+                    status === 'error' &&
+                      generateToast('error', 'Cannot paste to root position')
+                  })
+                )
+              }}
+            >
+              <FileCopyIcon />
+            </IconButton>
+          </Tooltip>
         </div>
       )}
 
       {activeItems.length > 0 &&
         !activeItems.some(item => item.type === ITEM_TYPE.folder) && (
           <div>
-            <IconButton onClick={handleDownload}>
-              <CloudDownloadIcon />
-            </IconButton>
+            <Tooltip title='Download'>
+              <IconButton onClick={handleDownload}>
+                <CloudDownloadIcon />
+              </IconButton>
+            </Tooltip>
           </div>
         )}
       {activeItems.length > 0 && (
         <div>
-          <IconButton
-            onClick={e => {
-              e.stopPropagation()
-              setIsDelete(true)
-            }}
-          >
-            <DeleteIcon />
-          </IconButton>
+          <Tooltip title='Delete'>
+            <IconButton
+              onClick={e => {
+                e.stopPropagation()
+                setIsDelete(true)
+              }}
+            >
+              <DeleteIcon />
+            </IconButton>
+          </Tooltip>
         </div>
       )}
 
@@ -189,6 +218,14 @@ const ItemOptions = () => {
           )}
         />
       )}
+      {
+        <ContentEditModal
+          showModal={showContentModal}
+          close={() => {
+            setShowContentModal(false)
+          }}
+        />
+      }
       <ItemDetailsModal
         showModal={showDetailsModal}
         close={() => {

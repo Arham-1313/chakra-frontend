@@ -3,7 +3,8 @@ import {
   FILE_API_ERROR,
   UPLOAD_FILE_PENDING,
   DELETE_FILE_PENDING,
-  UPDATE_FILE_PENDING
+  UPDATE_FILE_PENDING,
+  SET_FILE_CONTENT,
 } from '../actions/Filemanager/File/fileActionType'
 
 const initialPendingState = {
@@ -11,7 +12,7 @@ const initialPendingState = {
   deleteFilePending: false,
   getFilePending: false,
   getFilesPending: false,
-  updateFilePending: false
+  updateFilePending: false,
 }
 
 const initialState = {
@@ -21,7 +22,8 @@ const initialState = {
   Files: [],
   uploadedFile: null,
   activeFile: {},
-  uploadingFileData: {}
+  uploadingFileData: {},
+  activeFileContent: {},
 }
 const fileReducer = (state = initialState, action) => {
   const { type, payload, error } = action
@@ -36,6 +38,9 @@ const fileReducer = (state = initialState, action) => {
       return { ...state, deleteFilePending: payload }
     case FILE_API_ERROR:
       return { ...state, error: error }
+    case SET_FILE_CONTENT: {
+      return { ...state, activeFileContent: payload }
+    }
     default:
       return state
   }
