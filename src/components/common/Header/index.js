@@ -7,6 +7,7 @@ import useStyles from './Header.module.css'
 import { useRouter } from 'next/router'
 import { getPageInfo } from '../../../../redux/actions/Common'
 import { useDispatch, useSelector } from 'react-redux'
+import Link from 'next/link'
 
 const Header = props => {
   const previewStyles = useStyles()
@@ -86,14 +87,13 @@ const Header = props => {
           <Box className={previewStyles.titleRight}>
             <InsertLinkIcon className={previewStyles.arrowFront} />
             <span className={previewStyles.space2} />
-            <Typography
-              className={previewStyles.pageLink}
-              onClick={() => {
-                window.open(link, '_blank')
-              }}
-            >
-              {pageInfo.link}
-            </Typography>
+            <Link href={pageInfo.link}>
+              <a target={'_blank'}>
+                <Typography className={previewStyles.pageLink}>
+                  {pageInfo.link}
+                </Typography>
+              </a>
+            </Link>
           </Box>
         </>
       )}

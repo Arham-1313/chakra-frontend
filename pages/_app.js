@@ -3,6 +3,7 @@ import PropTypes from 'prop-types'
 import Head from 'next/head'
 // import { ThemeProvider } from '@material-ui/core/styles'
 import '../styles/globals.css'
+import '../styles/nprogress.css'
 import { Provider } from 'react-redux'
 import { useStore } from '../redux/store'
 import CssBaseline from '@material-ui/core/CssBaseline'
@@ -11,7 +12,23 @@ import {
   StylesProvider,
   createGenerateClassName
 } from '@material-ui/core/styles'
-export default function MyApp (props) {
+import Router from 'next/router'
+import NProgress from 'nprogress'
+NProgress.configure({ showSpinner: true })
+
+Router.onRouteChangeStart = () => {
+  NProgress.start()
+}
+
+Router.onRouteChangeComplete = () => {
+  NProgress.done()
+}
+
+Router.onRouteChangeError = () => {
+  NProgress.done()
+}
+
+export default function MyApp(props) {
   const { Component, pageProps } = props
   const store = useStore(pageProps.initialReduxState)
 

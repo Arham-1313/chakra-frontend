@@ -9,11 +9,12 @@ import { useStyles } from './PublishBar.module.css'
 import { useDispatch } from 'react-redux'
 import { publishPage } from '../../../../redux/actions/Edit'
 import { useToast } from '../../../hooks/toastProvider'
+import Link from 'next/link'
 
 const PUBLISH_SUCCESS = 200
 const DRAFT_NOT_FOUND = 404
 
-export default function PublishBar (props) {
+export default function PublishBar(props) {
   const classes = useStyles()
   const { generateToast } = useToast()
   const dispatch = useDispatch()
@@ -53,31 +54,19 @@ export default function PublishBar (props) {
   return (
     <Box className={classes.bar}>
       <Box className={classes.saveAndExitBox}>
-        <StyledButton
-          variant='outlined'
-          onClick={e => {
-            window.open(
-              `/manage/${props.pageId}`,
-              e.ctrlKey ? '_blank' : '_self'
-            )
-          }}
-        >
-          Manage
-        </StyledButton>
+        <Link href={`/manage/${props.pageId}`}>
+          <a>
+            <StyledButton variant='outlined'>Manage</StyledButton>
+          </a>
+        </Link>
       </Box>
       <Box className={classes.previewBox}>
         <StyledButtonGroup>
-          <StyledButton
-            onClick={e => {
-              window.open(
-                `/preview/${props.pageId}`,
-                e.ctrlKey ? '_blank' : '_self'
-              )
-            }}
-            variant='outlined'
-          >
-            Preview
-          </StyledButton>
+          <Link href={`/preview/${props.pageId}`}>
+            <a>
+              <StyledButton variant='outlined'>Preview</StyledButton>
+            </a>
+          </Link>
           <StyledButton
             disabled={publishLoading}
             variant='contained'

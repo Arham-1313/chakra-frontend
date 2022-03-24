@@ -25,6 +25,7 @@ import ViewIcon from '../../../public/assets/icons/view.svg'
 import SettingIcon from '../../../public/assets/icons/setting.svg'
 import DuplicateIcon from '../../../public/assets/icons/duplicate.svg'
 import DuplicatePageModal from './duplicate'
+import Link from 'next/link'
 
 const NodeLabel = props => {
   const classes = useStyles()
@@ -105,38 +106,24 @@ const PageLabel = props => {
                   }}
                 />
               )}
-          <EditIcon
-            style={{ cursor: 'pointer' }}
-            onClick={e => {
-              // Open in a new Tab if ctrl + click is the event
-              window.open(
-                `/edit/${props.page.id}`,
-                e.ctrlKey ? '_blank' : '_self'
-              )
-            }}
-          />
-          <ViewIcon
-            style={{ cursor: 'pointer' }}
-            onClick={e => {
-              window.open(
-                `/preview/${props.page.id}`,
-                e.ctrlKey ? '_blank' : '_self'
-              )
-            }}
-          />
-          {props.page.can_duplicate && (
-            // <DuplicateIcon style={{ cursor: 'pointer' }} />
-            <DuplicatePageModal page={props.page} />
-          )}
-          <SettingIcon
-            style={{ cursor: 'pointer' }}
-            onClick={e => {
-              window.open(
-                `/manage/${props.page.id}`,
-                e.ctrlKey ? '_blank' : '_self'
-              )
-            }}
-          />
+          <Link href={`/edit/${props.page.id}`}>
+            <a>
+              <EditIcon />
+            </a>
+          </Link>
+          <Link href={`/preview/${props.page.id}`}>
+            <a>
+              <ViewIcon />
+            </a>
+          </Link>
+
+          {props.page.can_duplicate && <DuplicatePageModal page={props.page} />}
+
+          <Link href={`/manage/${props.page.id}`}>
+            <a>
+              <SettingIcon />
+            </a>
+          </Link>
         </Box>
       </Grid>
     </Grid>
@@ -156,7 +143,7 @@ const StyledTreeItem = withStyles(theme => ({
   }
 }))(props => <TreeItem {...props} />)
 
-export default function Home () {
+export default function Home() {
   const classes = useStyles()
   const dispatch = useDispatch()
   const homeStore = useSelector(state => state.home)
