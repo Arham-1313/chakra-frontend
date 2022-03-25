@@ -20,6 +20,7 @@ const Header = () => {
   const [showModalCreateFileModal, setShowCreateFileModal] = useState(false)
   const [files, setFiles] = useState([])
   const currentFolder = useSelector(state => state.folders.selectedFolder)
+  const uploadFilePending = useSelector(state => state.files.uploadFilePending)
   const dispatch = useDispatch()
   const { setShowEditModal } = useEditModal()
   const [isUnzip, setIsUnzip] = useState(false)
@@ -111,6 +112,7 @@ const Header = () => {
             isMultiple={false}
             handleUpload={handleSubmit}
             show={showModalCreateFileModal}
+            loading={uploadFilePending}
             acceptedFiles={
               !currentFolder.is_website_uploadable
                 ? VALID_STATIC_FILE_TYPES.join(', ')

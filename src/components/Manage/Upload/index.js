@@ -32,6 +32,7 @@ function UploadFilesModal({
   showUnZippingOption = false,
   isUnzip = false,
   setIsUnzip = () => {},
+  loading = false
 }) {
   const styles = useStyles()
   const [tempFiles, setTempFiles] = useState([])
@@ -63,7 +64,7 @@ function UploadFilesModal({
   return (
     <Dialog
       open={show}
-      onClose={onHide}
+      onClose={!loading ? onHide : undefined}
       aria-labelledby='alert-dialog-title'
       aria-describedby='alert-dialog-description'
       BackdropProps={{ style: { backgroundColor: colors.bgColormodal } }}
@@ -74,7 +75,7 @@ function UploadFilesModal({
           <StyledTypographyDark style={{ fontSize: '1.125rem' }}>
             Add Asset
           </StyledTypographyDark>
-          <IconButton aria-label='delete' onClick={onHide}>
+          <IconButton aria-label='delete' disabled={loading} onClick={onHide}>
             <CloseIcon />
           </IconButton>
         </Box>
@@ -134,6 +135,8 @@ function UploadFilesModal({
               style={{ display: 'flex', justifyContent: 'center' }}
             >
               <StyledButton
+                loading={loading}
+                disabled={loading}
                 variant='contained'
                 onClick={handleUpload}
                 style={{ width: '10rem' }}

@@ -1,8 +1,35 @@
 import { Button, Box } from '@material-ui/core'
 import { styled } from '@material-ui/core/styles'
 import { colors } from './colors.module.css'
+import CircularProgress from '@material-ui/core/CircularProgress'
+import { withStyles } from '@material-ui/styles'
 
-export const StyledButton = styled(Button)(({ theme }) => ({
+const styles = {
+  root: {
+    marginLeft: '0.5rem'
+  }
+}
+const SpinnerAdornment = withStyles(styles)(({ classes, color }) => (
+  <CircularProgress className={classes.root} color={color} size={20} />
+))
+
+const CustomButton = props => {
+  const { children, loading, variant, ...rest } = props
+  console.log(variant)
+  return (
+    <Button {...rest} variant={variant}>
+      {children}
+      {loading && (
+        <SpinnerAdornment
+          color={variant == 'outlined' ? colors.ns9 : colors.buttonText}
+          {...rest}
+        />
+      )}
+    </Button>
+  )
+}
+
+export const StyledButton = styled(CustomButton)(({ theme }) => ({
   ...theme.typography.body2,
   borderRadius: '2px',
   textAlign: 'center',
