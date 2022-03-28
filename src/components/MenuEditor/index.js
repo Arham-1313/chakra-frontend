@@ -15,10 +15,7 @@ import {
   StyledTypographyPewterBlue
 } from '../../../styles/typography.module.css'
 import { useStyles } from './index.module.css'
-import DeleteIcon from '../../../public/assets/icons/delete.svg'
-import EditIcon from '../../../public/assets/icons/edit.svg'
 import { colors } from '../../../styles/colors.module.css'
-import SaveIcon from '@material-ui/icons/Save'
 import { useDispatch, useSelector } from 'react-redux'
 import {
   getAllMenus,
@@ -27,6 +24,8 @@ import {
   updateMenu
 } from '../../../redux/actions/Menu'
 import { useToast } from '../../hooks/toastProvider'
+import { MenuItemDraggable } from './MenuItem'
+import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd'
 
 export default function MenuEditor () {
   const classes = useStyles()
@@ -49,6 +48,30 @@ export default function MenuEditor () {
     title: '',
     link: ''
   })
+
+  const reorderMenuItems = (list, startIndex, endIndex) => {
+    const result = Array.from(list)
+    const [removed] = result.splice(startIndex, 1)
+    result.splice(endIndex, 0, removed)
+    return result
+  }
+
+  const onDragEnd = result => {
+    if (
+      !result.destination ||
+      result.source.index === 0 ||
+      result.destination.index === 0
+    ) {
+      return
+    }
+    const updatedMenuItems = reorderMenuItems(
+      menuItems,
+      result.source.index,
+      result.destination.index
+    )
+    setMenuItems(updatedMenuItems)
+    handleUpdate(updatedMenuItems)
+  }
 
   const handleSpecialNodeChange = e => {
     setEditItem()
@@ -73,7 +96,10 @@ export default function MenuEditor () {
     setEditItem()
     setMenuItems([])
     if (node !== '') {
-      setSelectedNode({ node: node.split('/')[0], subNode: node.split('/')[1] })
+      setSelectedNode({
+        node: node.split('/')[0],
+        subNode: node.split('/')[1]
+      })
     }
   }
 
@@ -139,27 +165,83 @@ export default function MenuEditor () {
       rootIndex = menuItems.findIndex(
         item => item.title === selectedNode.subNode
       )
+
+      let nodeIndex
+      let subNodeIndex
+
+      for (let i = 0; i < updatedMenu.menu.length; i++) {
+        let key = Object.keys(updatedMenu.menu[i])[0]
+        if (key === selectedNode.node) {
+          nodeIndex = i
+          for (
+            let j = 0;
+            j < updatedMenu.menu[i][selectedNode.node].sub_menu.length;
+            j++
+          ) {
+            let subKey = Object.keys(
+              updatedMenu.menu[i][selectedNode.node].sub_menu[j]
+            )[0]
+            if (subKey === selectedNode.subNode) {
+              subNodeIndex = j
+            }
+          }
+        }
+      }
+
       subMenu =
-        updatedMenu.menu[selectedNode.node].sub_menu[selectedNode.subNode]
+        updatedMenu.menu[nodeIndex][selectedNode.node].sub_menu[subNodeIndex][
+          selectedNode.subNode
+        ]
       subMenu.link = menuItems[rootIndex].link
     } else if (selectedNode.node !== '' && selectedNode.node !== undefined) {
-      rootIndex = menuItems.findIndex(
-        item => item.title === selectedNode.node
-      )
-      subMenu = updatedMenu.menu[selectedNode.node]
+      rootIndex = menuItems.findIndex(item => item.title === selectedNode.node)
+
+      let nodeIndex
+
+      for (let i = 0; i < updatedMenu.menu.length; i++) {
+        let key = Object.keys(updatedMenu.menu[i])[0]
+        if (key === selectedNode.node) {
+          nodeIndex = i
+        }
+      }
+
+      subMenu = updatedMenu.menu[nodeIndex][selectedNode.node]
       subMenu.link = menuItems[rootIndex].link
+      subMenu.hidden = menuItems[rootIndex].hidden
     }
-    let newObj = {}
+
+    let newObj = []
 
     for (var i = 0; i < menuItems.length; i++) {
       if (i === rootIndex) continue
-      if (subMenu.sub_menu && subMenu.sub_menu[menuItems[i].orig_title]) {
-        newObj[menuItems[i].title] = {
-          ...subMenu.sub_menu[menuItems[i].orig_title],
+
+      let subMenuIndex
+
+      if (subMenu.sub_menu) {
+        for (let j = 0; j < subMenu.sub_menu.length; j++) {
+          let key = Object.keys(subMenu.sub_menu[j])[0]
+          if (key == menuItems[i].orig_title) {
+            subMenuIndex = j
+            break
+          }
+        }
+      }
+
+      if (
+        subMenu.sub_menu &&
+        subMenuIndex !== undefined &&
+        subMenu.sub_menu[subMenuIndex][menuItems[i].orig_title]
+      ) {
+        let obj = {}
+        obj[menuItems[i].title] = {
+          ...subMenu.sub_menu[subMenuIndex][menuItems[i].orig_title],
           link: menuItems[i].link
         }
+        newObj.push(obj)
       } else {
-        newObj[menuItems[i].title] = { link: menuItems[i].link }
+        let obj = {}
+        obj[menuItems[i].title] = { link: menuItems[i].link }
+        newObj.push(obj)
       }
     }
     subMenu.sub_menu = newObj
@@ -188,24 +270,31 @@ export default function MenuEditor () {
         let updatedMenu = menuStore.menu.menu
         let updatedNodes = []
         if (updatedMenu) {
-          const keys = Object.keys(updatedMenu)
-          for (let i = 0; i < keys.length; i++) {
-            const key = keys[i]
-            updatedNodes.push(key)
-            let subMenu = updatedMenu[key].sub_menu
-            const subKeys = Object.keys(subMenu)
-            for (let j = 0; j < subKeys.length; j++) {
-              const subKey = subKeys[j]
-              updatedNodes.push(`${key}/${subKey}`)
-              if (subMenu[subKey].sub_menu) {
-              }
+          for (let i = 0; i < updatedMenu.length; i++) {
+            const keys = Object.keys(updatedMenu[i])
+            updatedNodes.push(keys[0])
+            let subMenu = updatedMenu[i][keys[0]].sub_menu
+            for (let j = 0; j < subMenu.length; j++) {
+              const subKeys = Object.keys(subMenu[j])
+              updatedNodes.push(`${keys[0]}/${subKeys[0]}`)
             }
+            setAvailableNodes(updatedNodes)
           }
-          setAvailableNodes(updatedNodes)
         }
       }
     }
   }, [menuStore])
+
+  const handleIsHidden = e => {
+    let updatedMenuItems = menuItems.map(item => {
+      if (item.title === e.target.name) {
+        return { ...item, hidden: e.target.checked ? 'True' : 'False' }
+      }
+      return item
+    })
+    setMenuItems(updatedMenuItems)
+    handleUpdate(updatedMenuItems)
+  }
 
   const handleViewItems = () => {
     let updatedItems = []
@@ -215,26 +304,43 @@ export default function MenuEditor () {
       selectedNode.subNode !== '' &&
       selectedNode.subNode !== undefined
     ) {
-      node =
-        menuStore.menu.menu[selectedNode.node].sub_menu[selectedNode.subNode]
+      let subMenu = menuStore.menu.menu.filter(item => {
+        for (var key in item) {
+          return key === selectedNode.node
+        }
+      })[0][selectedNode.node].sub_menu
+
+      node = subMenu.filter(item => {
+        for (var key in item) {
+          return key === selectedNode.subNode
+        }
+      })[0][selectedNode.subNode]
+
       updatedItems.push({
         title: selectedNode.subNode,
         link: node.link,
         orig_title: selectedNode.subNode
       })
     } else if (selectedNode.node !== '') {
-      node = menuStore.menu.menu[selectedNode.node]
+      node = menuStore.menu.menu.filter(item => {
+        for (var key in item) {
+          return key === selectedNode.node
+        }
+      })[0][selectedNode.node]
+
       updatedItems.push({
         title: selectedNode.node,
         link: node.link,
-        orig_title: selectedNode.node
+        orig_title: selectedNode.node,
+        hidden: node.hidden
       })
     }
+
     if (node.sub_menu) {
-      const keys = Object.keys(node.sub_menu)
-      for (let i = 0; i < keys.length; i++) {
-        let key = keys[i]
-        let link = node.sub_menu[key].link
+      for (let i = 0; i < node.sub_menu.length; i++) {
+        const keys = Object.keys(node.sub_menu[i])
+        let key = keys[0]
+        let link = node.sub_menu[i][key].link
         updatedItems.push({ title: key, link: link, orig_title: key })
       }
     }
@@ -244,79 +350,47 @@ export default function MenuEditor () {
   const renderMenuItems = props => {
     return (
       <Box className={classes.menuItems}>
-        <Grid container spacing={1}>
-          {menuItems.map((item, index) => (
-            <React.Fragment key={item.id}>
-              <Grid item xs={5}>
-                {item.title === editItem &&
-                (selectedNode.subNode !== '' &&
-                selectedNode.subNode !== undefined
-                  ? item.title !== selectedNode.subNode
-                  : item.title !== selectedNode.node) ? (
-                  <FormControl variant='outlined' style={{ width: '80%' }}>
-                    <TextField
-                      className={classes.editField}
-                      id='outlined-basic'
-                      variant='outlined'
-                      defaultValue={item.title}
-                      value={editedNode.title}
-                      onChange={e =>
-                        setEditedNode({ ...editedNode, title: e.target.value })
-                      }
-                    />
-                  </FormControl>
-                ) : (
-                  <StyledTypographyPewterBlue>
-                    {item.title}
-                  </StyledTypographyPewterBlue>
-                )}
-              </Grid>
-              <Grid item xs={5}>
-                {item.title === editItem ? (
-                  <FormControl variant='outlined' style={{ width: '95%' }}>
-                    <TextField
-                      className={classes.editField}
-                      id='outlined-basic'
-                      variant='outlined'
-                      defaultValue={item.link}
-                      value={editedNode.link}
-                      onChange={e =>
-                        setEditedNode({ ...editedNode, link: e.target.value })
-                      }
-                    />
-                  </FormControl>
-                ) : (
-                  <StyledTypographyPewterBlue>
-                    {item.link}
-                  </StyledTypographyPewterBlue>
-                )}
-              </Grid>
-              <Grid item xs={1}>
-                {item.title === editItem ? (
-                  <SaveIcon
-                    style={{ cursor: 'pointer' }}
-                    onClick={e => handleSave(index)}
-                  />
-                ) : (
-                  <EditIcon
-                    style={{ cursor: 'pointer' }}
-                    onClick={() => handleEdit(item.title)}
-                  />
-                )}
-              </Grid>
-              <Grid item xs={1}>
-                {(selectedNode.subNode !== '' &&
-                selectedNode.subNode !== undefined
-                  ? item.title !== selectedNode.subNode
-                  : item.title !== selectedNode.node) && (
-                  <DeleteIcon
-                    style={{ cursor: 'pointer' }}
-                    onClick={() => handleDelete(item.title)}
-                  />
-                )}
-              </Grid>
-            </React.Fragment>
-          ))}
+        <Grid direction='column' spacing={2}>
+          <DragDropContext onDragEnd={onDragEnd}>
+            <Droppable droppableId='droppable'>
+              {(provided, snapshot) => (
+                <div {...provided.droppableProps} ref={provided.innerRef}>
+                  {menuItems.map((item, index) => (
+                    <Draggable
+                      key={item.title}
+                      draggableId={item.title}
+                      index={index}
+                    >
+                      {(provided, snapshot) => (
+                        <div
+                          ref={provided.innerRef}
+                          {...provided.draggableProps}
+                          {...provided.dragHandleProps}
+                        >
+                          <MenuItemDraggable
+                            ref={provided.innerRef}
+                            {...provided.draggableProps}
+                            {...provided.dragHandleProps}
+                            item={item}
+                            index={index}
+                            editedNode={editedNode}
+                            setEditedNode={setEditedNode}
+                            handleSave={handleSave}
+                            handleEdit={handleEdit}
+                            handleDelete={handleDelete}
+                            handleIsHidden={handleIsHidden}
+                            editItem={editItem}
+                            selectedNode={selectedNode}
+                          />
+                        </div>
+                      )}
+                    </Draggable>
+                  ))}
+                  {provided.placeholder}
+                </div>
+              )}
+            </Droppable>
+          </DragDropContext>
         </Grid>
         <Box className={classes.createNodeBox}>
           <TextField

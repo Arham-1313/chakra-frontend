@@ -15,7 +15,6 @@ const SpinnerAdornment = withStyles(styles)(({ classes, color }) => (
 
 const CustomButton = props => {
   const { children, loading, variant, ...rest } = props
-  console.log(variant)
   return (
     <Button {...rest} variant={variant}>
       {children}
