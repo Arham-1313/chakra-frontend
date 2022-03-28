@@ -357,7 +357,7 @@ export const components = {
       ]
     },
     active_first: ['TitleBar', 'FlexBox', 'Description'],
-    active_second: ['Cards', 'ContactCard','Image'],
+    active_second: ['Cards', 'ContactCard', 'Image'],
     optional_fields: {
       'first-background': [
         { value: 'white', key: 'white', label: 'White' },
@@ -435,7 +435,11 @@ export const components = {
         dummy_json: {
           label: 'CompleteInfoCard',
           children: [
-            { label: 'Icon', 'data-icon': 'research' },
+            {
+              label: 'Icon',
+              'data-icon': 'research',
+              'data-icon-size': '32px'
+            },
             {
               label: 'Info',
               children: [
@@ -471,9 +475,19 @@ export const components = {
             },
             { label: 'TypographyText', innerText: '', type: 'intro-text' },
             { label: 'TypographyText', innerText: '', type: 'intro-text' },
-            { label: 'Icon', innerText: '', 'data-icon': 'phone' },
+            {
+              label: 'Icon',
+              innerText: '',
+              'data-icon': 'phone',
+              'data-icon-size': '32px'
+            },
             { label: 'TypographyText', innerText: '', type: 'intro-text' },
-            { label: 'Icon', innerText: '', 'data-icon': 'email' },
+            {
+              label: 'Icon',
+              innerText: '',
+              'data-icon': 'email',
+              'data-icon-size': '32px'
+            },
             { label: 'TypographyText', innerText: '', type: 'intro-text' },
             {
               label: 'SocialIconContainer',
@@ -557,11 +571,26 @@ export const components = {
               children: [
                 { label: 'TypographyText', innerText: '', type: 'intro-text' },
                 { label: 'TypographyText', innerText: '', type: 'intro-text' },
-                { label: 'Icon', innerText: '', 'data-icon': 'email' },
+                {
+                  label: 'Icon',
+                  innerText: '',
+                  'data-icon': 'email',
+                  'data-icon-size': '32px'
+                },
                 { label: 'TypographyText', innerText: '', type: 'intro-text' },
-                { label: 'Icon', innerText: '', 'data-icon': 'location' },
+                {
+                  label: 'Icon',
+                  innerText: '',
+                  'data-icon': 'location',
+                  'data-icon-size': '32px'
+                },
                 { label: 'TypographyText', innerText: '', type: 'intro-text' },
-                { label: 'Icon', innerText: '', 'data-icon': 'phone' },
+                {
+                  label: 'Icon',
+                  innerText: '',
+                  'data-icon': 'phone',
+                  'data-icon-size': '32px'
+                },
                 { label: 'TypographyText', innerText: '', type: 'intro-text' }
               ]
             },
@@ -577,7 +606,12 @@ export const components = {
           children: [
             { label: 'Description', innerText: '' },
             { label: 'TextLink', innerText: 'READ MORE ', link: '#' },
-            { label: 'Icon', innerText: '', 'data-icon': 'downward_polygon' },
+            {
+              label: 'Icon',
+              innerText: '',
+              'data-icon': 'downward_polygon',
+              'data-icon-size': '32px'
+            },
             { label: 'Image', innerText: '', src: 'some_src' },
             {
               label: 'Info',
@@ -600,7 +634,12 @@ export const components = {
           label: 'IconCard',
           innerText: '',
           children: [
-            { label: 'Icon', innerText: '', 'data-icon': 'research' },
+            {
+              label: 'Icon',
+              innerText: '',
+              'data-icon': 'research',
+              'data-icon-size': '32px'
+            },
             { label: 'TypographyText', innerText: '', type: 'intro-text' }
           ]
         }
@@ -687,7 +726,8 @@ export const components = {
             {
               label: 'Icon',
               innerText: '',
-              'data-icon': 'convo_hat'
+              'data-icon': 'convo_hat',
+              'data-icon-size': '32px'
             },
             {
               label: 'Info',
@@ -731,7 +771,12 @@ export const components = {
           innerText: '',
           link: '#',
           children: [
-            { label: 'Icon', innerText: '', 'data-icon': 'student' },
+            {
+              label: 'Icon',
+              innerText: '',
+              'data-icon': 'student',
+              'data-icon-size': '32px'
+            },
             {
               label: 'Info',
               innerText: '',
@@ -1011,9 +1056,7 @@ export const components = {
             // }
           ]
         },
-        active: [
-          'ListItem'
-        ]
+        active: ['ListItem']
       },
       NumberedList: {
         dummy_json: {
@@ -1059,6 +1102,7 @@ export const components = {
           label: 'BulletedList',
           innerText: '',
           'data-icon': 'download',
+          'data-icon-size': '32px',
           children: [
             {
               label: 'ListItem',
@@ -1186,6 +1230,7 @@ export const components = {
   Iframe: {
     dummy_json: {
       label: 'Iframe',
+      height: '400px',
       title: '',
       src: ''
     }

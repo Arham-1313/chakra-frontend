@@ -1,8 +1,15 @@
 import * as React from 'react'
 import useStyles from './ChakraComponent.module.css'
-import { FormHeader, TextEditField } from './editFormFields'
+import { FormHeader, TextEditField, DropdownWithCaptionField } from './editFormFields'
 import { useDispatch, useSelector } from 'react-redux'
 import { SaveButtonGroup } from './saveButtonGroup'
+
+const iframeSizeList = [
+  {label:'400px',key:'400px',value:'400px'},
+  {label:'500px',key:'500px',value:'500px'},
+  {label:'600px',key:'600px',value:'600px'},
+  {label:'700px',key:'700px',value:'700px'},
+]
 
 export function IframeEditForm (props) {
   const classes = useStyles()
@@ -53,6 +60,13 @@ export function IframeEditForm (props) {
         onChange={onChange}
         name='title'
         value={data.title ? data.title : ''}
+      />
+      <DropdownWithCaptionField
+        name='height'
+        onChange={onChange}
+        fieldName='Option size select'
+        menu={iframeSizeList}
+        value={data.height}
       />
       <SaveButtonGroup
         dispatch={dispatch}
