@@ -4,23 +4,26 @@ import { useDispatch, useSelector } from 'react-redux'
 
 import { FormGroup } from '@material-ui/core'
 import useStyles from './ChakraComponent.module.css'
-import {
-  TextEditField,
-  FormHeader,
-  DropdownWithCaptionField
-} from './editFormFields'
+import { FormHeader, DropdownWithCaptionField } from './editFormFields'
 import { SaveButtonGroup } from './saveButtonGroup'
 import { components } from './config'
+import 'react-markdown-editor-lite/lib/index.css'
+import MarkdownIt from 'markdown-it'
+import Editor, { Plugins } from 'react-markdown-editor-lite'
+import LineBreak from '../../../utils/plugin'
+Editor.use(LineBreak)
+
+const plugins = ['font-bold', 'font-italic', 'link', 'line-break']
 
 export function DescriptionEditForm (props) {
   const classes = useStyles()
   const [data, setData] = useState(props.data)
   const editStore = useSelector(state => state.edit)
 
-  const onChange = e => {
+  const onChange = ({ html, text }) => {
     setData({
       ...data,
-      innerText: e.target.value
+      innerText: text
     })
   }
 
@@ -31,18 +34,19 @@ export function DescriptionEditForm (props) {
   }, [props.data, editStore])
 
   const dispatch = useDispatch()
-
+  const mdParser = new MarkdownIt()
   return (
     <FormGroup>
       <div className={classes.typeSelectHeader}>
         <FormHeader title='Description' description='This is a desc' />
       </div>
-      <TextEditField
-        fieldName='Description'
-        size='large'
-        rows={3}
+      <div data-color-mode='dark'></div>
+      <Editor
+        style={{ height: '250px' }}
+        renderHTML={text => mdParser.render(text)}
         value={data.innerText}
         onChange={onChange}
+        plugins={plugins}
       />
       <DropdownWithCaptionField
         name='label'
