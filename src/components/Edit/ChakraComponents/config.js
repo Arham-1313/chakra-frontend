@@ -579,15 +579,13 @@ export const components = {
             {
               label: 'Icon',
               innerText: '',
-              'data-icon': 'phone',
-              'data-icon-size': '32px'
+              'data-icon': 'phone'
             },
             { label: 'TypographyText', innerText: '', type: 'intro-text' },
             {
               label: 'Icon',
               innerText: '',
-              'data-icon': 'email',
-              'data-icon-size': '32px'
+              'data-icon': 'email'
             },
             { label: 'TypographyText', innerText: '', type: 'intro-text' },
             {
@@ -675,22 +673,19 @@ export const components = {
                 {
                   label: 'Icon',
                   innerText: '',
-                  'data-icon': 'email',
-                  'data-icon-size': '32px'
+                  'data-icon': 'email'
                 },
                 { label: 'TypographyText', innerText: '', type: 'intro-text' },
                 {
                   label: 'Icon',
                   innerText: '',
-                  'data-icon': 'location',
-                  'data-icon-size': '32px'
+                  'data-icon': 'location'
                 },
                 { label: 'TypographyText', innerText: '', type: 'intro-text' },
                 {
                   label: 'Icon',
                   innerText: '',
-                  'data-icon': 'phone',
-                  'data-icon-size': '32px'
+                  'data-icon': 'phone'
                 },
                 { label: 'TypographyText', innerText: '', type: 'intro-text' }
               ]
@@ -710,8 +705,7 @@ export const components = {
             {
               label: 'Icon',
               innerText: '',
-              'data-icon': 'downward_polygon',
-              'data-icon-size': '32px'
+              'data-icon': 'downward_polygon'
             },
             { label: 'Image', innerText: '', src: 'some_src' },
             {
@@ -875,7 +869,7 @@ export const components = {
             {
               label: 'Icon',
               innerText: '',
-              'data-icon': 'student',
+              'data-icon': 'students',
               'data-icon-size': '32px'
             },
             {

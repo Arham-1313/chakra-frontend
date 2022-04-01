@@ -10,9 +10,9 @@ import {
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { SaveButtonGroup } from '../saveButtonGroup'
-import { iconList } from '../icon'
+import { iconList, iconSizeList } from '../icon'
 
-export function ProfilePlaceholderEditForm (props) {
+export function ProfilePlaceholderEditForm(props) {
   const classes = useStyles()
 
   const [data, setData] = useState(props.data)
@@ -21,7 +21,12 @@ export function ProfilePlaceholderEditForm (props) {
   const onChangeIcon = e => {
     const newJson = data
     newJson.children[0]['data-icon'] = e.target.value
-    setData({...newJson})
+    setData({ ...newJson })
+  }
+  const onChangeIconSize = e => {
+    const newJson = data
+    newJson.children[0]['data-icon-size'] = e.target.value
+    setData({ ...newJson })
   }
   const onChangeHeading = e => {
     const newJson = data
@@ -63,6 +68,15 @@ export function ProfilePlaceholderEditForm (props) {
           label='Label'
           onChange={onChangeIcon}
           value={data.children[0]['data-icon']}
+        />
+      )}
+      {data.children[0] && (
+        <DropdownWithCaptionField
+          name='data-icon-size'
+          onChange={onChangeIconSize}
+          fieldName='Select Icon Size'
+          menu={iconSizeList}
+          value={data.children[0]['data-icon-size']}
         />
       )}
 

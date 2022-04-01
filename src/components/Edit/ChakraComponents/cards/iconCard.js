@@ -10,9 +10,9 @@ import {
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { SaveButtonGroup } from '../saveButtonGroup'
-import { iconList } from '../icon'
+import { iconList, iconSizeList } from '../icon'
 
-export function IconCardEditForm (props) {
+export function IconCardEditForm(props) {
   const classes = useStyles()
 
   const [data, setData] = useState(props.data)
@@ -23,6 +23,12 @@ export function IconCardEditForm (props) {
     setIcon({
       ...icon,
       'data-icon': e.target.value
+    })
+  }
+  const onChangeIconSize = e => {
+    setIcon({
+      ...icon,
+      'data-icon-size': e.target.value
     })
   }
   const onChangeDesc = e => {
@@ -66,6 +72,15 @@ export function IconCardEditForm (props) {
           label='Label'
           onChange={onChangeIcon}
           value={icon['data-icon']}
+        />
+      )}
+      {icon['data-icon-size'] && (
+        <DropdownWithCaptionField
+          name='data-icon-size'
+          onChange={onChangeIconSize}
+          fieldName='Select Icon Size'
+          menu={iconSizeList}
+          value={icon['data-icon-size']}
         />
       )}
 

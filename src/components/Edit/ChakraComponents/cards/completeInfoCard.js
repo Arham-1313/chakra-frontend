@@ -8,9 +8,9 @@ import {
   DropdownWithCaptionField
 } from '../editFormFields'
 import { SaveButtonGroup } from '../saveButtonGroup'
-import { iconList } from '../icon'
+import { iconList,iconSizeList } from '../icon'
 
-export function CompleteInfoCardEditForm (props) {
+export function CompleteInfoCardEditForm(props) {
   const classes = useStyles()
   const [data, setData] = React.useState({})
   const dispatch = useDispatch()
@@ -19,6 +19,12 @@ export function CompleteInfoCardEditForm (props) {
   const onChangeIcon = e => {
     const newData = data
     newData.children[0]['data-icon'] = e.target.value
+    setData({ ...newData })
+  }
+
+  const onChangeIconSize = e => {
+    const newData = data
+    newData.children[0]['data-icon-size'] = e.target.value
     setData({ ...newData })
   }
 
@@ -65,6 +71,16 @@ export function CompleteInfoCardEditForm (props) {
               label='Label'
               onChange={onChangeIcon}
               value={data.children[0]['data-icon']}
+            />
+          )}
+          {data.children[0]['data-icon-size'] && (
+            <DropdownWithCaptionField
+              fieldName='Select Icon Size'
+              menu={iconSizeList}
+              name='label'
+              label='Label'
+              onChange={onChangeIconSize}
+              value={data.children[0]['data-icon-size']}
             />
           )}
           <LinkEditField

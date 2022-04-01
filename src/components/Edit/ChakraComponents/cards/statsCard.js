@@ -8,9 +8,9 @@ import {
   FormHeader
 } from '../editFormFields'
 import { SaveButtonGroup } from '../saveButtonGroup'
-import { iconList } from '../icon'
+import { iconList, iconSizeList } from '../icon'
 
-export function StatsCardEditForm (props) {
+export function StatsCardEditForm(props) {
   const classes = useStyles()
   const [data, setData] = React.useState({})
   const dispatch = useDispatch()
@@ -19,6 +19,12 @@ export function StatsCardEditForm (props) {
   const onChangeIcon = e => {
     const newData = data
     newData.children[0]['data-icon'] = e.target.value
+    setData({ ...newData })
+  }
+
+  const onChangeIconSize = e => {
+    const newData = data
+    newData.children[0]['data-icon-size'] = e.target.value
     setData({ ...newData })
   }
 
@@ -59,6 +65,15 @@ export function StatsCardEditForm (props) {
               menu={iconList}
               onChange={onChangeIcon}
               value={data.children[0]['data-icon']}
+            />
+          )}
+          {iconSizeList.length !== 0 && (
+            <DropdownWithCaptionField
+              name='data-icon-size'
+              onChange={onChangeIconSize}
+              fieldName='Select Icon Size'
+              menu={iconSizeList}
+              value={data.children[0]['data-icon-size']}
             />
           )}
           <TextEditField

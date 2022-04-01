@@ -55,10 +55,17 @@ export const bulletedIconList = [
   { label: 'right_arrow', key: 'right_arrow', value: 'right_arrow' },
   { label: 'search', key: 'search', value: 'search' },
   { label: 'share', key: 'share', value: 'share' },
-  { label: 'up_arrow', key: 'up_arrow', value: 'up_arrow' },
+  { label: 'up_arrow', key: 'up_arrow', value: 'up_arrow' }
 ]
 
-export function IconEditForm (props) {
+export const iconSizeList = [
+  { label: '0.5x', key: '16px', value: '16px' },
+  { label: '1x', key: '32px', value: '32px' },
+  { label: '2x', key: '64px', value: '64px' },
+  { label: '4x', key: '128px', value: '128px' }
+]
+
+export function IconEditForm(props) {
   const [data, setData] = React.useState({})
   const editStore = useSelector(state => state.edit)
   const classes = useStyles()
@@ -94,6 +101,15 @@ export function IconEditForm (props) {
           fieldName='Option select'
           menu={iconList}
           value={data['data-icon']}
+        />
+      )}
+      {data['data-icon-size'] && (
+        <DropdownWithCaptionField
+          name='data-icon-size'
+          onChange={onChange}
+          fieldName='Select Icon Size'
+          menu={iconSizeList}
+          value={data['data-icon-size']}
         />
       )}
       <SaveButtonGroup
