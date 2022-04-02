@@ -96,34 +96,35 @@ const ItemOptions = () => {
               </IconButton>
             </Tooltip>
           </div>
-          {activeItems[0].type === ITEM_TYPE.file && (
-            <div>
-              <Tooltip title='Edit content'>
-                <IconButton
-                  onClick={e => {
-                    e.stopPropagation()
-                    setShowContentModal(true)
-                  }}
-                >
-                  <EditIcon />
-                </IconButton>
-              </Tooltip>
-            </div>
-          )}
-          <div>
-            <Tooltip title='Rename'>
-              <IconButton
-                onClick={e => {
-                  e.stopPropagation()
-                  setShowEditModal(true)
-                }}
-              >
-                <DescriptionIcon />
-              </IconButton>
-            </Tooltip>
-          </div>
           {!isRoot && (
             <>
+              {activeItems[0].type === ITEM_TYPE.file && (
+                <div>
+                  <Tooltip title='Edit content'>
+                    <IconButton
+                      onClick={e => {
+                        e.stopPropagation()
+                        setShowContentModal(true)
+                      }}
+                    >
+                      <EditIcon />
+                    </IconButton>
+                  </Tooltip>
+                </div>
+              )}
+              <div>
+                <Tooltip title='Rename'>
+                  <IconButton
+                    onClick={e => {
+                      e.stopPropagation()
+                      setShowEditModal(true)
+                    }}
+                  >
+                    <DescriptionIcon />
+                  </IconButton>
+                </Tooltip>
+              </div>
+
               <div>
                 <Tooltip title='Cut'>
                   <IconButton
@@ -188,7 +189,7 @@ const ItemOptions = () => {
             </Tooltip>
           </div>
         )}
-      {activeItems.length > 0 && (
+      {!isRoot && activeItems.length > 0 && (
         <div>
           <Tooltip title='Delete'>
             <IconButton
