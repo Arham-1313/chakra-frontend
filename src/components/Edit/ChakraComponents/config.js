@@ -64,6 +64,11 @@ export const components = {
         { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
         { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
         { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
+      ],
+      alignment: [
+        { value: 'flex-start', key: 'top', label: 'Top' },
+        { value: 'center', key: 'center', label: 'Center' },
+        { value: 'flex-end', key: 'bottom', label: 'Bottom' }
       ]
     },
     halfwidth: [
@@ -139,6 +144,11 @@ export const components = {
         { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
         { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
         { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
+      ],
+      alignment: [
+        { value: 'flex-start', key: 'top', label: 'Top' },
+        { value: 'center', key: 'center', label: 'Center' },
+        { value: 'flex-end', key: 'bottom', label: 'Bottom' }
       ]
     },
     halfwidth: [
@@ -209,8 +219,18 @@ export const components = {
       label: 'HalfWidthContainer',
       innerText: '',
       children: [
-        { label: 'FirstContainer', innerText: '', activeKeyword: 'halfwidth' },
-        { label: 'SecondContainer', innerText: '', activeKeyword: 'halfwidth' }
+        {
+          label: 'FirstContainer',
+          innerText: '',
+          activeKeyword: 'halfwidth',
+          'vertical-alignment': 'center'
+        },
+        {
+          label: 'SecondContainer',
+          innerText: '',
+          activeKeyword: 'halfwidth',
+          'vertical-alignment': 'center'
+        }
       ]
     },
     active: [
@@ -239,11 +259,21 @@ export const components = {
         { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
         { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
       ],
+      'first-alignment': [
+        { value: 'flex-start', key: 'top', label: 'Top' },
+        { value: 'center', key: 'center', label: 'Center' },
+        { value: 'flex-end', key: 'bottom', label: 'Bottom' }
+      ],
       'second-background': [
         { value: 'white', key: 'white', label: 'White' },
         { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
         { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
         { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
+      ],
+      'second-alignment': [
+        { value: 'flex-start', key: 'top', label: 'Top' },
+        { value: 'center', key: 'center', label: 'Center' },
+        { value: 'flex-end', key: 'bottom', label: 'Bottom' }
       ]
     }
   },
@@ -252,8 +282,18 @@ export const components = {
       label: 'FortySixtyContainer',
       innerText: '',
       children: [
-        { label: 'FirstContainer', innerText: '', activeKeyword: 'fortysixty' },
-        { label: 'SecondContainer', innerText: '', activeKeyword: 'fortysixty' }
+        {
+          label: 'FirstContainer',
+          innerText: '',
+          activeKeyword: 'fortysixty',
+          'vertical-alignment': 'center'
+        },
+        {
+          label: 'SecondContainer',
+          innerText: '',
+          activeKeyword: 'fortysixty',
+          'vertical-alignment': 'center'
+        }
       ]
     },
     active_first: [
@@ -285,11 +325,21 @@ export const components = {
         { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
         { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
       ],
+      'first-alignment': [
+        { value: 'flex-start', key: 'top', label: 'Top' },
+        { value: 'center', key: 'center', label: 'Center' },
+        { value: 'flex-end', key: 'bottom', label: 'Bottom' }
+      ],
       'second-background': [
         { value: 'white', key: 'white', label: 'White' },
         { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
         { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
         { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
+      ],
+      'second-alignment': [
+        { value: 'flex-start', key: 'top', label: 'Top' },
+        { value: 'center', key: 'center', label: 'Center' },
+        { value: 'flex-end', key: 'bottom', label: 'Bottom' }
       ]
     }
   },
@@ -298,8 +348,18 @@ export const components = {
       label: 'SixtyFortyContainer',
       innerText: '',
       children: [
-        { label: 'FirstContainer', innerText: '', activeKeyword: 'sixtyforty' },
-        { label: 'SecondContainer', innerText: '', activeKeyword: 'sixtyforty' }
+        {
+          label: 'FirstContainer',
+          innerText: '',
+          activeKeyword: 'sixtyforty',
+          'vertical-alignment': 'center'
+        },
+        {
+          label: 'SecondContainer',
+          innerText: '',
+          activeKeyword: 'sixtyforty',
+          'vertical-alignment': 'center'
+        }
       ]
     },
     active_second: [
@@ -331,11 +391,21 @@ export const components = {
         { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
         { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
       ],
+      'first-alignment': [
+        { value: 'flex-start', key: 'top', label: 'Top' },
+        { value: 'center', key: 'center', label: 'Center' },
+        { value: 'flex-end', key: 'bottom', label: 'Bottom' }
+      ],
       'second-background': [
         { value: 'white', key: 'white', label: 'White' },
         { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
         { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
         { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
+      ],
+      'second-alignment': [
+        { value: 'flex-start', key: 'top', label: 'Top' },
+        { value: 'center', key: 'center', label: 'Center' },
+        { value: 'flex-end', key: 'bottom', label: 'Bottom' }
       ]
     }
   },
@@ -347,12 +417,14 @@ export const components = {
         {
           label: 'FirstContainer',
           innerText: '',
-          activeKeyword: 'eightytwenty'
+          activeKeyword: 'eightytwenty',
+          'vertical-alignment': 'center'
         },
         {
           label: 'SecondContainer',
           innerText: '',
-          activeKeyword: 'eightytwenty'
+          activeKeyword: 'eightytwenty',
+          'vertical-alignment': 'center'
         }
       ]
     },
@@ -365,11 +437,21 @@ export const components = {
         { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
         { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
       ],
+      'first-alignment': [
+        { value: 'flex-start', key: 'top', label: 'Top' },
+        { value: 'center', key: 'center', label: 'Center' },
+        { value: 'flex-end', key: 'bottom', label: 'Bottom' }
+      ],
       'second-background': [
         { value: 'white', key: 'white', label: 'White' },
         { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
         { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
         { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
+      ],
+      'second-alignment': [
+        { value: 'flex-start', key: 'top', label: 'Top' },
+        { value: 'center', key: 'center', label: 'Center' },
+        { value: 'flex-end', key: 'bottom', label: 'Bottom' }
       ]
     }
   },
@@ -381,12 +463,14 @@ export const components = {
         {
           label: 'FirstContainer',
           innerText: '',
-          activeKeyword: 'twentyeighty'
+          activeKeyword: 'twentyeighty',
+          'vertical-alignment': 'center'
         },
         {
           label: 'SecondContainer',
           innerText: '',
-          activeKeyword: 'twentyeighty'
+          activeKeyword: 'twentyeighty',
+          'vertical-alignment': 'center'
         }
       ]
     },
@@ -399,11 +483,21 @@ export const components = {
         { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
         { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
       ],
+      'first-alignment': [
+        { value: 'flex-start', key: 'top', label: 'Top' },
+        { value: 'center', key: 'center', label: 'Center' },
+        { value: 'flex-end', key: 'bottom', label: 'Bottom' }
+      ],
       'second-background': [
         { value: 'white', key: 'white', label: 'White' },
         { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
         { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
         { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
+      ],
+      'second-alignment': [
+        { value: 'flex-start', key: 'top', label: 'Top' },
+        { value: 'center', key: 'center', label: 'Center' },
+        { value: 'flex-end', key: 'bottom', label: 'Bottom' }
       ]
     }
   },

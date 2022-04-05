@@ -7,7 +7,7 @@ import { SaveButtonGroup } from '../saveButtonGroup'
 import { StyledTypographyLight } from '../../../../../styles/typography.module.css'
 import { components } from '../config'
 
-export function HalfWidthContainerEditForm (props) {
+export function HalfWidthContainerEditForm(props) {
   const classes = useStyles()
 
   const [data, setData] = React.useState(props.data)
@@ -46,7 +46,7 @@ export function HalfWidthContainerEditForm (props) {
   )
 }
 
-export function FirstContainerEditForm (props) {
+export function FirstContainerEditForm(props) {
   const classes = useStyles()
 
   const [data, setData] = React.useState(props.data)
@@ -67,6 +67,7 @@ export function FirstContainerEditForm (props) {
   const dispatch = useDispatch()
   return (
     <>
+    {console.log('jk',data['vertical-alignment'])}
       <div className={classes.typeSelectHeader}>
         <FormHeader
           title='First Half Container'
@@ -90,6 +91,23 @@ export function FirstContainerEditForm (props) {
             : components.FirstContainer.optional_fields['background'][0]
         }
       />
+      <DropdownWithCaptionField
+        fieldName='Select Vertical Alignment'
+        menu={components.FirstContainer.optional_fields['alignment']}
+        name='vertical-alignment'
+        onChange={e => {
+          const newJson = data
+          newJson['vertical-alignment'] = e.target.value
+          setData({
+            ...newJson
+          })
+        }}
+        value={
+          data['vertical-alignment']
+            ? data['vertical-alignment']
+            : components.FirstContainer.optional_fields['alignment'][1]
+        }
+      />
 
       <ComponentPalette
         componentLabel='FirstContainer'
@@ -108,7 +126,7 @@ export function FirstContainerEditForm (props) {
   )
 }
 
-export function SecondContainerEditForm (props) {
+export function SecondContainerEditForm(props) {
   const classes = useStyles()
 
   const [data, setData] = React.useState(props.data)
@@ -150,6 +168,23 @@ export function SecondContainerEditForm (props) {
           data['background-color']
             ? data['background-color']
             : components.SecondContainer.optional_fields['background'][0]
+        }
+      />
+      <DropdownWithCaptionField
+        fieldName='Select Vertical Alignment'
+        menu={components.SecondContainer.optional_fields['alignment']}
+        name='vertical-alignment'
+        onChange={e => {
+          const newJson = data
+          newJson['vertical-alignment'] = e.target.value
+          setData({
+            ...newJson
+          })
+        }}
+        value={
+          data['vertical-alignment']
+            ? data['vertical-alignment']
+            : components.SecondContainer.optional_fields['alignment'][1]
         }
       />
       <ComponentPalette
