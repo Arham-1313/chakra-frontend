@@ -20,12 +20,14 @@ import {
   createPage,
   getTemplates,
   publishAll,
-  getPublishState
+  getPublishState,
+  createNode
 } from '../../../redux/actions/Home'
 import { apiClient } from '../../utils/apiClient'
 import { useToast } from '../../hooks/toastProvider'
 
-export default function AddPageModal () {
+
+export default function AddPageModal (props) {
   const styles = useStyles()
   const { generateToast } = useToast()
 
@@ -116,11 +118,11 @@ export default function AddPageModal () {
   const showToast = res => {
     switch (res.status) {
       case CREATE_SUCCESS:
-        generateToast('success', 'Created Page successfully')
+        generateToast('success', 'Created '+ props.text +' successfully')
         break
       default:
         if (res.data.msg === '' || res.data.msg === undefined) {
-          generateToast('error', 'Create Page failed')
+          generateToast('error', 'Create '+ props.text+' failed')
         } else {
           generateToast('error', res.data.msg)
         }
@@ -144,26 +146,44 @@ export default function AddPageModal () {
   }
 
   const handleSubmit = () => {
-    const data = {
-      title: title,
-      description: description,
-      parent_node_pk: parentNode,
-      page_maintainers: personName,
-      template_id: template
+    if (props.isAddPage) {
+      const data = {
+        title: title,
+        description: description,
+        parent_node_pk: parentNode,
+        page_maintainers: personName,
+        template_id: template
+      }
+      dispatch(
+        createPage(data, res => {
+          setOpen(false)
+          setCreateState(res.status)
+          setCreateMsg(res.data)
+          setCreateLoading(false)
+          showToast(res)
+          setTitle('')
+          setDescription('')
+          setTemplate('')
+          setPersonName([])
+        })
+      )
     }
-    dispatch(
-      createPage(data, res => {
-        setOpen(false)
-        setCreateState(res.status)
-        setCreateMsg(res.data)
-        setCreateLoading(false)
-        showToast(res)
-        setTitle('')
-        setDescription('')
-        setTemplate('')
-        setPersonName([])
-      })
-    )
+    else if(props.isNewNode){
+      const data = {
+        folder_name: title,
+        parent_node_pk: parentNode,
+      }
+      dispatch(
+        createNode(data, res => {
+          setOpen(false)
+          setCreateState(res.status)
+          setCreateMsg(res.data)
+          setCreateLoading(false)
+          showToast(res)
+          setTitle('')
+        })
+      )  
+    }
   }
   const handleClickOpen = () => {
     setOpen(true)
@@ -233,15 +253,16 @@ export default function AddPageModal () {
   return (
     <Box>
       <StyledButton variant='outlined' onClick={handleClickOpen}>
-        Add new page
+        Add a new {props.text}
       </StyledButton>
-      <StyledButton
+      {props.isAddPage&&<StyledButton
         variant='contained'
         className={styles.publishAllBtn}
         onClick={handleOpenPublishAll}
       >
         Publish All
       </StyledButton>
+      }
       <Dialog open={open} onClose={handleClose} fullScreen>
         <Box className={styles.addpageContainer}>
           <Box className={styles.addpageForm} display='flex'>
@@ -281,122 +302,130 @@ export default function AddPageModal () {
                   />
                 )}
               </FormControl>
-              <FormControl
-                className={styles.textfieldControl}
-                variant='outlined'
-                required
-              >
-                <InputLabel
-                  shrink
-                  htmlFor='textfield-input'
-                  className={styles.textfieldLabel}
-                >
-                  Page Title (File Name):
-                </InputLabel>
-                <TextField
-                  className={styles.textfieldInput}
-                  margin='dense'
-                  size='small'
-                  value={title}
+              {props.isTitle && (
+                <FormControl
+                  className={styles.textfieldControl}
                   variant='outlined'
-                  onChange={handleChangeTitle}
-                />
-              </FormControl>
+                  required
+                >
+                  <InputLabel
+                    shrink
+                    htmlFor='textfield-input'
+                    className={styles.textfieldLabel}
+                  >
+                    {props.titleText}
+                  </InputLabel>
+                  <TextField
+                    className={styles.textfieldInput}
+                    margin='dense'
+                    size='small'
+                    value={title}
+                    variant='outlined'
+                    onChange={handleChangeTitle}
+                  />
+                </FormControl>
+              )}
 
-              <FormControl
-                className={styles.textfieldControl}
-                variant='outlined'
-                required
-                displayEmpty
-              >
-                <InputLabel
-                  shrink
-                  htmlFor='textfield-input'
-                  className={styles.textfieldLabel}
-                >
-                  Page description here:
-                </InputLabel>
-                <TextField
-                  className={styles.textfieldInput}
-                  margin='dense'
-                  value={description}
+              {props.isDesc && (
+                <FormControl
+                  className={styles.textfieldControl}
                   variant='outlined'
-                  onChange={handleChangeDesc}
-                />
-              </FormControl>
+                  required
+                  displayEmpty
+                >
+                  <InputLabel
+                    shrink
+                    htmlFor='textfield-input'
+                    className={styles.textfieldLabel}
+                  >
+                    Page description here:
+                  </InputLabel>
+                  <TextField
+                    className={styles.textfieldInput}
+                    margin='dense'
+                    value={description}
+                    variant='outlined'
+                    onChange={handleChangeDesc}
+                  />
+                </FormControl>
+              )}
               <Box
                 display='flex'
                 justifyContent='space-between'
                 className={styles.templateAccess}
               >
-                <FormControl
-                  className={styles.initialtemplate}
-                  size='small'
-                  variant='outlined'
-                  displayEmpty
-                >
-                  <InputLabel
-                    id='initialtemplate'
-                    className={styles.selectfieldLabel}
-                  >
-                    Initial Template
-                  </InputLabel>
-                  <Select
-                    labelId='initialtemplate'
-                    className={styles.selectfield}
-                    value={template}
-                    label='Initial Template '
+                {props.isTemplate && (
+                  <FormControl
+                    className={styles.initialtemplate}
                     size='small'
-                    onChange={handleChangeTemplate}
+                    variant='outlined'
+                    displayEmpty
                   >
-                    <MenuItem value={-1}>
-                      <em>None</em>
-                    </MenuItem>
-                    {templates.map(node => (
-                      <MenuItem key={node.name} value={node.id}>
-                        {node.name}
+                    <InputLabel
+                      id='initialtemplate'
+                      className={styles.selectfieldLabel}
+                    >
+                      Initial Template
+                    </InputLabel>
+                    <Select
+                      labelId='initialtemplate'
+                      className={styles.selectfield}
+                      value={template}
+                      label='Initial Template '
+                      size='small'
+                      onChange={handleChangeTemplate}
+                    >
+                      <MenuItem value={-1}>
+                        <em>None</em>
                       </MenuItem>
-                    ))}
-                  </Select>
-                </FormControl>
-                <FormControl
-                  className={styles.accessfield}
-                  size='small'
-                  variant='outlined'
-                >
-                  <Autocomplete
-                    multiple
+                      {templates.map(node => (
+                        <MenuItem key={node.name} value={node.id}>
+                          {node.name}
+                        </MenuItem>
+                      ))}
+                    </Select>
+                  </FormControl>
+                )}
+                {props.isUserSearch && (
+                  <FormControl
+                    className={styles.accessfield}
                     size='small'
-                    options={options}
-                    getOptionLabel={option => option.name}
-                    // value={personName}
-                    onChange={handleChangeAccess}
-                    filterSelectedOptions
-                    renderInput={params => (
-                      <TextField
-                        {...params}
-                        variant='outlined'
-                        value={searchName}
-                        label='Grant Access To:'
-                        placeholder='Search user'
-                        InputLabelProps={{
-                          shrik: true,
-                          className: styles.selectfieldLabel
-                        }}
-                      />
-                    )}
-                    onInputChange={handleSearch}
-                    renderTags={(value, getTagProps) =>
-                      value.map((option, index) => (
-                        <Chip
-                          key={index}
-                          label={option.name}
-                          className={styles.selectedValues}
+                    variant='outlined'
+                  >
+                    <Autocomplete
+                      multiple
+                      size='small'
+                      options={options}
+                      getOptionLabel={option => option.name}
+                      // value={personName}
+                      onChange={handleChangeAccess}
+                      filterSelectedOptions
+                      renderInput={params => (
+                        <TextField
+                          {...params}
+                          variant='outlined'
+                          value={searchName}
+                          label='Grant Access To:'
+                          placeholder='Search user'
+                          InputLabelProps={{
+                            shrik: true,
+                            className: styles.selectfieldLabel
+                          }}
                         />
-                      ))
-                    }
-                  />
-                </FormControl>
+                      )}
+                      onInputChange={handleSearch}
+                      renderTags={(value, getTagProps) =>
+                        value.map((option, index) => (
+                          <Chip
+                            key={index}
+                            label={option.name}
+                            className={styles.selectedValues}
+                          />
+                        ))
+                      }
+                    />
+                  </FormControl>
+                )}
               </Box>
             </Box>
             <StyledButton
@@ -404,13 +433,16 @@ export default function AddPageModal () {
               variant='contained'
               style={{ width: '12.5rem' }}
               disabled={
-                title === '' ||
-                description === '' ||
-                parentNode === '' ||
-                createLoading === true
+                (props.isAddPage &&
+                  (title === '' ||
+                    description === '' ||
+                    parentNode === '' ||
+                    createLoading === true)) ||
+                (props.isNewNode &&
+                  (title === '' || parentNode === '' || createLoading === true))
               }
             >
-              Create New Page
+              Create New {props.text}
             </StyledButton>
           </Box>
         </Box>

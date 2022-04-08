@@ -27,6 +27,7 @@ import DuplicateIcon from '../../../public/assets/icons/duplicate.svg'
 import DuplicatePageModal from './duplicate'
 import Link from 'next/link'
 
+
 const NodeLabel = props => {
   const classes = useStyles()
 
@@ -153,7 +154,8 @@ const StyledTreeItem = withStyles(theme => ({
   }
 }))(props => <TreeItem {...props} />)
 
-export default function Home () {
+export default function Home() {
+  const loginStore = useSelector(state => state.login)
   const classes = useStyles()
   const dispatch = useDispatch()
   const homeStore = useSelector(state => state.home)
@@ -193,7 +195,12 @@ export default function Home () {
         <StyledTypographyIndigo>
           Craft and maintain the website pages!
         </StyledTypographyIndigo>
-        <AddPageModal />
+        <Box display={'flex'}>  
+        {loginStore.user && loginStore.user.is_chakra_admin?
+          <AddPageModal isNewNode isTitle titleText="Node name (Folder Name):" text = "node"/>:null}
+        <AddPageModal isAddPage isTitle isDesc isTemplate isUserSearch titleText="Page Title (File Name):" text = "page"/>
+        </Box>
+
       </Box>
       <TreeView
         className={classes.root}

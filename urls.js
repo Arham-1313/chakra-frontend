@@ -164,7 +164,8 @@ export const FILE_APIS = {
   copy: 'copy_file/',
   getRootFiles: '/api/filemanager/files/get_root_files/',
   zip: '/api/filemanager/files/zip/',
-  update_content: '/update_content/'
+  update_content: '/update_content/',
+  create_node : '/api/filemanager/folder/create_node'
 }
 
 export const FOLDER_APIS = {
