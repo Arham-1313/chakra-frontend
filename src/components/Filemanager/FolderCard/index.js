@@ -7,13 +7,14 @@ import { useRouter } from 'next/router'
 import { useStyles } from './index.css'
 import { colors } from '../../../../styles/colors.module.css'
 import { StyledTypographyIndigo } from '../../../../styles/typography.module.css'
+import { Tooltip } from '@material-ui/core'
 
 const FolderCard = ({ folder, index }) => {
   const dispatch = useDispatch()
   const router = useRouter()
   const styles = useStyles()
   const activeItems = useSelector(state => state.items.activeItems)
-
+  const folderFullName = folder.folder_name
   const folderName =
     folder.folder_name.length > 12
       ? folder.folder_name.slice(0, 10) + '..'
@@ -49,33 +50,35 @@ const FolderCard = ({ folder, index }) => {
   }
 
   return (
-    <div
-      id={`grid-card-${index}`}
-      className={styles.folderCard}
-      onContextMenu={handleContextSelect}
-    >
+    <Tooltip title={folderFullName}>
       <div
-        className={
-          activeItems.some(
-            elem => elem.obj.id === folder.id && elem.type == 'folder'
-          )
-            ? styles.folderActive
-            : styles.folderInactive
-        }
-        onClick={handleSelect}
-        onDoubleClick={handleDoubleClick}
+        id={`grid-card-${index}`}
+        className={styles.folderCard}
+        onContextMenu={handleContextSelect}
       >
-        <div className={styles.folderIcon}>
-          <FolderIcon
-            style={{ color: colors.ns7, fontSize: 55 }}
-            name={'folder open'}
-          />
-        </div>
-        <div className={styles.folderName}>
-          <StyledTypographyIndigo>{folderName}</StyledTypographyIndigo>
+        <div
+          className={
+            activeItems.some(
+              elem => elem.obj.id === folder.id && elem.type == 'folder'
+            )
+              ? styles.folderActive
+              : styles.folderInactive
+          }
+          onClick={handleSelect}
+          onDoubleClick={handleDoubleClick}
+        >
+          <div className={styles.folderIcon}>
+            <FolderIcon
+              style={{ color: colors.ns7, fontSize: 55 }}
+              name={'folder open'}
+            />
+          </div>
+          <div className={styles.folderName}>
+            <StyledTypographyIndigo>{folderName}</StyledTypographyIndigo>
+          </div>
         </div>
       </div>
-    </div>
+    </Tooltip>
   )
 }
 
