@@ -3,7 +3,7 @@ import { alpha, withStyles } from '@material-ui/core/styles'
 import TreeView from '@material-ui/lab/TreeView'
 import TreeItem from '@material-ui/lab/TreeItem'
 import { useDispatch, useSelector } from 'react-redux'
-import { Box, Typography, Grid } from '@material-ui/core'
+import { Box, Typography, Grid, Tooltip } from '@material-ui/core'
 import AddPageModal from '../AddPageModal'
 import InsertLinkIcon from '@material-ui/icons/InsertLink'
 
@@ -99,30 +99,46 @@ const PageLabel = props => {
           {isCopied === props.page.link
             ? 'Copied!'
             : props.page.link && (
+              <Tooltip title='Copy'>
                 <InsertLinkIcon
                   style={{ cursor: 'pointer' }}
                   onClick={e => {
                     handleCopyToClipboard(props.page.link)
                   }}
                 />
+              </Tooltip>
               )}
+
           <Link href={`/edit/${props.page.id}`}>
-            <a>
-              <EditIcon />
-            </a>
-          </Link>
-          <Link href={`/preview/${props.page.id}`}>
-            <a>
-              <ViewIcon />
-            </a>
+            <Tooltip title='Edit'>
+              <a>
+                <EditIcon />
+              </a>
+            </Tooltip>
           </Link>
 
-          {props.page.can_duplicate && <DuplicatePageModal page={props.page} />}
+          <Link href={`/preview/${props.page.id}`}>
+            <Tooltip title='Preview'>
+              <a>
+                <ViewIcon />
+              </a>
+            </Tooltip>
+          </Link>
+
+          {props.page.can_duplicate && (
+            <Tooltip title='Duplicate'>
+              <a>
+                <DuplicatePageModal page={props.page} />
+              </a>
+            </Tooltip>
+          )}
 
           <Link href={`/manage/${props.page.id}`}>
-            <a>
-              <SettingIcon />
-            </a>
+            <Tooltip title='Manage'>
+              <a>
+                <SettingIcon />
+              </a>
+            </Tooltip>
           </Link>
         </Box>
       </Grid>
