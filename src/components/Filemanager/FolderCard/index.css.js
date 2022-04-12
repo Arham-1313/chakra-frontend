@@ -3,9 +3,9 @@ import { makeStyles } from '@material-ui/core/styles'
 export const useStyles = makeStyles({
   folderCard: {
     width: '95px',
+    margin: '1.5rem',
     marginLeft: '3rem',
     marginRight: '3rem',
-    padding: '1em',
     height: 'max-content',
     '&:hover': {
       cursor: 'pointer'
@@ -24,7 +24,6 @@ export const useStyles = makeStyles({
     width: 'max-content',
     marginRight: 'auto',
     marginLeft: 'auto',
-    padding: '7px',
     boxSizing: 'content-box',
     backgroundColor: '#eaeaea',
     textAlign: 'center',
@@ -32,7 +31,6 @@ export const useStyles = makeStyles({
   },
   folderInactive: {
     display: 'block',
-    padding: '7px',
     boxSizing: 'content-box',
     width: 'max-content',
     marginRight: 'auto',

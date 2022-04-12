@@ -3,19 +3,19 @@ import { makeStyles } from '@material-ui/core/styles'
 export const useStyles = makeStyles({
   fileCard: {
     width: '95px',
+    margin: '1.5rem',
     marginLeft: '3rem',
     marginRight: '3rem',
-    padding: '1em',
     height: 'max-content',
     '&:hover': {
       cursor: 'pointer'
     }
   },
   fileIcon: {
-    margin: 'auto',
     position: 'relative',
     display: 'flex',
-    flexDirection: 'column'
+    flexDirection: 'column',
+    alignItems:'center'
   },
   fileName: {
     display: 'flex',
@@ -25,14 +25,14 @@ export const useStyles = makeStyles({
   },
   fileInactive: {
     opacity: 0.8,
-    padding: '7px',
+    // margin: '7px',
     boxSizing: 'content-box'
   },
   fileActive: {
     opacity: 1,
     borderRadius: '5px',
     backgroundColor: '#eaeaea',
-    padding: '7px',
+    // margin: '7px',
     boxSizing: 'content-box'
   }
 })

@@ -50,12 +50,12 @@ const FolderCard = ({ folder, index }) => {
   }
 
   return (
-    <Tooltip title={folderFullName}>
-      <div
-        id={`grid-card-${index}`}
-        className={styles.folderCard}
-        onContextMenu={handleContextSelect}
-      >
+    <div
+      id={`grid-card-${index}`}
+      className={styles.folderCard}
+      onContextMenu={handleContextSelect}
+    >
+      <Tooltip title={folderFullName}>
         <div
           className={
             activeItems.some(
@@ -77,8 +77,8 @@ const FolderCard = ({ folder, index }) => {
             <StyledTypographyIndigo>{folderName}</StyledTypographyIndigo>
           </div>
         </div>
-      </div>
-    </Tooltip>
+      </Tooltip>
+    </div>
   )
 }
 

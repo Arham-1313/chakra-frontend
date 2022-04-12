@@ -45,8 +45,8 @@ const Filecard = ({ file, index, handleDoubleClick }) => {
     e.detail = 'file-card'
   }
   return (
-    <Tooltip title={fileFullName}>
-      <div id={`grid-card-${index}`} className={styles.fileCard}>
+    <div id={`grid-card-${index}`} className={styles.fileCard}>
+      <Tooltip title={fileFullName}>
         <div
           onClick={e => handleSelect(e)}
           onContextMenu={handleContextSelect}
@@ -61,13 +61,15 @@ const Filecard = ({ file, index, handleDoubleClick }) => {
               : styles.fileInactive
           }`}
         >
-          <FileIcon {...FILE_TYPES[extension]} extension={extension} />
+          <div style={{ width: '4rem' }}>
+            <FileIcon {...FILE_TYPES[extension]} extension={extension} />
+          </div>
           <StyledTypographyIndigo className={styles.fileName}>
             {fileName}
           </StyledTypographyIndigo>
         </div>
-      </div>
-    </Tooltip>
+      </Tooltip>
+    </div>
   )
 }
 
