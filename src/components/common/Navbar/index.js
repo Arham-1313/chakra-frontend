@@ -6,7 +6,7 @@ import {
   Avatar,
   ListItemIcon,
   ListItemText,
-  IconButton
+  IconButton,
 } from '@material-ui/core'
 import DefaultImage from '../../../../public/assets/logo.svg'
 import ExitToAppIcon from '@material-ui/icons/ExitToApp'
@@ -20,15 +20,16 @@ import Router, { useRouter } from 'next/router'
 import { colors } from '../../../../styles/colors.module.css'
 import { StyledTypographyDark } from '../../../../styles/typography.module.css'
 import { StyledButton } from '../../../../styles/button.module.css'
+import Link from 'next/link'
 
-function Navbar () {
+function Navbar() {
   const [anchorEl, setAnchorEl] = React.useState(null)
   const open = Boolean(anchorEl)
   const { loggedIn, user, login } = useSelector(
     state => ({
       loggedIn: state.login.loggedIn,
       user: state.login.user,
-      login: state.login
+      login: state.login,
     }),
     shallowEqual
   )
@@ -59,24 +60,29 @@ function Navbar () {
   return (
     <AppBar position='static'>
       <Toolbar className={navStyles.navbar}>
-        <Box
-          className={navStyles.leftNavbar}
-          onClick={() => {
-            router.push('/home/')
-          }}
-        >
-          <Box className={navStyles.img}>
-            <DefaultImage />
-          </Box>
-          <Box>
-            <StyledTypographyDark
-              className={navStyles.titleFont}
-              component='div'
+        <Link href='/home/'>
+          <a>
+            <Box
+              className={navStyles.leftNavbar}
+              onClick={() => {
+                router.push('/home/')
+              }}
             >
-              Chakra
-            </StyledTypographyDark>
-          </Box>
-        </Box>
+              <Box className={navStyles.img}>
+                <DefaultImage />
+              </Box>
+
+              <Box>
+                <StyledTypographyDark
+                  className={navStyles.titleFont}
+                  component='div'
+                >
+                  Chakra
+                </StyledTypographyDark>
+              </Box>
+            </Box>
+          </a>
+        </Link>
         <Box className={navStyles.rightNavbar}>
           <StyledButton variant='contained' onClick={openLibrary}>
             Explore UI Library
@@ -98,8 +104,8 @@ function Navbar () {
                   PaperProps={{
                     style: {
                       backgroundColor: colors.white,
-                      boxShadow: 'none'
-                    }
+                      boxShadow: 'none',
+                    },
                   }}
                 >
                   <MenuItem disableRipple onClick={handleClose}>

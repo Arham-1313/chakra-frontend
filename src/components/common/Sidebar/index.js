@@ -10,11 +10,12 @@ import { useEffect, useState } from 'react'
 import {
   getRootNodes,
   setActiveNode,
-  setNodeData
+  setNodeData,
 } from '../../../../redux/actions/Home'
 import { useRouter } from 'next/router'
+import Link from 'next/link'
 
-function Sidebar () {
+function Sidebar() {
   const classes = sideStyles()
   const dispatch = useDispatch()
   const homeStore = useSelector(state => state.home)
@@ -41,100 +42,105 @@ function Sidebar () {
       <List>
         {loginStore.user && loginStore.user.is_chakra_admin && (
           <>
-            <ListItem
-              key={folders.length + 1}
-              button
-              className={clsx({
-                [classes.listItems]: true,
-                [classes.listActive]:
-                  homeStore.activeNode === 'Grant Permission'
-              })}
-              onClick={e => {
-                router.push('/permissions/grant', undefined, { shallow: true })
-              }}
-            >
-              <ListItemText
-                key={folders.length + 2}
-                primary={'Grant Permission'}
-                className={clsx({
-                  [classes.listItem]: true,
-                  [classes.listItemActive]:
-                    homeStore.activeNode === 'Grant Permission'
-                })}
-              />
-            </ListItem>
-            <ListItem
-              button
-              className={clsx({
-                [classes.listItems]: true,
-                [classes.listActive]:
-                  homeStore.activeNode === 'Manage Permission'
-              })}
-              onClick={e => {
-                router.push('/permissions/manage', undefined, { shallow: true })
-              }}
-            >
-              <ListItemText
-                primary={'Manage Permission'}
-                className={clsx({
-                  [classes.listItem]: true,
-                  [classes.listItemActive]:
-                    homeStore.activeNode === 'Manage Permission  '
-                })}
-              />
-            </ListItem>
+            <Link href='/permissions/grant' shallow>
+              <a>
+                <ListItem
+                  key={folders.length + 1}
+                  button
+                  className={clsx({
+                    [classes.listItems]: true,
+                    [classes.listActive]:
+                      homeStore.activeNode === 'Grant Permission',
+                  })}
+                >
+                  <ListItemText
+                    key={folders.length + 2}
+                    primary={'Grant Permission'}
+                    className={clsx({
+                      [classes.listItem]: true,
+                      [classes.listItemActive]:
+                        homeStore.activeNode === 'Grant Permission',
+                    })}
+                  />
+                </ListItem>
+              </a>
+            </Link>
+            <Link href='/permissions/manage' shallow>
+              <a>
+                <ListItem
+                  button
+                  className={clsx({
+                    [classes.listItems]: true,
+                    [classes.listActive]:
+                      homeStore.activeNode === 'Manage Permission',
+                  })}
+                >
+                  <ListItemText
+                    primary={'Manage Permission'}
+                    className={clsx({
+                      [classes.listItem]: true,
+                      [classes.listItemActive]:
+                        homeStore.activeNode === 'Manage Permission  ',
+                    })}
+                  />
+                </ListItem>
+              </a>
+            </Link>
             <Divider style={{ margin: '10px 0px' }} />
           </>
         )}
         {loginStore.user && loginStore.user.is_josh_user && (
           <>
-            <ListItem
-              key={folders.length + 3}
-              button
-              className={clsx({
-                [classes.listItems]: true,
-                [classes.listActive]: homeStore.activeNode === 'Filemanager'
-              })}
-              onClick={e => {
-                router.push('/fman/', undefined, { shallow: true })
-              }}
-            >
-              <ListItemText
-                key={folders.length + 2}
-                primary={'Filemanager'}
-                className={clsx({
-                  [classes.listItem]: true,
-                  [classes.listItemActive]:
-                    homeStore.activeNode === 'Filemanager'
-                })}
-              />
-            </ListItem>
+            <Link href={'/fman/'} shallow>
+              <a>
+                <ListItem
+                  key={folders.length + 3}
+                  button
+                  className={clsx({
+                    [classes.listItems]: true,
+                    [classes.listActive]:
+                      homeStore.activeNode === 'Filemanager',
+                  })}
+                >
+                  <ListItemText
+                    key={folders.length + 2}
+                    primary={'Filemanager'}
+                    className={clsx({
+                      [classes.listItem]: true,
+                      [classes.listItemActive]:
+                        homeStore.activeNode === 'Filemanager',
+                    })}
+                  />
+                </ListItem>
+              </a>
+            </Link>
             <Divider style={{ margin: '10px 0px' }} />
           </>
         )}
         {loginStore.user && (
           <>
-            <ListItem
-              key={folders.length + 5}
-              button
-              className={clsx({
-                [classes.listItems]: true,
-                [classes.listActive]: homeStore.activeNode === 'MenuEditor'
-              })}
-              onClick={e => {
-                router.push('/menu/', undefined, { shallow: true })
-              }}
-            >
-              <ListItemText
-                key={folders.length + 6}
-                primary={'MenuEditor'}
-                className={clsx({
-                  [classes.listItem]: true,
-                  [classes.listItemActive]:
-                    homeStore.activeNode === 'MenuEditor'
-                })}
-              />
-            </ListItem>
+            <Link href={'/menu/'} shallow>
+              <a>
+                <ListItem
+                  key={folders.length + 5}
+                  button
+                  className={clsx({
+                    [classes.listItems]: true,
+                    [classes.listActive]: homeStore.activeNode === 'MenuEditor',
+                  })}
+                >
+                  <ListItemText
+                    key={folders.length + 6}
+                    primary={'MenuEditor'}
+                    className={clsx({
+                      [classes.listItem]: true,
+                      [classes.listItemActive]:
+                        homeStore.activeNode === 'MenuEditor',
+                    })}
+                  />
+                </ListItem>
+              </a>
+            </Link>
             <Divider style={{ margin: '10px 0px' }} />
           </>
         )}
@@ -147,7 +153,7 @@ function Sidebar () {
                 [classes.listItems]: true,
                 [classes.listActive]:
                   window.location.pathname === '/home/' &&
-                  homeStore.activeNode === opt.id
+                  homeStore.activeNode === opt.id,
               })}
               onClick={e => {
                 dispatch(
@@ -167,7 +173,7 @@ function Sidebar () {
                   [classes.listItem]: true,
                   [classes.listItemActive]:
                     window.location.pathname === '/home/' &&
-                    homeStore.activeNode === opt.id
+                    homeStore.activeNode === opt.id,
                 })}
               />
             </ListItem>
