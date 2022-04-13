@@ -20,7 +20,7 @@ const ContentEditModal = ({ showModal = false, close = () => {} }) => {
   const activeItems = useSelector(state => state.items.activeItems)
   const [activeItem, setActiveItem] = useState(null)
   const activeFileContent = useSelector(state => state.files.activeFileContent)
-  const [fileContent, setFileContent] = useState({})
+  const [fileContent, setFileContent] = useState("")
 
   const dispatch = useDispatch()
 
@@ -31,16 +31,17 @@ const ContentEditModal = ({ showModal = false, close = () => {} }) => {
   }, [activeItems])
 
   useEffect(() => {
-    if (activeItem && activeItem.type === ITEM_TYPE.file) {
+    if (showModal && activeItem && activeItem.type === ITEM_TYPE.file) {
       dispatch(getFileContent(activeItem.obj.id))
     }
-  }, [activeItem, dispatch])
+  }, [showModal,activeItem, dispatch])
 
   useEffect(() => {
     setFileContent(activeFileContent)
   }, [activeFileContent])
 
   const handleClose = () => {
+    setFileContent("")
     close()
   }
   const handleSubmit = () => {
