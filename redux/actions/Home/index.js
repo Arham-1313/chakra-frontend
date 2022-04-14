@@ -6,7 +6,9 @@ import {
   duplicatePageAPIUrl,
   getAddPageAPIUrl,
   getAllNodesAPIUrl,
-  getTemplatesAPIUrl
+  getTemplatesAPIUrl,
+  publishAllPagesUrl,
+  getPublishStateUrl
 } from '../../../urls'
 
 export const getRootNodes = callback => {
@@ -82,6 +84,28 @@ export const getTemplates = callback => {
       callback(res)
     } catch (err) {
       callback(err)
+    }
+  }
+}
+
+export const publishAll = (data, callback) => {
+  return async (dispatch, getState) => {
+    try {
+      const res = await apiClient.post(publishAllPagesUrl(), data)
+      callback(res)
+    } catch (err) {
+      callback(err.response)
+    }
+  }
+}
+
+export const getPublishState = (id, callback) => {
+  return async (dispatch, getState) => {
+    try {
+      const res = await apiClient.get(getPublishStateUrl(id))
+      callback(res)
+    } catch (err) {
+      callback(err.response)
     }
   }
 }

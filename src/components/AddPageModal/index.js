@@ -14,10 +14,13 @@ import Autocomplete from '@material-ui/lab/Autocomplete'
 import { getUserSearchAPIUrl } from '../../../urls'
 import { StyledButton } from '../../../styles/button.module.css'
 import { useDispatch, useSelector } from 'react-redux'
+import clsx from 'clsx'
 import {
   getAllNodes,
   createPage,
-  getTemplates
+  getTemplates,
+  publishAll,
+  getPublishState
 } from '../../../redux/actions/Home'
 import { apiClient } from '../../utils/apiClient'
 import { useToast } from '../../hooks/toastProvider'
@@ -36,10 +39,15 @@ export default function AddPageModal () {
   const [searchName, setsearchName] = useState('')
   const [options, setOptions] = useState([])
   const CREATE_SUCCESS = 201
+  const SUCCESS_PUBLISH_ALL = 200
 
   const [createLoading, setCreateLoading] = useState(false)
   const [createState, setCreateState] = useState(CREATE_SUCCESS)
   const [createMsg, setCreateMsg] = useState('')
+
+  const [openPublishAll, setOpenPublishAll] = useState(false)
+  const [withDraft, setWithDraft] = useState(null)
+  const [publishAllStatus, setPublishAllStatus] = useState(false)
 
   const dispatch = useDispatch()
   const handleSearchRequest = () => {
@@ -70,7 +78,12 @@ export default function AddPageModal () {
   const [templates, setTemplates] = React.useState([])
 
   const handleChangeParentNode = (event, value) => {
-    setParentNode(value.id)
+    if (value && value.id) {
+      setParentNode(value.id)
+      openPublishAll && checkPublishState(value.id)
+    } else {
+      setParentNode('')
+    }
   }
   const handleChangeTitle = event => {
     setTitle(event.target.value)
@@ -85,8 +98,15 @@ export default function AddPageModal () {
     const arr = newValue.map(person => person.id)
     setPersonName([...new Set(arr)])
   }
+  const handleChangeSelectDraft = event => {
+    setWithDraft(event.target.value)
+  }
   const handleClose = () => {
     setOpen(false)
+  }
+
+  const handleClosePublishAll = () => {
+    setOpenPublishAll(false)
   }
 
   const showToast = res => {
@@ -97,6 +117,21 @@ export default function AddPageModal () {
       default:
         if (res.data.msg === '' || res.data.msg === undefined) {
           generateToast('error', 'Create Page failed')
+        } else {
+          generateToast('error', res.data.msg)
+        }
+        break
+    }
+  }
+
+  const showToastPublishAll = res => {
+    switch (res.status) {
+      case SUCCESS_PUBLISH_ALL:
+        generateToast('success', 'Publishing folder in progress')
+        break
+      default:
+        if (res.data.msg === '' || res.data.msg === undefined) {
+          generateToast('error', 'Publish Page failed')
         } else {
           generateToast('error', res.data.msg)
         }
@@ -141,10 +176,63 @@ export default function AddPageModal () {
     )
   }
 
+  const handleOpenPublishAll = () => {
+    setOpenPublishAll(true)
+    dispatch(
+      getAllNodes(res => {
+        if (res.status === 200) setNodes(res.data)
+        else {
+          console.log(res)
+        }
+      })
+    )
+  }
+
+  const handlePublishAll = () => {
+    let data = {
+      folder_pk: parentNode,
+      include_draft: withDraft
+    }
+    dispatch(
+      publishAll(data, res => {
+        setOpenPublishAll(false)
+        showToastPublishAll(res)
+      })
+    )
+    setParentNode('')
+    setWithDraft(null)
+  }
+
+  const checkPublishState = parentNode => {
+    dispatch(
+      getPublishState(parentNode, res => {
+        if (res.data.msg === 'SUCCESS') {
+          setPublishAllStatus(false)
+        } else if (res.data.msg === 'PENDING') {
+          let res = {
+            status: 201,
+            data: {
+              msg: 'Publishing of this folder is already in progress'
+            }
+          }
+          showToastPublishAll(res)
+          setPublishAllStatus(true)
+        }
+      })
+    )
+  }
+
   return (
     <Box>
       <StyledButton variant='outlined' onClick={handleClickOpen}>
         Add new page
+      </StyledButton>
+      <StyledButton
+        variant='contained'
+        className={styles.publishAllBtn}
+        onClick={handleOpenPublishAll}
+      >
+        Publish All
       </StyledButton>
       <Dialog open={open} onClose={handleClose} fullScreen>
         <Box className={styles.addpageContainer}>
@@ -315,6 +403,95 @@ export default function AddPageModal () {
               }
             >
               Create New Page
+            </StyledButton>
+          </Box>
+        </Box>
+      </Dialog>
+
+      {/* Publish All */}
+      <Dialog open={openPublishAll} onClose={handleClosePublishAll} fullScreen>
+        <Box className={styles.addpageContainer}>
+          <Box
+            className={clsx(styles.addpageForm, styles.publishAll)}
+            display='flex'
+          >
+            <Box display='flex' className={styles.headingClosebutton}>
+              <Box>
+                <p className={styles.headingText}>Publish Pages:</p>
+              </Box>
+              <Box>
+                <IconButton aria-label='delete' onClick={handleClosePublishAll}>
+                  <CloseIcon />
+                </IconButton>
+              </Box>
+            </Box>
+            <Box display='flex' className={styles.formFields}>
+              <FormControl
+                className={styles.textfieldControl}
+                size='medium'
+                variant='outlined'
+                required
+              >
+                {nodes && nodes.length > 0 && (
+                  <Autocomplete
+                    className={styles.textfieldInput}
+                    options={nodes}
+                    getOptionLabel={option => option.path}
+                    renderInput={params => (
+                      <TextField
+                        className={styles.textfieldInput}
+                        margin='dense'
+                        size='medium'
+                        {...params}
+                        label='Folder'
+                        variant='outlined'
+                      />
+                    )}
+                    onChange={handleChangeParentNode}
+                  />
+                )}
+              </FormControl>
+              <Box
+                display='flex'
+                justifyContent='space-between'
+                className={styles.templateAccess}
+              >
+                <FormControl
+                  className={styles.initialtemplate}
+                  size='small'
+                  variant='outlined'
+                  displayEmpty
+                  fullWidth
+                >
+                  <InputLabel
+                    id='initialtemplate'
+                    className={styles.selectfieldLabel}
+                  >
+                    Select type of publish
+                  </InputLabel>
+                  <Select
+                    labelId='initialtemplate'
+                    className={styles.selectfield}
+                    value={withDraft}
+                    label='Initial Template '
+                    size='small'
+                    onChange={handleChangeSelectDraft}
+                  >
+                    <MenuItem value={true}>Publish with draft</MenuItem>
+                    <MenuItem value={false}>Publish menu items</MenuItem>
+                  </Select>
+                </FormControl>
+              </Box>
+            </Box>
+            <StyledButton
+              onClick={handlePublishAll}
+              variant='contained'
+              style={{ width: '12.5rem' }}
+              disabled={
+                parentNode === '' || withDraft === null || publishAllStatus
+              }
+            >
+              Publish
             </StyledButton>
           </Box>
         </Box>

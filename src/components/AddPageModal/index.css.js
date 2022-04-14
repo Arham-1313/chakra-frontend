@@ -31,6 +31,14 @@ const useStyles = makeStyles({
     flexDirection: 'column',
     justifyContent: 'space-evenly'
   },
+  publishAll: {
+    height: '22rem'
+  },
+  publishAllBtn: {
+    color: '#fff !important',
+    backgroundColor: '#91A1B7 !important',
+    boxShadow: 'none !important'
+  },
   formFields: {
     height: '22.5rem',
     flexDirection: 'column',
