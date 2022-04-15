@@ -99,31 +99,27 @@ const PageLabel = props => {
           {isCopied === props.page.link
             ? 'Copied!'
             : props.page.link && (
-              <Tooltip title='Copy'>
-                <InsertLinkIcon
-                  style={{ cursor: 'pointer' }}
-                  onClick={e => {
-                    handleCopyToClipboard(props.page.link)
-                  }}
-                />
-              </Tooltip>
+                <Tooltip title='Copy'>
+                  <InsertLinkIcon
+                    style={{ cursor: 'pointer' }}
+                    onClick={e => {
+                      handleCopyToClipboard(props.page.link)
+                    }}
+                  />
+                </Tooltip>
               )}
 
-          <Link href={`/edit/${props.page.id}`}>
-            <Tooltip title='Edit'>
-              <a>
-                <EditIcon />
-              </a>
-            </Tooltip>
-          </Link>
+          <Tooltip title='Edit'>
+            <a href={`/edit/${props.page.id}`}>
+              <EditIcon />
+            </a>
+          </Tooltip>
 
-          <Link href={`/preview/${props.page.id}`}>
-            <Tooltip title='Preview'>
-              <a>
-                <ViewIcon />
-              </a>
-            </Tooltip>
-          </Link>
+          <Tooltip title='Preview'>
+            <a href={`/preview/${props.page.id}`}>
+              <ViewIcon />
+            </a>
+          </Tooltip>
 
           {props.page.can_duplicate && (
             <Tooltip title='Duplicate'>
@@ -133,13 +129,11 @@ const PageLabel = props => {
             </Tooltip>
           )}
 
-          <Link href={`/manage/${props.page.id}`}>
-            <Tooltip title='Manage'>
-              <a>
-                <SettingIcon />
-              </a>
-            </Tooltip>
-          </Link>
+          <Tooltip title='Manage'>
+            <a href={`/manage/${props.page.id}`}>
+              <SettingIcon />
+            </a>
+          </Tooltip>
         </Box>
       </Grid>
     </Grid>
@@ -159,7 +153,7 @@ const StyledTreeItem = withStyles(theme => ({
   }
 }))(props => <TreeItem {...props} />)
 
-export default function Home() {
+export default function Home () {
   const classes = useStyles()
   const dispatch = useDispatch()
   const homeStore = useSelector(state => state.home)

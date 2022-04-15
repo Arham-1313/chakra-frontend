@@ -103,6 +103,10 @@ export default function AddPageModal () {
   }
   const handleClose = () => {
     setOpen(false)
+    setTitle('')
+    setDescription('')
+    setTemplate('')
+    setPersonName([])
   }
 
   const handleClosePublishAll = () => {
@@ -154,6 +158,10 @@ export default function AddPageModal () {
         setCreateMsg(res.data)
         setCreateLoading(false)
         showToast(res)
+        setTitle('')
+        setDescription('')
+        setTemplate('')
+        setPersonName([])
       })
     )
   }
@@ -361,7 +369,7 @@ export default function AddPageModal () {
                     size='small'
                     options={options}
                     getOptionLabel={option => option.name}
-                    value={personName}
+                    // value={personName}
                     onChange={handleChangeAccess}
                     filterSelectedOptions
                     renderInput={params => (

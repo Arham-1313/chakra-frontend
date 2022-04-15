@@ -14,6 +14,10 @@ function Footer () {
     window.open('https://channeli.in/media/chakra_guide.pdf', '_blank')
   }
 
+  const openWebsite = () => {
+    window.open('https://www.iitr.ac.in', '_blank')
+  }
+
   return (
     <Box fullwidth='true' className={classes.footerContainer}>
       <Box className={classes.footerItem}>
@@ -27,7 +31,11 @@ function Footer () {
             Guide
           </Typography>
         </Box>
-        <Box className={classes.footerItemItem} style={{ marginLeft: '3rem' }}>
+        <Box
+          className={classes.footerItemItem}
+          style={{ marginLeft: '3rem', cursor: 'pointer' }}
+          onClick={openWebsite}
+        >
           <WebsiteIcon width={21} height={17} />
           <Typography variant='h6' component='p' className={classes.typography}>
             Website
@@ -47,9 +55,7 @@ function Footer () {
           variant='h6'
           component='p'
           className={clsx(classes.footerImg, classes.typography)}
-          onClick={() =>
-            (window.location = 'mailto:img@iitr.ac.in')
-          }
+          onClick={() => (window.location = 'mailto:img@iitr.ac.in')}
         >
           Contact IMG
         </Typography>
