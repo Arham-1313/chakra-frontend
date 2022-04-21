@@ -9,9 +9,8 @@ import InsertLinkIcon from '@material-ui/icons/InsertLink'
 
 import ExpandIcon from '../../../public/assets/icons/expand.svg'
 import CollapseIcon from '../../../public/assets/icons/collapse.svg'
-import { setNodeData } from '../../../redux/actions/Home'
+import { addNodeData, setNodeData } from '../../../redux/actions/Home'
 import {
-  StyledTypographyDark,
   StyledTypographyPewterBlue,
   StyledTypographyIndigo,
 } from '../../../styles/typography.module.css'
@@ -20,10 +19,8 @@ import { useStyles } from './index.module.css'
 import { colors } from '../../../styles/colors.module.css'
 
 import EditIcon from '../../../public/assets/icons/edit.svg'
-import CopyIcon from '../../../public/assets/icons/copy.svg'
 import ViewIcon from '../../../public/assets/icons/view.svg'
 import SettingIcon from '../../../public/assets/icons/setting.svg'
-import DuplicateIcon from '../../../public/assets/icons/duplicate.svg'
 import DuplicatePageModal from './duplicate'
 import Link from 'next/link'
 import NewNodeModal from './NewNodeModal'
@@ -112,15 +109,19 @@ const PageLabel = props => {
               )}
 
           <Tooltip title='Edit'>
-            <a href={`/edit/${props.page.id}`}>
-              <EditIcon />
-            </a>
+            <Link href={`/edit/${props.page.id}`}>
+              <a>
+                <EditIcon />
+              </a>
+            </Link>
           </Tooltip>
 
           <Tooltip title='Preview'>
-            <a href={`/preview/${props.page.id}`}>
-              <ViewIcon />
-            </a>
+            <Link href={`/preview/${props.page.id}`}>
+              <a>
+                <ViewIcon />
+              </a>
+            </Link>
           </Tooltip>
 
           {props.page.can_duplicate && (
@@ -132,9 +133,11 @@ const PageLabel = props => {
           )}
 
           <Tooltip title='Manage'>
-            <a href={`/manage/${props.page.id}`}>
-              <SettingIcon />
-            </a>
+            <Link href={`/manage/${props.page.id}`}>
+              <a>
+                <SettingIcon />
+              </a>
+            </Link>
           </Tooltip>
         </Box>
       </Grid>
@@ -169,23 +172,29 @@ export default function Home() {
     ) {
       dispatch(setNodeData(homeStore.activeNodeId, status => {}))
     }
-  }, [homeStore])
+  }, [dispatch, homeStore])
+
   const renderTree = node => {
     return (
       <StyledTreeItem
         key={node.id}
         nodeId={`f${node.id}`}
         label={<NodeLabel folder={node} />}
+        onClick={e => {
+          dispatch(addNodeData(node.id, () => {}))
+        }}
       >
-        {node.folders.length > 0 &&
-          node.folders.map(childNode => renderTree(childNode))}
-        {node.pages.map(page => (
-          <StyledTreeItem
-            key={page.id + 10000}
-            nodeId={`p${page.id}`}
-            label={<PageLabel page={page} />}
-          ></StyledTreeItem>
-        ))}
+        {node.folders &&
+          Object.keys(node.folders).length > 0 &&
+          Object.values(node.folders).map(childNode => renderTree(childNode))}
+        {node.pages &&
+          node.pages.map(page => (
+            <StyledTreeItem
+              key={page.id + 10000}
+              nodeId={`p${page.id}`}
+              label={<PageLabel page={page} />}
+            ></StyledTreeItem>
+          ))}
       </StyledTreeItem>
     )
   }

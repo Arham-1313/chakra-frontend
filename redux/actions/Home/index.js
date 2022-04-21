@@ -1,5 +1,5 @@
 import { apiClient } from '../../../src/utils/apiClient'
-import { GET_ROOT_NODES, SET_ACTIVE_NODE, GET_NODE_DATA } from '../../types'
+import { GET_ROOT_NODES, SET_ACTIVE_NODE, GET_NODE_DATA, UPDATE_ACTIVE_NODE_DATA } from '../../types'
 import {
   getNodeDataUrl,
   getRootNodesAPIUrl,
@@ -54,11 +54,23 @@ export const setNodeData = (activeNode, callback) => {
   }
 }
 
+export const addNodeData = (node, callback) => {
+  return async dispatch => {
+    try {
+      const res = await apiClient.get(getNodeDataUrl(node))
+      dispatch({ type: UPDATE_ACTIVE_NODE_DATA, payload: res.data })
+      callback(res.status)
+    } catch (err) {
+      callback(err)
+    }
+  }
+}
+
 export const duplicatePage = (pageId, title, callback) => {
   return async dispatch => {
     try {
       const res = await apiClient.post(duplicatePageAPIUrl(pageId), {
-        title: title
+        title: title,
       })
       callback(res)
     } catch (err) {

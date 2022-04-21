@@ -60,7 +60,7 @@ const FileManager = ({ pid }) => {
               <Grid item xs={2}></Grid>
             </Grid>
             {files.map(file => {
-              const filename = file.label
+              let filename = file.label
               if (filename.length > 10) {
                 filename = filename.substr(0, 15)
                 filename += '...'

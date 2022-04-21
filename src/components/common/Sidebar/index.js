@@ -7,12 +7,7 @@ import sideStyles from './Sidebar.module.css'
 import { useSelector, useDispatch } from 'react-redux'
 import clsx from 'clsx'
 import { useEffect, useState } from 'react'
-import {
-  getRootNodes,
-  setActiveNode,
-  setNodeData,
-} from '../../../../redux/actions/Home'
-import { useRouter } from 'next/router'
+import { getRootNodes } from '../../../../redux/actions/Home'
 import Link from 'next/link'
 
 function Sidebar() {
@@ -23,19 +18,13 @@ function Sidebar() {
 
   const [folders, setFolders] = useState([])
 
-  const router = useRouter()
-
   useEffect(() => {
     if (homeStore.rootNodes === null || homeStore.rootNodes === {}) {
-      dispatch(
-        getRootNodes(status => {
-          // console.log(status)
-        })
-      )
+      dispatch(getRootNodes(status => {}))
     } else if (homeStore.rootNodes !== {}) {
       setFolders(homeStore.rootNodes)
     }
-  }, [homeStore])
+  }, [dispatch, homeStore])
 
   return (
     <div className={classes.sideList}>
@@ -146,37 +135,28 @@ function Sidebar() {
         )}
         {folders.map((opt, index) => {
           return (
-            <ListItem
-              button
-              key={index}
-              className={clsx({
-                [classes.listItems]: true,
-                [classes.listActive]:
-                  window.location.pathname === '/home/' &&
-                  homeStore.activeNode === opt.id,
-              })}
-              onClick={e => {
-                dispatch(
-                  setActiveNode(opt.id, status => {
-                    if (status === 200) {
-                      dispatch(setNodeData(opt.id, () => {}))
-                    }
-                  })
-                )
-                window.location.pathname !== '/home/' &&
-                  router.push('/home', undefined, { shallow: true })
-              }}
-            >
-              <ListItemText
-                primary={opt.folder_name}
-                className={clsx({
-                  [classes.listItem]: true,
-                  [classes.listItemActive]:
-                    window.location.pathname === '/home/' &&
-                    homeStore.activeNode === opt.id,
-                })}
-              />
-            </ListItem>
+            <Link key={index} href={`/home/${opt.id}/`} shallow>
+              <a>
+                <ListItem
+                  button
+                  key={index}
+                  className={clsx({
+                    [classes.listItems]: true,
+                    [classes.listActive]:
+                      window.location.pathname === `/home/${opt.id}/`,
+                  })}
+                >
+                  <ListItemText
+                    primary={opt.folder_name}
+                    className={clsx({
+                      [classes.listItem]: true,
+                      [classes.listItemActive]:
+                        window.location.pathname === `/home/${opt.id}/`,
+                    })}
+                  />
+                </ListItem>
+              </a>
+            </Link>
           )
         })}
       </List>
