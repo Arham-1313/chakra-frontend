@@ -4,7 +4,6 @@ import {
   Button,
   Grid,
   Typography,
-  CircularProgress
 } from '@material-ui/core'
 import { useStyles } from '../../src/components/Manage/index.module.css'
 import { colors } from '../../styles/colors.module.css'
@@ -29,6 +28,7 @@ import {
 } from '../../redux/actions/Manage'
 import { getPageInfo } from '../../redux/actions/Common'
 import Component404 from '../../src/components/common/Component404'
+import LoadingComponent from '../../src/components/common/Loading'
 
 export default function Home () {
   const classes = useStyles()
@@ -158,7 +158,7 @@ export default function Home () {
       )}
     </BasicLayout>
   ) : loginStore.loggedIn === undefined ? (
-    <CircularProgress />
+    <LoadingComponent />
   ) : (
     <div></div>
   )

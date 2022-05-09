@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 
-import CircularProgress from '@material-ui/core/CircularProgress'
 import Router from 'next/router'
 import { useSelector, useDispatch } from 'react-redux'
 import PromiseAction from '../../redux/actions/Login/promiseAction'
@@ -10,6 +9,7 @@ import { getAllRootFilesRequest } from '../../redux/actions/Filemanager/File/fil
 import { getAllRootFoldersRequest } from '../../redux/actions/Filemanager/Folder/folderActions'
 import Filemanager from '../../src/components/Filemanager/Filemanager'
 import { useToast } from '../../src/hooks/toastProvider'
+import LoadingComponent from '../../src/components/common/Loading'
 
 export default function FilemanagerRootView () {
   const loggedIn = useSelector(state => state.login)
@@ -51,7 +51,7 @@ export default function FilemanagerRootView () {
 
   return isLoading ? (
     <Box sx={{ display: 'flex' }}>
-      <CircularProgress />
+      <LoadingComponent />
     </Box>
   ) : error &&
     Object.keys(error).length > 0 &&

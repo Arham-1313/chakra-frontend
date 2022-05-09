@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 
-import CircularProgress from '@material-ui/core/CircularProgress'
 import Router, { useRouter } from 'next/router'
 import { useSelector, useDispatch } from 'react-redux'
 import PromiseAction from '../../redux/actions/Login/promiseAction'
@@ -10,6 +9,7 @@ import Filemanager from '../../src/components/Filemanager/Filemanager'
 import { useToast } from '../../src/hooks/toastProvider'
 import BasicLayout from '../../layouts/BasicLayout'
 import Component404 from '../../src/components/common/Component404'
+import LoadingComponent from '../../src/components/common/Loading'
 
 export default function FilemanagerView () {
   const [pid, setPid] = useState(null)
@@ -66,7 +66,7 @@ export default function FilemanagerView () {
 
   return isLoading ? (
     <Box sx={{ display: 'flex' }}>
-      <CircularProgress />
+      <LoadingComponent />
     </Box>
   ) : error &&
     Object.keys(error).length > 0 &&

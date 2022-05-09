@@ -3,9 +3,9 @@ import SidebarLayout from '../../layouts/SidebarLayout'
 import { useRouter } from 'next/router'
 import Router from 'next/router'
 import { useSelector, useDispatch } from 'react-redux'
-import CircularProgress from '@material-ui/core/CircularProgress'
 import PromiseAction from '../../redux/actions/Login/promiseAction'
 import Home from '../../src/components/Home'
+import LoadingComponent from '../../src/components/common/Loading'
 
 export default function PageEditForm () {
   const router = useRouter()
@@ -31,7 +31,7 @@ export default function PageEditForm () {
       <Home />
     </SidebarLayout>
   ) : loginStore.loggedIn === undefined ? (
-    <CircularProgress />
+    <LoadingComponent />
   ) : (
     <div></div>
   )

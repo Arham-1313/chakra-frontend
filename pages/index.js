@@ -1,16 +1,15 @@
 import SidebarLayout from '../layouts/SidebarLayout'
 import { Box } from '@material-ui/core'
 import { shallowEqual, useDispatch, useSelector } from 'react-redux'
-import CircularProgress from '@material-ui/core/CircularProgress'
 import React from 'react'
 import Router from 'next/router'
-import PromiseAction from '../redux/actions/Login/promiseAction'
+import LoadingComponent from '../src/components/common/Loading'
 
-export default function Home (props) {
+export default function Home(props) {
   const { auth, loggedIn, user } = useSelector(
     state => ({
       auth: state.login.auth,
-      loggedIn: state.login.loggedIn
+      loggedIn: state.login.loggedIn,
     }),
     shallowEqual
   )
@@ -39,7 +38,7 @@ export default function Home (props) {
   }, [loggedIn])
 
   if (fromAuthForLogin()) {
-    return <CircularProgress color='secondary' />
+    return <LoadingComponent />
   } else {
     return (
       <SidebarLayout>

@@ -2,11 +2,11 @@ import ViewComp from '../../src/components/Preview'
 import { useDispatch, useSelector } from 'react-redux'
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/router'
-import CircularProgress from '@material-ui/core/CircularProgress'
 import React from 'react'
 import Router from 'next/router'
 import BasicLayout from '../../layouts/BasicLayout'
 import PromiseAction from '../../redux/actions/Login/promiseAction'
+import LoadingComponent from '../../src/components/common/Loading'
 
 export default function Preview (props) {
   const loginStore = useSelector(state => state.login)
@@ -44,7 +44,7 @@ export default function Preview (props) {
       </BasicLayout>
     </div>
   ) : loginStore.loggedIn === undefined ? (
-    <CircularProgress />
+    <LoadingComponent />
   ) : (
     <div></div>
   )
