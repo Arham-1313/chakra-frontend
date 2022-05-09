@@ -158,7 +158,7 @@ function FileThemeNodeContentRenderer (props) {
                     ))}
                   </div>
                   <div className={styles.rowLabel}>
-                    <span className={styles.rowTitle}>
+                    <button className={styles.rowTitle}>
                       {typeof nodeTitle === 'function'
                         ? nodeTitle({
                             node,
@@ -166,7 +166,7 @@ function FileThemeNodeContentRenderer (props) {
                             treeIndex
                           })
                         : nodeTitle}
-                    </span>
+                    </button>
                   </div>
                 </div>
 
