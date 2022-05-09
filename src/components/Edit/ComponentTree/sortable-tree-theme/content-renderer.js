@@ -1,8 +1,10 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import styles from './content-renderer.module.scss'
+import { useSelector } from 'react-redux'
+import { colors } from '../../../../../styles/colors.module.css'
 
-function isDescendant (older, younger) {
+function isDescendant(older, younger) {
   return (
     !!older.children &&
     typeof older.children !== 'function' &&
@@ -13,7 +15,7 @@ function isDescendant (older, younger) {
 }
 
 // eslint-disable-next-line react/prefer-stateless-function
-function FileThemeNodeContentRenderer (props) {
+function FileThemeNodeContentRenderer(props) {
   // render () {
   const {
     scaffoldBlockPxWidth,
@@ -47,7 +49,8 @@ function FileThemeNodeContentRenderer (props) {
     ...otherProps
   } = props
   const nodeTitle = title || node.title
-
+  const nodeId = props && props.node && props.node.id
+  const activeNodeId = useSelector(state => state.edit.activeComponentId)
   const isDraggedDescendant = draggedNode && isDescendant(draggedNode, node)
   const isLandingPadActive = !didDrop && isDragging
 
@@ -84,7 +87,7 @@ function FileThemeNodeContentRenderer (props) {
           key={`highlight_${1 + i}`}
           style={{
             width: scaffoldBlockPxWidth,
-            left: scaffoldBlockPxWidth * i
+            left: scaffoldBlockPxWidth * i,
           }}
           className={`${styles.absoluteLineBlock} ${highlightLineClass}`}
         />
@@ -102,13 +105,13 @@ function FileThemeNodeContentRenderer (props) {
             node.expanded ? styles.collapseButton : styles.expandButton
           }
           style={{
-            left: (lowerSiblingCounts.length - 0.7) * scaffoldBlockPxWidth
+            left: (lowerSiblingCounts.length - 0.7) * scaffoldBlockPxWidth,
           }}
           onClick={() =>
             toggleChildrenVisibility({
               node,
               path,
-              treeIndex
+              treeIndex,
             })
           }
         />
@@ -137,7 +140,7 @@ function FileThemeNodeContentRenderer (props) {
               }
               style={{
                 opacity: isDraggedDescendant ? 0.5 : 1,
-                ...style
+                ...style,
               }}
             >
               <div
@@ -158,15 +161,21 @@ function FileThemeNodeContentRenderer (props) {
                     ))}
                   </div>
                   <div className={styles.rowLabel}>
-                    <button className={styles.rowTitle}>
+                    <span
+                      className={styles.rowTitle}
+                      style={{
+                        background:
+                          activeNodeId === nodeId ? colors.ns4 : 'unset',
+                      }}
+                    >
                       {typeof nodeTitle === 'function'
                         ? nodeTitle({
                             node,
                             path,
-                            treeIndex
+                            treeIndex,
                           })
                         : nodeTitle}
-                    </button>
+                    </span>
                   </div>
                 </div>
 
@@ -211,7 +220,7 @@ FileThemeNodeContentRenderer.defaultProps = {
   swapFrom: null,
   swapLength: null,
   title: null,
-  toggleChildrenVisibility: null
+  toggleChildrenVisibility: null,
 }
 
 FileThemeNodeContentRenderer.propTypes = {
@@ -248,7 +257,7 @@ FileThemeNodeContentRenderer.propTypes = {
   parentNode: PropTypes.shape({}), // Needed for dndManager
   // Drop target
   canDrop: PropTypes.bool,
-  isOver: PropTypes.bool.isRequired
+  isOver: PropTypes.bool.isRequired,
 }
 
 export default FileThemeNodeContentRenderer

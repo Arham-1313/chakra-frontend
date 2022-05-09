@@ -107,16 +107,6 @@
   padding-right: 20px;
 }
 
-.rowTitle:focus{
-  outline: none;
-  background: #abd5ff;
-  margin:1px;
-  padding-top:1px;
-  padding-bottom: 1px;
-  padding-left: 3px;
-  padding-right: 3px;
-}
-
 .rowToolbar {
   @extend %rowItem;
   flex: 0 1 auto;
@@ -246,12 +236,12 @@ $highlight-line-size: 6px; // Make it an even number for clean rendering
     content: '';
     position: absolute;
     height: 0;
-    margin-left: -1 *calc( $highlight-line-size / 2);
+    margin-left: -1 * calc($highlight-line-size / 2);
     left: 50%;
     top: 0;
-    border-left:calc( $highlight-line-size / 2) solid transparent;
-    border-right:calc( $highlight-line-size / 2) solid transparent;
-    border-top:calc( $highlight-line-size / 2) solid white;
+    border-left: calc($highlight-line-size / 2) solid transparent;
+    border-right: calc($highlight-line-size / 2) solid transparent;
+    border-top: calc($highlight-line-size / 2) solid white;
     animation: arrow-pulse 1s infinite linear both;
   }
 }
