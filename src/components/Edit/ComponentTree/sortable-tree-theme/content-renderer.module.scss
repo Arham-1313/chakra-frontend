@@ -101,10 +101,9 @@
 
 .rowTitle {
   @extend %rowItem;
-  border: none;
-  background: none;
   flex: 0 1 auto;
   padding-right: 20px;
+  text-align: left;
 }
 
 .rowToolbar {

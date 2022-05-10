@@ -87,7 +87,7 @@ function FileThemeNodeContentRenderer(props) {
           key={`highlight_${1 + i}`}
           style={{
             width: scaffoldBlockPxWidth,
-            left: scaffoldBlockPxWidth * i,
+            left: scaffoldBlockPxWidth * i
           }}
           className={`${styles.absoluteLineBlock} ${highlightLineClass}`}
         />
@@ -105,13 +105,13 @@ function FileThemeNodeContentRenderer(props) {
             node.expanded ? styles.collapseButton : styles.expandButton
           }
           style={{
-            left: (lowerSiblingCounts.length - 0.7) * scaffoldBlockPxWidth,
+            left: (lowerSiblingCounts.length - 0.7) * scaffoldBlockPxWidth
           }}
           onClick={() =>
             toggleChildrenVisibility({
               node,
               path,
-              treeIndex,
+              treeIndex
             })
           }
         />
@@ -140,7 +140,7 @@ function FileThemeNodeContentRenderer(props) {
               }
               style={{
                 opacity: isDraggedDescendant ? 0.5 : 1,
-                ...style,
+                ...style
               }}
             >
               <div
@@ -148,6 +148,9 @@ function FileThemeNodeContentRenderer(props) {
                   styles.rowContents +
                   (!canDrag ? ` ${styles.rowContentsDragDisabled}` : '')
                 }
+                style={{
+                  background: activeNodeId === nodeId ? colors.ns4 : 'unset'
+                }}
               >
                 <div>
                   <div className={styles.rowToolbar}>
@@ -161,18 +164,12 @@ function FileThemeNodeContentRenderer(props) {
                     ))}
                   </div>
                   <div className={styles.rowLabel}>
-                    <span
-                      className={styles.rowTitle}
-                      style={{
-                        background:
-                          activeNodeId === nodeId ? colors.ns4 : 'unset',
-                      }}
-                    >
+                    <span className={styles.rowTitle}>
                       {typeof nodeTitle === 'function'
                         ? nodeTitle({
                             node,
                             path,
-                            treeIndex,
+                            treeIndex
                           })
                         : nodeTitle}
                     </span>
@@ -220,7 +217,7 @@ FileThemeNodeContentRenderer.defaultProps = {
   swapFrom: null,
   swapLength: null,
   title: null,
-  toggleChildrenVisibility: null,
+  toggleChildrenVisibility: null
 }
 
 FileThemeNodeContentRenderer.propTypes = {
@@ -257,7 +254,7 @@ FileThemeNodeContentRenderer.propTypes = {
   parentNode: PropTypes.shape({}), // Needed for dndManager
   // Drop target
   canDrop: PropTypes.bool,
-  isOver: PropTypes.bool.isRequired,
+  isOver: PropTypes.bool.isRequired
 }
 
 export default FileThemeNodeContentRenderer
