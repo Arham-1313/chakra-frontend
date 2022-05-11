@@ -1248,7 +1248,8 @@ export const components = {
           label: 'FacultyList',
           innerText: '',
           children: [],
-          department_code: ''
+          department_code: '',
+          show_retired_faculty: "true",
         }
       },
       AlumniList: {

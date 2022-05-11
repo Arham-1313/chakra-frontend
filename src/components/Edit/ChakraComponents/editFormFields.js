@@ -4,18 +4,20 @@ import {
   TextField,
   MenuItem,
   FormControl,
-  TextareaAutosize
+  TextareaAutosize,
+  FormControlLabel,
+  Checkbox,
 } from '@material-ui/core'
 import ContainerIcon, { containers } from '../containers'
 import useStyles from './ChakraComponent.module.css'
 import {
   StyledTypographyLight,
-  StyledTypographyDark
+  StyledTypographyDark,
 } from '../../../../styles/typography.module.css'
 import { getImages } from './utils'
 import clsx from 'clsx'
 
-export function TextEditField (props) {
+export function TextEditField(props) {
   const classes = useStyles()
   return (
     <FormControl className={classes.textEditFormControl}>
@@ -39,7 +41,7 @@ export function TextEditField (props) {
   )
 }
 
-export function DropdownField (props) {
+export function DropdownField(props) {
   const classes = useStyles()
 
   return (
@@ -65,7 +67,7 @@ export function DropdownField (props) {
 }
 
 // Pass the onChange functions through props to reuse these components everytime
-export function DropdownWithCaptionField (props) {
+export function DropdownWithCaptionField(props) {
   const styles = useStyles()
 
   return (
@@ -89,7 +91,7 @@ export function DropdownWithCaptionField (props) {
   )
 }
 
-export function ContainerInfoHeader (props) {
+export function ContainerInfoHeader(props) {
   const classes = useStyles()
   return (
     <Box component='span' className={classes.containerInfoHeader}>
@@ -106,7 +108,7 @@ export function ContainerInfoHeader (props) {
   )
 }
 
-export function LinkEditField (props) {
+export function LinkEditField(props) {
   return (
     <span>
       <TextEditField
@@ -132,7 +134,7 @@ export function LinkEditField (props) {
   )
 }
 
-export function FormHeader (props) {
+export function FormHeader(props) {
   return (
     <div>
       <StyledTypographyDark variant='subtitle1' style={{ display: 'block' }}>
@@ -145,7 +147,7 @@ export function FormHeader (props) {
   )
 }
 
-export function ImageEditField (props) {
+export function ImageEditField(props) {
   const [imagesList, setImagesList] = React.useState([])
 
   React.useEffect(() => {
@@ -162,5 +164,33 @@ export function ImageEditField (props) {
       onChange={props.onChange}
       value={props.src}
     />
+  )
+}
+
+export function BooleanEditField(props) {
+  const classes = useStyles()
+
+  return (
+    <FormControl className={classes.textEditFormControl}>
+      <FormControlLabel
+        label={
+          <StyledTypographyLight
+            style={{
+              fontSize: '1.125rem',
+              fontWeight: '400',
+            }}
+          >
+            {props.fieldName}
+          </StyledTypographyLight>
+        }
+        control={
+          <Checkbox
+            checked={props.checked}
+            onChange={props.onChange}
+            name={props.name}
+          />
+        }
+      />
+    </FormControl>
   )
 }

@@ -1,27 +1,32 @@
 import * as React from 'react'
 import useStyles from '../ChakraComponent.module.css'
-import { TextEditField, FormHeader } from '../editFormFields'
+import { TextEditField, FormHeader, BooleanEditField } from '../editFormFields'
 
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { SaveButtonGroup } from '../saveButtonGroup'
 
-export function FacultyListEditForm (props) {
+export function FacultyListEditForm(props) {
   const classes = useStyles()
 
   const [data, setData] = useState(props.data)
   const editStore = useSelector(state => state.edit)
-
   const onChange = e => {
     setData({
       ...data,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
+    })
+  }
+  const onShowRetiredFacultyChange = e => {
+    setData({
+      ...data,
+      [e.target.name]: Boolean(e.target.checked).toString(),
     })
   }
 
   useEffect(() => {
     setData({
-      ...props.data
+      ...props.data,
     })
   }, [props.data, editStore])
 
@@ -44,6 +49,16 @@ export function FacultyListEditForm (props) {
         onChange={onChange}
         maxLength={5}
       />
+      <BooleanEditField
+        fieldName='Show Retired Faculties'
+        onChange={onShowRetiredFacultyChange}
+        checked={
+          data.show_retired_faculty === 'true' ||
+          data.show_retired_faculty === undefined
+        }
+        name='show_retired_faculty'
+      />
+
       <SaveButtonGroup
         dispatch={dispatch}
         pageId={props.pageId}
