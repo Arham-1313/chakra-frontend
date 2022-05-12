@@ -4,7 +4,7 @@ import TreeView from '@material-ui/lab/TreeView'
 import TreeItem from '@material-ui/lab/TreeItem'
 import { useDispatch, useSelector } from 'react-redux'
 import { Box, Typography, Grid, Tooltip } from '@material-ui/core'
-import AddPageModal from '../AddPageModal'
+import AddPageModal from './AddPageModal'
 import InsertLinkIcon from '@material-ui/icons/InsertLink'
 
 import ExpandIcon from '../../../public/assets/icons/expand.svg'
@@ -13,7 +13,7 @@ import { setNodeData } from '../../../redux/actions/Home'
 import {
   StyledTypographyDark,
   StyledTypographyPewterBlue,
-  StyledTypographyIndigo
+  StyledTypographyIndigo,
 } from '../../../styles/typography.module.css'
 import { useStyles } from './index.module.css'
 
@@ -26,7 +26,8 @@ import SettingIcon from '../../../public/assets/icons/setting.svg'
 import DuplicateIcon from '../../../public/assets/icons/duplicate.svg'
 import DuplicatePageModal from './duplicate'
 import Link from 'next/link'
-
+import NewNodeModal from './NewNodeModal'
+import { PublishAllModal } from './PublishAllModal'
 
 const NodeLabel = props => {
   const classes = useStyles()
@@ -76,7 +77,7 @@ const PageLabel = props => {
           <Typography
             style={{
               background: 'rgb(255, 199, 0, 0.25)',
-              color: colors.yellowDraftColor
+              color: colors.yellowDraftColor,
             }}
             className={classes.statusInfo}
           >
@@ -87,7 +88,7 @@ const PageLabel = props => {
           <Typography
             style={{
               background: 'rgb(95, 251, 41, 0.25)',
-              color: colors.greenCompletedColor
+              color: colors.greenCompletedColor,
             }}
             className={classes.statusInfo}
           >
@@ -144,14 +145,14 @@ const PageLabel = props => {
 const StyledTreeItem = withStyles(theme => ({
   iconContainer: {
     '& .close': {
-      opacity: 0.3
-    }
+      opacity: 0.3,
+    },
   },
   group: {
     marginLeft: 7,
     paddingLeft: 18,
-    borderLeft: `1px dashed ${alpha(theme.palette.text.primary, 0.4)}`
-  }
+    borderLeft: `1px dashed ${alpha(theme.palette.text.primary, 0.4)}`,
+  },
 }))(props => <TreeItem {...props} />)
 
 export default function Home() {
@@ -195,12 +196,13 @@ export default function Home() {
         <StyledTypographyIndigo>
           Craft and maintain the website pages!
         </StyledTypographyIndigo>
-        <Box display={'flex'}>  
-        {loginStore.user && loginStore.user.is_chakra_admin?
-          <AddPageModal isNewNode isTitle titleText="Node name (Folder Name):" text = "node"/>:null}
-        <AddPageModal isAddPage isTitle isDesc isTemplate isUserSearch titleText="Page Title (File Name):" text = "page"/>
+        <Box display={'flex'}>
+          {loginStore.user && loginStore.user.is_chakra_admin ? (
+            <NewNodeModal />
+          ) : null}
+          <AddPageModal />
+          <PublishAllModal />
         </Box>
-
       </Box>
       <TreeView
         className={classes.root}

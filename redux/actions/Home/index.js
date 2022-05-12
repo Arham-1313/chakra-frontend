@@ -79,11 +79,9 @@ export const createPage = (data, callback) => {
 }
 
 export const createNode = (data, callback) => {
-  console.log(data)
   return async (dispatch, getState) => {
     try {
-      const res = await apiClient.post(FILE_APIS.create_node, {data:data})
-      console.log(res)
+      const res = await apiClient.post(FILE_APIS.create_node, data)
       callback(res)
     } catch (err) {
       callback(err.response)

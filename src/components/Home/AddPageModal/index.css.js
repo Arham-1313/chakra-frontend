@@ -1,5 +1,5 @@
 import { makeStyles } from '@material-ui/core/styles'
-import { colors } from '../../../styles/colors.module.css'
+import { colors } from '../../../../styles/colors.module.css'
 
 const useStyles = makeStyles({
   addpageContainer: {
@@ -31,14 +31,6 @@ const useStyles = makeStyles({
     flexDirection: 'column',
     justifyContent: 'space-evenly'
   },
-  publishAll: {
-    height: '22rem'
-  },
-  publishAllBtn: {
-    color: '#fff !important',
-    backgroundColor: '#91A1B7 !important',
-    boxShadow: 'none !important'
-  },
   formFields: {
     height: '22.5rem',
     flexDirection: 'column',
@@ -54,14 +46,6 @@ const useStyles = makeStyles({
     textAlign: 'left',
     color: colors.ns9
   },
-  specialParentNode: {
-    justifyContent: 'space-between'
-  },
-  specialnode: {
-    minWidth: '40%',
-    borderRadius: '0.25rem',
-    backgroundColor: colors.formFieldbgColor
-  },
   selectfield: {
     border: 'none',
     backgroundColor: colors.formFieldbgColor
@@ -72,13 +56,8 @@ const useStyles = makeStyles({
     marginLeft: '-0.25rem',
     color: colors.ns7
   },
-  parentnode: {
-    minWidth: '55%',
-    borderRadius: '0.25rem',
-    backgroundColor: colors.formFieldbgColor
-  },
   textfieldControl: {
-    width: '100%'
+    width: '100%',
   },
   textfieldLabel: {
     marginLeft: '-0.75rem',
@@ -109,9 +88,5 @@ const useStyles = makeStyles({
     height: '1.25rem',
     margin: 2
   },
-  boxformultiselect: {
-    marginTop: '0.25rem',
-    flexWrap: 'wrap'
-  }
 })
 export default useStyles
