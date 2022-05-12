@@ -9,6 +9,7 @@ import {
   setActiveComponentId,
   setPageJson
 } from '../../../../redux/actions/Edit'
+import ConfirmModal from '../../Filemanager/ConfirmModal'
 import useStyles from './ComponentTree.module.css'
 import DeleteIcon from '../../../../public/assets/icons/delete.svg'
 import { StyledTypographyDark } from '../../../../styles/typography.module.css'
@@ -40,6 +41,9 @@ export default function ComponentTree(props) {
   const classes = useStyles()
   const editStore = useSelector(state => state.edit)
   const [data, setData] = React.useState([])
+  const [isDelete, setIsDelete] = React.useState(false)
+  const [nodeId, setNodeId] = React.useState()
+  const [nodeLabel, setNodeLabel] = React.useState()
   const dispatch = useDispatch()
 
   const setComponentId = id => {
@@ -47,13 +51,16 @@ export default function ComponentTree(props) {
   }
 
   const onDelete = id => {
-    const jsonCopy = { ...editStore.pageJson }
-    deleteComponent(id, jsonCopy)
-    dispatch(
-      setPageJson(props.pageId, jsonCopy, res => {
-        console.log(res)
-      })
-    )
+    if (isDelete === true) {
+      const jsonCopy = { ...editStore.pageJson }
+      deleteComponent(id, jsonCopy)
+      dispatch(
+        setPageJson(props.pageId, jsonCopy, res => {
+          console.log(res)
+        })
+      )
+    }
+    setIsDelete(false)
   }
 
   const canDrag = ({ node }) => {
@@ -328,61 +335,77 @@ export default function ComponentTree(props) {
       parentChildrenLength = parentNode.children.length
     }
     return [
-      !deleteBlacklist.includes(node.label) &&
-        !(
-          node.label === 'FullWidthContainer' &&
-          node.children.length > 0 &&
-          node.children[0].label === 'TitleBox'
-        ) &&
-        !(
-          node.label === 'Item' &&
-          (parentLabel === 'NormalAccordion' ||
-            parentLabel === 'ImageAccordion') &&
-          parentChildrenLength <= 2
-        ) &&
-        !(
-          node.label === 'Tab' &&
-          parentLabel === 'TabContainer' &&
-          parentChildrenLength <= 1
-        ) &&
-        !(
-          node.label === 'DescriptionCard' &&
-          parentLabel === 'DescriptionCardContainer' &&
-          parentChildrenLength <= 1
-        ) &&
-        !(
-          node.label === 'NumberedCard' &&
-          parentLabel === 'NumberedCardContainer' &&
-          parentChildrenLength <= 1
-        ) &&
-        !(
-          node.label === 'Image' &&
-          parentLabel === 'SpotlightCard' &&
-          parentChildrenLength <= 1
-        ) &&
-        !(
-          node.label === 'FluidImage' &&
-          parentLabel === 'Carousel' &&
-          parentChildrenLength <= 1
-        ) &&
-        !(
-          node.label === 'ListItem' &&
-          (parentLabel === 'NumberedList' || parentLabel === 'BulletedList') &&
-          parentChildrenLength <= 1
-        ) &&
-        !(
-          node.label === 'PublicationListItem' &&
-          parentLabel === 'PublicationList' &&
-          parentChildrenLength <= 1
-        ) &&
-        !(node.label === 'TypographyText' && parentLabel === 'Content') && (
-          <DeleteIcon
-            key={node.id}
-            onClick={e => {
-              onDelete(node.id)
+      <>
+        {!deleteBlacklist.includes(node.label) &&
+          !(
+            node.label === 'FullWidthContainer' &&
+            node.children.length > 0 &&
+            node.children[0].label === 'TitleBox'
+          ) &&
+          !(
+            node.label === 'Item' &&
+            (parentLabel === 'NormalAccordion' ||
+              parentLabel === 'ImageAccordion') &&
+            parentChildrenLength <= 2
+          ) &&
+          !(
+            node.label === 'Tab' &&
+            parentLabel === 'TabContainer' &&
+            parentChildrenLength <= 1
+          ) &&
+          !(
+            node.label === 'DescriptionCard' &&
+            parentLabel === 'DescriptionCardContainer' &&
+            parentChildrenLength <= 1
+          ) &&
+          !(
+            node.label === 'NumberedCard' &&
+            parentLabel === 'NumberedCardContainer' &&
+            parentChildrenLength <= 1
+          ) &&
+          !(
+            node.label === 'Image' &&
+            parentLabel === 'SpotlightCard' &&
+            parentChildrenLength <= 1
+          ) &&
+          !(
+            node.label === 'FluidImage' &&
+            parentLabel === 'Carousel' &&
+            parentChildrenLength <= 1
+          ) &&
+          !(
+            node.label === 'ListItem' &&
+            (parentLabel === 'NumberedList' ||
+              parentLabel === 'BulletedList') &&
+            parentChildrenLength <= 1
+          ) &&
+          !(
+            node.label === 'PublicationListItem' &&
+            parentLabel === 'PublicationList' &&
+            parentChildrenLength <= 1
+          ) &&
+          !(node.label === 'TypographyText' && parentLabel === 'Content') && (
+            <DeleteIcon
+              key={node.id}
+              onClick={e => {
+                setNodeId(node.id)
+                setNodeLabel(node.label)
+                setIsDelete(true)
+              }}
+            />
+          )}
+        {isDelete && nodeId && (
+          <ConfirmModal
+            show={isDelete}
+            handleClose={() => {
+              setIsDelete(false)
             }}
+            handleSubmit={() => onDelete(nodeId)}
+            item={nodeLabel}
+            itemList={''}
           />
-        )
+        )}
+      </>
     ]
   }
 
