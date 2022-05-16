@@ -7,14 +7,19 @@ import {
 } from '../../../../styles/button.module.css'
 import { useStyles } from './PublishBar.module.css'
 import { useDispatch } from 'react-redux'
-import { publishPage } from '../../../../redux/actions/Edit'
+import {
+  publishPage,
+  restorePage,
+  getPageJson
+} from '../../../../redux/actions/Edit'
 import { useToast } from '../../../hooks/toastProvider'
 import Link from 'next/link'
 
 const PUBLISH_SUCCESS = 200
+const RESTORE_SUCCESS = 200
 const DRAFT_NOT_FOUND = 404
 
-export default function PublishBar(props) {
+export default function PublishBar (props) {
   const classes = useStyles()
   const { generateToast } = useToast()
   const dispatch = useDispatch()
@@ -38,6 +43,22 @@ export default function PublishBar(props) {
     }
   }
 
+  const showToastRestore = res => {
+    console.log(res)
+    switch (res.status) {
+      case RESTORE_SUCCESS:
+        generateToast('success', 'Page restored to previous published version')
+        break
+      default:
+        if (res.data.msg === '' || res.data.msg === undefined) {
+          generateToast('error', 'Page restoring failed')
+        } else {
+          generateToast('error', res.data.msg)
+        }
+        break
+    }
+  }
+
   const handlePublish = event => {
     setPublishLoading(true)
     dispatch(
@@ -45,6 +66,22 @@ export default function PublishBar(props) {
         setPublishState(status)
         setPublishLoading(false)
         showToast(status)
+      })
+    )
+  }
+
+  const handleRestore = event => {
+    dispatch(
+      restorePage(props.pageId, status => {
+        if (status.status === RESTORE_SUCCESS) {
+          dispatch(
+            getPageJson(props.pageId, status => {
+              showToastRestore(status)
+            })
+          )
+        } else {
+          showToastRestore(status)
+        }
       })
     )
   }
@@ -62,6 +99,9 @@ export default function PublishBar(props) {
       </Box>
       <Box className={classes.previewBox}>
         <StyledButtonGroup>
+          <StyledButton variant='contained' onClick={handleRestore}>
+            Restore
+          </StyledButton>
           <Link href={`/preview/${props.pageId}`}>
             <a>
               <StyledButton variant='outlined'>Preview</StyledButton>

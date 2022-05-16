@@ -1,6 +1,10 @@
 import * as types from '../../types'
 import { apiClient } from '../../../src/utils/apiClient'
-import { getPageJsonAPIUrl, getPublishAPIUrl } from '../../../urls'
+import {
+  getPageJsonAPIUrl,
+  getPublishAPIUrl,
+  restorePageAPIUrl
+} from '../../../urls'
 /*
 Actions for Edit Page of the generator interface. 
 */
@@ -14,9 +18,9 @@ export const getPageJson = (pageId, callback) => {
         xml_page_pk: pageId
       })
       dispatch({ type: types.GET_PAGE_JSON, payload: res.data })
-      callback(res.status)
+      callback(res)
     } catch (err) {
-      callback(err)
+      callback(err.response)
     }
   }
 }
@@ -68,5 +72,16 @@ export const addNewComponent = (pageId, completeJsonData, maxComponentId) => {
       pageJson: completeJsonData,
       maxComponentId: maxComponentId + 1
     })
+  }
+}
+
+export const restorePage = (pageId, callback) => {
+  return async dispatch => {
+    try {
+      const res = await apiClient.get(restorePageAPIUrl(pageId))
+      callback(res)
+    } catch (err) {
+      callback(err.response)
+    }
   }
 }

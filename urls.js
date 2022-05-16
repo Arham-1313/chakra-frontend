@@ -25,6 +25,10 @@ export const getPublishAPIUrl = () => {
   return `${BaseGeneratorAPIUrl()}/publish_page/`
 }
 
+export const restorePageAPIUrl = id => {
+  return `${BaseGeneratorAPIUrl()}/xml_pages/${id}/restore_publish/`
+}
+
 // Add Page Modal URLs
 export const getValidNodesAPIUrl = () => {
   return `${BaseChakraAuthAPIUrl()}/user_permissions/get_all_folders/`
@@ -165,7 +169,7 @@ export const FILE_APIS = {
   getRootFiles: '/api/filemanager/files/get_root_files/',
   zip: '/api/filemanager/files/zip/',
   update_content: '/update_content/',
-  create_node : '/api/filemanager/folder/create_node'
+  create_node: '/api/filemanager/folder/create_node'
 }
 
 export const FOLDER_APIS = {
