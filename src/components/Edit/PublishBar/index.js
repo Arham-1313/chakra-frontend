@@ -14,6 +14,7 @@ import {
 } from '../../../../redux/actions/Edit'
 import { useToast } from '../../../hooks/toastProvider'
 import Link from 'next/link'
+import ConfirmModal from '../../Filemanager/ConfirmModal'
 
 const PUBLISH_SUCCESS = 200
 const RESTORE_SUCCESS = 200
@@ -26,7 +27,7 @@ export default function PublishBar (props) {
 
   const [publishLoading, setPublishLoading] = React.useState(false)
   const [publishState, setPublishState] = React.useState(PUBLISH_SUCCESS)
-
+  const [isRestore, setIsRestore] = React.useState(false)
   const showToast = status => {
     switch (status) {
       case PUBLISH_SUCCESS:
@@ -44,7 +45,6 @@ export default function PublishBar (props) {
   }
 
   const showToastRestore = res => {
-    console.log(res)
     switch (res.status) {
       case RESTORE_SUCCESS:
         generateToast('success', 'Page restored to previous published version')
@@ -76,10 +76,12 @@ export default function PublishBar (props) {
         if (status.status === RESTORE_SUCCESS) {
           dispatch(
             getPageJson(props.pageId, status => {
+              setIsRestore(false)
               showToastRestore(status)
             })
           )
         } else {
+          setIsRestore(false)
           showToastRestore(status)
         }
       })
@@ -99,7 +101,12 @@ export default function PublishBar (props) {
       </Box>
       <Box className={classes.previewBox}>
         <StyledButtonGroup>
-          <StyledButton variant='contained' onClick={handleRestore}>
+          <StyledButton
+            variant='contained'
+            onClick={() => {
+              setIsRestore(true)
+            }}
+          >
             Restore
           </StyledButton>
           <Link href={`/preview/${props.pageId}`}>
@@ -115,6 +122,15 @@ export default function PublishBar (props) {
             Publish
           </StyledButton>
         </StyledButtonGroup>
+        <ConfirmModal
+          show={isRestore}
+          handleClose={() => {
+            setIsRestore(false)
+          }}
+          type='restore'
+          handleSubmit={() => handleRestore()}
+          item='page'
+        />
       </Box>
     </Box>
   )

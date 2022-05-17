@@ -58,6 +58,15 @@ const modalTypes = item => ({
     },
     buttonLabel: 'Cancel',
     buttonColor: 'negative'
+  },
+  restore: {
+    header: `Restore ${item}`,
+    messeageObject: {
+      main: <>Are you sure you want to restore {item} to its last published version ?</>,
+      extras: 'This will remove all changes made since the last publication of page'
+    },
+    buttonLabel: 'Restore',
+    buttonColor: 'negative'
   }
 })
 

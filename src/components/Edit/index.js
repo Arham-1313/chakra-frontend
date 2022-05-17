@@ -16,7 +16,7 @@ export default function Edit (props) {
   useEffect(() => {}, [pageJson])
 
   const callback = res => {
-    if (res !== 200) {
+    if (res.status !== 200) {
       console.log(res)
     }
   }
