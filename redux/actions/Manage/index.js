@@ -12,7 +12,8 @@ import {
   getPageActivityAPI,
   getPageFileAPI,
   getPageJsonAPIUrl,
-  getPageMaintainersAPI
+  getPageMaintainersAPI, 
+  updatePageHeadApi
 } from '../../../urls'
 
 const apiDispatch = (actionType = '', data) => {
@@ -104,11 +105,13 @@ export const getManagePageJson = (pageId, callback = () => {}) => {
   }
 }
 
-export const updateManagePageJson = (pageId, pageJson, callback = () => {}) => {
+export const updateManagePageJson = (pageId, title, description, search_keywords, callback = () => {}) => {
   return async dispatch => {
     try {
-      const res = await apiClient.put(getPageJsonAPIUrl(pageId), {
-        page_data: pageJson
+      const res = await apiClient.put(updatePageHeadApi(pageId), {
+        title: title,
+        description: description,
+        search_keywords: search_keywords
       })
       dispatch(apiDispatch(SET_PAGE_JSON, res.data.json))
       callback(res.status)

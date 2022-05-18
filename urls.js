@@ -159,6 +159,10 @@ export const getPublishStateUrl = id => {
   return `${BaseGeneratorAPIUrl()}/poll_state?folder_id=${id}`
 }
 
+export const updatePageHeadApi = id => {
+  return `${BaseGeneratorAPIUrl()}/xml_pages/${id}/update_head`
+}
+
 // Backend
 export const FILE_APIS = {
   fileItem: '/api/filemanager/files',

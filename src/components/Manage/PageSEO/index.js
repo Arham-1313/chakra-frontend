@@ -71,33 +71,12 @@ const PageSEO = ({ pid }) => {
 
     const head = pageJson.children.find(child => child.label === 'Head')
     if (head === undefined) return
-    const children = head.children
-    const titleJson = children.find(child => child.name === 'title')
-    const descriptionJson = children.find(child => child.name === 'description')
-    const searchJson = children.find(child => child.name === 'keywords')
-    titleJson.content = data.title
-    descriptionJson.content = data.description
-    searchJson.content = data.search
-    head.children = [titleJson, descriptionJson, searchJson]
-    pageJson.children[0] = head
-    const body = pageJson.children.find(child => child.label === 'Body')
-    if (body === undefined) return
-    if (body.children[0]) {
-      const titleBox = body.children[2].children[0]
-      if (titleBox && titleBox.label === 'TitleBox') {
-        titleBox.children[1].innerText = data.title
-        titleBox.children[2].innerText = data.description
-        // Breadcrumb
-        titleBox.children[0].children[
-          titleBox.children[0].children.length - 1
-        ].innerText = data.title
-        body.children[2].children[0] = titleBox
-        pageJson.children[1] = body
-      }
-    }
+    const title = data.title
+    const description = data.description
+    const search_keywords = data.search
 
     dispatch(
-      updateManagePageJson(pid, pageJson, status => {
+      updateManagePageJson(pid, title, description, search_keywords, status => {
         setUpdateState(status)
         setUpdateLoading(false)
         showToast(status)
