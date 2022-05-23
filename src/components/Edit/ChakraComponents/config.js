@@ -627,6 +627,12 @@ export const components = {
                   innerText: '',
                   link: '#',
                   type: 'web_icon'
+                },
+                {
+                  label: 'SocialIcon',
+                  innerText: '',
+                  link: '#',
+                  type: 'telegram_icon'
                 }
               ]
             }
@@ -1151,7 +1157,7 @@ export const components = {
             // }
           ]
         },
-        active: ['ListItem']
+        active: ['ListItem','EventItem']
       },
       NumberedList: {
         dummy_json: {
@@ -1241,7 +1247,8 @@ export const components = {
               ]
             }
           ]
-        }
+        },
+        active: ['PublicationListItem']
       },
       FacultyList: {
         dummy_json: {
