@@ -101,6 +101,16 @@ export const createNode = (data, callback) => {
     }
   }
 }
+export const createStaticNode = (data, callback) => {
+  return async (dispatch, getState) => {
+    try {
+      const res = await apiClient.post(FILE_APIS.create_static, data)
+      callback(res)
+    } catch (err) {
+      callback(err.response)
+    }
+  }
+}
 
 export const getTemplates = callback => {
   return async dispatch => {

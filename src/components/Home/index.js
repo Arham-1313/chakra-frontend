@@ -25,6 +25,7 @@ import DuplicatePageModal from './duplicate'
 import Link from 'next/link'
 import NewNodeModal from './NewNodeModal'
 import { PublishAllModal } from './PublishAllModal'
+import StaticNodeModal from './StaticFolderModal'
 
 const NodeLabel = props => {
   const classes = useStyles()
@@ -98,15 +99,15 @@ const PageLabel = props => {
           {isCopied === props.page.link
             ? 'Copied!'
             : props.page.link && (
-                <Tooltip title='Copy'>
-                  <InsertLinkIcon
-                    style={{ cursor: 'pointer' }}
-                    onClick={e => {
-                      handleCopyToClipboard(props.page.link)
-                    }}
-                  />
-                </Tooltip>
-              )}
+              <Tooltip title='Copy'>
+                <InsertLinkIcon
+                  style={{ cursor: 'pointer' }}
+                  onClick={e => {
+                    handleCopyToClipboard(props.page.link)
+                  }}
+                />
+              </Tooltip>
+            )}
 
           <Tooltip title='Edit'>
             <Link href={`/edit/${props.page.id}`}>
@@ -170,7 +171,7 @@ export default function Home() {
       homeStore.activeNodeId !== undefined &&
       homeStore.activeNodeData === null
     ) {
-      dispatch(setNodeData(homeStore.activeNodeId, status => {}))
+      dispatch(setNodeData(homeStore.activeNodeId, status => { }))
     }
   }, [dispatch, homeStore])
 
@@ -181,7 +182,7 @@ export default function Home() {
         nodeId={`f${node.id}`}
         label={<NodeLabel folder={node} />}
         onClick={e => {
-          dispatch(addNodeData(node.id, () => {}))
+          dispatch(addNodeData(node.id, () => { }))
         }}
       >
         {node.folders &&
@@ -208,6 +209,9 @@ export default function Home() {
         <Box display={'flex'}>
           {loginStore.user && loginStore.user.is_chakra_admin ? (
             <NewNodeModal />
+          ) : null}
+          {loginStore.user && loginStore.user.is_chakra_admin ? (
+            <StaticNodeModal />
           ) : null}
           <AddPageModal />
           <PublishAllModal />
