@@ -12,6 +12,7 @@ import { useDispatch } from 'react-redux'
 import { getTemplates, createNode } from '../../../../redux/actions/Home'
 import { useToast } from '../../../hooks/toastProvider'
 import NodeSearch from '../../common/NodeSearch'
+import { MenuItem } from '@material-ui/core'
 
 export default function NewNodeModal(props) {
   const styles = useStyles()
@@ -77,9 +78,9 @@ export default function NewNodeModal(props) {
 
   return (
     <Box>
-      <StyledButton variant='outlined' onClick={handleClickOpen}>
-        Add a new Node
-      </StyledButton>
+      <MenuItem onClick={handleClickOpen} className={styles.menuItem}>
+        Add New Node
+      </MenuItem>
       <Dialog open={open} onClose={handleClose} fullScreen>
         <Box className={styles.container}>
           <Box className={styles.form} display='flex'>

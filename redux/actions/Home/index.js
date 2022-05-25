@@ -9,7 +9,8 @@ import {
   getTemplatesAPIUrl,
   publishAllPagesUrl,
   getPublishStateUrl,
-  FILE_APIS
+  FILE_APIS,
+  FOLDER_APIS
 } from '../../../urls'
 
 export const getRootNodes = callback => {
@@ -94,17 +95,17 @@ export const createPage = (data, callback) => {
 export const createNode = (data, callback) => {
   return async (dispatch, getState) => {
     try {
-      const res = await apiClient.post(FILE_APIS.create_node, data)
+      const res = await apiClient.post(FOLDER_APIS.create_node, data)
       callback(res)
     } catch (err) {
       callback(err.response)
     }
   }
 }
-export const createStaticNode = (data, callback) => {
+export const createStaticNode = (id, callback) => {
   return async (dispatch, getState) => {
     try {
-      const res = await apiClient.post(FILE_APIS.create_static, data)
+      const res = await apiClient.get(`${FOLDER_APIS.folderItem}/${id}/${FOLDER_APIS.create_static}`)
       callback(res)
     } catch (err) {
       callback(err.response)

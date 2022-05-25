@@ -82,6 +82,13 @@ const useStyles = makeStyles({
     borderRadius: '0.25rem',
     backgroundColor: colors.formFieldbgColor
   },
+  menuItem: {
+    '&.MuiMenuItem-root' : {
+      '&:hover': {
+        backgroundColor: `${colors.ns6} !important`
+      }
+    }
+  },
   selectedValues: {
     borderRadius: '0.25rem',
     backgroundColor: colors.ns5,

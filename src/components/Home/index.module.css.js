@@ -24,6 +24,28 @@ export const useStyles = makeStyles({
     display: 'flex',
     flexDirection: 'column'
   },
+  addBtn : {
+    color : '#fff !important',
+    backgroundColor: '#91A1B7 !important',
+    boxShadow: 'none !important',
+    borderRadius: '2px !important',
+    textTransform: 'none !important',
+    textAlign: 'center',
+    margin: '4px',
+    paddingLeft: '20px',
+    paddingRight: '20px',
+    fontSize: '0.9rem',
+    fontWeight: 'normal !important',
+    fontFamily: 'Work Sans , sans-serif',
+    '&.MuiButton-contained': {
+      color: colors.buttonText,
+      backgroundColor: colors.ns9,
+      '&:hover': {
+        backgroundColor: colors.ns9,
+        color: colors.buttonText
+      }
+    }
+  },
   homeContainer: {
     display: 'flex',
     flexDirection: 'column',
@@ -175,5 +197,11 @@ export const useStyles = makeStyles({
   boxformultiselect: {
     marginTop: '0.25rem',
     flexWrap: 'wrap'
+  },
+  paperMenu:{
+    '&.MuiPaper-root': {
+      position: 'relative !important',
+      zIndex: '1000 !important'
+    }
   }
 })

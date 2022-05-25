@@ -59,5 +59,12 @@ const useStyles = makeStyles({
     marginTop: '0.75rem',
     backgroundColor: colors.formFieldbgColor,
   },
+  menuItem: {
+    '&.MuiMenuItem-root' : {
+      '&:hover': {
+        backgroundColor: `${colors.ns6} !important`
+      }
+    }
+  }
 })
 export default useStyles

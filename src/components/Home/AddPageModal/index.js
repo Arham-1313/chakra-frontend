@@ -138,9 +138,9 @@ export default function AddPageModal(props) {
 
   return (
     <Box>
-      <StyledButton variant='outlined' onClick={handleClickOpen}>
-        Add a new Page
-      </StyledButton>
+      <MenuItem onClick={handleClickOpen} className={styles.menuItem}>
+        Add New Page
+      </MenuItem>
 
       <Dialog open={open} onClose={handleClose} fullScreen>
         <Box className={styles.addpageContainer}>

@@ -173,8 +173,6 @@ export const FILE_APIS = {
   getRootFiles: '/api/filemanager/files/get_root_files/',
   zip: '/api/filemanager/files/zip/',
   update_content: '/update_content/',
-  create_node: '/api/filemanager/folder/create_node',
-  create_static: '/api/filemanager/folder/create_static'
 }
 
 export const FOLDER_APIS = {
@@ -183,7 +181,9 @@ export const FOLDER_APIS = {
   parents: 'parents/',
   renameFolder: 'rename_folder/',
   cut: 'move_folder/',
-  copy: 'copy_folder/'
+  copy: 'copy_folder/',
+  create_node: '/api/filemanager/folder/create_node/',
+  create_static: 'create_static/'
 }
 
 export const USER_APIS = {

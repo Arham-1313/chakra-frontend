@@ -9,6 +9,7 @@ import { useDispatch } from 'react-redux'
 import { createStaticNode } from '../../../../redux/actions/Home'
 import { useToast } from '../../../hooks/toastProvider'
 import NodeSearch from '../../common/NodeSearch'
+import MenuItem from '@material-ui/core/MenuItem'
 
 export default function StaticNodeModal(props) {
   const styles = useStyles()
@@ -29,11 +30,11 @@ export default function StaticNodeModal(props) {
   const showToast = res => {
     switch (res.status) {
       case CREATE_SUCCESS:
-        generateToast('success', 'Created ' + props.text + ' successfully')
+        generateToast('success', 'Created ' + 'static folder' + ' successfully')
         break
       default:
         if (res.data.msg === '' || res.data.msg === undefined) {
-          generateToast('error', 'Create ' + props.text + ' failed')
+          generateToast('error', 'Create ' + 'static folder' + ' failed')
         } else {
           generateToast('error', res.data.msg)
         }
@@ -42,11 +43,8 @@ export default function StaticNodeModal(props) {
   }
 
   const handleSubmit = () => {
-    const data = {
-      parent_node_pk: parentNode,
-    }
     dispatch(
-      createStaticNode(data, res => {
+      createStaticNode(parentNode, res => {
         setOpen(false)
         setCreateLoading(false)
         showToast(res)
@@ -60,9 +58,9 @@ export default function StaticNodeModal(props) {
 
   return (
     <Box>
-      <StyledButton variant='outlined' onClick={handleClickOpen}>
-        Create Static Node
-      </StyledButton>
+      <MenuItem onClick={handleClickOpen} className={styles.menuItem}>
+        Add Static Node
+      </MenuItem>
       <Dialog open={open} onClose={handleClose} fullScreen>
         <Box className={styles.container}>
           <Box className={styles.form} display='flex'>

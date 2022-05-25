@@ -55,6 +55,13 @@ const useStyles = makeStyles({
     fontSize: '1.2rem',
     color: colors.ns7,
   },
+  menuItem: {
+    '&.MuiMenuItem-root' : {
+      '&:hover': {
+        backgroundColor: `${colors.ns6} !important`
+      }
+    }
+  },
   textfieldInput: {
     marginTop: '0.75rem',
     backgroundColor: colors.formFieldbgColor,

@@ -2,19 +2,25 @@ import React, { useEffect, useState } from 'react'
 import { alpha, withStyles } from '@material-ui/core/styles'
 import TreeView from '@material-ui/lab/TreeView'
 import TreeItem from '@material-ui/lab/TreeItem'
-import { useDispatch, useSelector } from 'react-redux'
+import MenuList from '@material-ui/core/MenuList'
+import Popper from '@material-ui/core/Popper'
+import Grow from '@material-ui/core/Grow';
+import Paper from '@material-ui/core/Paper'
+import ClickAwayListener from '@material-ui/core/ClickAwayListener'
+import Button from '@material-ui/core/Button'
 import { Box, Typography, Grid, Tooltip } from '@material-ui/core'
-import AddPageModal from './AddPageModal'
-import InsertLinkIcon from '@material-ui/icons/InsertLink'
 
+import AddPageModal from './AddPageModal'
 import ExpandIcon from '../../../public/assets/icons/expand.svg'
 import CollapseIcon from '../../../public/assets/icons/collapse.svg'
+import InsertLinkIcon from '@material-ui/icons/InsertLink'
 import { addNodeData, setNodeData } from '../../../redux/actions/Home'
 import {
   StyledTypographyPewterBlue,
   StyledTypographyIndigo,
 } from '../../../styles/typography.module.css'
 import { useStyles } from './index.module.css'
+import { useDispatch, useSelector } from 'react-redux'
 
 import { colors } from '../../../styles/colors.module.css'
 
@@ -161,6 +167,11 @@ const StyledTreeItem = withStyles(theme => ({
 
 export default function Home() {
   const loginStore = useSelector(state => state.login)
+  const [open, setOpen] = React.useState(false);
+  const anchorRef = React.useRef(null);
+
+
+
   const classes = useStyles()
   const dispatch = useDispatch()
   const homeStore = useSelector(state => state.home)
@@ -174,6 +185,28 @@ export default function Home() {
       dispatch(setNodeData(homeStore.activeNodeId, status => { }))
     }
   }, [dispatch, homeStore])
+
+  const handleToggle = () => {
+    setOpen((prevOpen) => !prevOpen);
+  };
+
+  const handleClose = (event) => {
+    if (anchorRef.current && anchorRef.current.contains(event.target)) {
+      return;
+    }
+
+    setOpen(false);
+  };
+
+  const prevOpen = React.useRef(open);
+
+  React.useEffect(() => {
+    if (prevOpen.current === true && open === false) {
+      anchorRef.current.focus();
+    }
+
+    prevOpen.current = open;
+  }, [open]);
 
   const renderTree = node => {
     return (
@@ -207,15 +240,43 @@ export default function Home() {
           Craft and maintain the website pages!
         </StyledTypographyIndigo>
         <Box display={'flex'}>
-          {loginStore.user && loginStore.user.is_chakra_admin ? (
-            <NewNodeModal />
-          ) : null}
-          {loginStore.user && loginStore.user.is_chakra_admin ? (
-            <StaticNodeModal />
-          ) : null}
-          <AddPageModal />
+          <Button
+            ref={anchorRef}
+            aria-controls={open ? 'menu-list-grow' : undefined}
+            aria-haspopup="true"
+            onClick={handleToggle}
+            variant='contained'
+            className={classes.addBtn}
+          >
+            Add
+          </Button>
+          <Popper open={open} anchorEl={anchorRef.current} role={undefined} transition disablePortal style={{zIndex: 1000}}>
+            {({ TransitionProps, placement }) => (
+              <Grow
+                {...TransitionProps}
+                style={{ transformOrigin: placement === 'bottom' ? 'center top' : 'center bottom' }}
+              >
+                <Paper>
+                  <ClickAwayListener onClickAway={handleClose}>
+                    <MenuList autoFocusItem={open} id="menu-list-grow">
+                      {loginStore.user && loginStore.user.is_chakra_admin ? (
+                        <NewNodeModal/>
+                      ) : null}
+
+                      {loginStore.user && loginStore.user.is_chakra_admin ? (
+                        <StaticNodeModal></StaticNodeModal>
+                      ) : null}
+
+                      <AddPageModal/>
+                    </MenuList>
+                  </ClickAwayListener>
+                </Paper>
+              </Grow>
+            )}
+          </Popper>
           <PublishAllModal />
         </Box>
+
       </Box>
       <TreeView
         className={classes.root}

@@ -35,7 +35,7 @@ const useStyles = makeStyles({
   },
   publishAllBtn: {
     color: '#fff !important',
-    backgroundColor: '#91A1B7 !important',
+    backgroundColor: `${colors.ns6} !important`,
     boxShadow: 'none !important',
   },
   formFields: {
