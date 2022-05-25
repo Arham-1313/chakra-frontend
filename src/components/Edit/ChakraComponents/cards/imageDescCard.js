@@ -92,7 +92,6 @@ export function ImageDescCardEditForm (props) {
               data.children[1].children[0].link
             }
             onChange={onChangeLink}
-            maxLength={80}
             name='Link'
             fieldName='Link'
             size='small'
