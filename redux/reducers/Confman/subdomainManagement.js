@@ -1,0 +1,43 @@
+import * as types from '../../types'
+
+const initialState = {
+  loading: true,
+  data: []
+}
+
+const confmanReducer = (state = initialState, action) => {
+  switch (action.type) {
+    case types.GET_SUBDOMAIN_URLS: {
+      return {
+        loading: false,
+        data: action.payload
+      }
+    }
+    case types.APPROVE_SUBDOMAIN_URL: {
+      let data1 =[...state.data]
+      data1.forEach(item=>{
+        if(item.id===action.payload.id)
+        data1[item][approval_status]=action.payload.status
+      })
+      return {
+        ...state,
+        data: data1
+      }
+    }
+    case types.DENY_SUBDOMAIN_URL: {
+      let data1 =[...state.data]
+      data1.forEach(item=>{
+        if(item.id===action.payload.id)
+        data1[item][approval_status]=action.payload.status
+      })
+      return {
+        ...state,
+        data: data1
+      }
+    }
+    default:
+      return state
+  }
+}
+
+export default confmanReducer

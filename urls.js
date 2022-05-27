@@ -167,6 +167,12 @@ export const updatePageHeadApi = id => {
   return `${BaseGeneratorAPIUrl()}/xml_pages/${id}/update_head`
 }
 
+// Confman URLs
+
+export const confmanSubdomainUrl = () => {
+  return `${BaseGeneratorAPIUrl()}/confman/subdomains/`
+}
+
 // Backend
 export const FILE_APIS = {
   fileItem: '/api/filemanager/files',

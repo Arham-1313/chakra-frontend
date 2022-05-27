@@ -9,6 +9,7 @@ import fileReducer from './fileReducer'
 import itemReducer from './itemReducer'
 import folderReducer from './folderReducer'
 import menuReducer from './Menu'
+import confmanReducer from './Confman/subdomainManagement'
 
 const reducers = {
   login: LoginReducer,
@@ -20,7 +21,8 @@ const reducers = {
   files: fileReducer,
   folders: folderReducer,
   items: itemReducer,
-  menu: menuReducer
+  menu: menuReducer,
+  confman: confmanReducer
 }
 
 export default combineReducers(reducers)
