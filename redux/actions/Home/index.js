@@ -1,5 +1,5 @@
 import { apiClient } from '../../../src/utils/apiClient'
-import { GET_ROOT_NODES, SET_ACTIVE_NODE, GET_NODE_DATA, UPDATE_ACTIVE_NODE_DATA } from '../../types'
+import { GET_ROOT_NODES, SET_ACTIVE_NODE, GET_NODE_DATA, UPDATE_ACTIVE_NODE_DATA, RESET_ACTIVE_NODE, CREATE_PAGE } from '../../types'
 import {
   getNodeDataUrl,
   getRootNodesAPIUrl,
@@ -83,6 +83,7 @@ export const createPage = (data, callback) => {
   return async (dispatch, getState) => {
     try {
       const res = await apiClient.post(getAddPageAPIUrl(), data)
+      dispatch({ type: CREATE_PAGE, payload: res.data })
       callback(res)
     } catch (err) {
       callback(err.response)
@@ -131,5 +132,12 @@ export const getPublishState = (id, callback) => {
     } catch (err) {
       callback(err.response)
     }
+  }
+}
+
+export const resetActiveNode = (callback) => {
+  return async dispatch => {
+    dispatch({ type: RESET_ACTIVE_NODE })
+    callback(200)
   }
 }

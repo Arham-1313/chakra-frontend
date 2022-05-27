@@ -3,6 +3,8 @@ import {
   SET_ACTIVE_NODE,
   GET_NODE_DATA,
   UPDATE_ACTIVE_NODE_DATA,
+  RESET_ACTIVE_NODE,
+  CREATE_PAGE,
 } from '../../types.js'
 
 const initialState = {
@@ -69,6 +71,42 @@ const homeReducer = (state = initialState, action) => {
         nodeParents: parents,
         activeNodeData: newActiveNodeData,
       }
+    
+    case RESET_ACTIVE_NODE:
+      return {
+        ...state,
+        activeNode: null,
+        activeNodeData: null,
+        nodeParents: {}
+      }
+      
+    case CREATE_PAGE:
+      let newPageNodeData = {...state.activeNodeData}
+      let currentNodeParents = state.nodeParents
+
+      // checking if parent node is current active root node and updating active node data
+      if (parseInt(state.activeNode) === parseInt(action.payload.parent_folder_id)){
+        let newPageData = action.payload
+        newPageNodeData.pages.push(newPageData)
+      }
+
+      // checking if parent node is nodeParents and updating active node data
+      else if (currentNodeParents[action.payload.parent_folder_id] !== undefined){
+        let currentNodeParentData = newPageNodeData
+        currentNodeParents[action.payload.parent_folder_id].forEach((pageId, index) => {
+          currentNodeParentData = currentNodeParentData.folders[pageId]
+        })
+        let newPageData = action.payload
+        if (currentNodeParentData.pages !== undefined){
+          currentNodeParentData.pages.push(newPageData)
+        }
+      }
+
+      return {
+        ...state,
+        activeNodeData: newPageNodeData
+      }
+      
     default:
       return state
   }
