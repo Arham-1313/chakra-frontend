@@ -3,7 +3,8 @@ import { apiClient } from '../../../src/utils/apiClient'
 import {
   getPageJsonAPIUrl,
   getPublishAPIUrl,
-  restorePageAPIUrl
+  restorePageAPIUrl,
+  converToHindiPageAPIUrl
 } from '../../../urls'
 /*
 Actions for Edit Page of the generator interface. 
@@ -78,6 +79,16 @@ export const restorePage = (pageId, callback) => {
   return async dispatch => {
     try {
       const res = await apiClient.get(restorePageAPIUrl(pageId))
+      callback(res)
+    } catch (err) {
+      callback(err.response)
+    }
+  }
+}
+export const hindiConvert = (pageId, callback) => {
+  return async dispatch => {
+    try {
+      const res = await apiClient.post(converToHindiPageAPIUrl(pageId))
       callback(res)
     } catch (err) {
       callback(err.response)

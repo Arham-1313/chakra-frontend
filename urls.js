@@ -29,6 +29,10 @@ export const restorePageAPIUrl = id => {
   return `${BaseGeneratorAPIUrl()}/xml_pages/${id}/restore_publish/`
 }
 
+export const converToHindiPageAPIUrl = id => {
+  return `${BaseGeneratorAPIUrl()}/xml_pages/${id}/convert_hindi/`
+} 
+
 // Add Page Modal URLs
 export const getValidNodesAPIUrl = () => {
   return `${BaseChakraAuthAPIUrl()}/user_permissions/get_all_folders/`

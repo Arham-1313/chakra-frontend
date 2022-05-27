@@ -10,7 +10,8 @@ import { useDispatch } from 'react-redux'
 import {
   publishPage,
   restorePage,
-  getPageJson
+  getPageJson,
+  hindiConvert
 } from '../../../../redux/actions/Edit'
 import { useToast } from '../../../hooks/toastProvider'
 import Link from 'next/link'
@@ -18,6 +19,7 @@ import ConfirmModal from '../../Filemanager/ConfirmModal'
 
 const PUBLISH_SUCCESS = 200
 const RESTORE_SUCCESS = 200
+const HINDI_SUCCESS = 200
 const DRAFT_NOT_FOUND = 404
 
 export default function PublishBar (props) {
@@ -58,6 +60,20 @@ export default function PublishBar (props) {
         break
     }
   }
+  const showHindiToast = res => {
+    switch (res.status) {
+      case HINDI_SUCCESS:
+        generateToast('success', 'Page converted sucessfully to Hindi')
+        break
+      default:
+        if (res.data.msg === '' || res.data.msg === undefined) {
+          generateToast('error', 'Page conversion failed')
+        } else {
+          generateToast('error', res.data.msg)
+        }
+        break
+    }
+  }
 
   const handlePublish = event => {
     setPublishLoading(true)
@@ -87,6 +103,22 @@ export default function PublishBar (props) {
       })
     )
   }
+  const handleHindiConversion = event => {
+    dispatch(
+      hindiConvert(props.pageId, status => {
+        if (status.status === HINDI_SUCCESS) {
+          dispatch(
+            getPageJson(props.pageId, status => {
+              setIsRestore(false)
+              showHindiToast(status)
+            })
+          )
+        } else {
+          showHindiToast(status)
+        }
+      })
+    )
+  }
 
   React.useEffect(() => {}, [showToast])
 
@@ -98,6 +130,12 @@ export default function PublishBar (props) {
             <StyledButton variant='outlined'>Manage</StyledButton>
           </a>
         </Link>
+        <StyledButton
+            variant='contained'
+            onClick={handleHindiConversion}
+          >
+            Convert to Hindi
+        </StyledButton>
       </Box>
       <Box className={classes.previewBox}>
         <StyledButtonGroup>
