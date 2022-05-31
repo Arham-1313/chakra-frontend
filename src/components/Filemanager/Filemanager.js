@@ -20,7 +20,7 @@ const Filemanager = () => {
   }
   return (
     <SidebarLayout>
-      <Box display='flex' flexDirection='column' height='100%'>
+      <Box display='flex' flexDirection='column' height='100%' overflow='hidden' >
         <EditModalEditProvider>
           <div>
             <Header />
@@ -32,7 +32,7 @@ const Filemanager = () => {
           </div>
         </EditModalEditProvider>
 
-        <div ref={ref} onClick={handleReset} style={{ flexGrow: 2 }}>
+        <div ref={ref} onClick={handleReset} style={{ flexGrow: 2, overflow: 'hidden auto' }}>
           <GridView />
         </div>
       </Box>

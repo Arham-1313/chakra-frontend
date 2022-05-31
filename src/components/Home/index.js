@@ -234,7 +234,7 @@ export default function Home() {
   }
 
   return (
-    <>
+    <div style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column', height: '100%' }}>
       <Box className={classes.headerFlex}>
         <StyledTypographyIndigo>
           Craft and maintain the website pages!
@@ -286,6 +286,6 @@ export default function Home() {
       >
         {homeStore.activeNodeData && renderTree(homeStore.activeNodeData)}
       </TreeView>
-    </>
+    </div>
   )
 }

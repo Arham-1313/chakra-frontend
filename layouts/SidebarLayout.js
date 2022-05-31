@@ -11,12 +11,13 @@ const useStyles = makeStyles({
     position: 'relative',
     height: '100vh',
     overflowX: 'hidden',
-    width: '100vw'
+    width: '100vw',
+    overflowY: 'hidden'
   },
   childContainer: {
     minHeight: '90vh',
     paddingBottom: '6rem',
-    overflowX: 'hidden'
+    overflowX: 'hidden',
   }
 })
 
@@ -29,15 +30,15 @@ export default function SidebarLayout ({ children }) {
     <div className={styles.layoutContainer}>
       <ToastProvider>
         <Grid container>
-          <Grid item xs={12}>
+          <Grid item xs={12} style={{ position: 'sticky', top: '0', zIndex: '200' }}>
             <Navbar />
           </Grid>
           <Grid item xs={12}>
-            <Grid className={styles.childContainer} container>
-              <Grid item xs={3}>
+            <Grid className={styles.childContainer} container style={{ display: 'flex', overflowY: 'hidden' }}>
+              <Grid item xs={3} style={{ flex: '1 0 10%' }}>
                 <Sidebar />
               </Grid>
-              <Grid item xs={9}>
+              <Grid item xs={9} style={{ overflowY: 'auto', height: '85vh', overflowX: 'hidden' }}>
                 {children}
               </Grid>
             </Grid>

@@ -17,7 +17,7 @@ const useStyles = makeStyles({
   childContainer: {
     minHeight: '90vh',
     backgroundColor: colors.ns2,
-    paddingBottom: '6rem'
+    paddingBottom: '6rem',
     // overflowX: 'hidden'
   }
 })
@@ -31,7 +31,7 @@ export default function BasicLayout ({ children }) {
     <div className={styles.layoutContainer}>
       <ToastProvider>
         <Grid container>
-          <Grid item xs={12}>
+          <Grid item xs={12} style={{ position: 'sticky', top: '0', zIndex: '200' }}>
             <Navbar />
           </Grid>
           <Grid className={styles.childContainer} item xs={12}>

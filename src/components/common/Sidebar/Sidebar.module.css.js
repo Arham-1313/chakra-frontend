@@ -18,10 +18,14 @@ const sideStyles = makeStyles({
     position: 'relative',
     display: 'inline-block',
     paddingTop: '0.938rem',
+    overflowY: 'hidden',
     margin: 0,
     width: '100%',
-    height: '100%',
-    boxShadow: '0 0.25rem 1.5rem rgba(26, 26, 26, 0.04)'
+    height: '87vh',
+    boxShadow: '0 0.25rem 1.5rem rgba(26, 26, 26, 0.04)',
+    "&:hover": {
+      overflowY: 'auto'
+    }
   },
   listItemActive: {
     color: colors.ns8,
