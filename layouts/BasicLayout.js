@@ -12,32 +12,36 @@ const useStyles = makeStyles({
     overflowX: 'hidden',
     height: '100vh',
     width: '100vw',
-    overflowY: 'auto'
+    overflowY: 'auto',
   },
   childContainer: {
-    minHeight: '90vh',
     backgroundColor: colors.ns2,
-    paddingBottom: '6rem',
-    // overflowX: 'hidden'
-  }
+    overflow: 'scroll',
+    flexGrow: 1,
+  },
 })
 
-export default function BasicLayout ({ children }) {
+export default function BasicLayout({ children }) {
   const styles = useStyles()
-
-  const { width, height } = useWindowDimensions()
 
   return (
     <div className={styles.layoutContainer}>
       <ToastProvider>
-        <Grid container>
-          <Grid item xs={12} style={{ position: 'sticky', top: '0', zIndex: '200' }}>
+        <Grid
+          container
+          style={{
+            height: '100%',
+            flexDirection: 'column',
+            flexWrap: 'nowrap',
+          }}
+        >
+          <Grid item>
             <Navbar />
           </Grid>
-          <Grid className={styles.childContainer} item xs={12}>
+          <Grid className={styles.childContainer} item>
             {children}
           </Grid>
-          <Grid item xs={12}>
+          <Grid item>
             <Footer />
           </Grid>
         </Grid>

@@ -12,33 +12,45 @@ const useStyles = makeStyles({
     height: '100vh',
     overflowX: 'hidden',
     width: '100vw',
-    overflowY: 'hidden'
+    overflowY: 'scroll',
   },
   childContainer: {
-    minHeight: '90vh',
-    paddingBottom: '6rem',
-    overflowX: 'hidden',
-  }
+    display: 'flex',
+    overflowY: 'hidden',
+  },
 })
 
-export default function SidebarLayout ({ children }) {
+export default function SidebarLayout({ children }) {
   const styles = useStyles()
-
-  const { width, height } = useWindowDimensions()
 
   return (
     <div className={styles.layoutContainer}>
       <ToastProvider>
-        <Grid container>
-          <Grid item xs={12} style={{ position: 'sticky', top: '0', zIndex: '200' }}>
+        <Grid
+          container
+          style={{
+            flexDirection: 'column',
+            flexWrap: 'nowrap',
+            height: '100%',
+          }}
+        >
+          <Grid item xs={12}>
             <Navbar />
           </Grid>
-          <Grid item xs={12}>
-            <Grid className={styles.childContainer} container style={{ display: 'flex', overflowY: 'hidden' }}>
-              <Grid item xs={3} style={{ flex: '1 0 10%' }}>
+          <Grid item xs={12} style={{ flexGrow: 1 }}>
+            <Grid className={styles.childContainer} container>
+              <Grid item xs={3} style={{ flex: '1 0 10%', height: '85vh' }}>
                 <Sidebar />
               </Grid>
-              <Grid item xs={9} style={{ overflowY: 'auto', height: '85vh', overflowX: 'hidden' }}>
+              <Grid
+                item
+                xs={9}
+                style={{
+                  overflowY: 'auto',
+                  height: '85vh',
+                  overflowX: 'hidden',
+                }}
+              >
                 {children}
               </Grid>
             </Grid>

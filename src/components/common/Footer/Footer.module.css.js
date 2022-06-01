@@ -15,19 +15,16 @@ export const footerImg = {
 
 const useStyles = makeStyles({
   footerContainer: {
-    position: 'fixed',
-    bottom: '0',
     '&.MuiBox-root': {
       backgroundColor: colors.ns5,
       fontFamily: 'Lato',
       fontStyle: 'normal',
       fontWeight: 400,
-      height: '6vh',
+      height: '7vh',
       width: '100%',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'space-between',
-      bottom: 0
     }
   },
   footerItem: {
