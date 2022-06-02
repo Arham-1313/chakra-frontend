@@ -56,7 +56,6 @@ export const setPageJson = (pageId, pageJson, callback) => {
       dispatch({
         type: types.SET_PAGE_JSON,
         pageJson: res.data.json,
-        maxIdUsed: res.data.max_id
       })
       callback(res.status)
     } catch (err) {

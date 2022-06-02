@@ -5,7 +5,6 @@ const initialState = {
   isLoaded: false,
   erred: false,
   activeComponentId: -1,
-  maxIdUsed: 0
 }
 
 export const editReducer = (state = initialState, action) => {
@@ -15,7 +14,6 @@ export const editReducer = (state = initialState, action) => {
         ...state,
         pageJson: action.payload.json,
         activeComponentId: action.payload.body_id,
-        maxIdUsed: action.payload.max_id,
         isLoaded: true
       }
     }
@@ -32,7 +30,6 @@ export const editReducer = (state = initialState, action) => {
         ...state,
         pageJson: action.pageJson,
         isJsonLoaded: true,
-        maxIdUsed: action.maxIdUsed
       }
     }
 
@@ -41,7 +38,6 @@ export const editReducer = (state = initialState, action) => {
         ...state,
         pageJson: action.pageJson,
         isJsonLoaded: true,
-        maxIdUsed: action.maxComponentId
       }
     }
     case types.PUBLISH_PAGE: {

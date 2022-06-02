@@ -4,7 +4,7 @@ import {
   GET_PAGE_FILES,
   GET_PAGE_MAINTAINERS,
   SET_MANAGE_PAGE_JSON,
-  SET_PAGE_JSON
+  SET_PAGE_JSON,
 } from '../../types'
 import {
   basePageFileAPI,
@@ -12,14 +12,15 @@ import {
   getPageActivityAPI,
   getPageFileAPI,
   getPageJsonAPIUrl,
-  getPageMaintainersAPI, 
-  updatePageHeadApi
+  getPageMaintainersAPI,
+  updatePageHeadApi,
 } from '../../../urls'
+import { getPageInfo } from '../Common'
 
 const apiDispatch = (actionType = '', data) => {
   return {
     type: actionType,
-    payload: data
+    payload: data,
   }
 }
 
@@ -105,15 +106,22 @@ export const getManagePageJson = (pageId, callback = () => {}) => {
   }
 }
 
-export const updateManagePageJson = (pageId, title, description, search_keywords, callback = () => {}) => {
+export const updateManagePageJson = (
+  pageId,
+  title,
+  description,
+  search_keywords,
+  callback = () => {}
+) => {
   return async dispatch => {
     try {
       const res = await apiClient.put(updatePageHeadApi(pageId), {
         title: title,
         description: description,
-        search_keywords: search_keywords
+        search_keywords: search_keywords,
       })
       dispatch(apiDispatch(SET_PAGE_JSON, res.data.json))
+      dispatch(getPageInfo(pageId))
       callback(res.status)
     } catch (err) {
       callback(err)
