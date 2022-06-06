@@ -191,7 +191,7 @@ export default function Home() {
   };
 
   const handleClose = (event) => {
-    if (anchorRef.current && anchorRef.current.contains(event.target)) {
+    if (anchorRef.current && !anchorRef.current.contains(event.target)) {
       return;
     }
 
