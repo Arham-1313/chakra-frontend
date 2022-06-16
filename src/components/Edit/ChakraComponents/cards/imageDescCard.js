@@ -85,7 +85,7 @@ export function ImageDescCardEditForm (props) {
                 ? data.children[1].children[1].innerText
                 : ''
             }
-            maxLength={700}
+            maxLength={1200}
           />
           <TextEditField
             value={
