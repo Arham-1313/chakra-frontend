@@ -294,6 +294,7 @@ export function ListItemEditForm (props) {
                 label: 'ListItem',
                 id: props.data.id,
                 innerText: '',
+                link: data.link,
                 children: [{ ...data }]
               }
             : data
