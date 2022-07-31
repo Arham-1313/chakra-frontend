@@ -187,11 +187,12 @@ export const FOLDER_APIS = {
   cut: 'move_folder/',
   copy: 'copy_folder/',
   create_node: '/api/filemanager/folder/create_node/',
-  create_static: 'create_static/'
+  create_static: 'create_static/',
+  download: '/download/',
 }
 
 export const USER_APIS = {
   whoAmI: 'cms_auth/whoami',
   login: 'cms_auth/oauth_redirect',
-  logout: 'cms_auth/logout'
+  logout: 'cms_auth/logout',
 }

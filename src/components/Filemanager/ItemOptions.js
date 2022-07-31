@@ -180,7 +180,7 @@ const ItemOptions = () => {
       )}
 
       {activeItems.length > 0 &&
-        !activeItems.some(item => item.type === ITEM_TYPE.folder) && (
+        activeItems.some(item => item.type === ITEM_TYPE.folder) && (
           <div>
             <Tooltip title='Download'>
               <IconButton onClick={handleDownload}>
