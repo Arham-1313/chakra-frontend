@@ -22,7 +22,7 @@ const RESTORE_SUCCESS = 200
 const HINDI_SUCCESS = 200
 const DRAFT_NOT_FOUND = 404
 
-export default function PublishBar (props) {
+export default function PublishBar(props) {
   const classes = useStyles()
   const { generateToast } = useToast()
   const dispatch = useDispatch()
@@ -63,7 +63,10 @@ export default function PublishBar (props) {
   const showHindiToast = res => {
     switch (res.status) {
       case HINDI_SUCCESS:
-        generateToast('success', 'Page converted sucessfully to Hindi')
+        if (res.data.error)
+          generateToast('error', res.data.error)
+        else
+          generateToast('success', res.data.msg)
         break
       default:
         if (res.data.msg === '' || res.data.msg === undefined) {
@@ -105,22 +108,21 @@ export default function PublishBar (props) {
   }
   const handleHindiConversion = event => {
     dispatch(
-      hindiConvert(props.pageId, status => {
-        if (status.status === HINDI_SUCCESS) {
+      hindiConvert(props.pageId, res => {
+        if (res.status === HINDI_SUCCESS) {
           dispatch(
-            getPageJson(props.pageId, status => {
-              setIsRestore(false)
-              showHindiToast(status)
+            getPageJson(props.pageId, _ => {
+              showHindiToast(res)
             })
           )
         } else {
-          showHindiToast(status)
+          showHindiToast(res)
         }
       })
     )
   }
 
-  React.useEffect(() => {}, [showToast])
+  React.useEffect(() => { }, [showToast])
 
   return (
     <Box className={classes.bar}>
@@ -131,10 +133,10 @@ export default function PublishBar (props) {
           </a>
         </Link>
         <StyledButton
-            variant='contained'
-            onClick={handleHindiConversion}
-          >
-            Convert to Hindi
+          variant='contained'
+          onClick={handleHindiConversion}
+        >
+          Convert to Hindi
         </StyledButton>
       </Box>
       <Box className={classes.previewBox}>
