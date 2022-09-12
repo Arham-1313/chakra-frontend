@@ -417,5 +417,6 @@ export const VALID_STATIC_FILE_TYPES = [
   '.csv',
   'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
   'video/mp4',
-  '.mkv'
+  '.mkv',
+  '.zip'
 ]
