@@ -10,6 +10,10 @@ export const BaseGeneratorAPIUrl = () => {
   return `${BaseAPIUrl()}/generator`
 }
 
+export const BaseConfmanApiUrl = () => {
+  return `${BaseAPIUrl()}/confman`
+}
+
 // Login and Auth related URLs
 
 export const whoAmiAPIUrl = () => {
@@ -170,7 +174,19 @@ export const updatePageHeadApi = id => {
 // Confman URLs
 
 export const confmanSubdomainUrl = () => {
-  return `${BaseGeneratorAPIUrl()}/confman/subdomains/`
+  return `${BaseConfmanApiUrl()}/subdomains/`
+}
+
+export const confmanShorturl = () => {
+  return `${BaseConfmanApiUrl()}/shorturls/`
+}
+
+export const confmanShorturlApprove = id => {
+  return `${confmanShorturl()}/${id}/approve`
+}
+
+export const confmanShorturlReject = id => {
+  return `${confmanShorturl()}/${id}/reject`
 }
 
 // Backend

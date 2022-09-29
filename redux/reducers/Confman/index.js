@@ -2,7 +2,8 @@ import * as types from '../../types'
 
 const initialState = {
   loading: true,
-  data: []
+  data: [],
+  shorturlsData: []
 }
 
 const confmanReducer = (state = initialState, action) => {
@@ -33,6 +34,37 @@ const confmanReducer = (state = initialState, action) => {
       return {
         ...state,
         data: data1
+      }
+    }
+    case types.GET_SHORTURLS: {
+      return {
+        ...state,
+        loading: false,
+        shorturlsData: action.payload
+      }
+    }
+    case types.APPROVE_SHORTURLS: {
+      let newShorturlsData = [...state.shorturlsData]
+      newShorturlsData.forEach(item=>{
+        if(item.id===action.payload.id){
+          newShorturlsData[item][approval_status] = action.payload.status
+        }
+      })
+      return {
+        ...state,
+        shorturlsData: newShorturlsData
+      }
+    }
+    case types.DENY_SHORTURLS: {
+      let newShorturlsData = [...state.shorturlsData]
+      newShorturlsData.forEach(item=>{
+        if(item.id===action.payload.id){
+          newShorturlsData[item][approval_status]=action.payload.status
+        }
+      })
+      return {
+        ...state,
+        shorturlsData: newShorturlsData
       }
     }
     default:
