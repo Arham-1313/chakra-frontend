@@ -1,11 +1,14 @@
 import { apiClient } from '../../../src/utils/apiClient.js'
-import { confmanSubdomainUrl } from '../../../urls'
+import { confmanSubdomainUrl,
+confmanSubdomainUrlApprove,
+confmanSubdomainUrlReject
+} from '../../../urls'
 import { GET_SUBDOMAIN_URLS, APPROVE_SUBDOMAIN_URL, DENY_SUBDOMAIN_URL } from '../../types.js'
 
 export const fetchData=callback=>{
     return async dispatch => {
         try{
-            const res=await apiClient.get('http://localhost:8000/confman/subdomains/')
+            const res=await apiClient.get(confmanSubdomainUrl())
             const data=res.data
             dispatch({ type: GET_SUBDOMAIN_URLS, payload: data })
             callback(res.status)
@@ -20,7 +23,7 @@ export const fetchData=callback=>{
 export const approveSubdomain=(id,callback)=>{
     return async dispatch =>{
         try{
-            const res=await apiClient.get('http://localhost:8000/confman/subdomains/'+id+'/approve')
+            const res=await apiClient.get(confmanSubdomainUrlApprove(id))
             const data=res.data
             console.log(data)
             dispatch({ type: APPROVE_SUBDOMAIN_URL, payload: data })
@@ -36,7 +39,7 @@ export const approveSubdomain=(id,callback)=>{
 export const denySubdomain=(id,callback)=>{
     return async dispatch =>{
         try{
-            const res=await apiClient.get('http://localhost:8000/confman/subdomains/'+id+'/deny')
+            const res=await apiClient.get(confmanSubdomainUrlReject(id))
             const data=res.data
             console.log(data)
             dispatch({ type: DENY_SUBDOMAIN_URL, payload: data })

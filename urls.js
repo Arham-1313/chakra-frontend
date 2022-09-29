@@ -174,11 +174,19 @@ export const updatePageHeadApi = id => {
 // Confman URLs
 
 export const confmanSubdomainUrl = () => {
-  return `${BaseConfmanApiUrl()}/subdomains/`
+  return `${BaseConfmanApiUrl()}/subdomains`
+}
+
+export const confmanSubdomainUrlApprove = id => {
+  return `${confmanSubdomainUrl()}/${id}/approve`
+}
+
+export const confmanSubdomainUrlReject = id => {
+  return `${confmanSubdomainUrl()}/${id}/reject`
 }
 
 export const confmanShorturl = () => {
-  return `${BaseConfmanApiUrl()}/shorturls/`
+  return `${BaseConfmanApiUrl()}/shorturls`
 }
 
 export const confmanShorturlApprove = id => {
