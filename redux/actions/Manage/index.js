@@ -135,9 +135,10 @@ export const updateManagePageJson = (
 export const createShortURL = (pageId, shorturl, callback = () => { }) => {
   return async dispatch => {
     try {
-      console.log("jjhljhjlhljhljljhjlhjlh")
-      const res = await apiClient.create(createShortURLAPI(pageId), {
+      const res = await apiClient.create(createShortURLAPI(), {
         shorturl: shorturl,
+        object_id: pageId,
+        subdomains: [1],
       })
       dispatch(apiDispatch(GET_ALL_SHORTURLS, res.data))
       callback(res.status)
@@ -161,7 +162,6 @@ export const deletePage = (id, callback) => {
 }
 
 export const getShortURLS = id => {
-  console.log("here in url")
   const url = getShortURLSAPI(id)
   return dispatch => {
     apiClient

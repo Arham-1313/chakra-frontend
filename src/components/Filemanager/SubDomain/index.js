@@ -17,18 +17,18 @@ import { apiClient } from '../../../utils/apiClient'
 import { useToast } from '../../../hooks/toastProvider'
 import NodeSearch from '../../common/NodeSearch'
 import { StyledTypographyIndigo } from "../../../../styles/typography.module.css"
-import { getSubdomainAvailability, getSubDomain} from '../../../../redux/actions/Manage'
+import { getSubdomainAvailability, getSubDomain } from '../../../../redux/actions/Manage'
 
 export default function SubDomainRequestModal() {
   const styles = useStyles()
   const { generateToast } = useToast()
 
-  const [subDomainURl, setsubDomainURl] = useState('')
+  const [shortName, setshortName] = useState('')
   const [subDomainID, setsubDomainID] = useState()
   const folder = useSelector(state => state.folders.Folders);
-  const [curFolder,setcurFolder] = useState('');
+  const [curFolder, setcurFolder] = useState('');
   const [already, setalready] = useState(false)
-  
+
   const [open, setOpen] = useState(false)
   const CREATE_SUCCESS = 201
 
@@ -38,19 +38,19 @@ export default function SubDomainRequestModal() {
 
   const dispatch = useDispatch()
 
-  const handleChangeSubdomainURL = event => {
-    setsubDomainURl(event.target.value)
+  const handleChangeshortName = event => {
+    setshortName(event.target.value)
   }
   const handleChangeParentNode = (event, value) => {
     console.log("shbshshb")
     if (value && value.id) {
       setcurFolder(value.id);
-      dispatch(getSubdomainAvailability(value.id), res =>{
+      dispatch(getSubdomainAvailability(value.id), res => {
         setalready(res.data.already)
-        if(res.data.already){
+        if (res.data.already) {
           dispatch(getSubDomain(value.id), response => {
             setsubDomainID(response.data.id)
-            setsubDomainURl(response.data.subDomainURl)
+            setshortName(response.data.shortName)
           })
         }
       })
@@ -60,7 +60,7 @@ export default function SubDomainRequestModal() {
   }
   const handleClose = () => {
     setOpen(false)
-    setsubDomainURl('')
+    setshortName('')
   }
 
   const showToast = res => {
@@ -80,17 +80,17 @@ export default function SubDomainRequestModal() {
 
   const handleSubmit = () => {
     const data = {
-      url: subDomainURl,
-      folder_pk: folder,
+      shortname: shortName,
+      folder: folder,
     }
     dispatch(
-      createEditSubdomain(already,data, res => {
+      createEditSubdomain(already, data, res => {
         setOpen(false)
         setCreateState(res.status)
         setCreateMsg(res.data)
         setCreateLoading(false)
         showToast(res)
-        setsubDomainURl('');
+        setshortName('');
       })
     )
   }
@@ -101,11 +101,11 @@ export default function SubDomainRequestModal() {
   return (
     <Box>
       <StyledButton
-            id='basic-button'
-            onClick={handleClickOpen} 
-            variant='outlined'
-          >  
-          <StyledTypographyIndigo>Request/Edit SubDomain</StyledTypographyIndigo>
+        id='basic-button'
+        onClick={handleClickOpen}
+        variant='outlined'
+      >
+        <StyledTypographyIndigo>Request/Edit SubDomain</StyledTypographyIndigo>
       </StyledButton>
       <Dialog open={open} onClose={handleClose} fullScreen>
         <Box className={styles.addpageContainer}>
@@ -157,15 +157,15 @@ export default function SubDomainRequestModal() {
                   htmlFor='textfield-input'
                   className={styles.textfieldLabel}
                 >
-                  Sub-Domain URL
+                  Shortname for your subdomain
                 </InputLabel>
                 <TextField
                   className={styles.textfieldInput}
                   margin='dense'
                   size='small'
-                  value={subDomainURl}
+                  value={shortName}
                   variant='outlined'
-                  onChange={handleChangeSubdomainURL}
+                  onChange={handleChangeshortName}
                 />
               </FormControl>
             </Box>
@@ -174,12 +174,12 @@ export default function SubDomainRequestModal() {
               variant='contained'
               style={{ width: '12.5rem' }}
               disabled={
-                subDomainURl === '' ||
+                shortName === '' ||
                 curFolder === '' ||
                 createLoading === true
               }
             >
-              Submit 
+              Submit
             </StyledButton>
           </Box>
         </Box>

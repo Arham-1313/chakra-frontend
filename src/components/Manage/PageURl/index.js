@@ -1,5 +1,6 @@
+/* eslint-disable @next/next/link-passhref */
 import React, { useEffect, useState } from 'react'
-import { Box, TextField, Typography, Snackbar,Grid } from '@material-ui/core'
+import { Box, TextField, Typography, Snackbar, Grid } from '@material-ui/core'
 import { useStyles } from '../index.module.css'
 import { useDispatch, useSelector } from 'react-redux'
 import ExitToAppIcon from '@material-ui/icons/ExitToApp';
@@ -15,16 +16,16 @@ const PageURL = ({ pid }) => {
   const { generateToast } = useToast()
   const urls = [
     {
-     "shorturls": "JmB]NLTQ\\a",
-     "approved": true,
-     "id": "1"
+      "shorturls": "JmB]NLTQ\\a",
+      "approved": true,
+      "id": "1"
     },
-   ];
+  ];
   const pageJson = useSelector(state => state.manage.shorturls)
   const [data, setData] = useState('');
   const dispatch = useDispatch()
 
-  useEffect(() => {}, [data])
+  useEffect(() => { }, [data])
 
   const handleChangeURL = e => {
     setData(e.target.value)
@@ -64,7 +65,7 @@ const PageURL = ({ pid }) => {
     )
   }
 
- 
+
 
   return (
     <Box
@@ -78,67 +79,69 @@ const PageURL = ({ pid }) => {
         flexDirection='column'
         className={classes.gridItemContent}
       >
-          <Typography className={classes.inputFieldTitle}>
-            Place request for any short URL you want for the page:
-          </Typography>
+        <Typography className={classes.inputFieldTitle}>
+          Place request for any short URL you want for the page:
+        </Typography>
         <Box display={'flex'} fullWidth >
-        <Box className={classes.inputFieldContainer} width={'80%'} display={'flex'} flexDirection={'row'} alignItems={'center'} >
-          <TextField
-            fullWidth
-            id='outlined-basic'
-            variant='outlined'
-            size='medium'
-            className={classes.inputField}
-            onChange={handleChangeURL}
-            value={data}
-      
-          />
+          <Box className={classes.inputFieldContainer} width={'80%'} display={'flex'} flexDirection={'row'} alignItems={'center'} >
+            <TextField
+              fullWidth
+              id='outlined-basic'
+              variant='outlined'
+              size='medium'
+              className={classes.inputField}
+              onChange={handleChangeURL}
+              value={data}
+
+            />
+          </Box>
+          <Box >
+            <StyledButton
+              variant='contained'
+              onClick={handleSubmit}
+              disabled={updateLoading}
+            >
+              Add Short URL
+            </StyledButton>
+          </Box>
         </Box>
-        <Box >
-          <StyledButton
-            variant='contained'
-            onClick={handleSubmit}
-            disabled={updateLoading}
-          >
-            Add Short URL
-          </StyledButton>
-        </Box>
-        </Box>
-        <Box display={'flex'} flexDirection={'column'}> 
-            {urls.filter(ele => ele.approved).map(element => {
-              return <Link href={element.shorturls}>
-                <Grid container spacing={1} >
+        <Box display={'flex'} flexDirection={'column'}>
+          {urls.filter(ele => ele.approved).map(element => {
+            return
+            <Link href={element.shorturls}>
+              <Grid container spacing={1} >
                 <Grid item>
-                <ExitToAppIcon  color='action'/> 
+                  <ExitToAppIcon color='action' />
                 </Grid>
                 <Grid item>
-                <a target={'_blank'}>
+                  <a target={'_blank'}>
                     <Typography className={classes.inputFieldTitle} display={'inline'}>
-                    {element.shorturls}
+                      {element.shorturls}
                     </Typography>
-                </a>
+                  </a>
                 </Grid>
-                </Grid>
+              </Grid>
             </Link>
-              // return <><Typography className={classes.inputFieldTitle}>{element}</Typography></>
-            })}
-             {urls.filter(ele => !ele.approved).map(element => {
-              return <Link href={element.shorturls}>
-                <Grid container spacing={1} >
+            // return <><Typography className={classes.inputFieldTitle}>{element}</Typography></>
+          })}
+          {urls.filter(ele => !ele.approved).map(element => {
+            return
+            <Link href={element.shorturls}>
+              <Grid container spacing={1} >
                 <Grid item>
-                <LiveHelpIcon  color='action'/> 
+                  <LiveHelpIcon color='action' />
                 </Grid>
                 <Grid item>
-                <a target={'_blank'}>
+                  <a target={'_blank'}>
                     <Typography className={classes.inputFieldTitle} display={'inline'}>
-                    {element.shorturls}
+                      {element.shorturls}
                     </Typography>
-                </a>
+                  </a>
                 </Grid>
-                </Grid>
+              </Grid>
             </Link>
-              // return <><Typography className={classes.inputFieldTitle}>{element}</Typography></>
-            })}
+            // return <><Typography className={classes.inputFieldTitle}>{element}</Typography></>
+          })}
         </Box>
       </Box>
     </Box>

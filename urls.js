@@ -9,6 +9,9 @@ export const BaseChakraAuthAPIUrl = () => {
 export const BaseGeneratorAPIUrl = () => {
   return `${BaseAPIUrl()}/generator`
 }
+export const BaseConfmanAPIUrl = () => {
+  return `${BaseAPIUrl()}/confman`
+}
 
 export const BaseConfmanApiUrl = () => {
   return `${BaseAPIUrl()}/confman`
@@ -173,15 +176,15 @@ export const getPublishStateUrl = id => {
 export const updatePageHeadApi = id => {
   return `${BaseGeneratorAPIUrl()}/xml_pages/${id}/update_head`
 }
-export const createShortURLAPI = id => {
-  // return `${BaseGeneratorAPIUrl()}/xml_pages/${id}/update_head`
+export const createShortURLAPI = () => {
+  return `${BaseConfmanAPIUrl()}/shorturls/`
 }
 
-export const getSubdomainAvailabilityURL =()=> {
-  // return `${BaseGeneratorAPIUrl()}/xml_pages/${id}/`
+export const getSubdomainAvailabilityURL = () => {
+  return `${BaseConfmanAPIUrl()}/subdomains/`
 }
 export const getSubdomain = id => {
-  // return `${BaseGeneratorAPIUrl()}/xml_pages/${id}/`
+  return `${BaseConfmanAPIUrl()}/subdomains/${id}/`
 }
 export const CreatePutSubdomain = id => {
   // return `${BaseGeneratorAPIUrl()}/xml_pages/${id}/`
