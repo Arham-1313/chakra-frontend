@@ -5,10 +5,7 @@ import {
   GET_PAGE_MAINTAINERS,
   SET_MANAGE_PAGE_JSON,
   SET_PAGE_JSON,
-<<<<<<< HEAD
-=======
   GET_ALL_SHORTURLS
->>>>>>> Add screens for SubDomain and Short-URL
 } from '../../types'
 import {
   basePageFileAPI,
@@ -17,15 +14,10 @@ import {
   getPageActivityAPI,
   getPageFileAPI,
   getPageJsonAPIUrl,
-<<<<<<< HEAD
   getPageMaintainersAPI,
-  updatePageHeadApi,
-=======
-  getPageMaintainersAPI, 
-  getShortURLSAPI, 
-  getSubdomainAvailabilityURL, 
+  getShortURLSAPI,
+  getSubdomainAvailabilityURL,
   updatePageHeadApi
->>>>>>> Add screens for SubDomain and Short-URL
 } from '../../../urls'
 import { getPageInfo } from '../Common'
 
@@ -50,7 +42,7 @@ export const getPageActivities = (id, params) => {
         )
         dispatch(apiDispatch(GET_PAGE_ACTIVITY, res.data))
       })
-      .catch(error => {})
+      .catch(error => { })
   }
 }
 export const getPageMaintainers = id => {
@@ -61,7 +53,7 @@ export const getPageMaintainers = id => {
       .then(res => {
         dispatch(apiDispatch(GET_PAGE_MAINTAINERS, res.data))
       })
-      .catch(error => {})
+      .catch(error => { })
   }
 }
 
@@ -73,7 +65,7 @@ export const getPageFiles = id => {
       .then(res => {
         dispatch(apiDispatch(GET_PAGE_FILES, res.data.images))
       })
-      .catch(error => {})
+      .catch(error => { })
   }
 }
 
@@ -87,7 +79,7 @@ export const createPageFile = (data, callback) => {
         const newFiles = [...oldFiles, res.data.image]
         dispatch(apiDispatch(GET_PAGE_FILES, newFiles))
       })
-      .catch(error => {})
+      .catch(error => { })
   }
 }
 export const deletePageFile = (file, pageId) => {
@@ -102,11 +94,11 @@ export const deletePageFile = (file, pageId) => {
         )
         dispatch(apiDispatch(GET_PAGE_FILES, newFiles))
       })
-      .catch(error => {})
+      .catch(error => { })
   }
 }
 
-export const getManagePageJson = (pageId, callback = () => {}) => {
+export const getManagePageJson = (pageId, callback = () => { }) => {
   return async dispatch => {
     try {
       const res = await apiClient.get(getPageJsonAPIUrl(pageId))
@@ -123,7 +115,7 @@ export const updateManagePageJson = (
   title,
   description,
   search_keywords,
-  callback = () => {}
+  callback = () => { }
 ) => {
   return async dispatch => {
     try {
@@ -140,7 +132,7 @@ export const updateManagePageJson = (
     }
   }
 }
-export const createShortURL = (pageId, shorturl, callback = () => {}) => {
+export const createShortURL = (pageId, shorturl, callback = () => { }) => {
   return async dispatch => {
     try {
       console.log("jjhljhjlhljhljljhjlhjlh")
@@ -178,7 +170,7 @@ export const getShortURLS = id => {
         console.log(res)
         dispatch(apiDispatch(GET_ALL_SHORTURLS, res))
       })
-      .catch(error => {console.log(error)})
+      .catch(error => { console.log(error) })
   }
 }
 
@@ -219,11 +211,11 @@ export const getSubDomain = (id, callback) => {
   }
 }
 
-export const createEditSubdomain = (already,data, callback) => {
-  if(already){
+export const createEditSubdomain = (already, data, callback) => {
+  if (already) {
     return dispatch => {
       apiClient
-        .put(getSubdomainAvailabilityURL(),data)
+        .put(getSubdomainAvailabilityURL(), data)
         .then(res => {
           callback(res.status)
         })
@@ -232,16 +224,16 @@ export const createEditSubdomain = (already,data, callback) => {
         })
     }
   }
-  else{
-      return dispatch => {
-        apiClient
-          .create(getSubdomainAvailabilityURL(),data)
-          .then(res => {
-            callback(res.status)
-          })
-          .catch(err => {
-            callback(err)
-          })
-      }
+  else {
+    return dispatch => {
+      apiClient
+        .create(getSubdomainAvailabilityURL(), data)
+        .then(res => {
+          callback(res.status)
+        })
+        .catch(err => {
+          callback(err)
+        })
+    }
   }
 }
