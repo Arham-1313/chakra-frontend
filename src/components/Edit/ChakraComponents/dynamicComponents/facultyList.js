@@ -58,6 +58,12 @@ export function FacultyListEditForm(props) {
         }
         name='show_retired_faculty'
       />
+      <BooleanEditField
+        fieldName='Show Ex Faculties'
+        onChange={onShowRetiredFacultyChange}
+        checked={data.show_ex_faculty === 'true'}
+        name='show_ex_faculty'
+      />
 
       <SaveButtonGroup
         dispatch={dispatch}
