@@ -5,15 +5,27 @@ import {
   GET_PAGE_MAINTAINERS,
   SET_MANAGE_PAGE_JSON,
   SET_PAGE_JSON,
+<<<<<<< HEAD
+=======
+  GET_ALL_SHORTURLS
+>>>>>>> Add screens for SubDomain and Short-URL
 } from '../../types'
 import {
   basePageFileAPI,
+  createShortURLAPI,
   getDeletePageFileAPI,
   getPageActivityAPI,
   getPageFileAPI,
   getPageJsonAPIUrl,
+<<<<<<< HEAD
   getPageMaintainersAPI,
   updatePageHeadApi,
+=======
+  getPageMaintainersAPI, 
+  getShortURLSAPI, 
+  getSubdomainAvailabilityURL, 
+  updatePageHeadApi
+>>>>>>> Add screens for SubDomain and Short-URL
 } from '../../../urls'
 import { getPageInfo } from '../Common'
 
@@ -128,6 +140,20 @@ export const updateManagePageJson = (
     }
   }
 }
+export const createShortURL = (pageId, shorturl, callback = () => {}) => {
+  return async dispatch => {
+    try {
+      console.log("jjhljhjlhljhljljhjlhjlh")
+      const res = await apiClient.create(createShortURLAPI(pageId), {
+        shorturl: shorturl,
+      })
+      dispatch(apiDispatch(GET_ALL_SHORTURLS, res.data))
+      callback(res.status)
+    } catch (err) {
+      callback(err)
+    }
+  }
+}
 
 export const deletePage = (id, callback) => {
   return dispatch => {
@@ -139,5 +165,83 @@ export const deletePage = (id, callback) => {
       .catch(err => {
         callback(err)
       })
+  }
+}
+
+export const getShortURLS = id => {
+  console.log("here in url")
+  const url = getShortURLSAPI(id)
+  return dispatch => {
+    apiClient
+      .get(url, { withCredentials: true })
+      .then(res => {
+        console.log(res)
+        dispatch(apiDispatch(GET_ALL_SHORTURLS, res))
+      })
+      .catch(error => {console.log(error)})
+  }
+}
+
+
+///exported afterwards to different file
+export const getSubdomainAvailability = (id, callback) => {
+  return dispatch => {
+    apiClient
+      .get(getSubdomainAvailabilityURL(), {
+        params: {
+          folder_pk: id
+        }
+      })
+      .then(res => {
+        callback(res.data)
+      })
+      .catch(err => {
+        console.log(err)
+      })
+  }
+}
+
+///exported afterwards to different file
+export const getSubDomain = (id, callback) => {
+  return dispatch => {
+    apiClient
+      .get(getSubdomainAvailabilityURL(), {
+        params: {
+          folder_pk: id
+        }
+      })
+      .then(res => {
+        callback(res.data)
+      })
+      .catch(err => {
+        console.log(err)
+      })
+  }
+}
+
+export const createEditSubdomain = (already,data, callback) => {
+  if(already){
+    return dispatch => {
+      apiClient
+        .put(getSubdomainAvailabilityURL(),data)
+        .then(res => {
+          callback(res.status)
+        })
+        .catch(err => {
+          callback(err)
+        })
+    }
+  }
+  else{
+      return dispatch => {
+        apiClient
+          .create(getSubdomainAvailabilityURL(),data)
+          .then(res => {
+            callback(res.status)
+          })
+          .catch(err => {
+            callback(err)
+          })
+      }
   }
 }

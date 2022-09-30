@@ -84,6 +84,9 @@ export const getPageActivityAPI = id => {
 export const getPageMaintainersAPI = id => {
   return `${BaseGeneratorAPIUrl()}/xml_pages/${id}/get_page_maintainers/`
 }
+export const getShortURLSAPI = id => {
+  return ``
+}
 
 export const basePageFileAPI = () => {
   return `${BaseGeneratorAPIUrl()}/image/`
@@ -170,6 +173,20 @@ export const getPublishStateUrl = id => {
 export const updatePageHeadApi = id => {
   return `${BaseGeneratorAPIUrl()}/xml_pages/${id}/update_head`
 }
+export const createShortURLAPI = id => {
+  // return `${BaseGeneratorAPIUrl()}/xml_pages/${id}/update_head`
+}
+
+export const getSubdomainAvailabilityURL =()=> {
+  // return `${BaseGeneratorAPIUrl()}/xml_pages/${id}/`
+}
+export const getSubdomain = id => {
+  // return `${BaseGeneratorAPIUrl()}/xml_pages/${id}/`
+}
+export const CreatePutSubdomain = id => {
+  // return `${BaseGeneratorAPIUrl()}/xml_pages/${id}/`
+}
+
 
 // Confman URLs
 

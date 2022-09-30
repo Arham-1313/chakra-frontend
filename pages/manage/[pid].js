@@ -24,11 +24,13 @@ import {
   getManagePageJson,
   getPageActivities,
   getPageFiles,
-  getPageMaintainers
+  getPageMaintainers,
+  getShortURLS
 } from '../../redux/actions/Manage'
 import { getPageInfo } from '../../redux/actions/Common'
 import Component404 from '../../src/components/common/Component404'
 import LoadingComponent from '../../src/components/common/Loading'
+import PageURL from '../../src/components/Manage/PageURl'
 
 export default function Home () {
   const classes = useStyles()
@@ -65,6 +67,7 @@ export default function Home () {
   useEffect(() => {
     if (pid !== null) {
       dispatch(getPageActivities(pid))
+      dispatch(getShortURLS(pid))
       dispatch(getPageMaintainers(pid))
       dispatch(getPageFiles(pid))
       dispatch(getManagePageJson(pid, status => {}))
@@ -140,6 +143,7 @@ export default function Home () {
               <Grid container spacing={3}>
                 <Grid item xs={7}>
                   <Box display='flex' flexDirection='column'>
+                    <PageURL />
                     <ActivityFeed />
                     <PageSEO pid={pid} />
                     {/* <PageAnalytics /> */}

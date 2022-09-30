@@ -14,6 +14,8 @@ import { useEditModal } from '../../hooks/editModalProvider'
 import { VALID_STATIC_FILE_TYPES } from '../../constants'
 import { useToast } from '../../hooks/toastProvider'
 
+import SubDomainRequestModal from './SubDomain'
+
 const Header = () => {
   const [anchorEl, setAnchorEl] = useState(null)
   const { generateToast } = useToast()
@@ -70,6 +72,13 @@ const Header = () => {
       <StyledTypographyIndigo>
         Add and manage your hosted files
       </StyledTypographyIndigo>
+      <Box 
+        display='flex'
+        justifyContent='space-between'
+      >
+      <Box>
+      <SubDomainRequestModal />
+      </Box>
       {currentFolder && Object.keys(currentFolder).length > 0 && (
         <div>
           <StyledButton
@@ -128,6 +137,7 @@ const Header = () => {
           />
         </div>
       )}
+      </Box>
     </Box>
   )
 }
