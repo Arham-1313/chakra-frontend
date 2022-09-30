@@ -21,7 +21,9 @@ import ExpandIcon from '../../../public/assets/icons/expand.svg'
 import CircleIcon from '../../../public/assets/icons/circle.svg'
 import {
   fetchData,
-  approveSubdomain
+  approveSubdomain,
+  denySubdomain,
+  deleteSubdomain
 } from '../../../redux/actions/Confman/subdomainManagement'
 import { useDispatch, useSelector } from 'react-redux'
 import {
@@ -39,24 +41,20 @@ export default function SubdomainManagement() {
   const [expandDeclined, setExpandDeclined] = useState(false)
 
   useEffect(() => {
-    dispatch(fetchData(status => {}))
+    dispatch(fetchData(status => { }))
   }, [])
 
   const handleApprove = id => {
-    dispatch(approveSubdomain(id, status => {}))
+    dispatch(approveSubdomain(id, status => { }))
   }
 
   const handleDeny = id => {
-    dispatch(denySubdomain(id, status => {}))
+    dispatch(denySubdomain(id, status => { }))
   }
 
-  // const handleDelete = (id) => {
-  //   dispatch(deleteSubdomain(id,status=>{}))
-  // }
-
-  useEffect(() => {
-    dispatch(fetchData(status => {}))
-  }, [handleApprove, handleDeny])
+  const handleDelete = (id) => {
+    dispatch(deleteSubdomain(id, status => { }))
+  }
 
   const handlePendingExpand = () => {
     setExpandPending(false)
@@ -186,15 +184,9 @@ export default function SubdomainManagement() {
                       <StyledButton
                         variant='outlined'
                         className={classes.outlinedButton}
-                        // onClick={()=>handleDelete(obj.id)}
+                        onClick={() => handleDelete(obj.id)}
                       >
                         Delete
-                      </StyledButton>
-                      <StyledButton
-                        variant='contained'
-                        className={classes.containedButton}
-                      >
-                        View
                       </StyledButton>
                     </StyledButtonGroup>
                   </Box>

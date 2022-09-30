@@ -15,10 +15,10 @@ const confmanReducer = (state = initialState, action) => {
       }
     }
     case types.APPROVE_SUBDOMAIN_URL: {
-      let data1 =[...state.data]
-      data1.forEach(item=>{
-        if(item.id===action.payload.id)
-        data1[item][approval_status]=action.payload.status
+      let data1 = [...state.data]
+      data1.forEach(item => {
+        if (item.id === action.payload.id)
+          data1[item][approval_status] = action.payload.status
       })
       return {
         ...state,
@@ -26,10 +26,10 @@ const confmanReducer = (state = initialState, action) => {
       }
     }
     case types.DENY_SUBDOMAIN_URL: {
-      let data1 =[...state.data]
-      data1.forEach(item=>{
-        if(item.id===action.payload.id)
-        data1[item][approval_status]=action.payload.status
+      let data1 = [...state.data]
+      data1.forEach(item => {
+        if (item.id === action.payload.id)
+          data1[item][approval_status] = action.payload.status
       })
       return {
         ...state,
@@ -45,8 +45,8 @@ const confmanReducer = (state = initialState, action) => {
     }
     case types.APPROVE_SHORTURLS: {
       let newShorturlsData = [...state.shorturlsData]
-      newShorturlsData.forEach(item=>{
-        if(item.id===action.payload.id){
+      newShorturlsData.forEach(item => {
+        if (item.id === action.payload.id) {
           newShorturlsData[item][approval_status] = action.payload.status
         }
       })
@@ -57,9 +57,9 @@ const confmanReducer = (state = initialState, action) => {
     }
     case types.DENY_SHORTURLS: {
       let newShorturlsData = [...state.shorturlsData]
-      newShorturlsData.forEach(item=>{
-        if(item.id===action.payload.id){
-          newShorturlsData[item][approval_status]=action.payload.status
+      newShorturlsData.forEach(item => {
+        if (item.id === action.payload.id) {
+          newShorturlsData[item][approval_status] = action.payload.status
         }
       })
       return {

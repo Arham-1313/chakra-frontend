@@ -9,7 +9,7 @@ import fileReducer from './fileReducer'
 import itemReducer from './itemReducer'
 import folderReducer from './folderReducer'
 import menuReducer from './Menu'
-import confmanReducer from './Confman/subdomainManagement'
+import confmanReducer from './Confman/'
 
 const reducers = {
   login: LoginReducer,

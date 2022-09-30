@@ -35,7 +35,7 @@ export const restorePageAPIUrl = id => {
 
 export const converToHindiPageAPIUrl = id => {
   return `${BaseGeneratorAPIUrl()}/xml_pages/${id}/convert_hindi/`
-} 
+}
 
 // Add Page Modal URLs
 export const getValidNodesAPIUrl = () => {
@@ -195,6 +195,10 @@ export const confmanShorturlApprove = id => {
 
 export const confmanShorturlReject = id => {
   return `${confmanShorturl()}/${id}/reject`
+}
+
+export const confmanSubdomainDelete = id => {
+  return `${confmanSubdomainUrl()}/${id}/`
 }
 
 // Backend
