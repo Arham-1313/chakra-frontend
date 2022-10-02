@@ -42,7 +42,6 @@ export default function SubDomainRequestModal() {
     setshortName(event.target.value)
   }
   const handleChangeParentNode = (event, value) => {
-    console.log("shbshshb")
     if (value && value.id) {
       setcurFolder(value.id);
       dispatch(getSubdomainAvailability(value.id), res => {

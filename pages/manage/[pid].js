@@ -32,7 +32,7 @@ import Component404 from '../../src/components/common/Component404'
 import LoadingComponent from '../../src/components/common/Loading'
 import PageURL from '../../src/components/Manage/PageURl'
 
-export default function Home () {
+export default function Home() {
   const classes = useStyles()
   const dispatch = useDispatch()
   const [pid, setPid] = useState(null)
@@ -70,7 +70,7 @@ export default function Home () {
       dispatch(getShortURLS(pid))
       dispatch(getPageMaintainers(pid))
       dispatch(getPageFiles(pid))
-      dispatch(getManagePageJson(pid, status => {}))
+      dispatch(getManagePageJson(pid, status => { }))
       dispatch(
         getPageInfo(pid, res => {
           if (res.status && res.status === 404) {
@@ -143,7 +143,7 @@ export default function Home () {
               <Grid container spacing={3}>
                 <Grid item xs={7}>
                   <Box display='flex' flexDirection='column'>
-                    <PageURL />
+                    <PageURL pid={pid} />
                     <ActivityFeed />
                     <PageSEO pid={pid} />
                     {/* <PageAnalytics /> */}

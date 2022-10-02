@@ -5,66 +5,84 @@ import { useStyles } from '../index.module.css'
 import { useDispatch, useSelector } from 'react-redux'
 import ExitToAppIcon from '@material-ui/icons/ExitToApp';
 import LiveHelpIcon from '@material-ui/icons/LiveHelp';
-import { createShortURL, updateManagePageJson } from '../../../../redux/actions/Manage'
 import { StyledButton } from '../../../../styles/button.module.css'
 import { useToast } from '../../../hooks/toastProvider'
 import Link from 'next/link'
+import { Dialog } from '@material-ui/core'
+import FormControl from '@material-ui/core/FormControl'
+import { Autocomplete } from '@material-ui/lab'
 
+import IconButton from '@material-ui/core/IconButton'
+import CloseIcon from '@material-ui/icons/Close'
+import { confmanPageValidSubdomains } from '../../../../urls';
+import { apiClient } from '../../../utils/apiClient';
+import { createShortURL } from '../../../../redux/actions/Manage';
+
+const DEFAULT_URL_TYPE = 'fsu';
+const SHORTURL_CREATE_SUCCESS = 201
+const APPROVAL_STATUS = 'app'
 
 const PageURL = ({ pid }) => {
   const classes = useStyles()
   const { generateToast } = useToast()
-  const urls = [
-    {
-      "shorturls": "JmB]NLTQ\\a",
-      "approved": true,
-      "id": "1"
-    },
-  ];
-  const pageJson = useSelector(state => state.manage.shorturls)
-  const [data, setData] = useState('');
+  const urls = useSelector(state => state.manage.shorturls)
+  const [shorturl, setShorturl] = useState('');
+  const [open, setOpen] = useState(false);
+  const [subdomains, setSubdomains] = useState([]);
+  const [pageDomains, setPageDomains] = useState([]);
+  const [saving, setSaving] = useState(false);
   const dispatch = useDispatch()
 
-  useEffect(() => { }, [data])
+  useEffect(() => {
+    apiClient.get(confmanPageValidSubdomains(pid)).then(res => {
+      setSubdomains(res.data.subdomains);
+    }).catch(({ response }) => { console.log(response.data) })
+  }, [pid]);
+
+  useEffect(() => {
+    if (saving === false) return;
+    const data = {
+      object_id: pid,
+      shorturl: shorturl,
+      subdomains: pageDomains.map(val => val.id),
+      url_type: DEFAULT_URL_TYPE,
+    }
+    dispatch(
+      createShortURL(data, res => {
+        showToast(res)
+      })
+    )
+  }, [saving])
 
   const handleChangeURL = e => {
-    setData(e.target.value)
+    setShorturl(e.target.value)
   }
 
-  const UPDATE_SUCCESS = 200
-  const DRAFT_NOT_FOUND = 404
 
-  const [updateLoading, setUpdateLoading] = useState(false)
-  const [updateState, setUpdateState] = useState(UPDATE_SUCCESS)
-
-  const showToast = status => {
-    switch (status) {
-      case UPDATE_SUCCESS:
-        generateToast('success', 'SHort URL created')
-        break
-      case DRAFT_NOT_FOUND:
-        generateToast(
-          'warning',
-          'Please edit and save something to Update the page'
-        )
+  const showToast = (res) => {
+    switch (res.status) {
+      case SHORTURL_CREATE_SUCCESS:
+        generateToast('success', 'Short Url Request initiated')
         break
       default:
-        generateToast('error', 'SHort URL creation failed')
+        generateToast('error', res.data.shorturl[0])
         break
     }
   }
-
-  const handleSubmit = () => {
-
-    dispatch(
-      createShortURL(pid, data, status => {
-        setUpdateState(status)
-        setUpdateLoading(false)
-        showToast(status)
-      })
-    )
+  const handleChangeSubdomain = (event, value) => {
+    setPageDomains(value);
+  }
+  const handleSubmit = (finalSubmit) => {
+    setOpen(true);
+    setSaving(false);
+    if (finalSubmit !== true) return;
+    setSaving(true);
+    setOpen(false);
   }
 
+  const handleClose = () => {
+    setOpen(false);
+  }
 
 
   return (
@@ -91,56 +109,92 @@ const PageURL = ({ pid }) => {
               size='medium'
               className={classes.inputField}
               onChange={handleChangeURL}
-              value={data}
-
+              value={shorturl}
             />
           </Box>
           <Box >
             <StyledButton
               variant='contained'
               onClick={handleSubmit}
-              disabled={updateLoading}
             >
               Add Short URL
             </StyledButton>
+            <Dialog open={open} onClose={handleClose} fullScreen>
+              <Box className={classes.addpageContainer}>
+                <Box className={classes.addpageForm}>
+                  <Box display='flex' className={classes.headingClosebutton}>
+                    <Box>
+                      <p className={classes.headingText}> Choose Subdomains for this Shorturl</p>
+                    </Box>
+                    <Box>
+                      <IconButton aria-label='delete' onClick={handleClose}>
+                        <CloseIcon />
+                      </IconButton>
+                    </Box>
+                  </Box>
+                  <Box display='flex' className={classes.formFields}>
+
+                    <FormControl
+                      className={classes.textfieldControl}
+                      size='medium'
+                      variant='outlined'
+                      required
+                    >
+                      {subdomains && subdomains.length > 0 && (
+                        <Autocomplete
+                          multiple
+                          className={classes.textfieldInput}
+                          options={subdomains}
+                          getOptionLabel={option => option.sub_domain}
+                          renderInput={params => (
+                            <TextField
+                              className={classes.textfieldInput}
+                              margin='dense'
+                              size='medium'
+                              {...params}
+                              label='Subdomains'
+                              variant='outlined'
+                            />
+                          )}
+                          value={pageDomains}
+                          onChange={handleChangeSubdomain}
+                        />
+                      )}
+                    </FormControl>
+                    <StyledButton
+                      onClick={() => { handleSubmit(true) }}
+                      variant='contained'
+                      style={{ width: '12.5rem' }}
+                      disabled={
+                        shorturl === ''
+                      }
+                    >
+                      Submit
+                    </StyledButton>
+                  </Box>
+                </Box>
+              </Box>
+            </Dialog>
           </Box>
         </Box>
         <Box display={'flex'} flexDirection={'column'}>
-          {urls.filter(ele => ele.approved).map(element => {
-            return
-            <Link href={element.shorturls}>
-              <Grid container spacing={1} >
-                <Grid item>
-                  <ExitToAppIcon color='action' />
+          {urls.map((element) => {
+            return (
+              <Link href={element.shorturl} key={element.id}>
+                <Grid container spacing={1} >
+                  <Grid item>
+                    {element.approval_status === APPROVAL_STATUS ? <ExitToAppIcon color='action' /> : <LiveHelpIcon color='action' />}
+                  </Grid>
+                  <Grid item>
+                    <a target={'_blank'}>
+                      <Typography className={classes.inputFieldTitle} display={'inline'}>
+                        {element.shorturl}
+                      </Typography>
+                    </a>
+                  </Grid>
                 </Grid>
-                <Grid item>
-                  <a target={'_blank'}>
-                    <Typography className={classes.inputFieldTitle} display={'inline'}>
-                      {element.shorturls}
-                    </Typography>
-                  </a>
-                </Grid>
-              </Grid>
-            </Link>
-            // return <><Typography className={classes.inputFieldTitle}>{element}</Typography></>
-          })}
-          {urls.filter(ele => !ele.approved).map(element => {
-            return
-            <Link href={element.shorturls}>
-              <Grid container spacing={1} >
-                <Grid item>
-                  <LiveHelpIcon color='action' />
-                </Grid>
-                <Grid item>
-                  <a target={'_blank'}>
-                    <Typography className={classes.inputFieldTitle} display={'inline'}>
-                      {element.shorturls}
-                    </Typography>
-                  </a>
-                </Grid>
-              </Grid>
-            </Link>
-            // return <><Typography className={classes.inputFieldTitle}>{element}</Typography></>
+              </Link>
+            );
           })}
         </Box>
       </Box>

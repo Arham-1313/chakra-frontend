@@ -20,6 +20,57 @@ export const useStyles = makeStyles({
       border: `2px solid ${colors.logout}`
     }
   },
+  headingText: {
+    fontFamily: 'Work Sans, sans-serif',
+    fontSize: '1.5rem',
+    fontStyle: 'normal',
+    fontWeight: 500,
+    lineHeight: '0.082rem',
+    letterSpacing: '0rem',
+    textAlign: 'left',
+    color: colors.ns9
+  },
+  headingClosebutton: {
+    justifyContent: 'space-between'
+  },
+  addpageContainer: {
+    height: '100vh',
+    width: '100vw',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: colors.bgColormodal
+  },
+  addpageForm: {
+    width: '50rem',
+    height: '24rem',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
+    margin: 'auto',
+    background: colors.white,
+    boxShadow: '0rem 0.25rem 1.25rem 0rem #0000001f',
+    borderRadius: '0.5rem',
+    paddingLeft: '4rem',
+    paddingRight: '4rem',
+    paddingTop: '2.4rem',
+    paddingBottom: '2.4rem',
+    flexDirection: 'column',
+    justifyContent: 'space-evenly'
+  },
+  formFields: {
+    height: '22.5rem',
+    flexDirection: 'column',
+    justifyContent: 'space-evenly'
+  },
+  textfieldControl: {
+    width: '100%',
+  },
+  textfieldInput: {
+    marginTop: '0.75rem',
+    backgroundColor: colors.formFieldbgColor
+  },
   headerIcon: {
     position: 'relative',
     left: '-10px',

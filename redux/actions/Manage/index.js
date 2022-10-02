@@ -132,18 +132,13 @@ export const updateManagePageJson = (
     }
   }
 }
-export const createShortURL = (pageId, shorturl, callback = () => { }) => {
+export const createShortURL = (data, callback = () => { }) => {
   return async dispatch => {
     try {
-      const res = await apiClient.create(createShortURLAPI(), {
-        shorturl: shorturl,
-        object_id: pageId,
-        subdomains: [1],
-      })
-      dispatch(apiDispatch(GET_ALL_SHORTURLS, res.data))
-      callback(res.status)
-    } catch (err) {
-      callback(err)
+      const res = await apiClient.post(createShortURLAPI(), data)
+      callback(res)
+    } catch ({ response }) {
+      callback(response)
     }
   }
 }
@@ -167,8 +162,7 @@ export const getShortURLS = id => {
     apiClient
       .get(url, { withCredentials: true })
       .then(res => {
-        console.log(res)
-        dispatch(apiDispatch(GET_ALL_SHORTURLS, res))
+        dispatch(apiDispatch(GET_ALL_SHORTURLS, res.data))
       })
       .catch(error => { console.log(error) })
   }

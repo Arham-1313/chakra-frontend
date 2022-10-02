@@ -88,7 +88,7 @@ export const getPageMaintainersAPI = id => {
   return `${BaseGeneratorAPIUrl()}/xml_pages/${id}/get_page_maintainers/`
 }
 export const getShortURLSAPI = id => {
-  return ``
+  return `${BaseGeneratorAPIUrl()}/xml_pages/${id}/get_shorturls/`
 }
 
 export const basePageFileAPI = () => {
@@ -221,6 +221,9 @@ export const confmanSubdomainDelete = id => {
   return `${confmanSubdomainUrl()}/${id}/`
 }
 
+export const confmanPageValidSubdomains = pageId => {
+  return `${confmanSubdomainUrl()}/${pageId}/get_page_subdomains`
+}
 // Backend
 export const FILE_APIS = {
   fileItem: '/api/filemanager/files',
