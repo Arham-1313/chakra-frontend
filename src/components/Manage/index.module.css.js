@@ -120,7 +120,10 @@ export const useStyles = makeStyles({
   },
   inputFieldTitle: {
     color: colors.ns7,
-    fontSize: '0.875rem'
+    fontSize: '0.875rem',
+    '&:hover': {
+      cursor: 'pointer',
+    }
   },
   inputField: {
     marginBottom: '10px',
@@ -144,5 +147,5 @@ export const useStyles = makeStyles({
     fontSize: '0.875rem',
     color: colors.ns9,
     textAlign: 'center'
-  }
+  },
 })

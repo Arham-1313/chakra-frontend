@@ -180,7 +180,7 @@ export const createShortURLAPI = () => {
   return `${BaseConfmanAPIUrl()}/shorturls/`
 }
 
-export const getSubdomainAvailabilityURL = () => {
+export const createSubdomainURL = () => {
   return `${BaseConfmanAPIUrl()}/subdomains/`
 }
 export const getSubdomain = id => {
@@ -223,6 +223,10 @@ export const confmanSubdomainDelete = id => {
 
 export const confmanPageValidSubdomains = pageId => {
   return `${confmanSubdomainUrl()}/${pageId}/get_page_subdomains`
+}
+
+export const folderValidHomePages = folderId => {
+  return `${confmanSubdomainUrl()}/${folderId}/get_homepages`
 }
 // Backend
 export const FILE_APIS = {

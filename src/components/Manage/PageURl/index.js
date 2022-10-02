@@ -65,7 +65,10 @@ const PageURL = ({ pid }) => {
         generateToast('success', 'Short Url Request initiated')
         break
       default:
-        generateToast('error', res.data.shorturl[0])
+        for (const key in res.data) {
+          const errors = res.data[key]
+          errors.forEach(err => generateToast('error', `${key}: ${err}`))
+        }
         break
     }
   }
@@ -98,7 +101,7 @@ const PageURL = ({ pid }) => {
         className={classes.gridItemContent}
       >
         <Typography className={classes.inputFieldTitle}>
-          Place request for any short URL you want for the page:
+          Place request for a short URL for this page: eg: <b>~/dept_name/faculty_name</b>
         </Typography>
         <Box display={'flex'} fullWidth >
           <Box className={classes.inputFieldContainer} width={'80%'} display={'flex'} flexDirection={'row'} alignItems={'center'} >
@@ -112,75 +115,73 @@ const PageURL = ({ pid }) => {
               value={shorturl}
             />
           </Box>
-          <Box >
-            <StyledButton
-              variant='contained'
-              onClick={handleSubmit}
-            >
-              Add Short URL
-            </StyledButton>
-            <Dialog open={open} onClose={handleClose} fullScreen>
-              <Box className={classes.addpageContainer}>
-                <Box className={classes.addpageForm}>
-                  <Box display='flex' className={classes.headingClosebutton}>
-                    <Box>
-                      <p className={classes.headingText}> Choose Subdomains for this Shorturl</p>
-                    </Box>
-                    <Box>
-                      <IconButton aria-label='delete' onClick={handleClose}>
-                        <CloseIcon />
-                      </IconButton>
-                    </Box>
+          <StyledButton
+            variant='contained'
+            onClick={handleSubmit}
+          >
+            Add
+          </StyledButton>
+          <Dialog open={open} onClose={handleClose} fullScreen>
+            <Box className={classes.addpageContainer}>
+              <Box className={classes.addpageForm}>
+                <Box display='flex' className={classes.headingClosebutton}>
+                  <Box>
+                    <p className={classes.headingText}> Choose Subdomains for this Shorturl</p>
                   </Box>
-                  <Box display='flex' className={classes.formFields}>
-
-                    <FormControl
-                      className={classes.textfieldControl}
-                      size='medium'
-                      variant='outlined'
-                      required
-                    >
-                      {subdomains && subdomains.length > 0 && (
-                        <Autocomplete
-                          multiple
-                          className={classes.textfieldInput}
-                          options={subdomains}
-                          getOptionLabel={option => option.sub_domain}
-                          renderInput={params => (
-                            <TextField
-                              className={classes.textfieldInput}
-                              margin='dense'
-                              size='medium'
-                              {...params}
-                              label='Subdomains'
-                              variant='outlined'
-                            />
-                          )}
-                          value={pageDomains}
-                          onChange={handleChangeSubdomain}
-                        />
-                      )}
-                    </FormControl>
-                    <StyledButton
-                      onClick={() => { handleSubmit(true) }}
-                      variant='contained'
-                      style={{ width: '12.5rem' }}
-                      disabled={
-                        shorturl === ''
-                      }
-                    >
-                      Submit
-                    </StyledButton>
+                  <Box>
+                    <IconButton aria-label='delete' onClick={handleClose}>
+                      <CloseIcon />
+                    </IconButton>
                   </Box>
                 </Box>
+                <Box display='flex' className={classes.formFields}>
+
+                  <FormControl
+                    className={classes.textfieldControl}
+                    size='medium'
+                    variant='outlined'
+                    required
+                  >
+                    {subdomains && subdomains.length > 0 && (
+                      <Autocomplete
+                        multiple
+                        className={classes.textfieldInput}
+                        options={subdomains}
+                        getOptionLabel={option => option.sub_domain}
+                        renderInput={params => (
+                          <TextField
+                            className={classes.textfieldInput}
+                            margin='dense'
+                            size='medium'
+                            {...params}
+                            label='Subdomains'
+                            variant='outlined'
+                          />
+                        )}
+                        value={pageDomains}
+                        onChange={handleChangeSubdomain}
+                      />
+                    )}
+                  </FormControl>
+                  <StyledButton
+                    onClick={() => { handleSubmit(true) }}
+                    variant='contained'
+                    style={{ width: '12.5rem' }}
+                    disabled={
+                      shorturl === ''
+                    }
+                  >
+                    Submit
+                  </StyledButton>
+                </Box>
               </Box>
-            </Dialog>
-          </Box>
+            </Box>
+          </Dialog>
         </Box>
         <Box display={'flex'} flexDirection={'column'}>
           {urls.map((element) => {
             return (
-              <Link href={element.shorturl} key={element.id}>
+              <Link href={element.url} key={element.id}>
                 <Grid container spacing={1} >
                   <Grid item>
                     {element.approval_status === APPROVAL_STATUS ? <ExitToAppIcon color='action' /> : <LiveHelpIcon color='action' />}
@@ -188,7 +189,7 @@ const PageURL = ({ pid }) => {
                   <Grid item>
                     <a target={'_blank'}>
                       <Typography className={classes.inputFieldTitle} display={'inline'}>
-                        {element.shorturl}
+                        {element.url}
                       </Typography>
                     </a>
                   </Grid>
@@ -198,7 +199,7 @@ const PageURL = ({ pid }) => {
           })}
         </Box>
       </Box>
-    </Box>
+    </Box >
   )
 }
 export default PageURL

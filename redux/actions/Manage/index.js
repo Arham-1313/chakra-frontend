@@ -16,7 +16,7 @@ import {
   getPageJsonAPIUrl,
   getPageMaintainersAPI,
   getShortURLSAPI,
-  getSubdomainAvailabilityURL,
+  createSubdomainURL,
   updatePageHeadApi
 } from '../../../urls'
 import { getPageInfo } from '../Common'
@@ -168,66 +168,15 @@ export const getShortURLS = id => {
   }
 }
 
-
-///exported afterwards to different file
-export const getSubdomainAvailability = (id, callback) => {
+export const requestSubdomain = (data, callback) => {
   return dispatch => {
     apiClient
-      .get(getSubdomainAvailabilityURL(), {
-        params: {
-          folder_pk: id
-        }
-      })
+      .post(createSubdomainURL(), data)
       .then(res => {
-        callback(res.data)
+        callback(res)
       })
-      .catch(err => {
-        console.log(err)
+      .catch(({ response }) => {
+        callback(response)
       })
-  }
-}
-
-///exported afterwards to different file
-export const getSubDomain = (id, callback) => {
-  return dispatch => {
-    apiClient
-      .get(getSubdomainAvailabilityURL(), {
-        params: {
-          folder_pk: id
-        }
-      })
-      .then(res => {
-        callback(res.data)
-      })
-      .catch(err => {
-        console.log(err)
-      })
-  }
-}
-
-export const createEditSubdomain = (already, data, callback) => {
-  if (already) {
-    return dispatch => {
-      apiClient
-        .put(getSubdomainAvailabilityURL(), data)
-        .then(res => {
-          callback(res.status)
-        })
-        .catch(err => {
-          callback(err)
-        })
-    }
-  }
-  else {
-    return dispatch => {
-      apiClient
-        .create(getSubdomainAvailabilityURL(), data)
-        .then(res => {
-          callback(res.status)
-        })
-        .catch(err => {
-          callback(err)
-        })
-    }
   }
 }
