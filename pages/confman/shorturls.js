@@ -27,11 +27,11 @@ export default function PageEditForm() {
     }
   }, [loginStore])
 
-  return loginStore.loggedIn === true ? (
+  return loginStore.loggedIn === true && loginStore.user.is_conf_admin === true ? (
     <SidebarLayout>
       <ShorturlManagement/>
     </SidebarLayout>
-  ) : loginStore.loggedIn === undefined ? (
+  ) : loginStore.loggedIn === undefined || loginStore.user.is_conf_admin === false ? (
     <LoadingComponent />
   ) : (
     <div></div>

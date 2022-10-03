@@ -30,6 +30,7 @@ import {
   StyledButton,
   StyledButtonGroup
 } from '../../../styles/button.module.css'
+import { useToast } from '../../hooks/toastProvider'
 import { status } from 'nprogress'
 
 export default function SubdomainManagement() {
@@ -39,21 +40,42 @@ export default function SubdomainManagement() {
   const [expandPending, setExpandPending] = useState(false)
   const [expandApproved, setExpandApproved] = useState(false)
   const [expandDeclined, setExpandDeclined] = useState(false)
+  const { generateToast } = useToast()
+
+  const SUCCESS = 200
 
   useEffect(() => {
     dispatch(fetchData(status => { }))
   }, [])
 
+  const showToast = status => {
+    console.log(status)
+    switch (status) {
+      case SUCCESS:
+        generateToast('success', 'Request Successful')
+        break
+      default:
+        generateToast('error', 'Failed')
+        break
+    }
+  }
+
   const handleApprove = id => {
-    dispatch(approveSubdomain(id, status => { }))
+    dispatch(approveSubdomain(id, status => { 
+      showToast(status)
+    }))
   }
 
   const handleDeny = id => {
-    dispatch(denySubdomain(id, status => { }))
+    dispatch(denySubdomain(id, status => { 
+      showToast(status)
+    }))
   }
 
   const handleDelete = (id) => {
-    dispatch(deleteSubdomain(id, status => { }))
+    dispatch(deleteSubdomain(id, status => { 
+      showToast(status)
+    }))
   }
 
   const handlePendingExpand = () => {

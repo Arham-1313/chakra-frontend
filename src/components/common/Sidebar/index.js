@@ -133,6 +133,54 @@ function Sidebar() {
             <Divider style={{ margin: '10px 0px' }} />
           </>
         )}
+        {loginStore.user && loginStore.user.is_conf_admin && (
+          <>
+            <Link href={'/confman/subdomain'} shallow>
+              <a>
+                <ListItem
+                  key={folders.length + 7}
+                  button
+                  className={clsx({
+                    [classes.listItems]: true,
+                    [classes.listActive]: homeStore.activeNode === 'Subdomain-Domain Management',
+                  })}
+                >
+                  <ListItemText
+                    key={folders.length + 8}
+                    primary={'Subdomain-Domain Management'}
+                    className={clsx({
+                      [classes.listItem]: true,
+                      [classes.listItemActive]:
+                        homeStore.activeNode === 'Subdomain-Domain Management',
+                    })}
+                  />
+                </ListItem>
+              </a>
+            </Link>
+            <Link href='/confman/shorturls' shallow>
+              <a>
+                <ListItem
+                  button
+                  className={clsx({
+                    [classes.listItems]: true,
+                    [classes.listActive]:
+                      homeStore.activeNode === 'Short-Url Management',
+                  })}
+                >
+                  <ListItemText
+                    primary={'Short-Url Management'}
+                    className={clsx({
+                      [classes.listItem]: true,
+                      [classes.listItemActive]:
+                        homeStore.activeNode === 'Short-Url Management  ',
+                    })}
+                  />
+                </ListItem>
+              </a>
+            </Link>
+            <Divider style={{ margin: '10px 0px' }} />
+          </>
+        )}
         {folders.map((opt, index) => {
           return (
             <Link key={index} href={`/home/${opt.id}/`} shallow>
