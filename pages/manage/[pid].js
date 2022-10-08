@@ -143,9 +143,9 @@ export default function Home() {
               <Grid container spacing={3}>
                 <Grid item xs={7}>
                   <Box display='flex' flexDirection='column'>
-                    <PageURL pid={pid} />
+                    {pid && <PageURL pid={pid} />}
                     <ActivityFeed />
-                    <PageSEO pid={pid} />
+                    {pid && <PageSEO pid={pid} />}
                     {/* <PageAnalytics /> */}
                   </Box>
                 </Grid>

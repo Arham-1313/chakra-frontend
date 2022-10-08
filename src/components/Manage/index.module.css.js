@@ -30,6 +30,16 @@ export const useStyles = makeStyles({
     textAlign: 'left',
     color: colors.ns9
   },
+  subHeadingText: {
+    marginTop: '2.8rem !important',
+    fontFamily: 'Work Sans, sans-serif',
+    fontSize: '1rem',
+    fontStyle: 'normal',
+    lineHeight: '0.082rem',
+    letterSpacing: '0rem',
+    textAlign: 'left',
+    color: colors.ns9
+  },
   headingClosebutton: {
     justifyContent: 'space-between'
   },
@@ -43,7 +53,7 @@ export const useStyles = makeStyles({
   },
   addpageForm: {
     width: '50rem',
-    height: '24rem',
+    height: '28.2rem',
     top: 0,
     bottom: 0,
     left: 0,
@@ -60,7 +70,7 @@ export const useStyles = makeStyles({
     justifyContent: 'space-evenly'
   },
   formFields: {
-    height: '22.5rem',
+    height: '15rem',
     flexDirection: 'column',
     justifyContent: 'space-evenly'
   },
@@ -70,6 +80,12 @@ export const useStyles = makeStyles({
   textfieldInput: {
     marginTop: '0.75rem',
     backgroundColor: colors.formFieldbgColor
+  },
+  textfieldLabel: {
+    marginLeft: '-0.75rem',
+    fontFamily: 'Work Sans, sans-serif',
+    fontSize: '1.2rem',
+    color: colors.ns7
   },
   headerIcon: {
     position: 'relative',
@@ -89,7 +105,8 @@ export const useStyles = makeStyles({
   },
   gridItemHeading: {
     color: colors.gridItemHeadingColor,
-    marginBottom: '10px'
+    marginBottom: '10px',
+    fontSize: '15.29px'
   },
   activityContainer: {
     height: '15rem',

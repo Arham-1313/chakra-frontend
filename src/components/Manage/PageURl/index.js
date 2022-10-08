@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/link-passhref */
 import React, { useEffect, useState } from 'react'
-import { Box, TextField, Typography, Snackbar, Grid } from '@material-ui/core'
+import { Box, TextField, Typography, Snackbar, Grid, InputLabel } from '@material-ui/core'
 import { useStyles } from '../index.module.css'
 import { useDispatch, useSelector } from 'react-redux'
 import ExitToAppIcon from '@material-ui/icons/ExitToApp';
@@ -94,39 +94,36 @@ const PageURL = ({ pid }) => {
       flexDirection='column'
       className={classes.gridItemContainer}
     >
-      <Typography className={classes.gridItemHeading}>Page URLs</Typography>
+      <Box
+        display={'flex'}
+        flexDirection={'row'}
+        justifyContent={'space-between'}
+        alignItems={'center'}
+      >
+        <Typography className={classes.gridItemHeading}>Page URLs</Typography>
+        <Box>
+          <StyledButton
+            sizeSmall
+            variant='contained'
+            onClick={handleSubmit}
+          >
+            Add New Short URL
+          </StyledButton>
+        </Box>
+      </Box>
       <Box
         display='flex'
         flexDirection='column'
         className={classes.gridItemContent}
       >
-        <Typography className={classes.inputFieldTitle}>
-          Place request for a short URL for this page: eg: <b>~/dept_name/faculty_name</b>
-        </Typography>
         <Box display={'flex'} fullWidth >
-          <Box className={classes.inputFieldContainer} width={'80%'} display={'flex'} flexDirection={'row'} alignItems={'center'} >
-            <TextField
-              fullWidth
-              id='outlined-basic'
-              variant='outlined'
-              size='medium'
-              className={classes.inputField}
-              onChange={handleChangeURL}
-              value={shorturl}
-            />
-          </Box>
-          <StyledButton
-            variant='contained'
-            onClick={handleSubmit}
-          >
-            Add
-          </StyledButton>
           <Dialog open={open} onClose={handleClose} fullScreen>
             <Box className={classes.addpageContainer}>
               <Box className={classes.addpageForm}>
                 <Box display='flex' className={classes.headingClosebutton}>
                   <Box>
                     <p className={classes.headingText}> Choose Subdomains for this Shorturl</p>
+                    <p className={classes.subHeadingText}>Place request for a short URL for this page: eg: <strong> ~/dept_name/faculty_name</strong></p>
                   </Box>
                   <Box>
                     <IconButton aria-label='delete' onClick={handleClose}>
@@ -135,7 +132,6 @@ const PageURL = ({ pid }) => {
                   </Box>
                 </Box>
                 <Box display='flex' className={classes.formFields}>
-
                   <FormControl
                     className={classes.textfieldControl}
                     size='medium'
@@ -163,17 +159,38 @@ const PageURL = ({ pid }) => {
                       />
                     )}
                   </FormControl>
-                  <StyledButton
-                    onClick={() => { handleSubmit(true) }}
-                    variant='contained'
-                    style={{ width: '12.5rem' }}
-                    disabled={
-                      shorturl === ''
-                    }
+                  <FormControl
+                    className={classes.textfieldControl}
+                    variant='outlined'
+                    required
                   >
-                    Submit
-                  </StyledButton>
+                    <InputLabel
+                      shrink
+                      htmlFor='textfield-input'
+                      className={classes.textfieldLabel}
+                    >
+                      Page Short Url
+                    </InputLabel>
+                    <TextField
+                      className={classes.textfieldInput}
+                      margin='dense'
+                      size='small'
+                      variant='outlined'
+                      onChange={handleChangeURL}
+                      value={shorturl}
+                    />
+                  </FormControl>
                 </Box>
+                <StyledButton
+                  onClick={() => { handleSubmit(true) }}
+                  variant='contained'
+                  style={{ width: '12.5rem' }}
+                  disabled={
+                    shorturl === ''
+                  }
+                >
+                  Submit
+                </StyledButton>
               </Box>
             </Box>
           </Dialog>
