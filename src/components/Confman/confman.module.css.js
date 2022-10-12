@@ -45,9 +45,10 @@ export const useStyles = makeStyles({
     color: ' #91A1B7'
   },
   circleIcon: {
-    position: 'absolute',
+    position: 'relative',
     marginLeft: '10px',
-    marginTop: '3px'
+    marginTop: '3px',
+    top: '4px'
   },
   count: {
     position: 'absolute',
