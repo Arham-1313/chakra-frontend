@@ -20,7 +20,7 @@ function Sidebar() {
 
   useEffect(() => {
     if (homeStore.rootNodes === null || homeStore.rootNodes === {}) {
-      dispatch(getRootNodes(status => {}))
+      dispatch(getRootNodes(status => { }))
     } else if (homeStore.rootNodes !== {}) {
       setFolders(homeStore.rootNodes)
     }
@@ -135,7 +135,7 @@ function Sidebar() {
         )}
         {loginStore.user && loginStore.user.is_conf_admin && (
           <>
-            <Link href={'/confman/subdomain'} shallow>
+            <Link href={'/cfman/subdomain'} shallow>
               <a>
                 <ListItem
                   key={folders.length + 7}
@@ -157,7 +157,7 @@ function Sidebar() {
                 </ListItem>
               </a>
             </Link>
-            <Link href='/confman/shorturls' shallow>
+            <Link href='/cfman/shorturls' shallow>
               <a>
                 <ListItem
                   button
