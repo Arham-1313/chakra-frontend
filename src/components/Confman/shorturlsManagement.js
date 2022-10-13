@@ -15,22 +15,45 @@ import {
   StyledButtonGroup
 } from '../../../styles/button.module.css'
 import { status } from 'nprogress'
+import { useToast } from '../../hooks/toastProvider'
 
 export default function ShorturlManagement() {
   const classes = useStyles()
   const dispatch = useDispatch()
   const shorturlsData = useSelector(state => state.confman.shorturlsData)
+  const { generateToast } = useToast()
+
+  const SUCCESS = 200
+
+  const showToast = res => {
+    switch (res.status) {
+      case SUCCESS:
+        dispatch(fetchShorturls(status => { }))
+        generateToast('success', 'Shorturl ' + res.data.status)
+        break
+      default:
+        for (const key in res.data) {
+          const errors = res.data[key]
+          errors.forEach(err => generateToast('error', `${key}: ${err}`))
+        }
+        break
+    }
+  }
 
   useEffect(() => {
     dispatch(fetchShorturls(status => { }))
   }, [])
 
   const handleApprove = id => {
-    dispatch(approveShorturls(id, status => { }))
+    dispatch(approveShorturls(id, res => {
+      showToast(res)
+    }))
   }
 
   const handleDeny = id => {
-    dispatch(denyShorturls(id, status => { }))
+    dispatch(denyShorturls(id, res => {
+      showToast(res)
+    }))
   }
 
   return (

@@ -42,7 +42,6 @@ export const denySubdomain = (id, callback) => {
         try {
             const res = await apiClient.get(confmanSubdomainUrlReject(id))
             const data = res.data
-            console.log(data)
             dispatch({ type: DENY_SUBDOMAIN_URL, payload: data })
             callback(res)
         }

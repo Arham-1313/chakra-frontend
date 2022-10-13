@@ -32,9 +32,9 @@ export const approveShorturls = (id, callback) => {
       const data = res.data
       dispatch({ type: APPROVE_SHORTURLS, payload: data })
       callback(res)
-    } catch (err) {
-      console.log(err)
-      callback(err)
+    } catch ({ response }) {
+      console.log(response)
+      callback(response)
     }
   }
 }
@@ -45,10 +45,10 @@ export const denyShorturls = (id, callback) => {
       const res = await apiClient.get(confmanShorturlReject(id))
       const data = res.data
       dispatch({ type: DENY_SHORTURLS, payload: data })
-      callback(res.status)
-    } catch (err) {
-      console.log(err)
-      callback(err)
+      callback(res)
+    } catch ({ response }) {
+      console.log(response)
+      callback(response)
     }
   }
 }
@@ -67,7 +67,6 @@ export const deleteShorturl = (id, callback) => {
 }
 
 export const updateShorturl = (id, data, callback) => {
-  console.log(deleteUpdateShortURLAPI(id))
   return dispatch => {
     apiClient
       .patch(deleteUpdateShortURLAPI(id), data)
