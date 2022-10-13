@@ -13,7 +13,7 @@ export const fetchData = callback => {
             const res = await apiClient.get(confmanSubdomainUrl())
             const data = res.data
             dispatch({ type: GET_SUBDOMAIN_URLS, payload: data })
-            callback(res.status)
+            callback(res)
         }
         catch (err) {
             console.log(err)
@@ -27,9 +27,8 @@ export const approveSubdomain = (id, callback) => {
         try {
             const res = await apiClient.get(confmanSubdomainUrlApprove(id))
             const data = res.data
-            console.log(data)
             dispatch({ type: APPROVE_SUBDOMAIN_URL, payload: data })
-            callback(res.status)
+            callback(res)
         }
         catch (err) {
             console.log(err)
@@ -45,7 +44,7 @@ export const denySubdomain = (id, callback) => {
             const data = res.data
             console.log(data)
             dispatch({ type: DENY_SUBDOMAIN_URL, payload: data })
-            callback(res.status)
+            callback(res)
         }
         catch (err) {
             console.log(err)
@@ -60,7 +59,7 @@ export const deleteSubdomain = (id, callback) => {
             const res = await apiClient.delete(confmanSubdomainDelete(id))
             const data = res.data
             dispatch({ type: DENY_SUBDOMAIN_URL, payload: data })
-            callback(res.status)
+            callback(res)
         }
         catch (err) {
             console.log(err)

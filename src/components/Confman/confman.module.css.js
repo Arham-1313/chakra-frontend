@@ -51,15 +51,15 @@ export const useStyles = makeStyles({
     top: '4px'
   },
   count: {
-    position: 'absolute',
-    marginLeft: '5.5px',
-    marginTop: '-2px',
+    position: 'relative',
     fontFamily: 'Work Sans',
     fontStyle: 'normal',
     fontWeight: '400',
     fontSize: '12px',
     lineHeight: '24px',
-    color: '#000000'
+    color: '#000000',
+    left: '14px',
+    top: '-4px',
   },
   request: {
     display: 'flex',

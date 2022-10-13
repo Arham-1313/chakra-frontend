@@ -43,39 +43,49 @@ export default function SubdomainManagement() {
   const { generateToast } = useToast()
 
   const SUCCESS = 200
+  const DELETE = 204
 
   useEffect(() => {
-    dispatch(fetchData(status => { }))
+    dispatch(fetchData(status => {}))
   }, [])
 
-  const showToast = status => {
-    console.log(status)
-    switch (status) {
+  const showToast = res => {
+    console.log(res.status, res.data)
+    switch (res.status) {
       case SUCCESS:
-        generateToast('success', 'Request Successful')
+        generateToast('success', 'Subdomain ' + res.data.status)
+        break
+      case DELETE:
+        generateToast('success', 'Subdomain request deleted')
         break
       default:
-        generateToast('error', 'Failed')
+        generateToast('error', 'Request Failed')
         break
     }
   }
 
   const handleApprove = id => {
-    dispatch(approveSubdomain(id, status => { 
-      showToast(status)
-    }))
+    dispatch(
+      approveSubdomain(id, res => {
+        showToast(res)
+      })
+    )
   }
 
   const handleDeny = id => {
-    dispatch(denySubdomain(id, status => { 
-      showToast(status)
-    }))
+    dispatch(
+      denySubdomain(id, res => {
+        showToast(res)
+      })
+    )
   }
 
-  const handleDelete = (id) => {
-    dispatch(deleteSubdomain(id, status => { 
-      showToast(status)
-    }))
+  const handleDelete = id => {
+    dispatch(
+      deleteSubdomain(id, res => {
+        showToast(res)
+      })
+    )
   }
 
   const handlePendingExpand = () => {
@@ -248,24 +258,28 @@ export default function SubdomainManagement() {
                 obj.approval_status == 'Declined' && (
                   <Box className={classes.request}>
                     <Box>
+                      <span>Request to create </span>
                       <span className={classes.requestDomain}>
                         {obj.sub_domain}
                       </span>
-                      <span>&nbsp;was created through</span>
+                      <span>&nbsp;by </span>
                       <span className={classes.requestUser}>
                         {obj.user_name}
                       </span>
+                      <span>&nbsp;was denied.</span>
                     </Box>
                     <StyledButtonGroup className={classes.button}>
                       <StyledButton
                         variant='outlined'
                         className={classes.outlinedButton}
+                        onClick={() => handleDelete(obj.id)}
                       >
-                        Deny
+                        Remove
                       </StyledButton>
                       <StyledButton
                         variant='contained'
                         className={classes.containedButton}
+                        onClick={() => handleApprove(obj.id)}
                       >
                         Allow
                       </StyledButton>
