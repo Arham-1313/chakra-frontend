@@ -138,7 +138,7 @@ export default function SubdomainManagement() {
         </Box>
         <Collapse in={expandPending}>
           <div>
-            {subdomainData.map(
+            {subdomainData && subdomainData.map(
               obj =>
                 obj.approval_status == 'Pending' && (
                   <Box className={classes.request}>
@@ -199,7 +199,7 @@ export default function SubdomainManagement() {
         </Box>
         <Collapse in={expandApproved}>
           <div>
-            {subdomainData.map(
+            {subdomainData&&subdomainData.map(
               obj =>
                 obj.approval_status == 'Approved' && (
                   <Box className={classes.request}>
@@ -243,7 +243,7 @@ export default function SubdomainManagement() {
             <span className={classes.circleIcon}>
               <span className={classes.count}>
                 {
-                  subdomainData.filter(obj => obj.approval_status == 'Declined')
+                  subdomainData && subdomainData.filter(obj => obj.approval_status == 'Declined')
                     .length
                 }
               </span>
@@ -253,7 +253,7 @@ export default function SubdomainManagement() {
         </Box>
         <Collapse in={expandDeclined}>
           <div>
-            {subdomainData.map(
+            {subdomainData&&subdomainData.map(
               obj =>
                 obj.approval_status == 'Declined' && (
                   <Box className={classes.request}>

@@ -180,6 +180,10 @@ export const createShortURLAPI = () => {
   return `${BaseConfmanAPIUrl()}/shorturls/`
 }
 
+export const deleteUpdateShortURLAPI = (id) => {
+  return `${BaseConfmanAPIUrl()}/shorturls/${id}/`
+}
+
 export const createSubdomainURL = () => {
   return `${BaseConfmanAPIUrl()}/subdomains/`
 }

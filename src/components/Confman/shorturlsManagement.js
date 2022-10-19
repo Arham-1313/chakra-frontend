@@ -39,7 +39,7 @@ export default function ShorturlManagement() {
 
       <Box>
         <div>
-          {shorturlsData.map(
+          {shorturlsData && shorturlsData.map(
             (obj, index) =>
               obj.approval_status == 'pen' && (
                 <Box className={classes.request} key={index}>
