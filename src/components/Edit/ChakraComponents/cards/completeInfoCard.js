@@ -9,6 +9,7 @@ import {
 } from '../editFormFields'
 import { SaveButtonGroup } from '../saveButtonGroup'
 import { iconList,iconSizeList } from '../icon'
+import { components } from '../config'
 
 export function CompleteInfoCardEditForm(props) {
   const classes = useStyles()
@@ -44,6 +45,13 @@ export function CompleteInfoCardEditForm(props) {
     newData.children[1].children[0][e.target.name] = e.target.value
     setData({ ...newData })
   }
+
+  const onChangeAlignment = e => {
+    const newData = data
+    newData.children[2].alignment = e.target.value
+    setData({ ...newData })
+  }
+
   React.useEffect(() => {
     setData({
       ...props.data
@@ -109,6 +117,17 @@ export function CompleteInfoCardEditForm(props) {
             rows={3}
             value={data.children[2].innerText ? data.children[2].innerText : ''}
             maxLength={200}
+          />
+          <DropdownWithCaptionField
+            name='label'
+            onChange={onChangeAlignment}
+            fieldName='Alignment'
+            menu={components.Description.optional_fields.alignment}
+            value={
+              data.children[2].alignment
+                ? data.alignment
+                : components.Description.optional_fields.alignment[3]
+            }
           />
         </>
       )}

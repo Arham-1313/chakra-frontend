@@ -2,7 +2,8 @@ import * as React from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 
 import useStyles from '../ChakraComponent.module.css'
-import { TextEditField, FormHeader, ImageEditField } from '../editFormFields'
+import { components } from '../config'
+import { TextEditField, FormHeader, ImageEditField, DropdownWithCaptionField } from '../editFormFields'
 import { SaveButtonGroup } from '../saveButtonGroup'
 
 export function ImageDescCardEditForm (props) {
@@ -31,6 +32,11 @@ export function ImageDescCardEditForm (props) {
   const onChangeLink = e => {
     const newData = data
     newData.children[1].children[0].link = e.target.value
+    setData({ ...newData })
+  }
+  const onChangeAlignment = e => {
+    const newData = data
+    newData.children[1].children[1].alignment = e.target.value
     setData({ ...newData })
   }
   React.useEffect(() => {
@@ -96,6 +102,17 @@ export function ImageDescCardEditForm (props) {
             fieldName='Link'
             size='small'
             rows={1}
+          />
+          <DropdownWithCaptionField
+            name='label'
+            onChange={onChangeAlignment}
+            fieldName='Alignment'
+            menu={components.Description.optional_fields.alignment}
+            value={
+              data.children[1].children[1].alignment
+                ? data.children[1].children[1].alignment
+                : components.Description.optional_fields.alignment[3]
+            }
           />
         </>
       )}

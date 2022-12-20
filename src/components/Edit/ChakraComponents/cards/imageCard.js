@@ -6,8 +6,10 @@ import {
   TextEditField,
   LinkEditField,
   FormHeader,
-  ImageEditField
+  ImageEditField,
+  DropdownWithCaptionField
 } from '../editFormFields'
+import { components } from '../config'
 import { SaveButtonGroup } from '../saveButtonGroup'
 
 export function ImageCardEditForm (props) {
@@ -38,6 +40,13 @@ export function ImageCardEditForm (props) {
     newData.children[1].children[2][e.target.name] = e.target.value
     setData({ ...newData })
   }
+
+  const onChangeAlignment = e => {
+    const newData = data
+    newData.children[1].children[1].alignment = e.target.value
+    setData({ ...newData })
+  }
+  
   React.useEffect(() => {
     setData({
       ...props.data
@@ -88,6 +97,17 @@ export function ImageCardEditForm (props) {
                 : ''
             }
             maxLength={300}
+          />
+          <DropdownWithCaptionField
+            name='label'
+            onChange={onChangeAlignment}
+            fieldName='Alignment'
+            menu={components.Description.optional_fields.alignment}
+            value={
+              data.children[1].children[1].alignment
+                ? data.children[1].children[1].alignment
+                : components.Description.optional_fields.alignment[3]
+            }
           />
           {data.children[1].children.length === 3 && (
             <LinkEditField

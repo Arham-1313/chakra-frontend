@@ -559,7 +559,8 @@ export const components = {
             {
               label: 'TypographyText',
               innerText: '',
-              type: 'intro-text'
+              type: 'intro-text',
+              alignment: 'justify'
             }
           ]
         }
@@ -757,7 +758,7 @@ export const components = {
               innerText: '',
               children: [
                 { label: 'TypographyText', innerText: '', type: 'sub-heading' },
-                { label: 'TypographyText', innerText: '', type: 'intro-text' },
+                { label: 'TypographyText', innerText: '', type: 'intro-text', alignment: 'justify' },
                 { label: 'Button', innerText: '', link: '#' }
               ]
             }
@@ -780,7 +781,7 @@ export const components = {
                   type: 'section-heading',
                   link: '#'
                 },
-                { label: 'Description', innerText: '', alignment: 'left' }
+                { label: 'Description', innerText: '', alignment: 'justify' }
               ]
             }
           ]
