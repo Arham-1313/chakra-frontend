@@ -25,6 +25,7 @@ import {
 } from '../../../../redux/actions/Confman/shorturlsManagement'
 import { useDispatch, useSelector } from 'react-redux'
 import { getShortURLS } from '../../../../redux/actions/Manage'
+import ConfirmModal from '../../Filemanager/ConfirmModal'
 import { useToast } from '../../../hooks/toastProvider'
 
 const APPROVAL_STATUS = 'app'
@@ -34,6 +35,7 @@ const UPDATE_SHORTURL_SUCCESS = 200
 const URLItems = props => {
   const element = props.item
   const classes = useStyles()
+  const [isDelete, setIsDelete] = React.useState(false)
   const dispatch = useDispatch()
   const { generateToast } = useToast()
 
@@ -76,6 +78,7 @@ const URLItems = props => {
 
       })
     )
+    setIsDelete(false)
   }
 
   const handleSave = () => {
@@ -146,7 +149,20 @@ const URLItems = props => {
             )}
           </Grid>
           <Grid item>
-            <DeleteIcon style={{ cursor: 'pointer' }} onClick={handleDelete} />
+            <DeleteIcon style={{ cursor: 'pointer' }} onClick={e => {
+              setIsDelete(true)
+            }} />
+            {isDelete && (
+              <ConfirmModal
+                show={isDelete}
+                handleClose={() => {
+                  setIsDelete(false)
+                }}
+                handleSubmit={handleDelete}
+                item={'shorturl ' + element.shorturl}
+                itemList={''}
+              />
+            )}
           </Grid>
         </Grid>
       </Grid>
