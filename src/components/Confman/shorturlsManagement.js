@@ -24,6 +24,7 @@ export default function ShorturlManagement() {
   const shorturlsData = useSelector(state => state.confman.shorturlsData)
   const { generateToast } = useToast()
   const [pageLinks, setPageLinks] = useState(false)
+  const [activeRequests, setActiveRequests] = useState([])
 
   const SUCCESS = 200
 
@@ -55,14 +56,32 @@ export default function ShorturlManagement() {
   }, [pageLinks])
 
   const handleApprove = id => {
+    setActiveRequests(activeRequests => [...activeRequests, id])
     dispatch(approveShorturls(id, res => {
       showToast(res)
+      setActiveRequests(activeRequests => {
+        let newActiveRequests = [...activeRequests]
+        const index = newActiveRequests.indexOf(id)
+        if (index> -1) {
+          newActiveRequests.splice(index, 1)
+        }
+        return newActiveRequests
+      })
     }))
   }
 
   const handleDeny = id => {
+    setActiveRequests(activeRequests => [...activeRequests, id])
     dispatch(denyShorturls(id, res => {
       showToast(res)
+      setActiveRequests(activeRequests => {
+        let newActiveRequests = [...activeRequests]
+        const index = newActiveRequests.indexOf(id)
+        if (index> -1) {
+          newActiveRequests.splice(index, 1)
+        }
+        return newActiveRequests
+      })
     }))
   }
 
@@ -100,6 +119,7 @@ export default function ShorturlManagement() {
                   <StyledButtonGroup className={classes.button}>
                     <StyledButton
                       variant='outlined'
+                      disabled = {activeRequests.includes(obj.id)}
                       className={classes.outlinedButton}
                       onClick={() => handleDeny(obj.id)}
                     >
@@ -107,6 +127,7 @@ export default function ShorturlManagement() {
                     </StyledButton>
                     <StyledButton
                       variant='contained'
+                      disabled = {activeRequests.includes(obj.id)}
                       className={classes.containedButton}
                       onClick={() => handleApprove(obj.id)}
                     >

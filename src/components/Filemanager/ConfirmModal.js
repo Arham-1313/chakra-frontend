@@ -78,7 +78,8 @@ const ConfirmModal = ({
   item = 'task',
   dialogText = '',
   dialogMessage = '',
-  itemList = []
+  itemList = [],
+  isDisabled = false
 }) => {
   item = itemList.length > 1 ? item + 's' : item
   const stateObject = modalTypes(item)[type]
@@ -124,7 +125,7 @@ const ConfirmModal = ({
         <StyledButton onClick={handleClose} variant='outlined'>
           Cancel
         </StyledButton>
-        <StyledButton onClick={handleSubmit} variant='contained'>
+        <StyledButton disabled = {isDisabled} onClick={handleSubmit} variant='contained'>
           {stateObject.buttonLabel}
         </StyledButton>
       </DialogActions>

@@ -41,6 +41,7 @@ const URLItems = props => {
 
   const [editItem, setEditItem] = useState(false)
   const [editedValue, setEditedValue] = useState(element.shorturl)
+  const [disabled, setDisabled] = useState(false)
 
   const handleEdit = () => {
     setEditItem(true)
@@ -69,12 +70,14 @@ const URLItems = props => {
   }
 
   const handleDelete = () => {
+    setDisabled(true)
     dispatch(
       deleteShorturl(element.id, res => {
         showToast(res)
         if (res.status === DELETE_SHORTURL_SUCCESS && props.pid != null) {
           dispatch(getShortURLS(props.pid))
         }
+        setDisabled(false)
 
       })
     )
@@ -155,6 +158,7 @@ const URLItems = props => {
             {isDelete && (
               <ConfirmModal
                 show={isDelete}
+                isDisabled={disabled}
                 handleClose={() => {
                   setIsDelete(false)
                 }}
