@@ -7,7 +7,8 @@ import { useStyles } from './confman.module.css'
 import {
   fetchShorturls,
   approveShorturls,
-  denyShorturls
+  denyShorturls,
+  fetchPageLink
 } from '../../../redux/actions/Confman/shorturlsManagement'
 import { useDispatch, useSelector } from 'react-redux'
 import {
@@ -22,6 +23,7 @@ export default function ShorturlManagement() {
   const dispatch = useDispatch()
   const shorturlsData = useSelector(state => state.confman.shorturlsData)
   const { generateToast } = useToast()
+  const [pageLinks, setPageLinks] = useState(false)
 
   const SUCCESS = 200
 
@@ -41,8 +43,16 @@ export default function ShorturlManagement() {
   }
 
   useEffect(() => {
-    dispatch(fetchShorturls(status => { }))
+    dispatch(fetchShorturls(status => { 
+      setPageLinks(!pageLinks)
+    }))
   }, [])
+
+  useEffect(() => {
+    shorturlsData.map((obj, index) => {
+      dispatch(fetchPageLink(index, obj.object_id))
+    })
+  }, [pageLinks])
 
   const handleApprove = id => {
     dispatch(approveShorturls(id, res => {
@@ -54,6 +64,12 @@ export default function ShorturlManagement() {
     dispatch(denyShorturls(id, res => {
       showToast(res)
     }))
+  }
+
+  const openLink = link => {
+    if(link) {
+      window.open(link, '_blank')
+    }
   }
 
   return (
@@ -70,14 +86,16 @@ export default function ShorturlManagement() {
                     <span className={classes.requestUser}>
                       {obj.user_name}
                     </span>
-                    <span>&nbsp;wants to add a URL as</span>
-                    <span className={classes.requestDomain}>
-                      &nbsp;{obj.shorturl}
-                    </span>
-                    <span>&nbsp;for sub-domains: </span>
+                    <span>&nbsp;wants to add a URL as&nbsp;</span>
                     {obj.subdomains.map((subdomain, index) => {
-                      return <span key={index}>{subdomain.sub_domain} &nbsp;</span>;
+                      return <span key={index} className={classes.requestDomain}>
+                        https://{subdomain.sub_domain}/{obj.shorturl} &nbsp;
+                      </span>;
                     })}
+                    <span>for page:&nbsp;</span>
+                    <span className={classes.requestDomain} onClick={() => openLink(obj.link)} style={{ cursor: 'pointer' }}>
+                      {obj.link}
+                    </span>
                   </Box>
                   <StyledButtonGroup className={classes.button}>
                     <StyledButton

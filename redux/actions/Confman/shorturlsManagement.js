@@ -3,12 +3,14 @@ import {
   confmanShorturl,
   confmanShorturlApprove,
   confmanShorturlReject,
-  deleteUpdateShortURLAPI
+  deleteUpdateShortURLAPI,
+  getLinkForPageUrl
 } from '../../../urls'
 import {
   GET_SHORTURLS,
   APPROVE_SHORTURLS,
-  DENY_SHORTURLS
+  DENY_SHORTURLS,
+  GET_PAGE_LINKS
 } from '../../types.js'
 
 export const fetchShorturls = callback => {
@@ -23,6 +25,19 @@ export const fetchShorturls = callback => {
       callback(err)
     }
   }
+}
+
+export const fetchPageLink = (index, id) => {
+  return async dispatch => {
+    try {
+      const res = await apiClient.get(getLinkForPageUrl(id))
+      const data = res.data
+      data['index'] = index
+      dispatch({ type:GET_PAGE_LINKS, payload: data })
+    } catch ({ response }) {
+      console.log(response)
+    }
+  } 
 }
 
 export const approveShorturls = (id, callback) => {
