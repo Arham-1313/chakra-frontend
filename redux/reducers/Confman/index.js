@@ -3,8 +3,7 @@ import * as types from '../../types'
 const initialState = {
   loading: true,
   data: [],
-  shorturlsData: [],
-  pagelinks: []
+  shorturlsData: []
 }
 
 const confmanReducer = (state = initialState, action) => {
@@ -67,14 +66,6 @@ const confmanReducer = (state = initialState, action) => {
         ...state,
         shorturlsData: newShorturlsData
       }
-    }
-    case types.GET_PAGE_LINKS: {
-      let newShorturlsData = [...state.shorturlsData]
-      newShorturlsData[action.payload.index]['link'] = action.payload.link
-      return {
-        ...state,
-        shorturlsData: newShorturlsData
-      } 
     }
     default:
       return state

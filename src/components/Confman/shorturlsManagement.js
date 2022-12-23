@@ -7,15 +7,13 @@ import { useStyles } from './confman.module.css'
 import {
   fetchShorturls,
   approveShorturls,
-  denyShorturls,
-  fetchPageLink
+  denyShorturls
 } from '../../../redux/actions/Confman/shorturlsManagement'
 import { useDispatch, useSelector } from 'react-redux'
 import {
   StyledButton,
   StyledButtonGroup
 } from '../../../styles/button.module.css'
-import { status } from 'nprogress'
 import { useToast } from '../../hooks/toastProvider'
 
 export default function ShorturlManagement() {
@@ -23,7 +21,6 @@ export default function ShorturlManagement() {
   const dispatch = useDispatch()
   const shorturlsData = useSelector(state => state.confman.shorturlsData)
   const { generateToast } = useToast()
-  const [pageLinks, setPageLinks] = useState(false)
   const [activeRequests, setActiveRequests] = useState([])
 
   const SUCCESS = 200
@@ -44,16 +41,8 @@ export default function ShorturlManagement() {
   }
 
   useEffect(() => {
-    dispatch(fetchShorturls(status => { 
-      setPageLinks(!pageLinks)
-    }))
+    dispatch(fetchShorturls(status => { }))
   }, [])
-
-  useEffect(() => {
-    shorturlsData.map((obj, index) => {
-      dispatch(fetchPageLink(index, obj.object_id))
-    })
-  }, [pageLinks])
 
   const handleApprove = id => {
     setActiveRequests(activeRequests => [...activeRequests, id])
@@ -112,8 +101,8 @@ export default function ShorturlManagement() {
                       </span>;
                     })}
                     <span>for page:&nbsp;</span>
-                    <span className={classes.requestDomain} onClick={() => openLink(obj.link)} style={{ cursor: 'pointer' }}>
-                      {obj.link}
+                    <span className={classes.requestDomain} onClick={() => openLink(obj.site_link)} style={{ cursor: 'pointer' }}>
+                      {obj.site_link}
                     </span>
                   </Box>
                   <StyledButtonGroup className={classes.button}>
