@@ -25,6 +25,7 @@ import URLItems from './URLitems'
 
 const DEFAULT_URL_TYPE = 'fsu'
 const SHORTURL_CREATE_SUCCESS = 201
+const INTERNAL_SERVER_ERROR = 500
 
 const PageURL = ({ pid }) => {
   const classes = useStyles()
@@ -76,6 +77,9 @@ const PageURL = ({ pid }) => {
     switch (res.status) {
       case SHORTURL_CREATE_SUCCESS:
         generateToast('success', 'Short Url Request initiated')
+        break
+      case INTERNAL_SERVER_ERROR:
+        generateToast('error', 'Internal Server Error')
         break
       default:
         for (const key in res.data) {

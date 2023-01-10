@@ -24,12 +24,16 @@ export default function ShorturlManagement() {
   const [activeRequests, setActiveRequests] = useState([])
 
   const SUCCESS = 200
+  const INTERNAL_SERVER_ERROR = 500
 
   const showToast = res => {
     switch (res.status) {
       case SUCCESS:
         dispatch(fetchShorturls(status => { }))
         generateToast('success', 'Shorturl ' + res.data.status)
+        break
+      case INTERNAL_SERVER_ERROR:
+        generateToast('error', 'Internal Server Error')
         break
       default:
         for (const key in res.data) {
@@ -86,10 +90,10 @@ export default function ShorturlManagement() {
 
       <Box>
         <div>
-          {shorturlsData.filter(obj => obj.approval_status == 'pen').length == 0 && 
-            <span>
+          {shorturlsData && shorturlsData.filter(obj => obj.approval_status == 'pen').length == 0 && 
+            <Box className={classes.request}>
               No pending request to approve or deny
-            </span>
+            </Box>
           }
           {shorturlsData && shorturlsData.map(
             (obj, index) =>
