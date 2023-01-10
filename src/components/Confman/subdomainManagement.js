@@ -53,9 +53,11 @@ export default function SubdomainManagement() {
     console.log(res.status, res.data)
     switch (res.status) {
       case SUCCESS:
+        dispatch(fetchData(status => { }))
         generateToast('success', 'Subdomain ' + res.data.status)
         break
       case DELETE:
+        dispatch(fetchData(status => { }))
         generateToast('success', 'Subdomain request deleted')
         break
       default:
@@ -71,7 +73,7 @@ export default function SubdomainManagement() {
       })
     )
   }
-
+  
   const handleDeny = id => {
     dispatch(
       denySubdomain(id, res => {
