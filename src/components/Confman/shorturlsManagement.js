@@ -86,6 +86,11 @@ export default function ShorturlManagement() {
 
       <Box>
         <div>
+          {shorturlsData.filter(obj => obj.approval_status == 'pen').length == 0 && 
+            <span>
+              No pending request to approve or deny
+            </span>
+          }
           {shorturlsData && shorturlsData.map(
             (obj, index) =>
               obj.approval_status == 'pen' && (
