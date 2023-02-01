@@ -4,6 +4,7 @@ export const PROMISE = 'PROMISE'
 export const LOGOUT = 'LOGOUT'
 
 export const GET_PAGE_JSON = 'GET PAGE JSON'
+export const GET_ENG_PAGE_JSON = 'GET ENG PAGE JSON'
 export const SET_COMPOENENT_ID = 'SET COMPONENT ID'
 export const SET_PAGE_JSON = 'SET PAGE JSON'
 export const PUBLISH_PAGE = 'PUBLISH PAGE'

@@ -28,6 +28,10 @@ export const getPageJsonAPIUrl = id => {
   return `${BaseGeneratorAPIUrl()}/xml_pages/${id}/`
 }
 
+export const getEnglishPageJsonAPIUrl = (id) => {
+  return `${BaseGeneratorAPIUrl()}/xml_pages/${id}/eng`
+}
+
 export const getPublishAPIUrl = () => {
   return `${BaseGeneratorAPIUrl()}/publish_page/`
 }

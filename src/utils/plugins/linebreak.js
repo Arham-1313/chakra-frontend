@@ -9,7 +9,7 @@ export default function LineBreak (props) {
 
   return (
     <span
-      className='button button-type-counter'
+      className='button'
       title='Line Break'
       onClick={handleClick}
     >

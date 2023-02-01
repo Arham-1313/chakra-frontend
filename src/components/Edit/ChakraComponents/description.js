@@ -10,15 +10,19 @@ import { components } from './config'
 import 'react-markdown-editor-lite/lib/index.css'
 import MarkdownIt from 'markdown-it'
 import Editor, { Plugins } from 'react-markdown-editor-lite'
-import LineBreak from '../../../utils/plugin'
+import LineBreak from '../../../utils/plugins/linebreak'
 Editor.use(LineBreak)
 
 const plugins = ['font-bold', 'font-italic', 'link', 'line-break']
 
-export function DescriptionEditForm (props) {
+export function DescriptionEditForm(props) {
   const classes = useStyles()
   const [data, setData] = useState(props.data)
   const editStore = useSelector(state => state.edit)
+  const engPageJson = useSelector(state => state.edit.engPageJson)
+  const pageInfo = useSelector(state => state.common.pageInfo)
+  const dispatch = useDispatch()
+  const mdParser = new MarkdownIt()
 
   const onChange = ({ html, text }) => {
     setData({
@@ -27,23 +31,63 @@ export function DescriptionEditForm (props) {
     })
   }
 
+  var findObjectByID = function (obj) {
+    if (!obj || typeof obj === 'string') {
+      return null
+    }
+    if (obj['id'] === editStore.activeComponentId) {
+      return obj
+    }
+
+    for (var i in obj) {
+      if (obj.hasOwnProperty(i)) {
+        var found = findObjectByID(obj[i])
+        if (found) {
+          return found
+        }
+      }
+    }
+    return null
+  }
+
+  const isPageHindi = () => {
+    if (pageInfo != null) return pageInfo.parents.includes('/Hindi')
+    return false
+  }
+
+  const renderPreview = (text) => {
+    //renders HTML preview of editor
+    //if page is hindi returns corresponding english description else returns rendered text
+    if (isPageHindi()) {
+      const descObj = findObjectByID(engPageJson)
+      if (descObj !== null) {
+        return mdParser.render(descObj['innerText'])
+      }
+      return ''
+    }
+    else{
+      return mdParser.render(text)
+    }
+  }
+
   useEffect(() => {
     setData({
       ...props.data
     })
   }, [props.data, editStore])
 
-  const dispatch = useDispatch()
-  const mdParser = new MarkdownIt()
   return (
     <FormGroup>
       <div className={classes.typeSelectHeader}>
-        <FormHeader title='Description' description='To change a paragraph in descriptiob, currently you need to add a new description component. We are working on styling within the description.' />
+        <FormHeader
+          title='Description'
+          description='To change a paragraph in description, currently you need to add a new description component.'
+        />
       </div>
       <div data-color-mode='dark'></div>
       <Editor
         style={{ height: '250px' }}
-        renderHTML={text => mdParser.render(text)}
+        renderHTML={renderPreview}
         value={data.innerText}
         onChange={onChange}
         plugins={plugins}

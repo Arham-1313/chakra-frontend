@@ -2,6 +2,7 @@ import * as types from '../../types'
 import { apiClient } from '../../../src/utils/apiClient'
 import {
   getPageJsonAPIUrl,
+  getEnglishPageJsonAPIUrl,
   getPublishAPIUrl,
   restorePageAPIUrl,
   converToHindiPageAPIUrl
@@ -19,6 +20,20 @@ export const getPageJson = (pageId, callback) => {
         xml_page_pk: pageId
       })
       dispatch({ type: types.GET_PAGE_JSON, payload: res.data })
+      callback(res)
+    } catch (err) {
+      callback(err.response)
+    }
+  }
+}
+
+// getEnglishPageJson - Action called when the page is loaded initailly.
+// Gets English JSON data from the backend API for a given hindi page Id
+export const getEnglishPageJson = (pageId, callback) => {
+  return async dispatch => {
+    try {
+      const res = await apiClient.get(getEnglishPageJsonAPIUrl(pageId))
+      dispatch({ type: types.GET_ENG_PAGE_JSON, payload: res.data })
       callback(res)
     } catch (err) {
       callback(err.response)

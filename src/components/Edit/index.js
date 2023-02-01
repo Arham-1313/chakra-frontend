@@ -2,7 +2,7 @@ import Grid from '@material-ui/core/Grid'
 import EditForm from './ChakraComponents'
 import ComponentTree from './ComponentTree'
 import PublishBar from './PublishBar'
-import { getPageJson } from '../../../redux/actions/Edit'
+import { getEnglishPageJson, getPageJson } from '../../../redux/actions/Edit'
 import useStyles from './Edit.module.css'
 import { useSelector, useDispatch } from 'react-redux'
 import { useEffect } from 'react'
@@ -25,6 +25,7 @@ export default function Edit (props) {
     const { pageId } = props
     if (typeof pageId !== 'undefined') {
       dispatch(getPageJson(pageId, callback))
+      dispatch(getEnglishPageJson(pageId, callback))
     }
   }, [dispatch, props.pageId])
 
