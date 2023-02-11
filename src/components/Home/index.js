@@ -234,6 +234,17 @@ export default function Home() {
     )
   }
 
+  const setOpenNodes = nodeIds => {
+    localStorage.setItem('openNodes',JSON.stringify(nodeIds));
+  }
+
+  const getOpenNodes = () => {
+    let defaultNodes=[];
+    if(localStorage.getItem('openNodes'))
+      defaultNodes=JSON.parse(localStorage.getItem('openNodes'));
+    return defaultNodes;
+  }
+
   return (
     <div style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column', height: '100%' }}>
       <Box className={classes.headerFlex}>
@@ -281,10 +292,11 @@ export default function Home() {
       </Box>
       <TreeView
         className={classes.root}
-        defaultExpanded={['1']}
         defaultCollapseIcon={<CollapseIcon />}
         defaultExpandIcon={<ExpandIcon />}
         onNodeSelect={(event,nodeId)=> setSelectedNode(nodeId)} 
+        onNodeToggle={(event,nodeIds)=>{ setOpenNodes(nodeIds) }}
+        defaultExpanded={getOpenNodes}
       >
         {homeStore.activeNodeData && renderTree(homeStore.activeNodeData)}
       </TreeView>
