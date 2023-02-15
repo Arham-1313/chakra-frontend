@@ -5,14 +5,18 @@ import { useDispatch } from 'react-redux'
 import { getAllNodes } from '../../../../redux/actions/Home'
 import useStyles from './index.css'
 
-const NodeSearch = ({ setSelectedNode }) => {
-  const [nodes, setNodes] = useState([])
+const NodeSearch = ({ setSelectedNode, selectedNode }) => {
+  const [nodes, setNodes] = useState([]) 
   const dispatch = useDispatch()
   const styles = useStyles()
-
+  const [defaultSelectedNode,setDefaultSelectedNode]=React.useState({})
   useEffect(() => {
     dispatch(
       getAllNodes(res => {
+        let currentNode = res.data.find(obj=>{
+          return obj.id == selectedNode.substring(1)
+        })
+        setDefaultSelectedNode(currentNode)
         if (res.status === 200) setNodes(res.data)
         else {
           console.log(res)
@@ -37,6 +41,7 @@ const NodeSearch = ({ setSelectedNode }) => {
     >
       {nodes && nodes.length > 0 && (
         <Autocomplete
+        defaultValue={defaultSelectedNode}
             className={styles.textfieldInput}
           options={nodes}
           getOptionLabel={option => option.path}

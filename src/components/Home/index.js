@@ -169,6 +169,7 @@ export default function Home() {
   const loginStore = useSelector(state => state.login)
   const [open, setOpen] = React.useState(false);
   const anchorRef = React.useRef(null);
+  const [selectedNode, setSelectedNode]=React.useState();
 
 
 
@@ -260,21 +261,21 @@ export default function Home() {
                   <ClickAwayListener onClickAway={handleClose}>
                     <MenuList autoFocusItem={open} id="menu-list-grow">
                       {loginStore.user && loginStore.user.is_chakra_admin ? (
-                        <NewNodeModal/>
+                        <NewNodeModal selectedNode = { selectedNode }/>
                       ) : null}
 
                       {loginStore.user && loginStore.user.is_chakra_admin ? (
-                        <StaticNodeModal></StaticNodeModal>
+                        <StaticNodeModal selectedNode = { selectedNode }></StaticNodeModal>
                       ) : null}
 
-                      <AddPageModal/>
+                      <AddPageModal selectedNode = { selectedNode }/>
                     </MenuList>
                   </ClickAwayListener>
                 </Paper>
               </Grow>
             )}
           </Popper>
-          <PublishAllModal />
+          <PublishAllModal selectedNode = { selectedNode }/>
         </Box>
 
       </Box>
@@ -283,6 +284,7 @@ export default function Home() {
         defaultExpanded={['1']}
         defaultCollapseIcon={<CollapseIcon />}
         defaultExpandIcon={<ExpandIcon />}
+        onNodeSelect={(event,nodeId)=> setSelectedNode(nodeId)} 
       >
         {homeStore.activeNodeData && renderTree(homeStore.activeNodeData)}
       </TreeView>

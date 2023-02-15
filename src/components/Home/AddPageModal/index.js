@@ -156,7 +156,7 @@ export default function AddPageModal(props) {
               </Box>
             </Box>
             <Box display='flex' className={styles.formFields}>
-              <NodeSearch setSelectedNode={setParentNode} />
+              <NodeSearch setSelectedNode={setParentNode} selectedNode={props.selectedNode} />
               <FormControl
                 className={styles.textfieldControl}
                 variant='outlined'

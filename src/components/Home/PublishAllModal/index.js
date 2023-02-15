@@ -15,7 +15,7 @@ import { useDispatch } from 'react-redux'
 import { getPublishState, publishAll } from '../../../../redux/actions/Home'
 import NodeSearch from '../../common/NodeSearch'
 
-export const PublishAllModal = () => {
+export const PublishAllModal = (props) => {
   const styles = useStyles()
   const { generateToast } = useToast()
   const [parentNode, setParentNode] = useState('')
@@ -117,7 +117,7 @@ export const PublishAllModal = () => {
               </Box>
             </Box>
             <Box display='flex' className={styles.formFields}>
-              <NodeSearch setSelectedNode={setParentNode} />
+              <NodeSearch setSelectedNode={setParentNode} selectedNode={props.selectedNode}/>
               <Box
                 display='flex'
                 justifyContent='space-between'

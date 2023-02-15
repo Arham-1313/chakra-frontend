@@ -75,7 +75,7 @@ export default function StaticNodeModal(props) {
                   </IconButton>
                 </Box>
               </Box>
-              <NodeSearch setSelectedNode={setParentNode} />
+              <NodeSearch setSelectedNode={setParentNode} selectedNode={props.selectedNode}/>
             </Box>
             <StyledButton
               onClick={handleSubmit}
