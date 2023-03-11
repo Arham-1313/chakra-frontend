@@ -13,10 +13,14 @@ const NodeSearch = ({ setSelectedNode, selectedNode }) => {
   useEffect(() => {
     dispatch(
       getAllNodes(res => {
+        if(selectedNode) {
         let currentNode = res.data.find(obj=>{
           return obj.id == selectedNode.substring(1)
         })
         setDefaultSelectedNode(currentNode)
+        }
+        else
+        setDefaultSelectedNode(null)
         if (res.status === 200) setNodes(res.data)
         else {
           console.log(res)
