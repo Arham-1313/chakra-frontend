@@ -18,6 +18,7 @@ const NodeSearch = ({ setSelectedNode, selectedNode }) => {
           return obj.id == selectedNode.substring(1)
         })
         setDefaultSelectedNode(currentNode)
+        setSelectedNode(currentNode.id)
         }
         else
         setDefaultSelectedNode(null)
