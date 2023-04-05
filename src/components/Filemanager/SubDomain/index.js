@@ -1,64 +1,67 @@
-import React, { useState, useEffect } from 'react'
-import { useSelector } from 'react-redux'
-import TextField from '@material-ui/core/TextField'
-import { Autocomplete } from '@material-ui/lab'
+import React, { useState, useEffect } from "react";
+import { useSelector } from "react-redux";
+import TextField from "@material-ui/core/TextField";
+import { Autocomplete } from "@material-ui/lab";
 
-import InputLabel from '@material-ui/core/InputLabel'
-import FormControl from '@material-ui/core/FormControl'
-import CloseIcon from '@material-ui/icons/Close'
-import Box from '@material-ui/core/Box'
-import useStyles from './index.css'
-import IconButton from '@material-ui/core/IconButton'
-import Dialog from '@material-ui/core/Dialog'
-import { StyledButton } from '../../../../styles/button.module.css'
-import { useDispatch } from 'react-redux'
-import { apiClient } from '../../../utils/apiClient'
-import { useToast } from '../../../hooks/toastProvider'
-import { StyledTypographyIndigo } from "../../../../styles/typography.module.css"
-import { folderValidHomePages } from '../../../../urls'
-import { requestSubdomain } from '../../../../redux/actions/Manage'
+import InputLabel from "@material-ui/core/InputLabel";
+import FormControl from "@material-ui/core/FormControl";
+import CloseIcon from "@material-ui/icons/Close";
+import Box from "@material-ui/core/Box";
+import useStyles from "./index.css";
+import IconButton from "@material-ui/core/IconButton";
+import Dialog from "@material-ui/core/Dialog";
+import { StyledButton } from "../../../../styles/button.module.css";
+import { useDispatch } from "react-redux";
+import { apiClient } from "../../../utils/apiClient";
+import { useToast } from "../../../hooks/toastProvider";
+import { StyledTypographyIndigo } from "../../../../styles/typography.module.css";
+import { folderValidHomePages } from "../../../../urls";
+import { requestSubdomain } from "../../../../redux/actions/Manage";
 
-const CREATE_SUCCESS = 201
+const CREATE_SUCCESS = 201;
 
 export default function SubDomainRequestModal() {
-  const styles = useStyles()
-  const { generateToast } = useToast()
+  const styles = useStyles();
+  const { generateToast } = useToast();
 
-  const [shortName, setshortName] = useState('')
-  const folder = useSelector(state => state.folders.Folders);
-  const [curFolder, setcurFolder] = useState('');
+  const [shortName, setshortName] = useState("");
+  const folder = useSelector((state) => state.folders.Folders);
+  const [curFolder, setcurFolder] = useState("");
   const [homepage, setHomePage] = useState(null);
   const [validHomePages, setValidHomePages] = useState([]);
   const [saving, setSaving] = useState(false);
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
 
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
 
-  const handleChangeshortName = event => {
-    setshortName(event.target.value)
-  }
+  const handleChangeshortName = (event) => {
+    setshortName(event.target.value);
+  };
   const handleChangeParentNode = (event, value) => {
     if (value && value.id) {
       setcurFolder(value.id);
-
     } else {
-      setcurFolder('');
+      setcurFolder("");
     }
-  }
+  };
   const handleChangeHomePage = (event, value) => {
     if (value && value.id) {
       setHomePage(value.id);
-    }
-    else {
+    } else {
       setHomePage(null);
     }
-  }
+  };
 
   useEffect(() => {
-    apiClient.get(folderValidHomePages(curFolder)).then(res => {
-      setValidHomePages(res.data.pages);
-    }).catch(({ response }) => { console.log(response.data) })
-  }, [curFolder])
+    apiClient
+      .get(folderValidHomePages(curFolder))
+      .then((res) => {
+        setValidHomePages(res.data.pages);
+      })
+      .catch(({ response }) => {
+        console.log(response.data);
+      });
+  }, [curFolder]);
 
   useEffect(() => {
     if (saving !== true) return;
@@ -66,87 +69,88 @@ export default function SubDomainRequestModal() {
       shortname: shortName,
       folder: curFolder,
       homepage: homepage,
-    }
+      request_from: "chakra",
+    };
     console.log(data);
     dispatch(
-      requestSubdomain(data, res => {
-        setOpen(false)
-        setSaving(false)
-        showToast(res)
-        setshortName('')
+      requestSubdomain(data, (res) => {
+        setOpen(false);
+        setSaving(false);
+        showToast(res);
+        setshortName("");
       })
-    )
-  }, [saving])
+    );
+  }, [saving]);
 
   const handleClose = () => {
-    setOpen(false)
-    setshortName('')
-  }
+    setOpen(false);
+    setshortName("");
+  };
 
-  const showToast = res => {
+  const showToast = (res) => {
     switch (res.status) {
       case CREATE_SUCCESS:
-        generateToast('success', 'Subdomain Request Initiated')
-        break
+        generateToast("success", "Subdomain Request Initiated");
+        break;
       default:
         for (const key in res.data) {
-          const errors = res.data[key]
-          errors.forEach(err => generateToast('error', `${key}: ${err}`))
+          const errors = res.data[key];
+          console.log(typeof errors);
+          errors.forEach((err) => generateToast("error", `${key}: ${err}`));
         }
-        break
+        break;
     }
-  }
+  };
 
   const handleSubmit = () => {
     setSaving(true);
-  }
+  };
   const handleClickOpen = () => {
-    setOpen(true)
-  }
+    setOpen(true);
+  };
 
   return (
     <Box>
       <StyledButton
-        id='basic-button'
+        id="basic-button"
         onClick={handleClickOpen}
-        variant='outlined'
+        variant="outlined"
       >
         <StyledTypographyIndigo>Request/Edit SubDomain</StyledTypographyIndigo>
       </StyledButton>
       <Dialog open={open} onClose={handleClose} fullScreen>
         <Box className={styles.addpageContainer}>
-          <Box className={styles.addpageForm} display='flex'>
-            <Box display='flex' className={styles.headingClosebutton}>
+          <Box className={styles.addpageForm} display="flex">
+            <Box display="flex" className={styles.headingClosebutton}>
               <Box>
                 <p className={styles.headingText}> Request for Sub-Domain:</p>
               </Box>
               <Box>
-                <IconButton aria-label='delete' onClick={handleClose}>
+                <IconButton aria-label="delete" onClick={handleClose}>
                   <CloseIcon />
                 </IconButton>
               </Box>
             </Box>
-            <Box display='flex' className={styles.formFields}>
-
+            <Box display="flex" className={styles.formFields}>
               <FormControl
                 className={styles.textfieldControl}
-                size='medium'
-                variant='outlined'
+                size="medium"
+                variant="outlined"
                 required
               >
                 {folder && folder.length > 0 && (
                   <Autocomplete
                     className={styles.textfieldInput}
                     options={folder}
-                    getOptionLabel={option => option.folder_name}
-                    renderInput={params => (
+                    getOptionLabel={(option) => option.folder_name}
+                    renderInput={(params) => (
                       <TextField
                         className={styles.textfieldInput}
-                        margin='dense'
-                        size='medium'
+                        margin="dense"
+                        size="medium"
                         {...params}
-                        label='Folder'
-                        variant='outlined'
+                        label="Folder"
+                        variant="outlined"
                       />
                     )}
                     onChange={handleChangeParentNode}
@@ -155,23 +159,23 @@ export default function SubDomainRequestModal() {
               </FormControl>
               <FormControl
                 className={styles.textfieldControl}
-                size='medium'
-                variant='outlined'
+                size="medium"
+                variant="outlined"
                 required
               >
                 {validHomePages && validHomePages.length > 0 && (
                   <Autocomplete
                     className={styles.textfieldInput}
                     options={validHomePages}
-                    getOptionLabel={option => option.title}
-                    renderInput={params => (
+                    getOptionLabel={(option) => option.title}
+                    renderInput={(params) => (
                       <TextField
                         className={styles.textfieldInput}
-                        margin='dense'
-                        size='medium'
+                        margin="dense"
+                        size="medium"
                         {...params}
-                        label='Choose Homepage (Default to index.html in chosen folder)'
-                        variant='outlined'
+                        label="Choose Homepage (Default to index.html in chosen folder)"
+                        variant="outlined"
                       />
                     )}
                     onChange={handleChangeHomePage}
@@ -181,35 +185,31 @@ export default function SubDomainRequestModal() {
               <FormControl
                 className={styles.textfieldControl}
                 style={{ marginTop: 10 }}
-                variant='outlined'
+                variant="outlined"
                 required
               >
                 <InputLabel
                   shrink
-                  htmlFor='textfield-input'
+                  htmlFor="textfield-input"
                   className={styles.textfieldLabel}
                 >
                   Shortname for your subdomain
                 </InputLabel>
                 <TextField
                   className={styles.textfieldInput}
-                  margin='dense'
-                  size='small'
+                  margin="dense"
+                  size="small"
                   value={shortName}
-                  variant='outlined'
+                  variant="outlined"
                   onChange={handleChangeshortName}
                 />
               </FormControl>
             </Box>
             <StyledButton
               onClick={handleSubmit}
-              variant='contained'
-              style={{ width: '12.5rem' }}
-              disabled={
-                shortName === '' ||
-                curFolder === '' ||
-                saving === true
-              }
+              variant="contained"
+              style={{ width: "12.5rem" }}
+              disabled={shortName === "" || curFolder === "" || saving === true}
             >
               Submit
             </StyledButton>
@@ -217,5 +217,5 @@ export default function SubDomainRequestModal() {
         </Box>
       </Dialog>
     </Box>
-  )
+  );
 }

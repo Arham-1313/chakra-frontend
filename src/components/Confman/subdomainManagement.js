@@ -12,104 +12,119 @@ import {
   TextField,
   Snackbar,
   Typography,
-  Collapse
-} from '@material-ui/core'
-import React, { useEffect, useState } from 'react'
-import { useStyles } from './confman.module.css'
-import CollapseIcon from '../../../public/assets/icons/collapse.svg'
-import ExpandIcon from '../../../public/assets/icons/expand.svg'
-import CircleIcon from '../../../public/assets/icons/circle.svg'
+  Collapse,
+} from "@material-ui/core";
+import React, { useEffect, useState } from "react";
+import { useStyles } from "./confman.module.css";
+import CollapseIcon from "../../../public/assets/icons/collapse.svg";
+import ExpandIcon from "../../../public/assets/icons/expand.svg";
+import CircleIcon from "../../../public/assets/icons/circle.svg";
 import {
   fetchData,
   approveSubdomain,
   denySubdomain,
-  deleteSubdomain
-} from '../../../redux/actions/Confman/subdomainManagement'
-import { useDispatch, useSelector } from 'react-redux'
+  deleteSubdomain,
+} from "../../../redux/actions/Confman/subdomainManagement";
+import { useDispatch, useSelector } from "react-redux";
 import {
   StyledButton,
-  StyledButtonGroup
-} from '../../../styles/button.module.css'
-import { useToast } from '../../hooks/toastProvider'
-import { status } from 'nprogress'
+  StyledButtonGroup,
+} from "../../../styles/button.module.css";
+import { useToast } from "../../hooks/toastProvider";
+import { status } from "nprogress";
+import { RejectModal } from "./RejectModal";
 
 export default function SubdomainManagement() {
-  const classes = useStyles()
-  const dispatch = useDispatch()
-  const subdomainData = useSelector(state => state.confman.data)
-  const [expandPending, setExpandPending] = useState(false)
-  const [expandApproved, setExpandApproved] = useState(false)
-  const [expandDeclined, setExpandDeclined] = useState(false)
-  const { generateToast } = useToast()
+  const classes = useStyles();
+  const dispatch = useDispatch();
+  const subdomainData = useSelector((state) => state.confman.data);
+  const [expandPending, setExpandPending] = useState(false);
+  const [expandApproved, setExpandApproved] = useState(false);
+  const [expandDeclined, setExpandDeclined] = useState(false);
+  const [openRejectModal, setOpenRejectModal] = useState(false);
+  const [objectID, setObjectID] = useState();
 
-  const SUCCESS = 200
-  const DELETE = 204
+  const { generateToast } = useToast();
+
+  const SUCCESS = 200;
+  const DELETE = 204;
 
   useEffect(() => {
-    dispatch(fetchData(status => {}))
-  }, [])
+    dispatch(fetchData((status) => {}));
+  }, []);
 
-  const showToast = res => {
-    console.log(res.status, res.data)
+  const showToast = (res) => {
+    console.log(res.status, res.data);
     switch (res.status) {
       case SUCCESS:
-        dispatch(fetchData(status => { }))
-        generateToast('success', 'Subdomain ' + res.data.status)
-        break
+        dispatch(fetchData((status) => {}));
+        generateToast("success", "Subdomain " + res.data.status);
+        break;
       case DELETE:
-        dispatch(fetchData(status => { }))
-        generateToast('success', 'Subdomain request deleted')
-        break
+        dispatch(fetchData((status) => {}));
+        generateToast("success", "Subdomain request deleted");
+        break;
       default:
-        generateToast('error', 'Request Failed')
-        break
+        generateToast("error", "Request Failed");
+        break;
     }
-  }
+  };
 
-  const handleApprove = id => {
+  const handleApprove = (id) => {
     dispatch(
-      approveSubdomain(id, res => {
-        showToast(res)
+      approveSubdomain(id, (res) => {
+        showToast(res);
       })
-    )
-  }
-  
-  const handleDeny = id => {
-    dispatch(
-      denySubdomain(id, res => {
-        showToast(res)
-      })
-    )
-  }
+    );
+  };
 
-  const handleDelete = id => {
+  const handleDeny = (id, rejectionReason) => {
+    const data = {
+      rejection_reason: rejectionReason,
+    };
     dispatch(
-      deleteSubdomain(id, res => {
-        showToast(res)
+      denySubdomain(id, data, (res) => {
+        showToast(res);
+        handleCloseRejectModal();
       })
-    )
-  }
+    );
+  };
+  const handleOpenRejectModal = (id) => {
+    setObjectID(id);
+    setOpenRejectModal(true);
+  };
+  const handleCloseRejectModal = () => {
+    setOpenRejectModal(false);
+  };
+
+  const handleDelete = (id) => {
+    dispatch(
+      deleteSubdomain(id, (res) => {
+        showToast(res);
+      })
+    );
+  };
 
   const handlePendingExpand = () => {
-    setExpandPending(false)
-  }
+    setExpandPending(false);
+  };
   const handlePendingCollapse = () => {
-    setExpandPending(true)
-  }
+    setExpandPending(true);
+  };
 
   const handleApprovedExpand = () => {
-    setExpandApproved(false)
-  }
+    setExpandApproved(false);
+  };
   const handleApprovedCollapse = () => {
-    setExpandApproved(true)
-  }
+    setExpandApproved(true);
+  };
 
   const handleDeclinedExpand = () => {
-    setExpandDeclined(false)
-  }
+    setExpandDeclined(false);
+  };
   const handleDeclinedCollapse = () => {
-    setExpandDeclined(true)
-  }
+    setExpandDeclined(true);
+  };
 
   return (
     <Box>
@@ -130,8 +145,9 @@ export default function SubdomainManagement() {
             <span className={classes.circleIcon}>
               <span className={classes.count}>
                 {
-                  subdomainData.filter(obj => obj.approval_status == 'Pending')
-                    .length
+                  subdomainData.filter(
+                    (obj) => obj.approval_status == "Pending"
+                  ).length
                 }
               </span>
               <CircleIcon />
@@ -140,38 +156,39 @@ export default function SubdomainManagement() {
         </Box>
         <Collapse in={expandPending}>
           <div>
-            {subdomainData && subdomainData.map(
-              obj =>
-                obj.approval_status == 'Pending' && (
-                  <Box className={classes.request}>
-                    <Box>
-                      <span className={classes.requestUser}>
-                        {obj.user_name}
-                      </span>
-                      <span>&nbsp;wants to create sub-domain</span>
-                      <span className={classes.requestDomain}>
-                        &nbsp;{obj.sub_domain}
-                      </span>
+            {subdomainData &&
+              subdomainData.map(
+                (obj) =>
+                  obj.approval_status == "Pending" && (
+                    <Box className={classes.request}>
+                      <Box>
+                        <span className={classes.requestUser}>
+                          {obj.user_name}
+                        </span>
+                        <span>&nbsp;wants to create sub-domain</span>
+                        <span className={classes.requestDomain}>
+                          &nbsp;{obj.sub_domain}
+                        </span>
+                      </Box>
+                      <StyledButtonGroup className={classes.button}>
+                        <StyledButton
+                          variant="outlined"
+                          className={classes.outlinedButton}
+                          onClick={() => handleOpenRejectModal(obj.id)}
+                        >
+                          Deny
+                        </StyledButton>
+                        <StyledButton
+                          variant="contained"
+                          className={classes.containedButton}
+                          onClick={() => handleApprove(obj.id)}
+                        >
+                          Allow
+                        </StyledButton>
+                      </StyledButtonGroup>
                     </Box>
-                    <StyledButtonGroup className={classes.button}>
-                      <StyledButton
-                        variant='outlined'
-                        className={classes.outlinedButton}
-                        onClick={() => handleDeny(obj.id)}
-                      >
-                        Deny
-                      </StyledButton>
-                      <StyledButton
-                        variant='contained'
-                        className={classes.containedButton}
-                        onClick={() => handleApprove(obj.id)}
-                      >
-                        Allow
-                      </StyledButton>
-                    </StyledButtonGroup>
-                  </Box>
-                )
-            )}
+                  )
+              )}
           </div>
         </Collapse>
       </Box>
@@ -191,8 +208,9 @@ export default function SubdomainManagement() {
             <span className={classes.circleIcon}>
               <span className={classes.count}>
                 {
-                  subdomainData.filter(obj => obj.approval_status == 'Approved')
-                    .length
+                  subdomainData.filter(
+                    (obj) => obj.approval_status == "Approved"
+                  ).length
                 }
               </span>
               <CircleIcon />
@@ -201,31 +219,32 @@ export default function SubdomainManagement() {
         </Box>
         <Collapse in={expandApproved}>
           <div>
-            {subdomainData&&subdomainData.map(
-              obj =>
-                obj.approval_status == 'Approved' && (
-                  <Box className={classes.request}>
-                    <Box>
-                      <span className={classes.requestDomain}>
-                        {obj.sub_domain}
-                      </span>
-                      <span>&nbsp;was created through</span>
-                      <span className={classes.requestUser}>
-                        &nbsp;{obj.user_name}
-                      </span>
+            {subdomainData &&
+              subdomainData.map(
+                (obj) =>
+                  obj.approval_status == "Approved" && (
+                    <Box className={classes.request}>
+                      <Box>
+                        <span className={classes.requestDomain}>
+                          {obj.sub_domain}
+                        </span>
+                        <span>&nbsp;was created through</span>
+                        <span className={classes.requestUser}>
+                          &nbsp;{obj.user_name}
+                        </span>
+                      </Box>
+                      <StyledButtonGroup className={classes.button}>
+                        <StyledButton
+                          variant="outlined"
+                          className={classes.outlinedButton}
+                          onClick={() => handleDelete(obj.id)}
+                        >
+                          Delete
+                        </StyledButton>
+                      </StyledButtonGroup>
                     </Box>
-                    <StyledButtonGroup className={classes.button}>
-                      <StyledButton
-                        variant='outlined'
-                        className={classes.outlinedButton}
-                        onClick={() => handleDelete(obj.id)}
-                      >
-                        Delete
-                      </StyledButton>
-                    </StyledButtonGroup>
-                  </Box>
-                )
-            )}
+                  )
+              )}
           </div>
         </Collapse>
       </Box>
@@ -244,10 +263,10 @@ export default function SubdomainManagement() {
             <span className={classes.dash}>-</span>
             <span className={classes.circleIcon}>
               <span className={classes.count}>
-                {
-                  subdomainData && subdomainData.filter(obj => obj.approval_status == 'Declined')
-                    .length
-                }
+                {subdomainData &&
+                  subdomainData.filter(
+                    (obj) => obj.approval_status == "Declined"
+                  ).length}
               </span>
               <CircleIcon />
             </span>
@@ -255,43 +274,50 @@ export default function SubdomainManagement() {
         </Box>
         <Collapse in={expandDeclined}>
           <div>
-            {subdomainData&&subdomainData.map(
-              obj =>
-                obj.approval_status == 'Declined' && (
-                  <Box className={classes.request}>
-                    <Box>
-                      <span>Request to create </span>
-                      <span className={classes.requestDomain}>
-                        {obj.sub_domain}
-                      </span>
-                      <span>&nbsp;by </span>
-                      <span className={classes.requestUser}>
-                        {obj.user_name}
-                      </span>
-                      <span>&nbsp;was denied.</span>
+            {subdomainData &&
+              subdomainData.map(
+                (obj) =>
+                  obj.approval_status == "Declined" && (
+                    <Box className={classes.request}>
+                      <Box>
+                        <span>Request to create </span>
+                        <span className={classes.requestDomain}>
+                          {obj.sub_domain}
+                        </span>
+                        <span>&nbsp;by </span>
+                        <span className={classes.requestUser}>
+                          {obj.user_name}
+                        </span>
+                        <span>&nbsp;was denied.</span>
+                      </Box>
+                      <StyledButtonGroup className={classes.button}>
+                        <StyledButton
+                          variant="outlined"
+                          className={classes.outlinedButton}
+                          onClick={() => handleDelete(obj.id)}
+                        >
+                          Remove
+                        </StyledButton>
+                        <StyledButton
+                          variant="contained"
+                          className={classes.containedButton}
+                          onClick={() => handleApprove(obj.id)}
+                        >
+                          Allow
+                        </StyledButton>
+                      </StyledButtonGroup>
                     </Box>
-                    <StyledButtonGroup className={classes.button}>
-                      <StyledButton
-                        variant='outlined'
-                        className={classes.outlinedButton}
-                        onClick={() => handleDelete(obj.id)}
-                      >
-                        Remove
-                      </StyledButton>
-                      <StyledButton
-                        variant='contained'
-                        className={classes.containedButton}
-                        onClick={() => handleApprove(obj.id)}
-                      >
-                        Allow
-                      </StyledButton>
-                    </StyledButtonGroup>
-                  </Box>
-                )
-            )}
+                  )
+              )}
           </div>
         </Collapse>
       </Box>
+      <RejectModal
+        open={openRejectModal}
+        onClose={handleCloseRejectModal}
+        objectID={objectID}
+        onReject={handleDeny}
+      />
     </Box>
-  )
+  );
 }

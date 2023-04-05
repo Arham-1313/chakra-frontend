@@ -65,10 +65,13 @@ export default function ShorturlManagement() {
     );
   };
 
-  const handleDeny = (id) => {
+  const handleDeny = (id, rejectionReason) => {
     setActiveRequests((activeRequests) => [...activeRequests, id]);
+    const data = {
+      rejection_reason: rejectionReason,
+    };
     dispatch(
-      denyShorturls(id, (res) => {
+      denyShorturls(id, data, (res) => {
         showToast(res);
         setActiveRequests((activeRequests) => {
           let newActiveRequests = [...activeRequests];
@@ -78,13 +81,14 @@ export default function ShorturlManagement() {
           }
           return newActiveRequests;
         });
+        handleCloseRejectModal();
       })
     );
   };
 
   const handleOpenRejectModal = (id) => {
     setObjectID(id);
-    setOpenRejectModal(True);
+    setOpenRejectModal(true);
   };
   const handleCloseRejectModal = () => {
     setOpenRejectModal(false);
@@ -140,7 +144,7 @@ export default function ShorturlManagement() {
                         variant="outlined"
                         disabled={activeRequests.includes(obj.id)}
                         className={classes.outlinedButton}
-                        onClick={() => handleDeny(obj.id)}
+                        onClick={() => handleOpenRejectModal(obj.id)}
                       >
                         Deny
                       </StyledButton>
@@ -159,7 +163,7 @@ export default function ShorturlManagement() {
         </div>
       </Box>
       <RejectModal
-        open={open}
+        open={openRejectModal}
         onClose={handleCloseRejectModal}
         objectID={objectID}
         onReject={handleDeny}

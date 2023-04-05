@@ -3,34 +3,37 @@ import {
   DialogTitle,
   DialogActions,
   DialogContent,
+  Typography,
 } from "@material-ui/core";
 import { useState } from "react";
-import TextField from "@material-ui/core";
+import { TextField } from "@material-ui/core";
 import {
   StyledButton,
   StyledButtonGroup,
 } from "../../../../styles/button.module.css";
-
+import { useStyles } from "./index.css";
+import { StyledTypographyDark } from "../../../../styles/typography.module.css";
 export const RejectModal = (props) => {
+  const classes = useStyles();
   const [rejectionReason, setRejectionReason] = useState("");
   const handleChange = (e) => {
     setRejectionReason(e.target.value);
   };
   const handleClose = () => {
     setRejectionReason("");
-    props.handleclose();
+    props.onClose();
   };
   const handleReject = () => {
-    props.onReject(props.objectID);
+    props.onReject(props.objectID, rejectionReason);
   };
   return (
-    <Dialog open={props.open}>
-      <DialogTitle>Rejection Reason:</DialogTitle>
-      <DialogContent>
+    <Dialog open={props.open} onClose={handleClose}>
+      <DialogContent className={classes.dialog}>
+        <StyledTypographyDark>Rejection Reason:</StyledTypographyDark>
         <TextField
           fullWidth
           id="standard-multiline-flexible"
-          label="Multiline"
+          label="Reason"
           multiline
           value={rejectionReason}
           onChange={handleChange}
