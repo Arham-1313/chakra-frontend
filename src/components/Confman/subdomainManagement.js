@@ -54,7 +54,6 @@ export default function SubdomainManagement() {
   }, []);
 
   const showToast = (res) => {
-    console.log(res.status, res.data);
     switch (res.status) {
       case SUCCESS:
         dispatch(fetchData((status) => {}));

@@ -166,6 +166,7 @@ export const useStyles = makeStyles({
     textAlign: "center",
   },
   multiLineEllipsis: {
+    color: colors.ns7,
     overflow: "hidden",
     textOverflow: "ellipsis",
     display: "-webkit-box",

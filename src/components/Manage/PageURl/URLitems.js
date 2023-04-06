@@ -102,7 +102,7 @@ const URLItems = (props) => {
   };
 
   return (
-    <Grid container spacing={1}>
+    <Grid container spacing={3}>
       <Grid item>
         {element.approval_status === APPROVAL_STATUS ? (
           <ExitToAppIcon color="action" />
@@ -114,17 +114,19 @@ const URLItems = (props) => {
         <Grid item xs={4}>
           <Link href={element.url} key={element.id}>
             <a target={"_blank"}>
-              <Typography
-                className={classes.inputFieldTitle}
-                display={"inline"}
-              >
-                {element.url}
-              </Typography>
+              <Tooltip title={element.url} placement="bottom-start" arrow>
+                <Typography
+                  className={classes.multiLineEllipsis}
+                  display={"inline"}
+                >
+                  {element.url}
+                </Typography>
+              </Tooltip>
             </a>
           </Link>
         </Grid>
       ) : (
-        <Grid item xs={5}>
+        <Grid item xs={4}>
           <FormControl
             variant="outlined"
             className={classes.inputFieldContainer}
@@ -141,6 +143,17 @@ const URLItems = (props) => {
           </FormControl>
         </Grid>
       )}
+      <Grid item xs={5}>
+        <Tooltip
+          title={element.rejection_reason}
+          placement="bottom-start"
+          arrow
+        >
+          <Typography className={classes.multiLineEllipsis}>
+            {element.rejection_reason}
+          </Typography>
+        </Tooltip>
+      </Grid>
       <Grid item xs={1}>
         <Grid container spacing={1}>
           <Grid item>
@@ -171,17 +184,6 @@ const URLItems = (props) => {
             )}
           </Grid>
         </Grid>
-      </Grid>
-      <Grid item xs={5}>
-        <Tooltip
-          title={element.rejection_reason}
-          placement="bottom-start"
-          arrow
-        >
-          <Typography className={classes.multiLineEllipsis}>
-            {element.rejection_reason}
-          </Typography>
-        </Tooltip>
       </Grid>
     </Grid>
   );
