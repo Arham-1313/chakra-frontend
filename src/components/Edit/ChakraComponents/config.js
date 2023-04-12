@@ -1294,7 +1294,12 @@ export const components = {
     dummy_json: {
       label: 'Carousel',
       innerText: '',
-      children: [{ label: 'FluidImage', innerText: '', src: '#', alt: 'Alt' }]
+      children: [
+        { label: 'FluidImage', innerText: '', src: '#', alt: 'Alt', children:[
+        { label: 'TypographyText', innerText: '', type: 'section-heading'},
+        { label: 'TypographyText', innerText: '', type: 'intro-text'}
+        ] },
+      ]
     }
   },
   Gallery: {

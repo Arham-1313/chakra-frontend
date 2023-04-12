@@ -34,7 +34,8 @@ export const blacklistChildren = [
   'TitleBar',
   'PublicationListItem',
   'TitleBox',
-  'MultiButton'
+  'MultiButton',
+  'FluidImage'
 ]
 export const blacklistFirstChild = ['NormalAccordion', 'Item', 'ImageAccordion']
 
