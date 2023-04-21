@@ -1,104 +1,104 @@
-import { Box, Typography } from "@material-ui/core";
-import React, { useEffect, useState } from "react";
-import { useStyles } from "./confman.module.css";
+import { Box, Typography } from '@material-ui/core'
+import React, { useEffect, useState } from 'react'
+import { useStyles } from './confman.module.css'
 import {
   fetchShorturls,
   approveShorturls,
   denyShorturls,
-} from "../../../redux/actions/Confman/shorturlsManagement";
-import { useDispatch, useSelector } from "react-redux";
+} from '../../../redux/actions/Confman/shorturlsManagement'
+import { useDispatch, useSelector } from 'react-redux'
 import {
   StyledButton,
   StyledButtonGroup,
-} from "../../../styles/button.module.css";
-import { useToast } from "../../hooks/toastProvider";
-import { RejectModal } from "./RejectModal";
+} from '../../../styles/button.module.css'
+import { useToast } from '../../hooks/toastProvider'
+import { RejectModal } from './RejectModal'
 
 export default function ShorturlManagement() {
-  const classes = useStyles();
-  const dispatch = useDispatch();
-  const shorturlsData = useSelector((state) => state.confman.shorturlsData);
-  const { generateToast } = useToast();
-  const [activeRequests, setActiveRequests] = useState([]);
-  const [openRejectModal, setOpenRejectModal] = useState(false);
-  const [objectID, setObjectID] = useState();
+  const classes = useStyles()
+  const dispatch = useDispatch()
+  const shorturlsData = useSelector((state) => state.confman.shorturlsData)
+  const { generateToast } = useToast()
+  const [activeRequests, setActiveRequests] = useState([])
+  const [openRejectModal, setOpenRejectModal] = useState(false)
+  const [objectID, setObjectID] = useState()
 
-  const SUCCESS = 200;
-  const INTERNAL_SERVER_ERROR = 500;
+  const SUCCESS = 200
+  const INTERNAL_SERVER_ERROR = 500
 
-  const showToast = (res) => {
+  const showToast = res => {
     switch (res.status) {
       case SUCCESS:
-        dispatch(fetchShorturls((status) => {}));
-        generateToast("success", "Shorturl " + res.data.status);
-        break;
+        dispatch(fetchShorturls((status) => {}))
+        generateToast('success', 'Shorturl ' + res.data.status)
+        break
       case INTERNAL_SERVER_ERROR:
-        generateToast("error", "Internal Server Error");
-        break;
+        generateToast('error', 'Internal Server Error')
+        break
       default:
         for (const key in res.data) {
-          const errors = res.data[key];
-          errors.forEach((err) => generateToast("error", `${key}: ${err}`));
+          const errors = res.data[key]
+          errors.forEach((err) => generateToast('error', `${key}: ${err}`))
         }
-        break;
+        break
     }
-  };
+  }
 
   useEffect(() => {
-    dispatch(fetchShorturls((status) => {}));
-  }, []);
+    dispatch(fetchShorturls((status) => {}))
+  }, [])
 
-  const handleApprove = (id) => {
-    setActiveRequests((activeRequests) => [...activeRequests, id]);
+  const handleApprove = id => {
+    setActiveRequests((activeRequests) => [...activeRequests, id])
     dispatch(
-      approveShorturls(id, (res) => {
-        showToast(res);
+      approveShorturls(id, res => {
+        showToast(res)
         setActiveRequests((activeRequests) => {
-          let newActiveRequests = [...activeRequests];
-          const index = newActiveRequests.indexOf(id);
+          let newActiveRequests = [...activeRequests]
+          const index = newActiveRequests.indexOf(id)
           if (index > -1) {
-            newActiveRequests.splice(index, 1);
+            newActiveRequests.splice(index, 1)
           }
-          return newActiveRequests;
-        });
+          return newActiveRequests
+        })
       })
-    );
-  };
+    )
+  }
 
   const handleDeny = (id, rejectionReason) => {
-    setActiveRequests((activeRequests) => [...activeRequests, id]);
+    setActiveRequests((activeRequests) => [...activeRequests, id])
     const data = {
       rejection_reason: rejectionReason,
-    };
-    dispatch(
-      denyShorturls(id, data, (res) => {
-        showToast(res);
-        setActiveRequests((activeRequests) => {
-          let newActiveRequests = [...activeRequests];
-          const index = newActiveRequests.indexOf(id);
-          if (index > -1) {
-            newActiveRequests.splice(index, 1);
-          }
-          return newActiveRequests;
-        });
-        handleCloseRejectModal();
-      })
-    );
-  };
-
-  const handleOpenRejectModal = (id) => {
-    setObjectID(id);
-    setOpenRejectModal(true);
-  };
-  const handleCloseRejectModal = () => {
-    setOpenRejectModal(false);
-  };
-
-  const openLink = (link) => {
-    if (link) {
-      window.open(link, "_blank");
     }
-  };
+    dispatch(
+      denyShorturls(id, data, res => {
+        showToast(res)
+        setActiveRequests((activeRequests) => {
+          let newActiveRequests = [...activeRequests]
+          const index = newActiveRequests.indexOf(id)
+          if (index > -1) {
+            newActiveRequests.splice(index, 1)
+          }
+          return newActiveRequests
+        })
+        handleCloseRejectModal()
+      })
+    )
+  }
+
+  const handleOpenRejectModal = id => {
+    setObjectID(id)
+    setOpenRejectModal(true)
+  }
+  const handleCloseRejectModal = () => {
+    setOpenRejectModal(false)
+  }
+
+  const openLink = link => {
+    if (link) {
+      window.open(link, '_blank')
+    }
+  }
 
   return (
     <Box>
@@ -107,7 +107,7 @@ export default function ShorturlManagement() {
       <Box>
         <div>
           {shorturlsData &&
-            shorturlsData.filter((obj) => obj.approval_status == "pen")
+            shorturlsData.filter(obj => obj.approval_status == 'pen')
               .length == 0 && (
               <Box className={classes.request}>
                 No pending request to approve or deny
@@ -116,32 +116,32 @@ export default function ShorturlManagement() {
           {shorturlsData &&
             shorturlsData.map(
               (obj, index) =>
-                obj.approval_status == "pen" && (
+                obj.approval_status == 'pen' && (
                   <Box className={classes.request} key={index}>
                     <Box>
                       <span className={classes.requestUser}>
                         {obj.user_name}
                       </span>
-                      <span>&nbsp;wants to add a URL as&nbsp;</span>
+                      <span>&nbspwants to add a URL as&nbsp</span>
                       {obj.subdomains.map((subdomain, index) => {
                         return (
                           <span key={index} className={classes.requestDomain}>
-                            https://{subdomain.sub_domain}/{obj.shorturl} &nbsp;
+                            https://{subdomain.sub_domain}/{obj.shorturl} &nbsp
                           </span>
-                        );
+                        )
                       })}
-                      <span>for page:&nbsp;</span>
+                      <span>for page:&nbsp</span>
                       <span
                         className={classes.requestDomain}
                         onClick={() => openLink(obj.site_link)}
-                        style={{ cursor: "pointer" }}
+                        style={{ cursor: 'pointer' }}
                       >
                         {obj.site_link}
                       </span>
                     </Box>
                     <StyledButtonGroup className={classes.button}>
                       <StyledButton
-                        variant="outlined"
+                        variant='outlined'
                         disabled={activeRequests.includes(obj.id)}
                         className={classes.outlinedButton}
                         onClick={() => handleOpenRejectModal(obj.id)}
@@ -149,7 +149,7 @@ export default function ShorturlManagement() {
                         Deny
                       </StyledButton>
                       <StyledButton
-                        variant="contained"
+                        variant='contained'
                         disabled={activeRequests.includes(obj.id)}
                         className={classes.containedButton}
                         onClick={() => handleApprove(obj.id)}
@@ -169,5 +169,5 @@ export default function ShorturlManagement() {
         onReject={handleDeny}
       />
     </Box>
-  );
+  )
 }
