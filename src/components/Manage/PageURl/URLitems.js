@@ -13,6 +13,8 @@ import { useStyles } from '../index.module.css'
 
 import ExitToAppIcon from '@material-ui/icons/ExitToApp'
 import LiveHelpIcon from '@material-ui/icons/LiveHelp'
+import InfoOutlinedIcon from '@material-ui/icons/InfoOutlined';
+import CancelIcon from '@material-ui/icons/Cancel';
 
 import Link from 'next/link'
 
@@ -29,9 +31,12 @@ import { getShortURLS } from '../../../../redux/actions/Manage'
 import ConfirmModal from '../../Filemanager/ConfirmModal'
 import { useToast } from '../../../hooks/toastProvider'
 
+
 const APPROVAL_STATUS = 'app'
+const DECLINE_STATUS ='dec'
 const DELETE_SHORTURL_SUCCESS = 204
 const UPDATE_SHORTURL_SUCCESS = 200
+const PENDING_REASON="The shortURL is yet to be approved"
 
 const URLItems = props => {
   const element = props.item
@@ -47,7 +52,9 @@ const URLItems = props => {
   const handleEdit = () => {
     setEditItem(true)
   }
-
+  if(element.approval_status==='pen'){
+    element.rejection_reason=PENDING_REASON
+  }
   useEffect(() => {
     setEditedValue(element.shorturl)
   }, [props])
@@ -102,16 +109,19 @@ const URLItems = props => {
   }
 
   return (
-    <Grid container spacing={3}>
-      <Grid item>
+    <Grid container  className={`${classes.noWrapBox} ${classes.centerContent}`}> 
+      <Grid container item xs={10}  spacing={1} className={classes.noWrapBox}>
+          <Grid item>
         {element.approval_status === APPROVAL_STATUS ? (
           <ExitToAppIcon color='action' />
-        ) : (
+        ) : element.approval_status === DECLINE_STATUS?(
+          <CancelIcon color='action' />
+        ):(
           <LiveHelpIcon color='action' />
         )}
-      </Grid>
+        </Grid>
+        <Grid item>
       {editItem === false || editItem === null ? (
-        <Grid item xs={4}>
           <Link href={element.url} key={element.id}>
             <a target={'_blank'}>
               <Tooltip title={element.url} placement='bottom-start' arrow>
@@ -124,9 +134,7 @@ const URLItems = props => {
               </Tooltip>
             </a>
           </Link>
-        </Grid>
       ) : (
-        <Grid item xs={4}>
           <FormControl
             variant='outlined'
             className={classes.inputFieldContainer}
@@ -141,21 +149,24 @@ const URLItems = props => {
               onChange={(e) => setEditedValue(e.target.value)}
             />
           </FormControl>
-        </Grid>
       )}
-      <Grid item xs={5}>
-        <Tooltip
-          title={element.rejection_reason}
-          placement='bottom-start'
-          arrow
-        >
-          <Typography className={classes.multiLineEllipsis}>
-            {element.rejection_reason}
-          </Typography>
-        </Tooltip>
       </Grid>
-      <Grid item xs={1}>
-        <Grid container spacing={1}>
+      </Grid>
+      <Grid item xs={4} >
+        <Grid container spacing={1}className={classes.buttonGroupBox}>
+          <Grid item>
+            {element.approval_status!==APPROVAL_STATUS?(
+              <Tooltip
+              title={element.rejection_reason}
+              placement='left'
+              arrow
+            >
+              <InfoOutlinedIcon />
+              </Tooltip>
+            ):(<></>)
+            }
+          </Grid>
+
           <Grid item>
             {editItem ? (
               <SaveIcon style={{ cursor: 'pointer' }} onClick={handleSave} />

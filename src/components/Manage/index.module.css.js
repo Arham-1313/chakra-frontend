@@ -169,8 +169,18 @@ export const useStyles = makeStyles({
     color: colors.ns7,
     overflow: 'hidden',
     textOverflow: 'ellipsis',
+    wordBreak:'break-all',
     display: '-webkit-box',
     '-webkit-line-clamp': 1,
     '-webkit-box-orient': 'vertical',
   },
+  noWrapBox:{
+    flexWrap:'nowrap',
+  },
+  buttonGroupBox:{
+    justifyContent:'flex-end'
+  },
+  centerContent:{
+    justifyContent:"space-between",
+  }
 });
