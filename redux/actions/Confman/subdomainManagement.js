@@ -1,68 +1,68 @@
-import { apiClient } from "../../../src/utils/apiClient.js";
+import { apiClient } from '../../../src/utils/apiClient.js'
 import {
   confmanSubdomainUrl,
   confmanSubdomainUrlApprove,
   confmanSubdomainUrlReject,
   confmanSubdomainDelete,
-} from "../../../urls";
+} from '../../../urls'
 import {
   GET_SUBDOMAIN_URLS,
   APPROVE_SUBDOMAIN_URL,
   DENY_SUBDOMAIN_URL,
-} from "../../types.js";
+} from '../../types.js'
 
-export const fetchData = (callback) => {
+export const fetchData = callback => {
   return async (dispatch) => {
     try {
-      const res = await apiClient.get(confmanSubdomainUrl());
-      const data = res.data;
-      dispatch({ type: GET_SUBDOMAIN_URLS, payload: data });
-      callback(res);
+      const res = await apiClient.get(confmanSubdomainUrl())
+      const data = res.data
+      dispatch({ type: GET_SUBDOMAIN_URLS, payload: data })
+      callback(res)
     } catch (err) {
-      console.log(err);
-      callback(err);
+      console.log(err)
+      callback(err)
     }
-  };
-};
+  }
+}
 
 export const approveSubdomain = (id, callback) => {
   return async (dispatch) => {
     try {
-      const res = await apiClient.get(confmanSubdomainUrlApprove(id));
-      const data = res.data;
-      dispatch({ type: APPROVE_SUBDOMAIN_URL, payload: data });
-      callback(res);
+      const res = await apiClient.get(confmanSubdomainUrlApprove(id))
+      const data = res.data
+      dispatch({ type: APPROVE_SUBDOMAIN_URL, payload: data })
+      callback(res)
     } catch (err) {
-      console.log(err);
-      callback(err);
+      console.log(err)
+      callback(err)
     }
-  };
-};
+  }
+}
 
 export const denySubdomain = (id, data, callback) => {
   return async (dispatch) => {
     try {
-      const res = await apiClient.post(confmanSubdomainUrlReject(id), data);
-      const responseData = res.data;
-      dispatch({ type: DENY_SUBDOMAIN_URL, payload: responseData });
-      callback(res);
+      const res = await apiClient.post(confmanSubdomainUrlReject(id), data)
+      const responseData = res.data
+      dispatch({ type: DENY_SUBDOMAIN_URL, payload: responseData })
+      callback(res)
     } catch (err) {
-      console.log(err);
-      callback(err);
+      console.log(err)
+      callback(err)
     }
-  };
-};
+  }
+}
 
 export const deleteSubdomain = (id, callback) => {
   return async (dispatch) => {
     try {
-      const res = await apiClient.delete(confmanSubdomainDelete(id));
-      const data = res.data;
-      dispatch({ type: DENY_SUBDOMAIN_URL, payload: data });
-      callback(res);
+      const res = await apiClient.delete(confmanSubdomainDelete(id))
+      const data = res.data
+      dispatch({ type: DENY_SUBDOMAIN_URL, payload: data })
+      callback(res)
     } catch (err) {
-      console.log(err);
-      callback(err);
+      console.log(err)
+      callback(err)
     }
-  };
-};
+  }
+}
