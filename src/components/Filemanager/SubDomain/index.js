@@ -69,7 +69,6 @@ export default function SubDomainRequestModal() {
       shortname: shortName,
       folder: curFolder,
       homepage: homepage,
-      request_from: 'chakra',
     }
     console.log(data)
     dispatch(

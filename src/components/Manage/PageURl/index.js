@@ -58,7 +58,6 @@ const PageURL = ({ pid }) => {
       shorturl: shorturl,
       subdomains: pageDomains.map((val) => val.id),
       url_type: DEFAULT_URL_TYPE,
-      request_from: 'chakra',
     }
     dispatch(
       createShortURL(data, res => {
