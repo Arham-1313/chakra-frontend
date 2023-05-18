@@ -213,7 +213,7 @@ const PageURL = ({ pid }) => {
             </Box>
           </Dialog>
         </Box>
-        <Box display={'flex'} flexDirection={'column'} >
+        <Box display={'flex'} flexDirection={'column'} className={classes.urlItemsContainer}>
           {urls.map((element) => {
             return <URLItems item={element} pid={pid} key={element.id} />
           })}

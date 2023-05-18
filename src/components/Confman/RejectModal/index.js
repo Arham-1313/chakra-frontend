@@ -25,6 +25,7 @@ export const RejectModal = props => {
   }
   const handleReject = () => {
     props.onReject(props.objectID, rejectionReason)
+    handleClose()
   }
   return (
     <Dialog open={props.open} onClose={handleClose}>

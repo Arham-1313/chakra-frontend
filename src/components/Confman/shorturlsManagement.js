@@ -122,15 +122,15 @@ export default function ShorturlManagement() {
                       <span className={classes.requestUser}>
                         {obj.user_name}
                       </span>
-                      <span>&nbspwants to add a URL as&nbsp</span>
+                      <span>&nbsp;wants to add a URL as&nbsp;</span>
                       {obj.subdomains.map((subdomain, index) => {
                         return (
                           <span key={index} className={classes.requestDomain}>
-                            https://{subdomain.sub_domain}/{obj.shorturl} &nbsp
+                            https://{subdomain.sub_domain}/{obj.shorturl} &nbsp;
                           </span>
                         )
                       })}
-                      <span>for page:&nbsp</span>
+                      <span>for page:&nbsp;</span>
                       <span
                         className={classes.requestDomain}
                         onClick={() => openLink(obj.site_link)}

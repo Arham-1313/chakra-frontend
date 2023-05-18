@@ -164,9 +164,9 @@ export default function SubdomainManagement() {
                         <span className={classes.requestUser}>
                           {obj.user_name}
                         </span>
-                        <span>&nbspwants to create sub-domain</span>
+                        <span>&nbsp;wants to create sub-domain</span>
                         <span className={classes.requestDomain}>
-                          &nbsp{obj.sub_domain}
+                          &nbsp;{obj.sub_domain}
                         </span>
                       </Box>
                       <StyledButtonGroup className={classes.button}>
@@ -227,9 +227,9 @@ export default function SubdomainManagement() {
                         <span className={classes.requestDomain}>
                           {obj.sub_domain}
                         </span>
-                        <span>&nbspwas created through</span>
+                        <span>&nbsp;was created through</span>
                         <span className={classes.requestUser}>
-                          &nbsp{obj.user_name}
+                          &nbsp;{obj.user_name}
                         </span>
                       </Box>
                       <StyledButtonGroup className={classes.button}>
@@ -283,11 +283,11 @@ export default function SubdomainManagement() {
                         <span className={classes.requestDomain}>
                           {obj.sub_domain}
                         </span>
-                        <span>&nbspby </span>
+                        <span>&nbsp;by </span>
                         <span className={classes.requestUser}>
                           {obj.user_name}
                         </span>
-                        <span>&nbspwas denied.</span>
+                        <span>&nbsp;was denied.</span>
                       </Box>
                       <StyledButtonGroup className={classes.button}>
                         <StyledButton

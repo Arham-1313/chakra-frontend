@@ -124,7 +124,9 @@ const URLItems = props => {
       {editItem === false || editItem === null ? (
           <Link href={element.url} key={element.id}>
             <a target={'_blank'}>
-              <Tooltip title={element.url} placement='bottom-start' arrow>
+              <Tooltip   
+              title={<Typography className={classes.tooltipTilte}>{element.url}</Typography>}
+               placement='bottom-start' arrow>
                 <Typography
                   className={classes.multiLineEllipsis}
                   display={'inline'}
@@ -155,9 +157,9 @@ const URLItems = props => {
       <Grid item xs={4} >
         <Grid container spacing={1}className={classes.buttonGroupBox}>
           <Grid item>
-            {element.approval_status!==APPROVAL_STATUS?(
+            {element.approval_status!==APPROVAL_STATUS&&element.rejection_reason!=""?(
               <Tooltip
-              title={element.rejection_reason}
+              title={<Typography className={classes.tooltipTilte}>{element.rejection_reason}</Typography>}
               placement='left'
               arrow
             >

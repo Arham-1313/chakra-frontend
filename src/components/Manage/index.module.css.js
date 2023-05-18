@@ -182,5 +182,16 @@ export const useStyles = makeStyles({
   },
   centerContent:{
     justifyContent:"space-between",
+  },
+  tooltipTitle:{
+    fontSize:"2rem"
+  },
+  urlItemsContainer:{
+    marginTop:"1rem",
+    margin:"0rem 0.2rem",
+    padding:"0rem 0.2rem",
+    maxHeight:"10rem",
+    overflowY:"auto",
+    overflowX:"hidden"
   }
 });
