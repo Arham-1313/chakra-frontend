@@ -11,7 +11,7 @@ import {
 } from './editFormFields'
 import { SaveButtonGroup } from './saveButtonGroup'
 
-export function ImageEditForm (props) {
+export function ImageEditForm(props) {
   const classes = useStyles()
   const [data, setData] = React.useState({})
 
@@ -27,19 +27,28 @@ export function ImageEditForm (props) {
   const onChangeCarouselHeader = e => {
     const newData = data;
     newData.children[0].innerText = e.target.value
-    setData({...newData})
+    setData({ ...newData })
   }
 
   const onChangeCarouselBody = e => {
     const newData = data;
     newData.children[1].innerText = e.target.value
-    setData({...newData})
+    setData({ ...newData })
   }
 
-
   React.useEffect(() => {
+    const newData = props.data;
+    console.log("wow: ", props.data, props.data.children)
+    if (props.data.children === undefined || props.data?.children.length == 0) {
+      // append head and body for all existing pages.
+      newData.children = []
+      newData.children.push(
+        { label: 'TypographyText', innerText: '', type: 'section-heading' },
+        { label: 'TypographyText', innerText: '', type: 'intro-text' }
+      )
+    }
     setData({
-      ...props.data
+      ...newData
     })
   }, [])
 
@@ -73,25 +82,25 @@ export function ImageEditForm (props) {
         rows={1}
         value={data.alt ? data.alt : 'There is an image here'}
       />
-      {data.children && props.type=='FluidImage' &&
-      <>
-        <TextEditField
-        name='carouselHeader'
-        fieldName='Carousel Header'
-        size='small'
-        rows={1}
-        onChange={onChangeCarouselHeader}
-        value={data.children[0].innerText ? data.children[0].innerText : ''}
-        />
-        <TextEditField
-        name='carouselBody'
-        fieldName='Carousel Body'
-        size='small'
-        rows={3}
-        onChange={onChangeCarouselBody}
-        value={data.children[1].innerText ? data.children[1].innerText : ''}
-        />
-      </>
+      {data.children && props.type == 'FluidImage' &&
+        <>
+          <TextEditField
+            name='carouselHeader'
+            fieldName='Carousel Header'
+            size='small'
+            rows={1}
+            onChange={onChangeCarouselHeader}
+            value={data.children[0].innerText ? data.children[0].innerText : ''}
+          />
+          <TextEditField
+            name='carouselBody'
+            fieldName='Carousel Body'
+            size='small'
+            rows={3}
+            onChange={onChangeCarouselBody}
+            value={data.children[1].innerText ? data.children[1].innerText : ''}
+          />
+        </>
       }
       <SaveButtonGroup
         dispatch={dispatch}
