@@ -38,7 +38,6 @@ export function ImageEditForm(props) {
 
   React.useEffect(() => {
     const newData = props.data;
-    console.log("wow: ", props.data, props.data.children)
     if (props.data.children === undefined || props.data?.children.length == 0) {
       // append head and body for all existing pages.
       newData.children = []
@@ -47,12 +46,6 @@ export function ImageEditForm(props) {
         { label: 'TypographyText', innerText: '', type: 'intro-text' }
       )
     }
-    setData({
-      ...newData
-    })
-  }, [])
-
-  React.useEffect(() => {
     setData({
       ...props.data
     })
