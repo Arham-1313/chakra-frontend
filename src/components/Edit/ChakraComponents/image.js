@@ -75,6 +75,14 @@ export function ImageEditForm(props) {
         rows={1}
         value={data.alt ? data.alt : 'There is an image here'}
       />
+      <TextEditField
+        name='contentLink'
+        onChange={onChangeImage}
+        fieldName='Link for image (optional)'
+        size='small'
+        rows={1}
+        value={data.contentLink ? data.contentLink : ''}
+      />
       {data.children && props.type == 'FluidImage' &&
         <>
           <TextEditField

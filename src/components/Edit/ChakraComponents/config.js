@@ -1158,7 +1158,7 @@ export const components = {
             // }
           ]
         },
-        active: ['ListItem','EventItem']
+        active: ['ListItem', 'EventItem']
       },
       NumberedList: {
         dummy_json: {
@@ -1295,10 +1295,13 @@ export const components = {
       label: 'Carousel',
       innerText: '',
       children: [
-        { label: 'FluidImage', innerText: '', src: '#', alt: 'Alt', children:[
-        { label: 'TypographyText', innerText: '', type: 'section-heading'},
-        { label: 'TypographyText', innerText: '', type: 'intro-text'}
-        ] },
+        {
+          label: 'FluidImage', innerText: '', src: '#', alt: 'Alt', contentLink: '',
+          children: [
+            { label: 'TypographyText', innerText: '', type: 'section-heading' },
+            { label: 'TypographyText', innerText: '', type: 'intro-text' }
+          ]
+        },
       ]
     }
   },
