@@ -97,7 +97,7 @@ export default function ShorturlManagement() {
           }
           {shorturlsData && shorturlsData.map(
             (obj, index) =>
-              obj.approval_status == 'pen' && (
+              (
                 <Box className={classes.request} key={index}>
                   <Box>
                     <span className={classes.requestUser}>
