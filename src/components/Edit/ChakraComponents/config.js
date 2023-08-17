@@ -1258,6 +1258,10 @@ export const components = {
           children: [],
           department_code: '',
           show_retired_faculty: "true",
+          show_ex_faculty: "false",
+          show_adjunct_faculty: "false",
+          show_visiting_faculty: "false",
+          show_professor_of_practice: "false",
         }
       },
       AlumniList: {
