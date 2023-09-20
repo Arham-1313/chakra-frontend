@@ -31,7 +31,7 @@ export default function PageEditForm() {
     <SidebarLayout>
       <SubdomainManagement/>
     </SidebarLayout>
-  ) : loginStore.loggedIn === undefined || loginStore.user.is_conf_admin === false ? (
+  ) : loginStore.loggedIn === undefined || (loginStore.user && loginStore.user.is_conf_admin === false) ? (
     <LoadingComponent />
   ) : (
     <div></div>

@@ -1158,7 +1158,7 @@ export const components = {
             // }
           ]
         },
-        active: ['ListItem','EventItem']
+        active: ['ListItem', 'EventItem']
       },
       NumberedList: {
         dummy_json: {
@@ -1258,6 +1258,10 @@ export const components = {
           children: [],
           department_code: '',
           show_retired_faculty: "true",
+          show_ex_faculty: "false",
+          show_adjunct_faculty: "false",
+          show_visiting_faculty: "false",
+          show_professor_of_practice: "false",
         }
       },
       AlumniList: {
@@ -1294,7 +1298,15 @@ export const components = {
     dummy_json: {
       label: 'Carousel',
       innerText: '',
-      children: [{ label: 'FluidImage', innerText: '', src: '#', alt: 'Alt' }]
+      children: [
+        {
+          label: 'FluidImage', innerText: '', src: '#', alt: 'Alt', contentLink: '',
+          children: [
+            { label: 'TypographyText', innerText: '', type: 'section-heading' },
+            { label: 'TypographyText', innerText: '', type: 'intro-text' }
+          ]
+        },
+      ]
     }
   },
   Gallery: {

@@ -12,7 +12,7 @@ import {
 import { components } from '../config'
 import { SaveButtonGroup } from '../saveButtonGroup'
 
-export function ImageCardEditForm (props) {
+export function ImageCardEditForm(props) {
   const classes = useStyles()
   const [data, setData] = React.useState({})
   const dispatch = useDispatch()
@@ -46,7 +46,7 @@ export function ImageCardEditForm (props) {
     newData.children[1].children[1].alignment = e.target.value
     setData({ ...newData })
   }
-  
+
   React.useEffect(() => {
     setData({
       ...props.data
@@ -131,7 +131,7 @@ export function ImageCardEditForm (props) {
   )
 }
 
-export function SpotlightCardEditForm (props) {
+export function SpotlightCardEditForm(props) {
   const classes = useStyles()
   const [data, setData] = React.useState({})
   const dispatch = useDispatch()

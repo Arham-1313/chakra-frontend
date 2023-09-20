@@ -157,6 +157,7 @@ export default function ShorturlManagement() {
                         Allow
                       </StyledButton>
                     </StyledButtonGroup>
+
                   </Box>
                 )
             )}
