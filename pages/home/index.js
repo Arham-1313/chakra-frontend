@@ -27,25 +27,9 @@ export default function HomePage() {
     }
   }, [router, loginStore])
 
-  useEffect(() => {
-    const pid = router.query.pid
-    if (pid !== undefined) {
-      dispatch(
-        setActiveNode(pid, status => {
-          if (status === 200) {
-            dispatch(setNodeData(pid, () => {}))
-          }
-        })
-      )
-    }
-    else {
-      dispatch(resetActiveNode(() => {}))
-    }
-  }, [router, dispatch, folders])
-
   return loginStore.loggedIn === true ? (
     <SidebarLayout>
-      <Home />
+      <Home pid = {router.query.pid}/>
     </SidebarLayout>
   ) : loginStore.loggedIn === undefined ? (
     <LoadingComponent />

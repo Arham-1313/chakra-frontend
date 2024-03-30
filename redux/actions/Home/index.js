@@ -48,7 +48,7 @@ export const setNodeData = (activeNode, callback) => {
     try {
       const res = await apiClient.get(getNodeDataUrl(activeNode))
       dispatch({ type: GET_NODE_DATA, payload: res.data })
-      callback(res.status)
+      callback({status : res.status, data : res.data})
     } catch (err) {
       callback(err)
     }
@@ -60,7 +60,7 @@ export const addNodeData = (node, callback) => {
     try {
       const res = await apiClient.get(getNodeDataUrl(node))
       dispatch({ type: UPDATE_ACTIVE_NODE_DATA, payload: res.data })
-      callback(res.status)
+      callback({status : res.status, data : res.data})
     } catch (err) {
       callback(err)
     }

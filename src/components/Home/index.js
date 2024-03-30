@@ -14,7 +14,7 @@ import AddPageModal from './AddPageModal'
 import ExpandIcon from '../../../public/assets/icons/expand.svg'
 import CollapseIcon from '../../../public/assets/icons/collapse.svg'
 import InsertLinkIcon from '@material-ui/icons/InsertLink'
-import { addNodeData, setNodeData } from '../../../redux/actions/Home'
+import { addNodeData, setNodeData, setActiveNode, resetActiveNode } from '../../../redux/actions/Home'
 import {
   StyledTypographyPewterBlue,
   StyledTypographyIndigo,
@@ -165,11 +165,12 @@ const StyledTreeItem = withStyles(theme => ({
   },
 }))(props => <TreeItem {...props} />)
 
-export default function Home() {
+export default function Home({ pid }) {
   const loginStore = useSelector(state => state.login)
   const [open, setOpen] = React.useState(false);
   const anchorRef = React.useRef(null);
-  const [selectedNode, setSelectedNode]=React.useState();
+  const [selectedNode, setSelectedNode] = React.useState("");
+  const [expandedNodes, setExpandedNodes] = React.useState([]);
 
 
 
@@ -200,6 +201,38 @@ export default function Home() {
   };
 
   const prevOpen = React.useRef(open);
+
+  React.useEffect(() => {
+    if (pid !== undefined) {
+      dispatch(
+        setActiveNode(pid, status => {
+          if (status === 200) {
+            dispatch(setNodeData(pid, ({ status, data }) => {
+              if (status === 200) {
+                const folders = data.folders
+                for (const key in folders) {
+                  dispatch(addNodeData(folders[key].id, ({ status, data }) => { dispatchCallback(status, data) }))
+                }
+                const dispatchCallback = (status, data) => {
+                  if (status === 200) {
+                    const folders = data.folders
+                    for (const key in folders) {
+                      dispatch(addNodeData(folders[key].id, ({ status, data }) => { dispatchCallback(status, data) }))
+                    }
+                  }
+                }
+                const openNodes = getOpenNodes();
+                setExpandedNodes(openNodes)
+              }
+            }))
+          }
+        })
+      )
+    }
+    else {
+      dispatch(resetActiveNode(() => { }))
+    }
+  }, [pid, dispatch])
 
   React.useEffect(() => {
     if (prevOpen.current === true && open === false) {
@@ -235,13 +268,14 @@ export default function Home() {
   }
 
   const setOpenNodes = nodeIds => {
-    localStorage.setItem('openNodes',JSON.stringify(nodeIds));
+    localStorage.setItem('openNodes', JSON.stringify(nodeIds));
+    setExpandedNodes(nodeIds)
   }
 
   const getOpenNodes = () => {
-    let defaultNodes=[];
-    if(localStorage.getItem('openNodes'))
-      defaultNodes=JSON.parse(localStorage.getItem('openNodes'));
+    let defaultNodes = [];
+    if (localStorage.getItem('openNodes'))
+      defaultNodes = JSON.parse(localStorage.getItem('openNodes'));
     return defaultNodes;
   }
 
@@ -262,7 +296,7 @@ export default function Home() {
           >
             Add
           </Button>
-          <Popper open={open} anchorEl={anchorRef.current} role={undefined} transition disablePortal style={{zIndex: 1000}}>
+          <Popper open={open} anchorEl={anchorRef.current} role={undefined} transition disablePortal style={{ zIndex: 1000 }}>
             {({ TransitionProps, placement }) => (
               <Grow
                 {...TransitionProps}
@@ -272,21 +306,21 @@ export default function Home() {
                   <ClickAwayListener onClickAway={handleClose}>
                     <MenuList autoFocusItem={open} id="menu-list-grow">
                       {loginStore.user && loginStore.user.is_chakra_admin ? (
-                        <NewNodeModal selectedNode = { selectedNode }/>
+                        <NewNodeModal selectedNode={selectedNode} />
                       ) : null}
 
                       {loginStore.user && loginStore.user.is_chakra_admin ? (
-                        <StaticNodeModal selectedNode = { selectedNode }></StaticNodeModal>
+                        <StaticNodeModal selectedNode={selectedNode}></StaticNodeModal>
                       ) : null}
 
-                      <AddPageModal selectedNode = { selectedNode }/>
+                      <AddPageModal selectedNode={selectedNode} />
                     </MenuList>
                   </ClickAwayListener>
                 </Paper>
               </Grow>
             )}
           </Popper>
-          <PublishAllModal selectedNode = { selectedNode }/>
+          <PublishAllModal selectedNode={selectedNode} />
         </Box>
 
       </Box>
@@ -294,9 +328,10 @@ export default function Home() {
         className={classes.root}
         defaultCollapseIcon={<CollapseIcon />}
         defaultExpandIcon={<ExpandIcon />}
-        onNodeSelect={(event,nodeId)=> setSelectedNode(nodeId)} 
-        onNodeToggle={(event,nodeIds)=>{ setOpenNodes(nodeIds) }}
-        defaultExpanded={getOpenNodes}
+        onNodeSelect={(event, nodeId) => setSelectedNode(nodeId)}
+        onNodeToggle={(event, nodeIds) => { setOpenNodes(nodeIds) }}
+        expanded={expandedNodes}
+        selected={selectedNode}
       >
         {homeStore.activeNodeData && renderTree(homeStore.activeNodeData)}
       </TreeView>
