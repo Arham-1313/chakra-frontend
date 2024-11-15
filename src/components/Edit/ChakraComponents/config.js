@@ -133,7 +133,8 @@ export const components = {
       'Lists',
       'BasicList',
       'BasicBlueList',
-      'BulletedList'
+      'BulletedList',
+      'Table'
     ],
     twentyeighty: ['Cards', 'ContactCard', 'Image']
   },
@@ -218,7 +219,8 @@ export const components = {
       'Lists',
       'BasicList',
       'BasicBlueList',
-      'BulletedList'
+      'BulletedList',
+      'Table'
     ]
   },
   HalfWidthContainer: {
