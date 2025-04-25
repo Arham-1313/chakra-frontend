@@ -47,13 +47,13 @@ function UploadFilesModal({
   }, [tempFiles])
 
   const onDrop = useCallback(acceptedFiles => {
-    setTempFiles(
-      acceptedFiles.map(file => {
-        return Object.assign(file, {
-          preview: URL.createObjectURL(file),
-        })
+    const newFiles = acceptedFiles.map(file =>
+      Object.assign(file, {
+        preview: URL.createObjectURL(file),
       })
     )
+  
+    setTempFiles(prev => [...prev, ...newFiles])
   }, [])
 
   const { getRootProps, getInputProps } = useDropzone({

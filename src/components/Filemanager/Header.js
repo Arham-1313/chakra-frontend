@@ -118,7 +118,7 @@ const Header = () => {
           <UploadFilesModal
             files={files}
             setFiles={setFiles}
-            isMultiple={false}
+            isMultiple={true}
             handleUpload={handleSubmit}
             show={showModalCreateFileModal}
             loading={uploadFilePending}
