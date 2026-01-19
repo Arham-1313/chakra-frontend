@@ -31,7 +31,6 @@ import { getPageInfo } from '../../redux/actions/Common'
 import Component404 from '../../src/components/common/Component404'
 import LoadingComponent from '../../src/components/common/Loading'
 import PageURL from '../../src/components/Manage/PageURl'
-import PageFooter from '../../src/components/Manage/PageFooter'
 
 export default function Home() {
   const classes = useStyles()
@@ -147,7 +146,6 @@ export default function Home() {
                     {pid && <PageURL pid={pid} />}
                     <ActivityFeed />
                     {pid && <PageSEO pid={pid} />}
-                    {pid && <PageFooter pid={pid} />}
                     {/* <PageAnalytics /> */}
                   </Box>
                 </Grid>
