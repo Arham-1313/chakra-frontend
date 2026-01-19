@@ -167,6 +167,36 @@ export const getMenuAPIUrl = id => {
   return `${BaseGeneratorAPIUrl()}/menu/${id}`
 }
 
+// Footer URLs
+
+export const getAllFootersAPIUrl = () => {
+  return `${BaseGeneratorAPIUrl()}/footer/`
+}
+
+export const getFooterAPIUrl = id => {
+  return `${BaseGeneratorAPIUrl()}/footer/${id}/`
+}
+
+export const createFooterAPIUrl = () => {
+  return `${BaseGeneratorAPIUrl()}/footer/`
+}
+
+export const updateFooterAPIUrl = id => {
+  return `${BaseGeneratorAPIUrl()}/footer/${id}/`
+}
+
+export const deleteFooterAPIUrl = id => {
+  return `${BaseGeneratorAPIUrl()}/footer/${id}/`
+}
+
+export const getFooterByFolderAPIUrl = folderId => {
+  return `${BaseGeneratorAPIUrl()}/footer/by-folder/${folderId}/`
+}
+
+export const getFooterByPageAPIUrl = pageId => {
+  return `${BaseGeneratorAPIUrl()}/footer/by-page/${pageId}/`
+}
+
 // Publish All
 
 export const publishAllPagesUrl = () => {
