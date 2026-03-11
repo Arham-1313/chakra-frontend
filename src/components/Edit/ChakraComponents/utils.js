@@ -188,6 +188,16 @@ export const addNewSection = (componentJson, completeJsonData) => {
   return completeJsonData
 }
 
+const getSaveErrorToastMessage = responseBody => {
+  const msg = responseBody?.msg
+  if (typeof msg === 'string' && msg.toLowerCase().includes('enter a valid url')) {
+    return 'Invalid links in table. Please check all links.'
+  }
+  return typeof msg === 'string' && msg.trim() !== ''
+    ? msg
+    : 'Error setting page'
+}
+
 export const save = (
   dispatch,
   pageId,
@@ -200,13 +210,13 @@ export const save = (
     setPageJson(
       pageId,
       setComponentJSON(activeComponentId, data, pageJson),
-      status => {
+      (status, responseBody) => {
         switch (status) {
           case SUCCESS:
             generateToast('success', 'Saved Successfully', 1000)
             break
           default:
-            generateToast('error', 'Error setting page', 1000)
+            generateToast('error', getSaveErrorToastMessage(responseBody), 2000)
             break
         }
       }
@@ -226,13 +236,13 @@ export const saveAndAdd = (
   const newDesc = data
   newJson = addSiblingComponentJSON(activeComponentId, newDesc, newJson)
   dispatch(
-    setPageJson(pageId, newJson, status => {
+    setPageJson(pageId, newJson, (status, responseBody) => {
       switch (status) {
         case SUCCESS:
           generateToast('success', 'Saved Successfully', 1000)
           break
         default:
-          generateToast('error', 'Error setting page', 1000)
+          generateToast('error', getSaveErrorToastMessage(responseBody), 2000)
           break
       }
     })

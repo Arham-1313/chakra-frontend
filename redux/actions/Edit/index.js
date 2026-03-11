@@ -73,9 +73,13 @@ export const setPageJson = (pageId, pageJson, callback) => {
         type: types.SET_PAGE_JSON,
         pageJson: res.data.json,
       })
-      callback(res.status)
+      callback(res.status, res.data)
     } catch (err) {
-      callback(err)
+      callback(
+        err?.response?.status || 500,
+        err?.response?.data,
+        err
+      )
     }
   }
 }
