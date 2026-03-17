@@ -5,7 +5,6 @@ import TabletAndroidIcon from '@material-ui/icons/TabletAndroid'
 import PhoneAndroidIcon from '@material-ui/icons/PhoneAndroid'
 import React, { useEffect, useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
-import Router from 'next/router'
 import { publishPage } from '../../../redux/actions/Edit'
 import { fetchData } from '../../../redux/actions/Preview/index'
 import Component404 from '../common/Component404'
@@ -22,11 +21,11 @@ const DRAFT_NOT_FOUND = 404
 
 function Iframe (props) {
   const classes = useStyles()
-  useEffect(() => {})
 
   return (
     <div style={{ width: props.size }}>
       <iframe
+        key={props.src}
         style={{ width: props.size }}
         src={props.src}
         className={classes.iframe}
@@ -42,15 +41,12 @@ function PreviewComp (props) {
   const [errorfetching, setErrorFetching] = React.useState(false)
   const [htmlBlobUrl, setHtmlBlobUrl] = React.useState('')
   const previewStore = useSelector(state => state.preview)
-  const pageInfo = useSelector(state => state.common.pageInfo)
   const [publishLoading, setPublishLoading] = React.useState(false)
-  const [publishState, setPublishState] = React.useState(PUBLISH_SUCCESS)
 
   const handlePublish = event => {
     setPublishLoading(true)
     dispatch(
       publishPage(props.pageId, status => {
-        setPublishState(status)
         setPublishLoading(false)
         showToast(status)
       })
@@ -75,6 +71,9 @@ function PreviewComp (props) {
 
   useEffect(() => {
     if (props.pageId !== null) {
+      setErrorFetching(false)
+      setHtmlBlobUrl('')
+
       dispatch(
         fetchData(props.pageId, status => {
           if (status !== 200) {
@@ -95,19 +94,20 @@ function PreviewComp (props) {
     }
   }, [props.pageId, dispatch])
 
-  const getGeneratedPageURL = (code, type) => {
-    const blob = new Blob([code], { type })
+  useEffect(() => {
+    if (previewStore.loading || !previewStore.data) {
+      setHtmlBlobUrl('')
+      return undefined
+    }
+
+    const blob = new Blob([`${previewStore.data}`], { type: 'text/html' })
     const url = URL.createObjectURL(blob)
     setHtmlBlobUrl(url)
-  }
 
-  useEffect(() => {
-    if (previewStore.loading === false) {
-      getGeneratedPageURL(`${previewStore.data}`, 'text/html')
+    return () => {
+      URL.revokeObjectURL(url)
     }
-  }, [previewStore.loading])
-
-  useEffect(() => {}, [htmlBlobUrl])
+  }, [previewStore.data, previewStore.loading])
 
   const previewStyles = useStyles()
 
@@ -166,7 +166,8 @@ function PreviewComp (props) {
             </StyledButtonGroup>
           </Box>
           <Box className={previewStyles.htmlParser}>
-            {previewStore.loading === false && (
+
+            {previewStore.loading === false && htmlBlobUrl !== '' && (
               <Box sx={{ width: '100%' }} className={previewStyles.htmlbox}>
                 <Iframe size={size} src={htmlBlobUrl} />
               </Box>
