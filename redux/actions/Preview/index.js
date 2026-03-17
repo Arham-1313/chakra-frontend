@@ -17,7 +17,8 @@ export const fetchData = (pageId, callback) => {
       callback(res.status)
     } catch (err) {
       dispatch({ type: FETCH_DATA_FAILURE })
-      callback(err)
+      const status = err?.response?.status ?? 500
+      callback(status)
     }
   }
 }

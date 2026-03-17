@@ -6,7 +6,7 @@ import {
 
 const initialState = {
   loading: true,
-  data: []
+  data: ''
 }
 
 const previewReducer = (state = initialState, action) => {
@@ -14,7 +14,7 @@ const previewReducer = (state = initialState, action) => {
     case FETCH_DATA_REQUEST:
       return {
         loading: true,
-        data: []
+        data: ''
       }
     case FETCH_DATA_SUCCESS:
       return {
@@ -24,7 +24,7 @@ const previewReducer = (state = initialState, action) => {
     case FETCH_DATA_FAILURE:
       return {
         loading: false,
-        data: []
+        data: ''
       }
     default:
       return state

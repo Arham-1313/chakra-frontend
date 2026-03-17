@@ -95,12 +95,14 @@ function PreviewComp (props) {
   }, [props.pageId, dispatch])
 
   useEffect(() => {
-    if (previewStore.loading || !previewStore.data) {
+    const data = previewStore.data
+
+    if (previewStore.loading || typeof data !== 'string' || data.trim() === '') {
       setHtmlBlobUrl('')
       return undefined
     }
 
-    const blob = new Blob([`${previewStore.data}`], { type: 'text/html' })
+    const blob = new Blob([data], { type: 'text/html' })
     const url = URL.createObjectURL(blob)
     setHtmlBlobUrl(url)
 
