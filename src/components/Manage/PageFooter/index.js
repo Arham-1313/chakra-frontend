@@ -8,6 +8,19 @@ import { StyledButton } from '../../../../styles/button.module.css'
 import { useToast } from '../../../hooks/toastProvider'
 import { createFooter, updateFooter, deleteFooter } from '../../../../redux/actions/Footer'
 
+const PHONE_REGEX = /^[+\d(][\d\s\-().]{6,19}$/
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+const validatePhone = (value) => {
+  if (!value) return null
+  return PHONE_REGEX.test(value) ? null : 'Enter a valid phone number'
+}
+
+const validateEmail = (value) => {
+  if (!value) return null
+  return EMAIL_REGEX.test(value) ? null : 'Enter a valid email address'
+}
+
 const PageFooter = ({ pid }) => {
   const classes = useStyles()
   const { generateToast } = useToast()
@@ -20,9 +33,24 @@ const PageFooter = ({ pid }) => {
     contact_phone: '',
     contact_email: ''
   })
+  const [fieldErrors, setFieldErrors] = useState({
+    contact_phone: null,
+    contact_email: null
+  })
+  const [touched, setTouched] = useState({
+    contact_phone: false,
+    contact_email: false
+  })
+  const [dirty, setDirty] = useState({
+    contact_phone: false,
+    contact_email: false
+  })
   const [existingFooterId, setExistingFooterId] = useState(null)
   const [folderId, setFolderId] = useState(null)
   const [loading, setLoading] = useState(false)
+
+  const hasErrors = (dirty.contact_phone && fieldErrors.contact_phone !== null) ||
+    (dirty.contact_email && fieldErrors.contact_email !== null)
 
   // Update folderId when pageInfo changes
   useEffect(() => {
@@ -91,7 +119,7 @@ const PageFooter = ({ pid }) => {
   const handleToggleChange = (e) => {
     const checked = e.target.checked
     setUseCustomFooter(checked)
-    
+
     if (!checked) {
       // If switching to default, delete the footer if it exists
       if (existingFooterId && folderId) {
@@ -103,12 +131,30 @@ const PageFooter = ({ pid }) => {
         contact_phone: '',
         contact_email: ''
       })
+      setFieldErrors({ contact_phone: null, contact_email: null })
+      setTouched({ contact_phone: false, contact_email: false })
+      setDirty({ contact_phone: false, contact_email: false })
     }
   }
 
   const handleChange = (name) => (e) => {
     const value = e.target.value
     setFooterData(prev => ({ ...prev, [name]: value }))
+    setDirty(prev => ({ ...prev, [name]: true }))
+    if (name === 'contact_phone') {
+      setFieldErrors(prev => ({ ...prev, contact_phone: validatePhone(value) }))
+    } else if (name === 'contact_email') {
+      setFieldErrors(prev => ({ ...prev, contact_email: validateEmail(value) }))
+    }
+  }
+
+  const handleBlur = (name) => () => {
+    setTouched(prev => ({ ...prev, [name]: true }))
+    if (name === 'contact_phone') {
+      setFieldErrors(prev => ({ ...prev, contact_phone: validatePhone(footerData.contact_phone) }))
+    } else if (name === 'contact_email') {
+      setFieldErrors(prev => ({ ...prev, contact_email: validateEmail(footerData.contact_email) }))
+    }
   }
 
   const handleDeleteFooter = () => {
@@ -144,6 +190,15 @@ const PageFooter = ({ pid }) => {
       generateToast('warning', 'Enable custom footer to save details')
       return
     }
+
+    const phoneError = dirty.contact_phone ? validatePhone(footerData.contact_phone) : null
+    const emailError = dirty.contact_email ? validateEmail(footerData.contact_email) : null
+    setFieldErrors({ contact_phone: phoneError, contact_email: emailError })
+    setTouched(prev => ({
+      contact_phone: prev.contact_phone || dirty.contact_phone,
+      contact_email: prev.contact_email || dirty.contact_email
+    }))
+    if (phoneError || emailError) return
 
     setLoading(true)
     const payload = {
@@ -242,8 +297,11 @@ const PageFooter = ({ pid }) => {
                 size='small'
                 className={classes.inputField}
                 onChange={handleChange('contact_phone')}
+                onBlur={handleBlur('contact_phone')}
                 value={footerData.contact_phone}
                 placeholder='e.g., +91-1332-285311'
+                error={touched.contact_phone && Boolean(fieldErrors.contact_phone)}
+                helperText={touched.contact_phone && fieldErrors.contact_phone}
               />
             </Box>
             <Box className={classes.inputFieldContainer}>
@@ -258,8 +316,11 @@ const PageFooter = ({ pid }) => {
                 type='email'
                 className={classes.inputField}
                 onChange={handleChange('contact_email')}
+                onBlur={handleBlur('contact_email')}
                 value={footerData.contact_email}
                 placeholder='e.g., office@dept.iitr.ac.in'
+                error={touched.contact_email && Boolean(fieldErrors.contact_email)}
+                helperText={touched.contact_email && fieldErrors.contact_email}
               />
             </Box>
           </>
@@ -270,7 +331,7 @@ const PageFooter = ({ pid }) => {
             <StyledButton
               variant='contained'
               onClick={handleSubmit}
-              disabled={loading}
+              disabled={loading || hasErrors}
             >
               {loading ? 'Saving...' : 'Update Footer'}
             </StyledButton>
