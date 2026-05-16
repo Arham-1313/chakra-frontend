@@ -8,6 +8,19 @@ import { StyledButton } from '../../../../styles/button.module.css'
 import { useToast } from '../../../hooks/toastProvider'
 import { createFooter, updateFooter, deleteFooter } from '../../../../redux/actions/Footer'
 
+const PHONE_REGEX = /^[+\d][\d\s\-().]{6,19}$/
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+const validatePhone = (value) => {
+  if (!value) return null
+  return PHONE_REGEX.test(value) ? null : 'Enter a valid phone number'
+}
+
+const validateEmail = (value) => {
+  if (!value) return null
+  return EMAIL_REGEX.test(value) ? null : 'Enter a valid email address'
+}
+
 const PageFooter = ({ pid }) => {
   const classes = useStyles()
   const { generateToast } = useToast()
@@ -20,26 +33,32 @@ const PageFooter = ({ pid }) => {
     contact_phone: '',
     contact_email: ''
   })
+  const [fieldErrors, setFieldErrors] = useState({
+    contact_phone: null,
+    contact_email: null
+  })
+  const [touched, setTouched] = useState({
+    contact_phone: false,
+    contact_email: false
+  })
   const [existingFooterId, setExistingFooterId] = useState(null)
   const [folderId, setFolderId] = useState(null)
   const [loading, setLoading] = useState(false)
 
-  // Update folderId when pageInfo changes
+  const hasErrors = fieldErrors.contact_phone !== null || fieldErrors.contact_email !== null
+
   useEffect(() => {
     if (pageInfo && pageInfo.folder !== undefined && pageInfo.folder !== null) {
       setFolderId(pageInfo.folder)
     }
   }, [pageInfo])
 
-  // Fetch footer config for the page
   useEffect(() => {
     if (!pid) return
 
-    // Fetch footer config by page
     apiClient.get(getFooterByPageAPIUrl(pid))
       .then(res => {
         if (res.data && res.data.is_custom) {
-          // Custom footer exists
           setUseCustomFooter(true)
           setFooterData({
             contact_name: res.data.contact_name || '',
@@ -47,7 +66,6 @@ const PageFooter = ({ pid }) => {
             contact_email: res.data.contact_email || ''
           })
         } else {
-          // Default footer
           setUseCustomFooter(false)
           setFooterData({
             contact_name: '',
@@ -56,13 +74,11 @@ const PageFooter = ({ pid }) => {
           })
         }
       })
-      .catch(err => {
-        // If footer doesn't exist, use default
+      .catch(() => {
         setUseCustomFooter(false)
       })
   }, [pid])
 
-  // Fetch existing footer ID when folderId is available
   useEffect(() => {
     if (folderId && useCustomFooter) {
       fetchExistingFooterId(folderId)
@@ -74,16 +90,11 @@ const PageFooter = ({ pid }) => {
       const res = await apiClient.get(getAllFootersAPIUrl())
       if (res.data && res.data.length > 0) {
         const footerForFolder = res.data.find(f => f.folder === folderId)
-        if (footerForFolder) {
-          setExistingFooterId(footerForFolder.id)
-        } else {
-          setExistingFooterId(null)
-        }
+        setExistingFooterId(footerForFolder ? footerForFolder.id : null)
       } else {
         setExistingFooterId(null)
       }
-    } catch (err) {
-      // Footer doesn't exist for this folder yet
+    } catch {
       setExistingFooterId(null)
     }
   }
@@ -91,24 +102,36 @@ const PageFooter = ({ pid }) => {
   const handleToggleChange = (e) => {
     const checked = e.target.checked
     setUseCustomFooter(checked)
-    
+
     if (!checked) {
-      // If switching to default, delete the footer if it exists
       if (existingFooterId && folderId) {
         handleDeleteFooter()
       }
-      // Reset form
-      setFooterData({
-        contact_name: '',
-        contact_phone: '',
-        contact_email: ''
-      })
+      setFooterData({ contact_name: '', contact_phone: '', contact_email: '' })
+      setFieldErrors({ contact_phone: null, contact_email: null })
+      setTouched({ contact_phone: false, contact_email: false })
     }
   }
 
   const handleChange = (name) => (e) => {
     const value = e.target.value
     setFooterData(prev => ({ ...prev, [name]: value }))
+
+    if (name === 'contact_phone') {
+      setFieldErrors(prev => ({ ...prev, contact_phone: validatePhone(value) }))
+    } else if (name === 'contact_email') {
+      setFieldErrors(prev => ({ ...prev, contact_email: validateEmail(value) }))
+    }
+  }
+
+  const handleBlur = (name) => () => {
+    setTouched(prev => ({ ...prev, [name]: true }))
+
+    if (name === 'contact_phone') {
+      setFieldErrors(prev => ({ ...prev, contact_phone: validatePhone(footerData.contact_phone) }))
+    } else if (name === 'contact_email') {
+      setFieldErrors(prev => ({ ...prev, contact_email: validateEmail(footerData.contact_email) }))
+    }
   }
 
   const handleDeleteFooter = () => {
@@ -122,11 +145,7 @@ const PageFooter = ({ pid }) => {
           generateToast('success', 'Footer reset to default successfully')
           setExistingFooterId(null)
           setUseCustomFooter(false)
-          setFooterData({
-            contact_name: '',
-            contact_phone: '',
-            contact_email: ''
-          })
+          setFooterData({ contact_name: '', contact_phone: '', contact_email: '' })
         } else {
           generateToast('error', 'Failed to reset footer')
         }
@@ -145,6 +164,14 @@ const PageFooter = ({ pid }) => {
       return
     }
 
+    // Run all validations and mark fields touched before submit
+    const phoneError = validatePhone(footerData.contact_phone)
+    const emailError = validateEmail(footerData.contact_email)
+    setFieldErrors({ contact_phone: phoneError, contact_email: emailError })
+    setTouched({ contact_phone: true, contact_email: true })
+
+    if (phoneError || emailError) return
+
     setLoading(true)
     const payload = {
       folder: folderId,
@@ -154,7 +181,6 @@ const PageFooter = ({ pid }) => {
     }
 
     if (existingFooterId) {
-      // Update existing footer
       dispatch(
         updateFooter(existingFooterId, payload, status => {
           setLoading(false)
@@ -166,16 +192,12 @@ const PageFooter = ({ pid }) => {
         })
       )
     } else {
-      // Create new footer
       dispatch(
         createFooter(payload, status => {
           setLoading(false)
           if (status === 201 || status === 200) {
             generateToast('success', 'Footer created successfully')
-            // Fetch the created footer ID
-            if (folderId) {
-              fetchExistingFooterId(folderId)
-            }
+            if (folderId) fetchExistingFooterId(folderId)
           } else {
             generateToast('error', 'Failed to create footer')
           }
@@ -242,8 +264,11 @@ const PageFooter = ({ pid }) => {
                 size='small'
                 className={classes.inputField}
                 onChange={handleChange('contact_phone')}
+                onBlur={handleBlur('contact_phone')}
                 value={footerData.contact_phone}
                 placeholder='e.g., +91-1332-285311'
+                error={touched.contact_phone && Boolean(fieldErrors.contact_phone)}
+                helperText={touched.contact_phone && fieldErrors.contact_phone}
               />
             </Box>
             <Box className={classes.inputFieldContainer}>
@@ -255,11 +280,13 @@ const PageFooter = ({ pid }) => {
                 id='contact-email'
                 variant='outlined'
                 size='small'
-                type='email'
                 className={classes.inputField}
                 onChange={handleChange('contact_email')}
+                onBlur={handleBlur('contact_email')}
                 value={footerData.contact_email}
                 placeholder='e.g., office@dept.iitr.ac.in'
+                error={touched.contact_email && Boolean(fieldErrors.contact_email)}
+                helperText={touched.contact_email && fieldErrors.contact_email}
               />
             </Box>
           </>
@@ -270,7 +297,7 @@ const PageFooter = ({ pid }) => {
             <StyledButton
               variant='contained'
               onClick={handleSubmit}
-              disabled={loading}
+              disabled={loading || hasErrors}
             >
               {loading ? 'Saving...' : 'Update Footer'}
             </StyledButton>
