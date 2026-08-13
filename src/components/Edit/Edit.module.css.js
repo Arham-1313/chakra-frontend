@@ -3,8 +3,6 @@ import { colors } from '../../../styles/colors.module.css'
 
 const useStyles = makeStyles({
   editGrid: {
-    // marginTop: '4%',
-    // paddingTop: '2%',
     paddingLeft: '2%',
     paddingRight: '2%',
     height: '93%'

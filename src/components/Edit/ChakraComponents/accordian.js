@@ -115,11 +115,8 @@ export function ImageAccordionEditForm (props) {
   )
 }
 
-// Accordian Item Form -- This Item Component is common for both Normal as well as Image Accordian
-// But while Normal accordian has Heading as a child, image one has image of course.
-// For editing convenience, tpyography title etc are added in the parent itself. So to check if Item form
-// to be rendered is Normal or Image, we check its children and then render it.
-// Quite a hacky way and I am ashamed to do it :p -- Rishi
+// Item form shared by normal and image accordians. Normal ones have a Heading child,
+// image ones an Image child, so the children decide which fields render.
 
 export function AccordionItemEditForm (props) {
   const [data, setData] = React.useState(props.data)

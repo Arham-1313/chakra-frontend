@@ -59,10 +59,6 @@ const useStyles = makeStyles({
     overflowY: 'hidden',
     scrollbarWidth: 'none',
     msOverflowStyle: 'none',
-    // '&::-webkit-scrollbar': {
-    //   width: '0!important',
-    //   color: 'transparent'
-    // },
     alignItems: 'center',
     justifyContent: 'center'
   },
