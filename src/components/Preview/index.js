@@ -130,7 +130,7 @@ function PreviewComp (props) {
     case false:
       return (
         <Box className={previewStyles.view}>
-          <Header pageId={props.pageId} />
+          <Header />
           <Box className={previewStyles.editBlock}>
             <Box className={previewStyles.displayMode}>
               <LaptopIcon
