@@ -28,9 +28,7 @@ export const getComponentJson = (pageJson, componentId) => {
   return componentSearchLinear(pageJson.children, componentId)
 }
 
-// This is a binary search for the given ID inside the json we have.
-// Since IDs are assigned in an increasing order, a binary search works
-// effectively here.
+// Binary search for the given ID, relying on IDs being assigned in increasing order.
 
 export const searchComponent = (
   childrenArray,

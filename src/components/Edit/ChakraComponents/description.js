@@ -56,8 +56,7 @@ export function DescriptionEditForm(props) {
   }
 
   const renderPreview = (text) => {
-    //renders HTML preview of editor
-    //if page is hindi returns corresponding english description else returns rendered text
+    // Renders the editor's HTML preview, falling back to the English description on Hindi pages.
     if (isPageHindi()) {
       const descObj = findObjectByID(engPageJson)
       if (descObj !== null) {

@@ -15,26 +15,11 @@ const Header = props => {
   const dispatch = useDispatch()
   const pageInfo = useSelector(state => state.common.pageInfo)
 
-  const callback = res => {
-    if (res !== 200) {
-      console.log(res)
-    }
-  }
   React.useEffect(() => {
     if (props.pageId !== null) {
       dispatch(getPageInfo(props.pageId))
     }
   }, [props.pageId])
-  // React.useEffect(() => {
-  //   const { pageId } = props
-  //   console.log("In USE EFFECT")
-  //   if (typeof pageId !== 'undefined' && pageInfo === {}) {
-  //     console.log("Calling")
-  //     dispatch(getPageInfo(pageId, callback))
-  //   } else {
-  //     console.log("No req")
-  //   }
-  // }, [])
 
   const renderParents = () => {
     let parents = []

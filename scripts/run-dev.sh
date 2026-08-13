@@ -26,9 +26,7 @@ while getopts ":d:p:" opt; do
 done
 shift $((OPTIND -1))
 
-# Start the Next server on the specified port
-#
-# Syntax: start_next_server <proxy> <port>
+# Start the Next server: start_next_server <proxy> <port>
 start_next_server() {
 
     PROXY=$1

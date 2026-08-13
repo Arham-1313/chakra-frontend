@@ -1,0 +1,64 @@
+name: Frontend quality
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  comments:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Check comment style
+        run: git ls-files '*.js' '*.jsx' '*.sh' '*.yml' | xargs python3 .github/scripts/comment_lint.py
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - name: ESLint
+        run: yarn lint | tee lint.log
+      - name: Warning count
+        run: |
+          echo "ESLint warnings: $(grep -c 'Warning:' lint.log)"
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - run: yarn build
+
+  duplication:
+    name: duplication
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      # Ratchet: the threshold sits just above today's level, so duplication
+      # cannot grow. Lower it as clones are removed.
+      - name: Copy-paste detection
+        run: >
+          npx --yes jscpd@4 .
+          --pattern "**/*.{js,jsx}"
+          --ignore "**/node_modules/**,**/.next/**,**/public/**"
+          --min-lines 10 --min-tokens 70
+          --threshold 7.5
+          --reporters console

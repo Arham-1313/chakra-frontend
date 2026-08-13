@@ -2,6 +2,10 @@ const proxy = process.env.PROXY
 
 module.exports = {
   reactStrictMode: false,
+  // Next only lints pages, components and lib by default, which misses redux, styles and layouts.
+  eslint: {
+    dirs: ['pages', 'src', 'redux', 'styles', 'layouts', 'urls.js']
+  },
   webpack: (config, options) => {
     config.module.rules.push({
       test: /\.svg$/,

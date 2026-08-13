@@ -1149,16 +1149,7 @@ export const components = {
         dummy_json: {
           label: 'BasicList',
           innerText: '',
-          children: [
-            // {
-            //   label: 'ListItem',
-            //   innerText: '',
-            //   children: [
-            //     { label: 'Typography', innerText: '', type: 'sub-heading' },
-            //     { label: 'Typography', innerText: '', type: 'intro-text' }
-            //   ]
-            // }
-          ]
+          children: []
         },
         active: ['ListItem', 'EventItem']
       },
