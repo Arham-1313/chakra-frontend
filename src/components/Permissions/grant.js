@@ -12,7 +12,7 @@ import {
   TextField,
   Snackbar
 } from '@material-ui/core'
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import useStyles from './index.module.css'
 import SearchIcon from '../../../public/assets/icons/search.svg'
 import GrantRoleIcon from '../../../public/assets/icons/grantRole.svg'
@@ -56,7 +56,6 @@ export default function GrantPermissionForm () {
   const [searchedOption, setSearchedOption] = useState([])
   const [disabled, setDisabled] = useState(false)
   const [grantStatus, setGrantStatus] = useState(GRANT_SUCCESS)
-  const GRANT_SUCCESS = 201
 
   const dispatch = useDispatch()
   React.useEffect(() => {
