@@ -159,8 +159,6 @@ export function AccordionItemEditForm (props) {
     }
   }, [])
 
-  React.useEffect(() => {}, [isImageItem])
-
   React.useEffect(() => {
     setData({
       ...props.data

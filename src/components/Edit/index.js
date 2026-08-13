@@ -13,7 +13,6 @@ export default function Edit (props) {
   const dispatch = useDispatch()
   const pageJson = useSelector(state => state.edit.pageJson)
   const pageInfo = useSelector(state => state.common.pageInfo)
-  useEffect(() => {}, [pageJson])
 
   const callback = res => {
     if (res.status !== 200) {

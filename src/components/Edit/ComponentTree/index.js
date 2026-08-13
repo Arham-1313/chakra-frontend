@@ -308,7 +308,6 @@ export default function ComponentTree(props) {
     })
     return [nodes, exp]
   }
-  useEffect(() => {}, [data])
 
   useEffect(() => {
     if (

@@ -71,7 +71,6 @@ export function TabEditForm (props) {
   const editStore = useSelector(state => state.edit)
   const [data, setData] = React.useState({})
   const dispatch = useDispatch()
-  React.useEffect(() => {}, [props])
 
   const onChange = e => {
     setData({

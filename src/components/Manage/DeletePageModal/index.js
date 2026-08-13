@@ -35,7 +35,6 @@ export default function DeletePageModal (props) {
     }
   }
 
-  React.useEffect(() => {}, [disabled])
   const handleDelete = () => {
     dispatch(
       deletePage(props.pageId, status => {

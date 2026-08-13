@@ -8,7 +8,7 @@ import {
   Grid,
   Divider
 } from '@material-ui/core'
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import useStyles from './index.module.css'
 import GrantRoleIcon from '../../../public/assets/icons/grantRole.svg'
 import PageNodeIcon from '../../../public/assets/icons/pageNode.svg'
@@ -178,7 +178,6 @@ export default function ManagePermissionForm () {
       })
     )
   }, [])
-  React.useEffect(() => {}, [permissionData])
 
   const handleReset = event => {
     setSelectedPage('')
