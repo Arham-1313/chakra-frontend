@@ -433,6 +433,11 @@ export const branchChoices = [
     label: 'M.Tech. Nanotechnology'
   },
   {
+    value: 'M.Tech. Nanoscience & Nanotechnology',
+    key: 'M.Tech. Nanoscience & Nanotechnology',
+    label: 'M.Tech. Nanoscience & Nanotechnology'
+  },
+  {
     value: 'M.Tech. Disaster Mitigation and Management',
     key: 'M.Tech. Disaster Mitigation and Management',
     label: 'M.Tech. Disaster Mitigation and Management'
