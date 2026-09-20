@@ -13,13 +13,11 @@ import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { SaveButtonGroup } from '../saveButtonGroup'
 
-const yearChoices = [
-  { value: '1', key: '1', label: '1' },
-  { value: '2', key: '2', label: '2' },
-  { value: '3', key: '3', label: '3' },
-  { value: '4', key: '4', label: '4' },
-  { value: '5', key: '5', label: '5' }
-]
+// Ph.D. scholars run well past the five years a UG or PG programme takes
+const yearChoices = Array.from({ length: 10 }, (_, index) => {
+  const year = String(index + 1)
+  return { value: year, key: year, label: year }
+})
 
 export function StudentListEditForm (props) {
   const classes = useStyles()
