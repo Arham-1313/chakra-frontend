@@ -55,7 +55,7 @@ export default function PageEditForm() {
     <BasicLayout>
       {pageId && pageId !== undefined && !errorFetching ? (
         <>
-          <Header pageId={pageId} />
+          <Header />
           <Edit pageId={pageId} />
         </>
       ) : (

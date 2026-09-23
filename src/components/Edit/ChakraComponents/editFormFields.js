@@ -154,7 +154,6 @@ export function ImageEditField(props) {
     getImages(props.pageId, setImagesList)
   }, [props.pageId])
 
-  React.useEffect(() => {}, [props])
   if (imagesList.length === 0) return <></>
   return (
     <DropdownWithCaptionField

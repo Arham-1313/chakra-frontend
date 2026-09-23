@@ -13,6 +13,7 @@ import Editor, { Plugins } from 'react-markdown-editor-lite'
 import LineBreak from '../../../utils/plugins/linebreak'
 Editor.use(LineBreak)
 
+const mdParser = new MarkdownIt()
 const plugins = ['font-bold', 'font-italic', 'link', 'line-break']
 
 export function DescriptionEditForm(props) {
@@ -22,7 +23,6 @@ export function DescriptionEditForm(props) {
   const engPageJson = useSelector(state => state.edit.engPageJson)
   const pageInfo = useSelector(state => state.common.pageInfo)
   const dispatch = useDispatch()
-  const mdParser = new MarkdownIt()
 
   const onChange = ({ html, text }) => {
     setData({

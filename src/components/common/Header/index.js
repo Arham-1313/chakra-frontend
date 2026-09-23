@@ -5,21 +5,13 @@ import InsertLinkIcon from '@material-ui/icons/InsertLink'
 import { Box, Typography } from '@material-ui/core'
 import useStyles from './Header.module.css'
 import { useRouter } from 'next/router'
-import { getPageInfo } from '../../../../redux/actions/Common'
-import { useDispatch, useSelector } from 'react-redux'
+import { useSelector } from 'react-redux'
 import Link from 'next/link'
 
-const Header = props => {
+const Header = () => {
   const previewStyles = useStyles()
   const router = useRouter()
-  const dispatch = useDispatch()
   const pageInfo = useSelector(state => state.common.pageInfo)
-
-  React.useEffect(() => {
-    if (props.pageId !== null) {
-      dispatch(getPageInfo(props.pageId))
-    }
-  }, [props.pageId])
 
   const renderParents = () => {
     let parents = []

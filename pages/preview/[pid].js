@@ -36,7 +36,6 @@ export default function Preview (props) {
     }
   }, [router])
 
-  useEffect(() => {}, [pageId])
   return loginStore.loggedIn === true ? (
     <div style={{ position: 'relative', height: '100vh', width: '100vw' }}>
       <BasicLayout>

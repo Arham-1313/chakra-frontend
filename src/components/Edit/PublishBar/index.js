@@ -122,8 +122,6 @@ export default function PublishBar(props) {
     )
   }
 
-  React.useEffect(() => { }, [showToast])
-
   return (
     <Box className={classes.bar}>
       <Box className={classes.saveAndExitBox}>

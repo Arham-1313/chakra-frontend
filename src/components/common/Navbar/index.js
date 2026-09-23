@@ -36,8 +36,6 @@ function Navbar() {
   const router = useRouter()
   const loginStore = useSelector(state => state.login)
 
-  React.useEffect(() => {}, [loginStore])
-
   const dispatch = useDispatch()
   const handleClick = event => {
     setAnchorEl(event.currentTarget)

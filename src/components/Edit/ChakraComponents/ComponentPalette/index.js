@@ -221,7 +221,6 @@ export default function ComponentPalette (props) {
       setActiveButtons(active)
     }
   }, [props])
-  React.useEffect(() => {}, [activeButtons])
 
   const onClick = (e, entry) => {
     if (entry[1].types) {
