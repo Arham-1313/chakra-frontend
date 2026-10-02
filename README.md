@@ -36,6 +36,10 @@ You can start editing the page by modifying `pages/index.jsx`. The page auto-upd
 
 The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
 
+## Saving on the edit page
+
+Every save on the edit page (Save Item, Save and add, tree drag and delete, Add Section) goes through `setPageJson` in `redux/actions/Edit`, which tracks in-flight saves as `editSave.pending`. The counter lives outside `state.edit` because the edit forms reset their fields whenever `state.edit` changes. While a save is in flight the page is covered by `src/components/common/Loader`, so nothing else can be clicked. If the page has a `Table` linked to a Google Sheet, the loader says it is loading table links, because the backend fetches each linked sheet before it answers.
+
 ## Code Formatting
 
 If using vscode

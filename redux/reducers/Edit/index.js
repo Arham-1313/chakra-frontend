@@ -56,3 +56,15 @@ export const editReducer = (state = initialState, action) => {
       return state
   }
 }
+
+// Kept outside editReducer: edit forms reset their fields whenever state.edit changes.
+export const editSaveReducer = (state = { pending: 0 }, action) => {
+  switch (action.type) {
+    case types.SAVE_PAGE_JSON_STARTED:
+      return { pending: state.pending + 1 }
+    case types.SAVE_PAGE_JSON_FINISHED:
+      return { pending: Math.max(state.pending - 1, 0) }
+    default:
+      return state
+  }
+}

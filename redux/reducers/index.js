@@ -1,6 +1,6 @@
 import { combineReducers } from 'redux'
 import LoginReducer from './Login'
-import { editReducer } from './Edit'
+import { editReducer, editSaveReducer } from './Edit'
 import homeReducer from './Home'
 import previewReducer from './Preview'
 import ManageReducer from './Manage'
@@ -15,6 +15,7 @@ import footerReducer from './Footer'
 const reducers = {
   login: LoginReducer,
   edit: editReducer,
+  editSave: editSaveReducer,
   home: homeReducer,
   preview: previewReducer,
   manage: ManageReducer,

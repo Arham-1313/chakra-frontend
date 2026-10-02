@@ -7,12 +7,18 @@ import useStyles from './Edit.module.css'
 import { useSelector, useDispatch } from 'react-redux'
 import { useEffect } from 'react'
 import { Box } from '@material-ui/core'
+import Loader from '../common/Loader'
+
+const hasLinkedSheet = component =>
+  (component?.label === 'Table' && Boolean(component.src)) ||
+  (component?.children || []).some(hasLinkedSheet)
 
 export default function Edit (props) {
   const classes = useStyles()
   const dispatch = useDispatch()
   const pageJson = useSelector(state => state.edit.pageJson)
   const pageInfo = useSelector(state => state.common.pageInfo)
+  const isSaving = useSelector(state => state.editSave.pending > 0)
 
   const callback = res => {
     if (res.status !== 200) {
@@ -53,6 +59,14 @@ export default function Edit (props) {
           </Box>
         </Box>
       </Grid>
+      <Loader
+        open={isSaving}
+        message={
+          hasLinkedSheet(pageJson)
+            ? 'Saving… Loading table links, this may take a moment.'
+            : 'Saving…'
+        }
+      />
     </Grid>
   )
 }

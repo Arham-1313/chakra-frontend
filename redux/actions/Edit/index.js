@@ -65,6 +65,7 @@ export const setActiveComponentId = componentId => {
 // setPageJson - Action to send updated JSON of a page
 export const setPageJson = (pageId, pageJson, callback) => {
   return async dispatch => {
+    dispatch({ type: types.SAVE_PAGE_JSON_STARTED })
     try {
       const res = await apiClient.put(getPageJsonAPIUrl(pageId), {
         page_data: pageJson
@@ -80,6 +81,8 @@ export const setPageJson = (pageId, pageJson, callback) => {
         err?.response?.data,
         err
       )
+    } finally {
+      dispatch({ type: types.SAVE_PAGE_JSON_FINISHED })
     }
   }
 }
