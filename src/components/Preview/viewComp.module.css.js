@@ -4,8 +4,9 @@ import { colors } from '../../../styles/colors.module.css'
 const useStyles = makeStyles({
   view: {
     background: colors.screensBgColor,
-    height: 'auto',
-    minHeight: '100%'
+    display: 'flex',
+    flexDirection: 'column',
+    height: '100%'
   },
   editBlock: {
     display: 'flex',
@@ -43,6 +44,8 @@ const useStyles = makeStyles({
     color: colors.ns8
   },
   htmlParser: {
+    flex: 1,
+    minHeight: 0,
     display: 'flex',
     position: 'relative',
     marginLeft: '3.313rem',
@@ -56,17 +59,18 @@ const useStyles = makeStyles({
   },
   htmlbox: {
     display: 'flex',
+    height: '100%',
     overflowY: 'hidden',
     scrollbarWidth: 'none',
     msOverflowStyle: 'none',
-    alignItems: 'center',
+    alignItems: 'stretch',
     justifyContent: 'center'
   },
   iframe: {
-    height: '700px',
+    display: 'block',
+    height: '100%',
     background: colors.white,
-    border: 0,
-    overflowY: 'hide'
+    border: 0
   }
 })
 
