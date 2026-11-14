@@ -44,6 +44,25 @@ jobs:
       - run: yarn install --frozen-lockfile
       - run: yarn build
 
+  e2e:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('yarn.lock') }}
+      - run: npx playwright install --with-deps chromium
+      - run: yarn build
+      - run: yarn test:e2e
+
   duplication:
     name: duplication
     runs-on: ubuntu-latest

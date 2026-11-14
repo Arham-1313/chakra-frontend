@@ -44,3 +44,7 @@ package-lock.json
 .env
 .env.*
 !*stencil*
+
+# playwright
+/test-results/
+/playwright-report/
