@@ -199,7 +199,7 @@ export default function Home({ pid }) {
     dispatch(setActiveNode(pid ?? null, () => { }))
     if (pid !== undefined) {
       dispatch(fetchNode(pid))
-      setExpandedNodes(readOpenNodes())
+      setExpandedNodes([...new Set([folderNodeId(pid), ...readOpenNodes()])])
     }
   }, [pid, dispatch])
 
