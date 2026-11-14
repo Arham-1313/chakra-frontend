@@ -23,8 +23,6 @@
     "react": "^17.0.2",
     "react-beautiful-dnd": "^13.1.0",
     "react-cookie": "^4.1.1",
-    "react-dnd": "^14.0.5",
-    "react-dnd-html5-backend": "^14.1.0",
     "react-dom": "^17.0.2",
     "react-dropzone": "^11.4.2",
     "react-file-icon": "^1.1.0",
@@ -43,5 +41,9 @@
     "eslint": "7",
     "eslint-config-next": "12.0.4",
     "redux-devtools-extension": "^2.13.9"
+  },
+  "resolutions": {
+    "**/frontend-collective-react-dnd-scrollzone/react": "^17.0.2",
+    "**/frontend-collective-react-dnd-scrollzone/react-dom": "^17.0.2"
   }
 }
