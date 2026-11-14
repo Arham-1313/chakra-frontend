@@ -8,44 +8,25 @@ import {
 import { useStyles } from './PublishBar.module.css'
 import { useDispatch } from 'react-redux'
 import {
-  publishPage,
   restorePage,
   getPageJson,
   hindiConvert
 } from '../../../../redux/actions/Edit'
 import { useToast } from '../../../hooks/toastProvider'
+import { usePublishPage } from '../../../hooks/usePublishPage'
 import Link from 'next/link'
 import ConfirmModal from '../../Filemanager/ConfirmModal'
 
-const PUBLISH_SUCCESS = 200
 const RESTORE_SUCCESS = 200
 const HINDI_SUCCESS = 200
-const DRAFT_NOT_FOUND = 404
 
 export default function PublishBar(props) {
   const classes = useStyles()
   const { generateToast } = useToast()
   const dispatch = useDispatch()
 
-  const [publishLoading, setPublishLoading] = React.useState(false)
-  const [publishState, setPublishState] = React.useState(PUBLISH_SUCCESS)
+  const { publish, publishing } = usePublishPage(props.pageId)
   const [isRestore, setIsRestore] = React.useState(false)
-  const showToast = status => {
-    switch (status) {
-      case PUBLISH_SUCCESS:
-        generateToast('success', 'Published Page successfully')
-        break
-      case DRAFT_NOT_FOUND:
-        generateToast(
-          'warning',
-          'Please edit and save something to Publish the page'
-        )
-      default:
-        generateToast('error', 'Publish Page failed')
-        break
-    }
-  }
-
   const showToastRestore = res => {
     switch (res.status) {
       case RESTORE_SUCCESS:
@@ -76,17 +57,6 @@ export default function PublishBar(props) {
         }
         break
     }
-  }
-
-  const handlePublish = event => {
-    setPublishLoading(true)
-    dispatch(
-      publishPage(props.pageId, status => {
-        setPublishState(status)
-        setPublishLoading(false)
-        showToast(status)
-      })
-    )
   }
 
   const handleRestore = event => {
@@ -153,9 +123,9 @@ export default function PublishBar(props) {
             </a>
           </Link>
           <StyledButton
-            disabled={publishLoading}
+            disabled={publishing}
             variant='contained'
-            onClick={handlePublish}
+            onClick={publish}
           >
             Publish
           </StyledButton>

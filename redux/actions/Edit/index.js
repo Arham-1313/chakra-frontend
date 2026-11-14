@@ -50,7 +50,7 @@ export const publishPage = (pageId, callback) => {
       dispatch({ type: types.PUBLISH_PAGE, payload: res.data })
       callback(res.status)
     } catch (err) {
-      callback(err.response.status)
+      callback(err?.response?.status || 500)
     }
   }
 }

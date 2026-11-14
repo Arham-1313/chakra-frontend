@@ -5,7 +5,6 @@ import TabletAndroidIcon from '@material-ui/icons/TabletAndroid'
 import PhoneAndroidIcon from '@material-ui/icons/PhoneAndroid'
 import React, { useEffect, useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
-import { publishPage } from '../../../redux/actions/Edit'
 import { fetchData } from '../../../redux/actions/Preview/index'
 import Component404 from '../common/Component404'
 import { getPageInfo } from '../../../redux/actions/Common'
@@ -14,10 +13,7 @@ import {
   StyledButton,
   StyledButtonGroup
 } from '../../../styles/button.module.css'
-import { useToast } from '../../hooks/toastProvider'
-
-const PUBLISH_SUCCESS = 200
-const DRAFT_NOT_FOUND = 404
+import { usePublishPage } from '../../hooks/usePublishPage'
 
 function Iframe (props) {
   const classes = useStyles()
@@ -36,38 +32,11 @@ function Iframe (props) {
 
 function PreviewComp (props) {
   const dispatch = useDispatch()
-  const { generateToast } = useToast()
 
   const [errorfetching, setErrorFetching] = React.useState(false)
   const [htmlBlobUrl, setHtmlBlobUrl] = React.useState('')
   const previewStore = useSelector(state => state.preview)
-  const [publishLoading, setPublishLoading] = React.useState(false)
-
-  const handlePublish = event => {
-    setPublishLoading(true)
-    dispatch(
-      publishPage(props.pageId, status => {
-        setPublishLoading(false)
-        showToast(status)
-      })
-    )
-  }
-
-  const showToast = status => {
-    switch (status) {
-      case PUBLISH_SUCCESS:
-        generateToast('success', 'Published Page successfully')
-        break
-      case DRAFT_NOT_FOUND:
-        generateToast(
-          'warning',
-          'Please edit and save something to Publish the page'
-        )
-      default:
-        generateToast('error', 'Publish Page failed')
-        break
-    }
-  }
+  const { publish, publishing } = usePublishPage(props.pageId)
 
   useEffect(() => {
     if (props.pageId !== null) {
@@ -159,9 +128,9 @@ function PreviewComp (props) {
                 Back to edit mode
               </StyledButton>
               <StyledButton
-                disabled={publishLoading}
+                disabled={publishing}
                 variant='contained'
-                onClick={handlePublish}
+                onClick={publish}
               >
                 Publish
               </StyledButton>
