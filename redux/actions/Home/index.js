@@ -1,5 +1,5 @@
 import { apiClient } from '../../../src/utils/apiClient'
-import { GET_ROOT_NODES, SET_ACTIVE_NODE, GET_NODE_DATA, UPDATE_ACTIVE_NODE_DATA, RESET_ACTIVE_NODE, CREATE_PAGE } from '../../types'
+import { GET_ROOT_NODES, SET_ACTIVE_NODE, NODE_REQUESTED, NODE_LOADED, NODE_FAILED, CREATE_PAGE } from '../../types'
 import {
   getNodeDataUrl,
   getRootNodesAPIUrl,
@@ -43,26 +43,14 @@ export const setActiveNode = (activeNode, callback) => {
   }
 }
 
-export const setNodeData = (activeNode, callback) => {
+export const fetchNode = id => {
   return async dispatch => {
+    dispatch({ type: NODE_REQUESTED, id })
     try {
-      const res = await apiClient.get(getNodeDataUrl(activeNode))
-      dispatch({ type: GET_NODE_DATA, payload: res.data })
-      callback({status : res.status, data : res.data})
+      const res = await apiClient.get(getNodeDataUrl(id))
+      dispatch({ type: NODE_LOADED, payload: res.data })
     } catch (err) {
-      callback(err)
-    }
-  }
-}
-
-export const addNodeData = (node, callback) => {
-  return async dispatch => {
-    try {
-      const res = await apiClient.get(getNodeDataUrl(node))
-      dispatch({ type: UPDATE_ACTIVE_NODE_DATA, payload: res.data })
-      callback({status : res.status, data : res.data})
-    } catch (err) {
-      callback(err)
+      dispatch({ type: NODE_FAILED, id })
     }
   }
 }
@@ -143,12 +131,5 @@ export const getPublishState = (id, callback) => {
     } catch (err) {
       callback(err.response)
     }
-  }
-}
-
-export const resetActiveNode = (callback) => {
-  return async dispatch => {
-    dispatch({ type: RESET_ACTIVE_NODE })
-    callback(200)
   }
 }

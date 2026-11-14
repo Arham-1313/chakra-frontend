@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { useStyles } from './index.module.css'
-import { useDispatch, useSelector } from 'react-redux'
+import { useDispatch } from 'react-redux'
 import CloseIcon from '@material-ui/icons/Close'
 import {
   Box,
@@ -12,7 +12,7 @@ import {
   Snackbar
 } from '@material-ui/core'
 import DuplicateIcon from '../../../public/assets/icons/duplicate.svg'
-import { setNodeData } from '../../../redux/actions/Home'
+import { fetchNode } from '../../../redux/actions/Home'
 import { StyledButton } from '../../../styles/button.module.css'
 import { duplicatePage } from '../../../redux/actions/Home'
 import { useToast } from '../../hooks/toastProvider'
@@ -24,13 +24,12 @@ export default function DuplicatePageModal (props) {
   const dispatch = useDispatch()
   const [duplicateNodeTitle, setDuplicateNodeTitle] = useState('')
   const [openDialog, setOpenDialog] = useState(false)
-  const homeStore = useSelector(state => state.home)
 
   const handleDuplicate = () => {
     if (duplicateNodeTitle !== '') {
       dispatch(
         duplicatePage(props.page.id, duplicateNodeTitle, res => {
-          dispatch(setNodeData(homeStore.activeNodeId, () => {}))
+          dispatch(fetchNode(props.page.parent_folder_id))
           setCreateState(res.status)
           setCreateMsg(res.data)
           setCreateLoading(false)

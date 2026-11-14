@@ -6,7 +6,6 @@ import { useSelector, useDispatch } from 'react-redux'
 import PromiseAction from '../../redux/actions/Login/promiseAction'
 import Home from '../../src/components/Home'
 import LoadingComponent from '../../src/components/common/Loading'
-import { setActiveNode, setNodeData, resetActiveNode } from '../../redux/actions/Home'
 
 export default function HomePage() {
   const router = useRouter()

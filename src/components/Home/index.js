@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { alpha, withStyles } from '@material-ui/core/styles'
 import TreeView from '@material-ui/lab/TreeView'
 import TreeItem from '@material-ui/lab/TreeItem'
@@ -14,7 +14,8 @@ import AddPageModal from './AddPageModal'
 import ExpandIcon from '../../../public/assets/icons/expand.svg'
 import CollapseIcon from '../../../public/assets/icons/collapse.svg'
 import InsertLinkIcon from '@material-ui/icons/InsertLink'
-import { addNodeData, setNodeData, setActiveNode, resetActiveNode } from '../../../redux/actions/Home'
+import { fetchNode, setActiveNode } from '../../../redux/actions/Home'
+import { NODE_ERROR } from '../../../redux/reducers/Home'
 import {
   StyledTypographyPewterBlue,
   StyledTypographyIndigo,
@@ -165,6 +166,10 @@ const StyledTreeItem = withStyles(theme => ({
   },
 }))(props => <TreeItem {...props} />)
 
+const folderNodeId = id => `f${id}`
+
+const readOpenNodes = () => JSON.parse(localStorage.getItem('openNodes') || '[]')
+
 export default function Home({ pid }) {
   const loginStore = useSelector(state => state.login)
   const [open, setOpen] = React.useState(false);
@@ -172,21 +177,9 @@ export default function Home({ pid }) {
   const [selectedNode, setSelectedNode] = React.useState("");
   const [expandedNodes, setExpandedNodes] = React.useState([]);
 
-
-
   const classes = useStyles()
   const dispatch = useDispatch()
-  const homeStore = useSelector(state => state.home)
-
-  useEffect(() => {
-    if (
-      homeStore.activeNodeId !== null &&
-      homeStore.activeNodeId !== undefined &&
-      homeStore.activeNodeData === null
-    ) {
-      dispatch(setNodeData(homeStore.activeNodeId, status => { }))
-    }
-  }, [dispatch, homeStore])
+  const nodes = useSelector(state => state.home.nodes)
 
   const handleToggle = () => {
     setOpen((prevOpen) => !prevOpen);
@@ -203,36 +196,25 @@ export default function Home({ pid }) {
   const prevOpen = React.useRef(open);
 
   React.useEffect(() => {
+    dispatch(setActiveNode(pid ?? null, () => { }))
     if (pid !== undefined) {
-      dispatch(
-        setActiveNode(pid, status => {
-          if (status === 200) {
-            dispatch(setNodeData(pid, ({ status, data }) => {
-              if (status === 200) {
-                const folders = data.folders
-                for (const key in folders) {
-                  dispatch(addNodeData(folders[key].id, ({ status, data }) => { dispatchCallback(status, data) }))
-                }
-                const dispatchCallback = (status, data) => {
-                  if (status === 200) {
-                    const folders = data.folders
-                    for (const key in folders) {
-                      dispatch(addNodeData(folders[key].id, ({ status, data }) => { dispatchCallback(status, data) }))
-                    }
-                  }
-                }
-                const openNodes = getOpenNodes();
-                setExpandedNodes(openNodes)
-              }
-            }))
-          }
-        })
-      )
-    }
-    else {
-      dispatch(resetActiveNode(() => { }))
+      dispatch(fetchNode(pid))
+      setExpandedNodes(readOpenNodes())
     }
   }, [pid, dispatch])
+
+  // Folders restored as expanded from localStorage load once every ancestor is expanded too.
+  React.useEffect(() => {
+    const missing = []
+    const visit = id => {
+      if (!expandedNodes.includes(folderNodeId(id))) return
+      const node = nodes[id]
+      if (node === undefined) missing.push(id)
+      else if (typeof node === 'object') node.folders.forEach(child => visit(child.id))
+    }
+    if (pid !== undefined) visit(pid)
+    missing.forEach(id => dispatch(fetchNode(id)))
+  }, [pid, nodes, expandedNodes, dispatch])
 
   React.useEffect(() => {
     if (prevOpen.current === true && open === false) {
@@ -242,42 +224,53 @@ export default function Home({ pid }) {
     prevOpen.current = open;
   }, [open]);
 
-  const renderTree = node => {
+  const renderFolderChildren = folder => {
+    const node = nodes[folder.id]
+    if (typeof node !== 'object') {
+      return (
+        <StyledTreeItem
+          nodeId={`l${folder.id}`}
+          label={
+            <StyledTypographyPewterBlue style={{ fontSize: '0.95rem' }}>
+              {node === NODE_ERROR ? 'Could not load this folder' : 'Loading...'}
+            </StyledTypographyPewterBlue>
+          }
+        />
+      )
+    }
+    return [
+      ...node.folders.map(renderTree),
+      ...node.pages.map(page => (
+        <StyledTreeItem
+          key={page.id + 10000}
+          nodeId={`p${page.id}`}
+          label={<PageLabel page={page} />}
+        ></StyledTreeItem>
+      )),
+    ]
+  }
+
+  const renderTree = folder => {
     return (
       <StyledTreeItem
-        key={node.id}
-        nodeId={`f${node.id}`}
-        label={<NodeLabel folder={node} />}
-        onClick={e => {
-          dispatch(addNodeData(node.id, () => { }))
-        }}
+        key={folder.id}
+        nodeId={folderNodeId(folder.id)}
+        label={<NodeLabel folder={folder} />}
       >
-        {node.folders &&
-          Object.keys(node.folders).length > 0 &&
-          Object.values(node.folders).map(childNode => renderTree(childNode))}
-        {node.pages &&
-          node.pages.map(page => (
-            <StyledTreeItem
-              key={page.id + 10000}
-              nodeId={`p${page.id}`}
-              label={<PageLabel page={page} />}
-            ></StyledTreeItem>
-          ))}
+        {renderFolderChildren(folder)}
       </StyledTreeItem>
     )
   }
 
-  const setOpenNodes = nodeIds => {
+  const handleNodeToggle = nodeIds => {
+    nodeIds
+      .filter(id => id.startsWith('f') && !expandedNodes.includes(id))
+      .forEach(id => dispatch(fetchNode(id.slice(1))))
     localStorage.setItem('openNodes', JSON.stringify(nodeIds));
     setExpandedNodes(nodeIds)
   }
 
-  const getOpenNodes = () => {
-    let defaultNodes = [];
-    if (localStorage.getItem('openNodes'))
-      defaultNodes = JSON.parse(localStorage.getItem('openNodes'));
-    return defaultNodes;
-  }
+  const root = nodes[pid]
 
   return (
     <div style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column', height: '100%' }}>
@@ -329,11 +322,11 @@ export default function Home({ pid }) {
         defaultCollapseIcon={<CollapseIcon />}
         defaultExpandIcon={<ExpandIcon />}
         onNodeSelect={(event, nodeId) => setSelectedNode(nodeId)}
-        onNodeToggle={(event, nodeIds) => { setOpenNodes(nodeIds) }}
+        onNodeToggle={(event, nodeIds) => handleNodeToggle(nodeIds)}
         expanded={expandedNodes}
         selected={selectedNode}
       >
-        {homeStore.activeNodeData && renderTree(homeStore.activeNodeData)}
+        {typeof root === 'object' && renderTree(root)}
       </TreeView>
     </div>
   )
