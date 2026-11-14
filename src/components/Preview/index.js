@@ -1,4 +1,5 @@
 import { Box } from '@material-ui/core'
+import clsx from 'clsx'
 import useStyles from './viewComp.module.css'
 import LaptopIcon from '@material-ui/icons/Laptop'
 import TabletAndroidIcon from '@material-ui/icons/TabletAndroid'
@@ -15,18 +16,32 @@ import {
 } from '../../../styles/button.module.css'
 import { usePublishPage } from '../../hooks/usePublishPage'
 
+const DESKTOP = { width: '100%', height: '100%' }
+const TABLET = { width: '768px', height: '1024px' } // iPad portrait viewport
+const PHONE = { width: '390px', height: '844px' } // iPhone 14 viewport
+// Mobile browsers use overlay scrollbars that take no layout width.
+const HIDE_SCROLLBARS_CSS =
+  'html, body { scrollbar-width: none } ::-webkit-scrollbar { display: none }'
+
+// The blob URL shares our origin, so the frame document can be styled directly.
+function hideScrollbars (e) {
+  const style = e.target.contentDocument.createElement('style')
+  style.textContent = HIDE_SCROLLBARS_CSS
+  e.target.contentDocument.head.appendChild(style)
+}
+
 function Iframe (props) {
   const classes = useStyles()
+  const isDevice = props.device !== DESKTOP
 
   return (
-    <div style={{ width: props.size }}>
-      <iframe
-        key={props.src}
-        style={{ width: props.size }}
-        src={props.src}
-        className={classes.iframe}
-      />
-    </div>
+    <iframe
+      key={`${props.src} ${props.device.width}`} // remount so onLoad runs on device change
+      style={props.device}
+      src={props.src}
+      onLoad={isDevice ? hideScrollbars : undefined}
+      className={clsx(classes.iframe, isDevice && classes.deviceFrame)}
+    />
   )
 }
 
@@ -82,16 +97,7 @@ function PreviewComp (props) {
 
   const previewStyles = useStyles()
 
-  const [size, setSize] = useState('100%', '0px')
-  const laptopview = () => {
-    setSize('100%')
-  }
-  const mobileview = () => {
-    setSize('768px')
-  }
-  const tabletview = () => {
-    setSize('1023px')
-  }
+  const [device, setDevice] = useState(DESKTOP)
 
   switch (errorfetching) {
     case true:
@@ -104,15 +110,15 @@ function PreviewComp (props) {
             <Box className={previewStyles.displayMode}>
               <LaptopIcon
                 className={previewStyles.laptop}
-                onClick={laptopview}
+                onClick={() => setDevice(DESKTOP)}
               />
               <TabletAndroidIcon
                 className={previewStyles.tab}
-                onClick={tabletview}
+                onClick={() => setDevice(TABLET)}
               />
               <PhoneAndroidIcon
                 className={previewStyles.phone}
-                onClick={mobileview}
+                onClick={() => setDevice(PHONE)}
               />
             </Box>
             <StyledButtonGroup>
@@ -140,7 +146,7 @@ function PreviewComp (props) {
 
             {previewStore.loading === false && htmlBlobUrl !== '' && (
               <Box sx={{ width: '100%' }} className={previewStyles.htmlbox}>
-                <Iframe size={size} src={htmlBlobUrl} />
+                <Iframe device={device} src={htmlBlobUrl} />
               </Box>
             )}
           </Box>

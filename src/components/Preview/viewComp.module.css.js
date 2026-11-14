@@ -71,6 +71,12 @@ const useStyles = makeStyles({
     height: '100%',
     background: colors.white,
     border: 0
+  },
+  deviceFrame: {
+    flexShrink: 0,
+    maxHeight: '100%',
+    alignSelf: 'center',
+    outline: `1px solid ${colors.ns5}`
   }
 })
 

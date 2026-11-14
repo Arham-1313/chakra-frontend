@@ -16,7 +16,7 @@ const useStyles = makeStyles({
   },
   childContainer: {
     backgroundColor: colors.ns2,
-    overflow: 'scroll',
+    overflow: 'auto',
     flexGrow: 1,
   },
 })
