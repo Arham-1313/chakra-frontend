@@ -26,7 +26,30 @@ const PREVIEW_HTML = `<!doctype html><body style="margin:0">
 
 const PAGE_INFO = { parents: '/Alpha', title: 'Alpha Landing', link: '' }
 
+const menuItem = (link, rest = {}) => ({ link, ...rest })
+
+const MENU = [
+  { Home: menuItem('https://iced.iitr.ac.in/', { hidden: 'False' }) },
+  {
+    'Dam Chat': menuItem('#', {
+      hidden: 'False',
+      sub_menu: [
+        { Explorer: menuItem('#', { sub_menu: [{ Map: menuItem('/map') }] }) },
+        { Archive: menuItem('/archive') }
+      ]
+    })
+  },
+  { 'Talks/Seminars': menuItem('/talks', { hidden: 'True', sub_menu: [{ Past: menuItem('/past') }] }) }
+]
+
+const menuDetail = (id, request) => ({
+  id,
+  menu: request.method() === 'PUT' ? request.postDataJSON().menu : MENU
+})
+
 const ROUTES = [
+  [/\/generator\/menu\/$/, () => [{ id: 7, folder: 'ICED' }]],
+  [/\/generator\/menu\/(\d+)\/?$/, menuDetail],
   [/\/chakra_auth\/whoami\/$/, () => USER],
   [/\/user_permissions\/get_folders\/$/, () => ROOTS],
   [/\/generator\/node\/(\d+)\/$/, id => NODES[id]],
@@ -41,7 +64,7 @@ async function mockApi (page, { loggedIn = true } = {}) {
     for (const [pattern, body] of ROUTES) {
       const match = pathname.match(pattern)
       if (!match) continue
-      const data = body(match[1])
+      const data = body(match[1], route.request())
       return typeof data === 'string'
         ? route.fulfill({ contentType: 'text/html', body: data })
         : route.fulfill({ json: data })
@@ -50,4 +73,4 @@ async function mockApi (page, { loggedIn = true } = {}) {
   })
 }
 
-module.exports = { mockApi }
+module.exports = { mockApi, MENU }

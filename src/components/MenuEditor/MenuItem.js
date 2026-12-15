@@ -97,7 +97,7 @@ export const MenuItemDraggable = ({
             onClick={() => handleDelete(item.title)}
           />
         )}
-        {item.title === selectedNode.node && (
+        {(selectedNode.isMainTabs || item.title === selectedNode.node) && (
           <FormControlLabel
             control={
               <Checkbox
