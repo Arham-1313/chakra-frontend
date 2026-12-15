@@ -26,6 +26,16 @@ import {
 import { useToast } from '../../hooks/toastProvider'
 import { MenuItemDraggable } from './MenuItem'
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd'
+import ConfirmModal from '../Filemanager/ConfirmModal'
+
+const NO_NODE = { label: '', node: '', subNode: '' }
+const MAIN_TABS = { label: 'Main menu tabs', node: '', subNode: '', isMainTabs: true }
+
+const getMainTabs = menu =>
+  menu.map(tab => {
+    const [title, item] = Object.entries(tab)[0]
+    return { sub_menu: [], ...item, title }
+  })
 
 export default function MenuEditor () {
   const classes = useStyles()
@@ -35,10 +45,11 @@ export default function MenuEditor () {
 
   const [specialNode, setSpecialNode] = useState({})
   const [availableNodes, setAvailableNodes] = useState([])
-  const [selectedNode, setSelectedNode] = useState({ node: '', subNode: '' })
+  const [selectedNode, setSelectedNode] = useState(NO_NODE)
   const [menuItems, setMenuItems] = useState([])
 
   const [editItem, setEditItem] = useState()
+  const [tabToDelete, setTabToDelete] = useState()
   const [editedNode, setEditedNode] = useState({
     title: '',
     link: '',
@@ -59,8 +70,8 @@ export default function MenuEditor () {
   const onDragEnd = result => {
     if (
       !result.destination ||
-      result.source.index === 0 ||
-      result.destination.index === 0
+      (!selectedNode.isMainTabs &&
+        (result.source.index === 0 || result.destination.index === 0))
     ) {
       return
     }
@@ -77,7 +88,7 @@ export default function MenuEditor () {
     setEditItem()
     setSpecialNode(e.target.value)
     setAvailableNodes([])
-    setSelectedNode({ node: '', subNode: '' })
+    setSelectedNode(NO_NODE)
     setMenuItems([])
     setEditedNode({
       title: '',
@@ -92,15 +103,10 @@ export default function MenuEditor () {
   }
 
   const handleParentNodeChange = e => {
-    let node = e.target.value
     setEditItem()
-    setMenuItems([])
-    if (node !== '') {
-      setSelectedNode({
-        node: node.split('/')[0],
-        subNode: node.split('/')[1]
-      })
-    }
+    const node = availableNodes.find(({ label }) => label === e.target.value)
+    setSelectedNode(node)
+    setMenuItems(node.isMainTabs ? getMainTabs(menuStore.menu.menu) : [])
   }
 
   const handleEdit = title => {
@@ -115,44 +121,75 @@ export default function MenuEditor () {
     })
   }
 
-  const handleSave = index => {
-    if (menuItems[index]) {
-      menuItems[index].title = editedNode.title
-      menuItems[index].link = editedNode.link
-      menuItems[index].orig_title = editedNode.orig_title
+  const isTitleAllowed = (title, index) => {
+    if (title === '') {
+      generateToast('error', 'Node name cannot be empty')
+      return false
     }
-    setEditItem()
-    handleUpdate()
+    if (menuItems.some((item, i) => i !== index && item.title === title)) {
+      generateToast('error', 'Node with same name already exists')
+      return false
+    }
+    return true
   }
 
-  const handleDelete = async title => {
-    let updatedMenuItems = await menuItems.filter(item => {
-      return item.title !== title
-    })
+  const handleSave = index => {
+    const title = editedNode.title.trim()
+    if (!isTitleAllowed(title, index)) return
+    const updatedMenuItems = menuItems.map((item, i) =>
+      i === index ? { ...item, title, link: editedNode.link } : item
+    )
+    setEditItem()
     setMenuItems(updatedMenuItems)
     handleUpdate(updatedMenuItems)
   }
 
-  const handleCreate = () => {
-    setEditItem()
-    if (newNode.title === '' || newNode.link === '') return
-    let isTitleAvailable = true
-    menuItems.map(item => {
-      if (item.title === newNode.title) {
-        isTitleAvailable = false
-        generateToast('error', 'Node with same name already exists')
-        return
-      }
-    })
-    if (isTitleAvailable) {
-      menuItems.push({ ...newNode, orig_title: newNode.title })
-      setNewNode({ title: '', link: '' })
-      handleUpdate()
+  const deleteItem = title => {
+    const updatedMenuItems = menuItems.filter(item => item.title !== title)
+    setTabToDelete()
+    setMenuItems(updatedMenuItems)
+    handleUpdate(updatedMenuItems)
+  }
+
+  const handleDelete = title => {
+    if (selectedNode.isMainTabs) {
+      setTabToDelete(menuItems.find(item => item.title === title))
+    } else {
+      deleteItem(title)
     }
   }
 
-  const handleUpdate = (updatedMenuItems = menuItems) => {
-    menuItems = updatedMenuItems
+  const handleCreate = () => {
+    setEditItem()
+    const title = newNode.title.trim()
+    if (title === '' || newNode.link === '') return
+    if (!isTitleAllowed(title)) return
+    const newItem = selectedNode.isMainTabs
+      ? { title, link: newNode.link, hidden: 'False', sub_menu: [] }
+      : { title, link: newNode.link, orig_title: title }
+    const updatedMenuItems = [...menuItems, newItem]
+    setNewNode({ title: '', link: '' })
+    setMenuItems(updatedMenuItems)
+    handleUpdate(updatedMenuItems)
+  }
+
+  const saveMenu = menu => {
+    dispatch(
+      updateMenu(menuStore.menu.id, menu, result => {
+        if (result === 200) generateToast('success', 'Menu updated')
+        else {
+          const reason = result.response?.data?.menu?.[0]
+          generateToast('error', reason || 'Menu updation failed')
+        }
+      })
+    )
+  }
+
+  const handleUpdate = menuItems => {
+    if (selectedNode.isMainTabs) {
+      saveMenu(menuItems.map(({ title, ...item }) => ({ [title]: item })))
+      return
+    }
     if (menuItems.length === 0 || menuStore.menu === {}) return
     let updatedMenu = menuStore.menu
     let rootIndex
@@ -245,12 +282,8 @@ export default function MenuEditor () {
       }
     }
     subMenu.sub_menu = newObj
-    dispatch(
-      updateMenu(menuStore.menu.id, updatedMenu.menu, status => {
-        if (status === 200) generateToast('success', 'Menu updated')
-        else generateToast('error', 'Menu updation failed')
-      })
-    )
+    setMenuItems(menuItems.map(item => ({ ...item, orig_title: item.title })))
+    saveMenu(updatedMenu.menu)
   }
 
   useEffect(() => {
@@ -268,18 +301,22 @@ export default function MenuEditor () {
     if (menuStore) {
       if (menuStore.menu !== {} || menuStore.menu !== undefined) {
         let updatedMenu = menuStore.menu.menu
-        let updatedNodes = []
+        let updatedNodes = [MAIN_TABS]
         if (updatedMenu) {
           for (let i = 0; i < updatedMenu.length; i++) {
             const keys = Object.keys(updatedMenu[i])
-            updatedNodes.push(keys[0])
-            let subMenu = updatedMenu[i][keys[0]].sub_menu
+            updatedNodes.push({ label: keys[0], node: keys[0], subNode: '' })
+            let subMenu = updatedMenu[i][keys[0]].sub_menu || []
             for (let j = 0; j < subMenu.length; j++) {
               const subKeys = Object.keys(subMenu[j])
-              updatedNodes.push(`${keys[0]}/${subKeys[0]}`)
+              updatedNodes.push({
+                label: `${keys[0]}/${subKeys[0]}`,
+                node: keys[0],
+                subNode: subKeys[0]
+              })
             }
-            setAvailableNodes(updatedNodes)
           }
+          setAvailableNodes(updatedNodes)
         }
       }
     }
@@ -297,6 +334,10 @@ export default function MenuEditor () {
   }
 
   const handleViewItems = () => {
+    if (selectedNode.isMainTabs) {
+      setMenuItems(getMainTabs(menuStore.menu.menu))
+      return
+    }
     let updatedItems = []
     let node = {}
     if (
@@ -350,6 +391,11 @@ export default function MenuEditor () {
   const renderMenuItems = props => {
     return (
       <Box className={classes.menuItems}>
+        {selectedNode.isMainTabs && (
+          <StyledTypographyPewterBlue style={{ marginBottom: '20px' }}>
+            Drag to reorder. Changes reach the site after Publish All → Publish menu items.
+          </StyledTypographyPewterBlue>
+        )}
         <Grid direction='column' spacing={2}>
           <DragDropContext onDragEnd={onDragEnd}>
             <Droppable droppableId='droppable'>
@@ -465,10 +511,8 @@ export default function MenuEditor () {
       )}
       {renderSelect(
         'Select the parent node to modify: ',
-        availableNodes,
-        selectedNode.subNode === undefined || selectedNode.subNode === ''
-          ? `${selectedNode.node}`
-          : `${selectedNode.node}/${selectedNode.subNode}`,
+        availableNodes.map(({ label }) => label),
+        selectedNode.label,
         handleParentNodeChange
       )}
       <Box>
@@ -478,6 +522,15 @@ export default function MenuEditor () {
       </Box>
       <Divider style={{ marginTop: '20px' }} />
       {renderMenuItems()}
+      <ConfirmModal
+        show={tabToDelete !== undefined}
+        item='tab'
+        dialogMessage={`Remove "${tabToDelete?.title}" from the main menu?${
+          tabToDelete?.sub_menu.length ? ' Its sub menu will be removed too.' : ''
+        }`}
+        handleClose={() => setTabToDelete()}
+        handleSubmit={() => deleteItem(tabToDelete.title)}
+      />
     </Box>
   )
 }

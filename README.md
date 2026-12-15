@@ -40,6 +40,10 @@ The `pages/api` directory is mapped to `/api/*`. Files in this directory are tre
 
 Every save on the edit page (Save Item, Save and add, tree drag and delete, Add Section) goes through `setPageJson` in `redux/actions/Edit`, which tracks in-flight saves as `editSave.pending`. The counter lives outside `state.edit` because the edit forms reset their fields whenever `state.edit` changes. While a save is in flight the page is covered by `src/components/common/Loader`, so nothing else can be clicked. If the page has a `Table` linked to a Google Sheet, the loader says it is loading table links, because the backend fetches each linked sheet before it answers.
 
+## Editing a site's menu
+
+The Menu Editor (`src/components/MenuEditor`) saves the whole menu of a site on every change. Choose `Main menu tabs` as the parent node to add, rename, reorder, hide or delete the tabs of the menu bar, or choose a tab to edit the items under it. A saved menu reaches the site only when its pages are published again, with `Publish All` and `Publish menu items` on the home page. The Hindi menu is a separate entry (`Hindi/<site>`) and does not follow changes to the English one.
+
 ## Code Formatting
 
 If using vscode
