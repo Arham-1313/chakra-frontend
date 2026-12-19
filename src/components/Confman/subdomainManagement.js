@@ -159,7 +159,7 @@ export default function SubdomainManagement() {
               subdomainData.map(
                 (obj) =>
                   obj.approval_status == 'Pending' && (
-                    <Box className={classes.request}>
+                    <Box className={classes.request} key={obj.id}>
                       <Box>
                         <span className={classes.requestUser}>
                           {obj.user_name}
@@ -222,7 +222,7 @@ export default function SubdomainManagement() {
               subdomainData.map(
                 (obj) =>
                   obj.approval_status == 'Approved' && (
-                    <Box className={classes.request}>
+                    <Box className={classes.request} key={obj.id}>
                       <Box>
                         <span className={classes.requestDomain}>
                           {obj.sub_domain}
@@ -277,7 +277,7 @@ export default function SubdomainManagement() {
               subdomainData.map(
                 (obj) =>
                   obj.approval_status == 'Declined' && (
-                    <Box className={classes.request}>
+                    <Box className={classes.request} key={obj.id}>
                       <Box>
                         <span>Request to create </span>
                         <span className={classes.requestDomain}>

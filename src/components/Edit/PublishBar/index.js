@@ -96,9 +96,7 @@ export default function PublishBar(props) {
     <Box className={classes.bar}>
       <Box className={classes.saveAndExitBox}>
         <Link href={`/manage/${props.pageId}`}>
-          <a>
-            <StyledButton variant='outlined'>Manage</StyledButton>
-          </a>
+          <StyledButton variant='outlined'>Manage</StyledButton>
         </Link>
         <StyledButton
           variant='contained'
@@ -118,9 +116,7 @@ export default function PublishBar(props) {
             Restore
           </StyledButton>
           <Link href={`/preview/${props.pageId}`}>
-            <a>
-              <StyledButton variant='outlined'>Preview</StyledButton>
-            </a>
+            <StyledButton variant='outlined'>Preview</StyledButton>
           </Link>
           <StyledButton
             disabled={publishing}

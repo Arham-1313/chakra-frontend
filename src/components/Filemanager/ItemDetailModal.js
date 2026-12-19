@@ -83,12 +83,10 @@ const ItemDetailsModal = ({ showModal, close }) => {
                     <StyledTypographyIndigo>Link</StyledTypographyIndigo>
                   </TableCell>
                   <TableCell>
-                    <Link href={activeItem ? activeItem.obj.link : ''}>
-                      <a target='_blank'>
-                        <StyledTypographyPewterBlue>
-                          {activeItem ? activeItem.obj.link : ''}
-                        </StyledTypographyPewterBlue>
-                      </a>
+                    <Link href={activeItem ? activeItem.obj.link : ''} target='_blank'>
+                      <StyledTypographyPewterBlue>
+                        {activeItem ? activeItem.obj.link : ''}
+                      </StyledTypographyPewterBlue>
                     </Link>
                   </TableCell>
                 </TableRow>

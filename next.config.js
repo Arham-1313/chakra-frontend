@@ -2,7 +2,6 @@ const proxy = process.env.PROXY
 
 module.exports = {
   reactStrictMode: false,
-  swcMinify: true,
   // Next only lints pages, components and lib by default, which misses redux, styles and layouts.
   eslint: {
     dirs: ['pages', 'src', 'redux', 'styles', 'layouts', 'urls.js']

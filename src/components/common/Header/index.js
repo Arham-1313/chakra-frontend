@@ -64,12 +64,10 @@ const Header = () => {
           <Box className={previewStyles.titleRight}>
             <InsertLinkIcon className={previewStyles.arrowFront} />
             <span className={previewStyles.space2} />
-            <Link href={pageInfo.link}>
-              <a target={'_blank'}>
-                <Typography className={previewStyles.pageLink}>
-                  {pageInfo.link}
-                </Typography>
-              </a>
+            <Link href={pageInfo.link} target={'_blank'}>
+              <Typography className={previewStyles.pageLink}>
+                {pageInfo.link}
+              </Typography>
             </Link>
           </Box>
         </>

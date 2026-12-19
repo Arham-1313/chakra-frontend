@@ -59,27 +59,25 @@ function Navbar() {
     <AppBar position='static'>
       <Toolbar className={navStyles.navbar}>
         <Link href='/home/'>
-          <a>
-            <Box
-              className={navStyles.leftNavbar}
-              onClick={() => {
-                router.push('/home/')
-              }}
-            >
-              <Box className={navStyles.img}>
-                <DefaultImage />
-              </Box>
-
-              <Box>
-                <StyledTypographyDark
-                  className={navStyles.titleFont}
-                  component='div'
-                >
-                  Chakra
-                </StyledTypographyDark>
-              </Box>
+          <Box
+            className={navStyles.leftNavbar}
+            onClick={() => {
+              router.push('/home/')
+            }}
+          >
+            <Box className={navStyles.img}>
+              <DefaultImage />
             </Box>
-          </a>
+
+            <Box>
+              <StyledTypographyDark
+                className={navStyles.titleFont}
+                component='div'
+              >
+                Chakra
+              </StyledTypographyDark>
+            </Box>
+          </Box>
         </Link>
         <Box className={navStyles.rightNavbar}>
           <StyledButton variant='contained' onClick={openLibrary}>

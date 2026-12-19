@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/link-passhref */
 import React, { useEffect, useState } from 'react'
 import {
   Box,

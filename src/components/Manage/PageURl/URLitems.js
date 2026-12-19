@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/link-passhref */
 import React, { useEffect, useState } from 'react'
 import {
   Box,
@@ -122,19 +121,17 @@ const URLItems = props => {
         </Grid>
         <Grid item>
       {editItem === false || editItem === null ? (
-          <Link href={element.url} key={element.id}>
-            <a target={'_blank'}>
-              <Tooltip   
-              title={<Typography className={classes.tooltipTilte}>{element.url}</Typography>}
-               placement='bottom-start' arrow>
-                <Typography
-                  className={classes.multiLineEllipsis}
-                  display={'inline'}
-                >
-                  {element.url}
-                </Typography>
-              </Tooltip>
-            </a>
+          <Link href={element.url} key={element.id} target={'_blank'}>
+            <Tooltip   
+            title={<Typography className={classes.tooltipTilte}>{element.url}</Typography>}
+             placement='bottom-start' arrow>
+              <Typography
+                className={classes.multiLineEllipsis}
+                display={'inline'}
+              >
+                {element.url}
+              </Typography>
+            </Tooltip>
           </Link>
       ) : (
           <FormControl
