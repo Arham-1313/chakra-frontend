@@ -6,7 +6,6 @@ import '../styles/nprogress.css'
 import { Provider } from 'react-redux'
 import { useStore } from '../redux/store'
 import CssBaseline from '@material-ui/core/CssBaseline'
-import { CookiesProvider } from 'react-cookie'
 import {
   StylesProvider,
   createGenerateClassName
@@ -58,9 +57,7 @@ export default function MyApp(props) {
           />
         </Head>
         <CssBaseline />
-        <CookiesProvider>
-          <Component {...pageProps} />
-        </CookiesProvider>
+        <Component {...pageProps} />
       </Provider>
     </StylesProvider>
   )
