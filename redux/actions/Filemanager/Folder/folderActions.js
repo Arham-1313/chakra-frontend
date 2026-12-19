@@ -18,7 +18,6 @@ import { GET_ALL_FILES } from '../File/fileActionType'
 import { replaceItemFromArray } from '../../../../src/utils/helperFunctions'
 import { ITEM_TYPE } from '../../../../src/constants'
 import { setActiveItems } from '../Item/itemActions'
-// import toast from 'react-hot-toast'
 
 const apiDispatch = (actionType = '', data) => {
   return {

@@ -1,4 +1,3 @@
-// import { initState } from '../../initialState'
 import { CODE_REQUESTED, CHECK_LOGIN, PROMISE, LOGOUT } from '../../types'
 const initState = {
   auth: false,
