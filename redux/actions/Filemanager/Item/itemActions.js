@@ -1,4 +1,3 @@
-// import toast from 'react-hot-toast'
 import { CUT_COPY_MODE, ITEM_TYPE } from '../../../../src/constants'
 import { apiClient } from '../../../../src/utils/apiClient'
 import { FILE_APIS, FOLDER_APIS } from '../../../../urls'

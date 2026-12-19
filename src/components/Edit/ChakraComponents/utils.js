@@ -4,7 +4,6 @@ import { components } from './config'
 
 const SUCCESS = 200
 
-// Let's write a linear search too!
 export const componentSearchLinear = (childrenArray, componentId) => {
   let component
   for (let i = 0; i < childrenArray.length; i++) {

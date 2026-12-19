@@ -36,7 +36,6 @@ yarn-error.log*
 # editor
 .vscode
 
-#yarn.lock and package-lock.json
 package-lock.json
 .babelrc
 # Secrets: match any .env anywhere. The negation guards committed stencil

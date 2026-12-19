@@ -11,7 +11,6 @@ import {
   checkFilesIfAlreadyExists,
   checkFolderIfAlreadyExists
 } from '../../utils/helperFunctions'
-// import toast from 'react-hot-toast'
 import { StyledButton } from '../../../styles/button.module.css'
 import { StyledTypographyIndigo } from '../../../styles/typography.module.css'
 import { useToast } from '../../hooks/toastProvider'
