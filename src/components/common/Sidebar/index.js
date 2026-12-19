@@ -32,48 +32,44 @@ function Sidebar() {
         {loginStore.user && loginStore.user.is_chakra_admin && (
           <>
             <Link href='/permissions/grant' shallow>
-              <a>
-                <ListItem
-                  key={folders.length + 1}
-                  button
+              <ListItem
+                key={folders.length + 1}
+                button
+                className={clsx({
+                  [classes.listItems]: true,
+                  [classes.listActive]:
+                    homeStore.activeNode === 'Grant Permission',
+                })}
+              >
+                <ListItemText
+                  key={folders.length + 2}
+                  primary={'Grant Permission'}
                   className={clsx({
-                    [classes.listItems]: true,
-                    [classes.listActive]:
+                    [classes.listItem]: true,
+                    [classes.listItemActive]:
                       homeStore.activeNode === 'Grant Permission',
                   })}
-                >
-                  <ListItemText
-                    key={folders.length + 2}
-                    primary={'Grant Permission'}
-                    className={clsx({
-                      [classes.listItem]: true,
-                      [classes.listItemActive]:
-                        homeStore.activeNode === 'Grant Permission',
-                    })}
-                  />
-                </ListItem>
-              </a>
+                />
+              </ListItem>
             </Link>
             <Link href='/permissions/manage' shallow>
-              <a>
-                <ListItem
-                  button
+              <ListItem
+                button
+                className={clsx({
+                  [classes.listItems]: true,
+                  [classes.listActive]:
+                    homeStore.activeNode === 'Manage Permission',
+                })}
+              >
+                <ListItemText
+                  primary={'Manage Permission'}
                   className={clsx({
-                    [classes.listItems]: true,
-                    [classes.listActive]:
-                      homeStore.activeNode === 'Manage Permission',
+                    [classes.listItem]: true,
+                    [classes.listItemActive]:
+                      homeStore.activeNode === 'Manage Permission  ',
                   })}
-                >
-                  <ListItemText
-                    primary={'Manage Permission'}
-                    className={clsx({
-                      [classes.listItem]: true,
-                      [classes.listItemActive]:
-                        homeStore.activeNode === 'Manage Permission  ',
-                    })}
-                  />
-                </ListItem>
-              </a>
+                />
+              </ListItem>
             </Link>
             <Divider style={{ margin: '10px 0px' }} />
           </>
@@ -81,27 +77,25 @@ function Sidebar() {
         {loginStore.user && loginStore.user.is_josh_user && (
           <>
             <Link href={'/fman/'} shallow>
-              <a>
-                <ListItem
-                  key={folders.length + 3}
-                  button
+              <ListItem
+                key={folders.length + 3}
+                button
+                className={clsx({
+                  [classes.listItems]: true,
+                  [classes.listActive]:
+                    homeStore.activeNode === 'Filemanager',
+                })}
+              >
+                <ListItemText
+                  key={folders.length + 2}
+                  primary={'Filemanager'}
                   className={clsx({
-                    [classes.listItems]: true,
-                    [classes.listActive]:
+                    [classes.listItem]: true,
+                    [classes.listItemActive]:
                       homeStore.activeNode === 'Filemanager',
                   })}
-                >
-                  <ListItemText
-                    key={folders.length + 2}
-                    primary={'Filemanager'}
-                    className={clsx({
-                      [classes.listItem]: true,
-                      [classes.listItemActive]:
-                        homeStore.activeNode === 'Filemanager',
-                    })}
-                  />
-                </ListItem>
-              </a>
+                />
+              </ListItem>
             </Link>
             <Divider style={{ margin: '10px 0px' }} />
           </>
@@ -109,26 +103,24 @@ function Sidebar() {
         {loginStore.user && (
           <>
             <Link href={'/menu/'} shallow>
-              <a>
-                <ListItem
-                  key={folders.length + 5}
-                  button
+              <ListItem
+                key={folders.length + 5}
+                button
+                className={clsx({
+                  [classes.listItems]: true,
+                  [classes.listActive]: homeStore.activeNode === 'MenuEditor',
+                })}
+              >
+                <ListItemText
+                  key={folders.length + 6}
+                  primary={'MenuEditor'}
                   className={clsx({
-                    [classes.listItems]: true,
-                    [classes.listActive]: homeStore.activeNode === 'MenuEditor',
+                    [classes.listItem]: true,
+                    [classes.listItemActive]:
+                      homeStore.activeNode === 'MenuEditor',
                   })}
-                >
-                  <ListItemText
-                    key={folders.length + 6}
-                    primary={'MenuEditor'}
-                    className={clsx({
-                      [classes.listItem]: true,
-                      [classes.listItemActive]:
-                        homeStore.activeNode === 'MenuEditor',
-                    })}
-                  />
-                </ListItem>
-              </a>
+                />
+              </ListItem>
             </Link>
             <Divider style={{ margin: '10px 0px' }} />
           </>
@@ -136,47 +128,43 @@ function Sidebar() {
         {loginStore.user && loginStore.user.is_conf_admin && (
           <>
             <Link href={'/cfman/subdomain'} shallow>
-              <a>
-                <ListItem
-                  key={folders.length + 7}
-                  button
+              <ListItem
+                key={folders.length + 7}
+                button
+                className={clsx({
+                  [classes.listItems]: true,
+                  [classes.listActive]: homeStore.activeNode === 'Subdomain-Domain Management',
+                })}
+              >
+                <ListItemText
+                  key={folders.length + 8}
+                  primary={'Subdomain-Domain Management'}
                   className={clsx({
-                    [classes.listItems]: true,
-                    [classes.listActive]: homeStore.activeNode === 'Subdomain-Domain Management',
+                    [classes.listItem]: true,
+                    [classes.listItemActive]:
+                      homeStore.activeNode === 'Subdomain-Domain Management',
                   })}
-                >
-                  <ListItemText
-                    key={folders.length + 8}
-                    primary={'Subdomain-Domain Management'}
-                    className={clsx({
-                      [classes.listItem]: true,
-                      [classes.listItemActive]:
-                        homeStore.activeNode === 'Subdomain-Domain Management',
-                    })}
-                  />
-                </ListItem>
-              </a>
+                />
+              </ListItem>
             </Link>
             <Link href='/cfman/shorturls' shallow>
-              <a>
-                <ListItem
-                  button
+              <ListItem
+                button
+                className={clsx({
+                  [classes.listItems]: true,
+                  [classes.listActive]:
+                    homeStore.activeNode === 'Short-Url Management',
+                })}
+              >
+                <ListItemText
+                  primary={'Short-Url Management'}
                   className={clsx({
-                    [classes.listItems]: true,
-                    [classes.listActive]:
-                      homeStore.activeNode === 'Short-Url Management',
+                    [classes.listItem]: true,
+                    [classes.listItemActive]:
+                      homeStore.activeNode === 'Short-Url Management  ',
                   })}
-                >
-                  <ListItemText
-                    primary={'Short-Url Management'}
-                    className={clsx({
-                      [classes.listItem]: true,
-                      [classes.listItemActive]:
-                        homeStore.activeNode === 'Short-Url Management  ',
-                    })}
-                  />
-                </ListItem>
-              </a>
+                />
+              </ListItem>
             </Link>
             <Divider style={{ margin: '10px 0px' }} />
           </>
@@ -184,26 +172,24 @@ function Sidebar() {
         {folders.map((opt, index) => {
           return (
             <Link key={index} href={`/home/${opt.id}/`} shallow>
-              <a>
-                <ListItem
-                  button
-                  key={index}
+              <ListItem
+                button
+                key={index}
+                className={clsx({
+                  [classes.listItems]: true,
+                  [classes.listActive]:
+                    window.location.pathname === `/home/${opt.id}/`,
+                })}
+              >
+                <ListItemText
+                  primary={opt.folder_name}
                   className={clsx({
-                    [classes.listItems]: true,
-                    [classes.listActive]:
+                    [classes.listItem]: true,
+                    [classes.listItemActive]:
                       window.location.pathname === `/home/${opt.id}/`,
                   })}
-                >
-                  <ListItemText
-                    primary={opt.folder_name}
-                    className={clsx({
-                      [classes.listItem]: true,
-                      [classes.listItemActive]:
-                        window.location.pathname === `/home/${opt.id}/`,
-                    })}
-                  />
-                </ListItem>
-              </a>
+                />
+              </ListItem>
             </Link>
           )
         })}

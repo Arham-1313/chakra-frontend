@@ -118,17 +118,13 @@ const PageLabel = props => {
 
           <Tooltip title='Edit'>
             <Link href={`/edit/${props.page.id}`}>
-              <a>
-                <EditIcon />
-              </a>
+              <EditIcon />
             </Link>
           </Tooltip>
 
           <Tooltip title='Preview'>
             <Link href={`/preview/${props.page.id}`}>
-              <a>
-                <ViewIcon />
-              </a>
+              <ViewIcon />
             </Link>
           </Tooltip>
 
@@ -142,9 +138,7 @@ const PageLabel = props => {
 
           <Tooltip title='Manage'>
             <Link href={`/manage/${props.page.id}`}>
-              <a>
-                <SettingIcon />
-              </a>
+              <SettingIcon />
             </Link>
           </Tooltip>
         </Box>
