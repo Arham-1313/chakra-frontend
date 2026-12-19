@@ -11,6 +11,7 @@ import 'react-markdown-editor-lite/lib/index.css'
 import MarkdownIt from 'markdown-it'
 import Editor, { Plugins } from 'react-markdown-editor-lite'
 import LineBreak from '../../../utils/plugins/linebreak'
+// eslint-disable-next-line react-hooks/rules-of-hooks -- MdEditor.use registers a plugin; it is not a React hook
 Editor.use(LineBreak)
 
 const mdParser = new MarkdownIt()
