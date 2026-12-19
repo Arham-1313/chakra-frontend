@@ -1,10 +1,9 @@
 import axios from 'axios'
 
+// No default Content-Type: axios 1.x sends objects as JSON by itself, and a fixed
+// JSON header would make it serialise FormData uploads to JSON instead of multipart.
 export const apiClient = axios.create({
   withCredentials: true,
-  headers: {
-    'Content-Type': 'application/json',
-  },
 })
 
 apiClient.interceptors.request.use((config) => {
