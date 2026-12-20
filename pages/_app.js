@@ -5,6 +5,7 @@ import '../styles/globals.css'
 import '../styles/nprogress.css'
 import { Provider } from 'react-redux'
 import { useStore } from '../redux/store'
+import ToastProvider from '../src/hooks/toastProvider'
 import CssBaseline from '@material-ui/core/CssBaseline'
 import {
   StylesProvider,
@@ -57,7 +58,9 @@ export default function MyApp(props) {
           />
         </Head>
         <CssBaseline />
-        <Component {...pageProps} />
+        <ToastProvider>
+          <Component {...pageProps} />
+        </ToastProvider>
       </Provider>
     </StylesProvider>
   )

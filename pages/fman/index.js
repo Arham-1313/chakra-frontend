@@ -38,7 +38,7 @@ export default function FilemanagerRootView () {
     dispatch(
       getAllRootFoldersRequest(status => {
         status === 'error' &&
-          generateToast('error', 'Error occured in fetching root folders')
+          generateToast('error', 'Error occurred in fetching root folders')
       })
     )
   }, [])

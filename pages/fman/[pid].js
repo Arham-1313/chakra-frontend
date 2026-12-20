@@ -41,7 +41,7 @@ export default function FilemanagerView () {
       dispatch(
         getFolder(pid, status => {
           status === 'error' &&
-            generateToast('error', 'Error occured in fetching requested folder')
+            generateToast('error', 'Error occurred in fetching requested folder')
         })
       )
     }
