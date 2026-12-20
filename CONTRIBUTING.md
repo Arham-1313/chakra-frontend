@@ -2,7 +2,7 @@
 
 The frontend is the Chakra editor: the Next.js app where department and centre web teams build, preview and publish their pages on iitr.ac.in.
 Most of its users aren't developers, so check your change the way someone editing their department's page for the first time would.
-It is part of MergeFest 2026 by IMG, IIT Roorkee.
+Chakra is built and maintained by IMG, IIT Roorkee, and this repo is taking part in MergeFest 2026, IMG's contribution event. If you're here for MergeFest, start with [Taking part in MergeFest](#taking-part-in-mergefest).
 
 Chakra is five repos: the [editor](https://github.com/IMGIITRoorkee/chakra-frontend) (Next.js) (this repo), the [backend](https://github.com/IMGIITRoorkee/chakra-backend) (Django), the [transpiler](https://github.com/IMGIITRoorkee/chakra-core) (Scala) that builds pages from XML, the [component library](https://github.com/IMGIITRoorkee/chakra-library) (CSS and JavaScript every page loads), and the [Docker stack](https://github.com/IMGIITRoorkee/chakra-docker) that runs them together.
 
