@@ -5,6 +5,10 @@ import Router from 'next/router'
 import PromiseAction from '../redux/actions/Login/promiseAction'
 import { takeLoginCode } from '../src/utils/loginState'
 
+// The app remounts pages once after hydration; a callback URL must be handled only once,
+// or the second run (state already used) checks the session and races the code exchange.
+let handledCallback = null
+
 export default function Authenticate (props) {
   const { loggedIn } = useSelector(
     state => ({
@@ -14,6 +18,11 @@ export default function Authenticate (props) {
   )
 
   const loginUser = () => {
+    const search = window.location.search
+    if (new URLSearchParams(search).has('code')) {
+      if (search === handledCallback) return
+      handledCallback = search
+    }
     const callback = takeLoginCode()
     if (callback) {
       dispatch(PromiseAction(callback.code, callback.state))
