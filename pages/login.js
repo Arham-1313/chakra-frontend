@@ -3,7 +3,7 @@ import { useSelector, shallowEqual, useDispatch } from 'react-redux'
 import React from 'react'
 import Router from 'next/router'
 import PromiseAction from '../redux/actions/Login/promiseAction'
-import { consumeLoginState } from '../src/utils/loginState'
+import { takeLoginCode } from '../src/utils/loginState'
 
 export default function Authenticate (props) {
   const { loggedIn } = useSelector(
@@ -14,12 +14,9 @@ export default function Authenticate (props) {
   )
 
   const loginUser = () => {
-    const queryParams = new URLSearchParams(window.location.search)
-    const code = queryParams.get('code')
-    const state = queryParams.get('state')
-    // A code is only used when this browser started the login it answers.
-    if (code !== null && consumeLoginState(state)) {
-      dispatch(PromiseAction(code, state))
+    const callback = takeLoginCode()
+    if (callback) {
+      dispatch(PromiseAction(callback.code, callback.state))
     } else {
       dispatch(PromiseAction(null))
     }
