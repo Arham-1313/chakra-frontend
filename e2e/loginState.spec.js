@@ -120,3 +120,31 @@ test.describe('login callback', () => {
     expect(await page.evaluate(key => window.sessionStorage.getItem(key), LOGIN_STATE_KEY)).toBeNull()
   })
 })
+
+test.describe('loading page callback', () => {
+  const storedState = page => page.evaluate(key => window.sessionStorage.getItem(key), LOGIN_STATE_KEY)
+
+  test('a callback with the matching state exchanges the code', async ({ page }) => {
+    await mockApi(page, { loggedIn: false })
+    const requests = await watchCodeExchange(page)
+    const state = await startLogin(page)
+    await page.goto(`/loading/?code=a%2Bb&state=${state}`)
+    await page.waitForURL('**/home/')
+    expect(requests).toHaveLength(1)
+    expect(new URL(requests[0].url()).searchParams.get('code')).toBe('a+b')
+    expect(requests[0].headers()['x-chakra-login-state']).toBe(state)
+    expect(await storedState(page)).toBeNull()
+  })
+
+  for (const [name, query] of [['without a state', 'code=abc'], ['with a different state', 'code=abc&state=something-else']]) {
+    test(`a callback ${name} goes to the login page`, async ({ page }) => {
+      await mockApi(page, { loggedIn: false })
+      const requests = await watchCodeExchange(page)
+      await startLogin(page)
+      await page.goto(`/loading/?${query}`)
+      await page.waitForURL('**/login/')
+      await expectRefused(page, requests)
+      expect(await storedState(page)).toBeNull()
+    })
+  }
+})

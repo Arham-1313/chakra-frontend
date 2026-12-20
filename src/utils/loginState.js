@@ -16,3 +16,11 @@ export function consumeLoginState (returned, storage = browserStorage()) {
   storage.removeItem(LOGIN_STATE_KEY)
   return Boolean(expected) && returned === expected
 }
+
+// Returns the code and state from a login callback, or null unless this browser started that login.
+export function takeLoginCode (search = window.location.search, storage = browserStorage()) {
+  const params = new URLSearchParams(search)
+  const code = params.get('code')
+  const state = params.get('state')
+  return code !== null && consumeLoginState(state, storage) ? { code, state } : null
+}
