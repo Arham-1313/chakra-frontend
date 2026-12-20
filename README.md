@@ -6,7 +6,7 @@ The Next.js editor of Chakra, the content management system of [iitr.ac.in](http
 
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-blue)](LICENSE)
 [![Frontend quality](https://github.com/IMGIITRoorkee/chakra-frontend/actions/workflows/frontend-quality.yml/badge.svg?branch=staging)](https://github.com/IMGIITRoorkee/chakra-frontend/actions/workflows/frontend-quality.yml?query=branch%3Astaging)
-[![MergeFest 2026: taking part](https://img.shields.io/badge/MergeFest%202026-taking%20part-orange)](CONTRIBUTING.md)
+[![MergeFest 2026: taking part](https://img.shields.io/badge/MergeFest%202026-taking%20part-orange)](CONTRIBUTING.md#taking-part-in-mergefest)
 
 </div>
 
@@ -153,7 +153,7 @@ Locally, `yarn test:e2e` reuses a server already running on port 3000, so stop `
 
 ## Contributing
 
-Start with [CONTRIBUTING.md](CONTRIBUTING.md). To work on an issue, comment `/claim` on it to be assigned. Pull requests go to the `staging` branch.
+Start with [CONTRIBUTING.md](CONTRIBUTING.md). To take part in MergeFest, read [Taking part in MergeFest](CONTRIBUTING.md#taking-part-in-mergefest); to work on an issue, comment `/claim` on it to be assigned. Pull requests go to the `staging` branch.
 
 ## Related repos
 
