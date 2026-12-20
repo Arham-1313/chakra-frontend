@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 
-import Router, { useRouter } from 'next/router'
+import { useRouter } from 'next/router'
 import { useSelector, useDispatch } from 'react-redux'
-import PromiseAction from '../../redux/actions/Login/promiseAction'
+import useRequireLogin from '../../src/hooks/useRequireLogin'
 import { Box } from '@material-ui/core'
 import { getFolder } from '../../redux/actions/Filemanager/Folder/folderActions'
 import Filemanager from '../../src/components/Filemanager/Filemanager'
@@ -16,7 +16,7 @@ export default function FilemanagerView () {
   const router = useRouter()
   const { generateToast } = useToast()
 
-  const loggedIn = useSelector(state => state.login)
+  useRequireLogin()
   const dispatch = useDispatch()
   const folder = useSelector(state => state.folders.selectedFolder)
   const folders = useSelector(state => state.folders.Folders)
@@ -53,16 +53,6 @@ export default function FilemanagerView () {
     getFolderPending ||
     getFoldersPending ||
     Object.keys(folder) === 0
-
-  useEffect(() => {
-    dispatch(PromiseAction(null))
-  }, [])
-
-  useEffect(() => {
-    if (!loggedIn) {
-      Router.push('/login')
-    }
-  }, [loggedIn])
 
   return isLoading ? (
     <Box sx={{ display: 'flex' }}>
