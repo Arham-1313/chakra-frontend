@@ -101,7 +101,7 @@ const EditModal = ({ showModal, close }) => {
               status === 'error' &&
                 generateToast(
                   'error',
-                  'Error occured in updating the requested file'
+                  'Error occurred in updating the requested file'
                 )
             })
           )
@@ -109,7 +109,7 @@ const EditModal = ({ showModal, close }) => {
           dispatch(
             renameFolder(activeItems[0].obj.id, formdata, status => {
               status === 'error' &&
-                generateToast('error', 'Error occured in updating folder')
+                generateToast('error', 'Error occurred in updating folder')
             })
           )
         } else {
@@ -117,7 +117,7 @@ const EditModal = ({ showModal, close }) => {
           dispatch(
             createFolder(formdata, status => {
               status === 'error' &&
-                generateToast('error', 'Error occured in creating folder')
+                generateToast('error', 'Error occurred in creating folder')
             })
           )
         }
