@@ -10,7 +10,6 @@ import {
 } from '@material-ui/core'
 import { withStyles } from '@material-ui/core/styles'
 
-// import AccordianIcon from '../../../../../public/assets/icons/component-icons/accordian.svg'
 import useStyles from './ComponentPalette.module.css'
 import DescriptionIcon from '../../../../../public/assets/icons/component-icons/description.svg'
 import { components } from '../config'

@@ -1,4 +1,3 @@
-// import { initState } from '../../initialState'
 import {
   GET_PAGE_ACTIVITY,
   GET_PAGE_MAINTAINERS,
