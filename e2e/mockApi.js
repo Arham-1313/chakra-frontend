@@ -25,6 +25,7 @@ const PREVIEW_HTML = `<!doctype html><body style="margin:0">
 <script>document.getElementById('w').textContent = String(window.innerWidth)</script>`
 
 const PAGE_INFO = { parents: '/Alpha', title: 'Alpha Landing', link: '' }
+const EDIT_PAGE_FIXTURE = require('./fixtures/editPage')
 
 const menuItem = (link, rest = {}) => ({ link, ...rest })
 
@@ -58,9 +59,20 @@ const ROUTES = [
 ]
 
 async function mockApi (page, { loggedIn = true } = {}) {
+  let pageJson = structuredClone(EDIT_PAGE_FIXTURE.json)
+
   await page.route('**/api/**', route => {
     const { pathname } = new URL(route.request().url())
     if (!loggedIn) return route.fulfill({ status: 403, json: {} })
+    if (/\/generator\/xml_pages\/\d+\/eng\/?$/.test(pathname)) {
+      return route.fulfill({ json: { json: pageJson } })
+    }
+    if (/\/generator\/xml_pages\/\d+\/?$/.test(pathname)) {
+      if (route.request().method() === 'PUT') {
+        pageJson = route.request().postDataJSON().page_data
+      }
+      return route.fulfill({ json: { body_id: EDIT_PAGE_FIXTURE.body_id, json: pageJson } })
+    }
     for (const [pattern, body] of ROUTES) {
       const match = pathname.match(pattern)
       if (!match) continue
