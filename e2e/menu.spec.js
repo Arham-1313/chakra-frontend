@@ -26,7 +26,7 @@ const savedMenu = async (page, action) => {
     page.waitForRequest(request => request.method() === 'PUT'),
     action()
   ])
-  await expect(page.getByText('Menu updated').first()).toBeVisible()
+  await expect(page.getByText('Menu updated')).toBeVisible()
   return request.postDataJSON().menu
 }
 

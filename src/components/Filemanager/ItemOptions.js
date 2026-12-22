@@ -48,7 +48,7 @@ const ItemOptions = () => {
             status === 'error' &&
               generateToast(
                 'error',
-                'Error occured in deleting the request file'
+                'Error occurred in deleting the request file'
               )
           })
         )
@@ -56,7 +56,7 @@ const ItemOptions = () => {
         dispatch(
           deleteFolder(item.obj.id, status => {
             status === 'error' &&
-              generateToast('error', 'Error occured in deleting folder')
+              generateToast('error', 'Error occurred in deleting folder')
           })
         )
       }

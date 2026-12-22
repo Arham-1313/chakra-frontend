@@ -1,5 +1,5 @@
 import { Snackbar } from '@material-ui/core'
-import React, { createContext, useContext, useState } from 'react'
+import React, { createContext, useCallback, useContext, useMemo, useState } from 'react'
 import MuiAlert from '@material-ui/lab/Alert'
 
 const vertical = 'top'
@@ -15,16 +15,18 @@ const ToastProvider = ({ children }) => {
   const [message, setMessage] = useState('')
   const [timeout, setTimeout] = useState(3000)
 
-  const generateToast = (type, message, timeout = 3000) => {
+  const generateToast = useCallback((type, message, timeout = 3000) => {
     setShowToast(true)
     setType(type)
     setMessage(message)
     setTimeout(timeout)
-  }
+  }, [])
+
+  const value = useMemo(() => ({ generateToast }), [generateToast])
 
   return (
     <>
-      <ToastContext.Provider value={{ generateToast: generateToast }}>
+      <ToastContext.Provider value={value}>
         <Snackbar
           anchorOrigin={{ vertical, horizontal }}
           open={showToast}
