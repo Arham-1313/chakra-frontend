@@ -11,6 +11,7 @@ import {
   TableRow
 } from '@material-ui/core'
 import {
+  renderAs,
   StyledTypographyDark,
   StyledTypographyIndigo,
   StyledTypographyPewterBlue
@@ -18,6 +19,7 @@ import {
 import Link from 'next/link'
 
 const ItemDetailsModal = ({ showModal, close }) => {
+  const titleId = React.useId()
   const [activeItem, setActiveItem] = useState(null)
   const activeItems = useSelector(state => state.items.activeItems)
   const currentFolder = useSelector(state => state.folders.selectedFolder)
@@ -35,9 +37,10 @@ const ItemDetailsModal = ({ showModal, close }) => {
       }}
       open={showModal}
       onClose={close}
+      aria-labelledby={titleId}
     >
-      <DialogTitle>
-        <StyledTypographyDark> Details</StyledTypographyDark>
+      <DialogTitle id={titleId}>
+        <StyledTypographyDark {...renderAs('span')}> Details</StyledTypographyDark>
       </DialogTitle>
       <DialogContent>
         <TableContainer>

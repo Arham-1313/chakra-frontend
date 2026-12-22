@@ -21,6 +21,7 @@ import { requestSubdomain } from '../../../../redux/actions/Manage'
 const CREATE_SUCCESS = 201
 
 export default function SubDomainRequestModal() {
+  const titleId = React.useId()
   const styles = useStyles()
   const { generateToast } = useToast()
 
@@ -117,12 +118,12 @@ export default function SubDomainRequestModal() {
       >
         <StyledTypographyIndigo>Request/Edit SubDomain</StyledTypographyIndigo>
       </StyledButton>
-      <Dialog open={open} onClose={handleClose} fullScreen>
+      <Dialog open={open} onClose={handleClose} fullScreen aria-labelledby={titleId}>
         <Box className={styles.addpageContainer}>
           <Box className={styles.addpageForm} display='flex'>
             <Box display='flex' className={styles.headingClosebutton}>
               <Box>
-                <p className={styles.headingText}> Request for Sub-Domain:</p>
+                <h2 id={titleId} className={styles.headingText}> Request for Sub-Domain:</h2>
               </Box>
               <Box>
                 <IconButton aria-label='delete' onClick={handleClose}>

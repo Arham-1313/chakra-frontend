@@ -7,7 +7,7 @@ import {
   DialogTitle,
   TextField,
 } from '@material-ui/core'
-import { StyledTypographyDark } from '../../../styles/typography.module.css'
+import { renderAs, StyledTypographyDark } from '../../../styles/typography.module.css'
 
 import {
   getFileContent,
@@ -17,6 +17,7 @@ import { StyledButton } from '../../../styles/button.module.css'
 import { ITEM_TYPE } from '../../constants'
 
 const ContentEditModal = ({ showModal = false, close = () => {} }) => {
+  const titleId = React.useId()
   const activeItems = useSelector(state => state.items.activeItems)
   const [activeItem, setActiveItem] = useState(null)
   const activeFileContent = useSelector(state => state.files.activeFileContent)
@@ -63,10 +64,11 @@ const ContentEditModal = ({ showModal = false, close = () => {} }) => {
       maxWidth={'xl'}
       open={showModal}
       onClose={close}
+      aria-labelledby={titleId}
     >
-      <DialogTitle>
+      <DialogTitle id={titleId}>
         {activeItem && activeItem.obj && (
-          <StyledTypographyDark>
+          <StyledTypographyDark {...renderAs('span')}>
             {' '}
             Edit {activeItem.obj.file_name}
           </StyledTypographyDark>

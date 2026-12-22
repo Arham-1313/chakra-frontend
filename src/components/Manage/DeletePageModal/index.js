@@ -15,6 +15,7 @@ import { useDispatch } from 'react-redux'
 import { useToast } from '../../../hooks/toastProvider'
 
 export default function DeletePageModal (props) {
+  const titleId = React.useId()
   const dispatch = useDispatch()
   const { generateToast } = useToast()
   const [disabled, setDisabled] = React.useState(false)
@@ -51,8 +52,8 @@ export default function DeletePageModal (props) {
   }
 
   return (
-    <Dialog open={props.open}>
-      <DialogTitle>Are you sure you want to delete this page?</DialogTitle>
+    <Dialog open={props.open} aria-labelledby={titleId}>
+      <DialogTitle id={titleId}>Are you sure you want to delete this page?</DialogTitle>
       <DialogContent>
         This is a permanent action. Page once deleted can not be recovered.
       </DialogContent>

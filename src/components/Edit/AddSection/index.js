@@ -54,6 +54,7 @@ const containerIdxMapping = {
 }
 
 export default function AddSection (props) {
+  const titleId = React.useId()
   const [open, setOpen] = React.useState(false)
   const [selected, setSelected] = React.useState(0)
 
@@ -100,10 +101,10 @@ export default function AddSection (props) {
       >
         Add New Section
       </StyledButton>
-      <Dialog open={open} onClose={handleClose}>
+      <Dialog open={open} onClose={handleClose} aria-labelledby={titleId}>
         <MuiDialogTitle>
           <Box className={classes.dialogTitle}>
-            <span>Add new section:</span>
+            <span id={titleId}>Add new section:</span>
             <IconButton onClick={handleClose}>
               <CloseIcon />
             </IconButton>

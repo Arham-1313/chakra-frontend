@@ -16,6 +16,7 @@ import { getPublishState, publishAll } from '../../../../redux/actions/Home'
 import NodeSearch from '../../common/NodeSearch'
 
 export const PublishAllModal = (props) => {
+  const titleId = React.useId()
   const styles = useStyles()
   const { generateToast } = useToast()
   const [parentNode, setParentNode] = useState('')
@@ -100,7 +101,7 @@ export const PublishAllModal = (props) => {
         Publish All
       </StyledButton>
 
-      <Dialog open={openPublishAll} onClose={handleClose} fullScreen>
+      <Dialog open={openPublishAll} onClose={handleClose} fullScreen aria-labelledby={titleId}>
         <Box className={styles.container}>
           <Box
             className={clsx(styles.form, styles.publishAll)}
@@ -108,7 +109,7 @@ export const PublishAllModal = (props) => {
           >
             <Box display='flex' className={styles.headingClosebutton}>
               <Box>
-                <p className={styles.headingText}>Publish Pages:</p>
+                <h2 id={titleId} className={styles.headingText}>Publish Pages:</h2>
               </Box>
               <Box>
                 <IconButton aria-label='delete' onClick={handleClose}>

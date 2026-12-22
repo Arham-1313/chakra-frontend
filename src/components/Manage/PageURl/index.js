@@ -27,6 +27,7 @@ const SHORTURL_CREATE_SUCCESS = 201
 const INTERNAL_SERVER_ERROR = 500
 
 const PageURL = ({ pid }) => {
+  const titleId = React.useId()
   const classes = useStyles()
   const { generateToast } = useToast()
   var urls = useSelector((state) => state.manage.shorturls)
@@ -128,15 +129,20 @@ const PageURL = ({ pid }) => {
         className={classes.gridItemContent}
       >
         <Box display={'flex'} fullWidth>
-          <Dialog open={open} onClose={handleClose} fullScreen>
+          <Dialog
+            open={open}
+            onClose={handleClose}
+            fullScreen
+            aria-labelledby={titleId}
+          >
             <Box className={classes.addpageContainer}>
               <Box className={classes.addpageForm}>
                 <Box display='flex' className={classes.headingClosebutton}>
                   <Box>
-                    <p className={classes.headingText}>
+                    <h2 id={titleId} className={classes.headingText}>
                       {' '}
                       Choose Subdomains for this Shorturl
-                    </p>
+                    </h2>
                     <p className={classes.subHeadingText}>
                       Place request for a short URL for this page: eg:{' '}
                       <strong> ~/dept_name/faculty_name</strong>

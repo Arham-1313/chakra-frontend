@@ -15,6 +15,7 @@ import NodeSearch from '../../common/NodeSearch'
 import { MenuItem } from '@material-ui/core'
 
 export default function NewNodeModal(props) {
+  const titleId = React.useId()
   const styles = useStyles()
   const { generateToast } = useToast()
 
@@ -81,12 +82,12 @@ export default function NewNodeModal(props) {
       <MenuItem onClick={handleClickOpen} className={styles.menuItem}>
         Add New Node
       </MenuItem>
-      <Dialog open={open} onClose={handleClose} fullScreen>
+      <Dialog open={open} onClose={handleClose} fullScreen aria-labelledby={titleId}>
         <Box className={styles.container}>
           <Box className={styles.form} display='flex'>
             <Box display='flex' className={styles.headingClosebutton}>
               <Box>
-                <p className={styles.headingText}> Add new Node:</p>
+                <h2 id={titleId} className={styles.headingText}> Add new Node:</h2>
               </Box>
               <Box>
                 <IconButton aria-label='delete' onClick={handleClose}>

@@ -30,3 +30,7 @@ export const StyledTypographyPewterBlue = styled(Typography)(() => ({
   color: colors.ns6,
   display: 'inline-block'
 }))
+
+// The element a styled Typography above renders as, e.g. {...renderAs('span')}.
+// styled() keeps `component` for itself and drops Typography's own classes.
+export const renderAs = element => ({ variantMapping: { body1: element } })

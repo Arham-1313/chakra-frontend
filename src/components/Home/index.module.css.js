@@ -132,6 +132,8 @@ export const useStyles = makeStyles({
     justifyContent: 'space-evenly'
   },
   headingText: {
+    // The browser's spacing for a paragraph, which these headings used to be.
+    margin: '1.5rem 0',
     fontFamily: 'Work Sans, sans-serif',
     fontSize: '1.5rem',
     fontStyle: 'normal',

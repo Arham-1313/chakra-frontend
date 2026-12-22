@@ -12,7 +12,7 @@ import {
   checkFolderIfAlreadyExists
 } from '../../utils/helperFunctions'
 import { StyledButton } from '../../../styles/button.module.css'
-import { StyledTypographyIndigo } from '../../../styles/typography.module.css'
+import { renderAs, StyledTypographyIndigo } from '../../../styles/typography.module.css'
 import { useToast } from '../../hooks/toastProvider'
 
 const modeProps = {
@@ -34,6 +34,7 @@ const modeProps = {
 }
 
 const EditModal = ({ showModal, close }) => {
+  const titleId = React.useId()
   const { generateToast } = useToast()
 
   const [mode, setMode] = useState(fileFolderEditMode.RENAME_FILE)
@@ -138,9 +139,10 @@ const EditModal = ({ showModal, close }) => {
       }}
       open={showModal}
       onClose={close}
+      aria-labelledby={titleId}
     >
-      <DialogTitle>
-        <StyledTypographyIndigo>
+      <DialogTitle id={titleId}>
+        <StyledTypographyIndigo {...renderAs('span')}>
           {modeProps[mode].heading}
         </StyledTypographyIndigo>
       </DialogTitle>
