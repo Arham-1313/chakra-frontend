@@ -12,13 +12,12 @@ import ActivityFeed from '../../src/components/Manage/ActivityFeed'
 import FileManager from '../../src/components/Manage/FileManager'
 import PageSEO from '../../src/components/Manage/PageSEO'
 import PageAccess from '../../src/components/Manage/PageAccess'
-import PromiseAction from '../../redux/actions/Login/promiseAction'
+import useRequireLogin from '../../src/hooks/useRequireLogin'
 import PageAnalytics from '../../src/components/Manage/PageAnalytics'
 import DeletePageModal from '../../src/components/Manage/DeletePageModal'
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useRouter } from 'next/router'
-import Router from 'next/router'
 import {
   deletePage,
   getManagePageJson,
@@ -42,20 +41,7 @@ export default function Home() {
   const [open, setOpen] = useState(false)
   const [errorFetching, setErrorFetching] = useState(false)
 
-  const loginStore = useSelector(state => state.login)
-  const loginUser = () => {
-    dispatch(PromiseAction(null))
-  }
-
-  useEffect(() => {
-    loginUser()
-  }, [])
-
-  useEffect(() => {
-    if (loginStore.loggedIn === false) {
-      Router.push('/login')
-    }
-  }, [loginStore])
+  const loginStore = useRequireLogin()
 
   useEffect(() => {
     const x = router.query

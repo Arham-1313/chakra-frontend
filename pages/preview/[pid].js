@@ -1,30 +1,13 @@
 import ViewComp from '../../src/components/Preview'
-import { useDispatch, useSelector } from 'react-redux'
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/router'
 import React from 'react'
-import Router from 'next/router'
 import BasicLayout from '../../layouts/BasicLayout'
-import PromiseAction from '../../redux/actions/Login/promiseAction'
+import useRequireLogin from '../../src/hooks/useRequireLogin'
 import LoadingComponent from '../../src/components/common/Loading'
 
 export default function Preview (props) {
-  const loginStore = useSelector(state => state.login)
-  const dispatch = useDispatch()
-
-  const loginUser = () => {
-    dispatch(PromiseAction(null))
-  }
-
-  useEffect(() => {
-    loginUser()
-  }, [])
-
-  useEffect(() => {
-    if (loginStore.loggedIn === false) {
-      Router.push('/login')
-    }
-  }, [loginStore])
+  const loginStore = useRequireLogin()
 
   const [pageId, setPid] = useState(null)
   const router = useRouter()
