@@ -5,15 +5,16 @@ import {
   DialogContent,
   Typography,
 } from '@material-ui/core'
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { TextField } from '@material-ui/core'
 import {
   StyledButton,
   StyledButtonGroup,
 } from '../../../../styles/button.module.css'
 import { useStyles } from './index.css'
-import { StyledTypographyDark } from '../../../../styles/typography.module.css'
+import { renderAs, StyledTypographyDark } from '../../../../styles/typography.module.css'
 export const RejectModal = props => {
+  const titleId = useId()
   const classes = useStyles()
   const [rejectionReason, setRejectionReason] = useState('')
   const handleChange = e => {
@@ -28,9 +29,11 @@ export const RejectModal = props => {
     handleClose()
   }
   return (
-    <Dialog open={props.open} onClose={handleClose}>
+    <Dialog open={props.open} onClose={handleClose} aria-labelledby={titleId}>
       <DialogContent className={classes.dialog}>
-        <StyledTypographyDark>Rejection Reason:</StyledTypographyDark>
+        <StyledTypographyDark id={titleId} {...renderAs('h2')}>
+          Rejection Reason:
+        </StyledTypographyDark>
         <TextField
           fullWidth
           id='standard-multiline-flexible'

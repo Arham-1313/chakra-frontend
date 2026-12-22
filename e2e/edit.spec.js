@@ -50,7 +50,7 @@ test('editing a text field and saving sends updated text in PUT body', async ({ 
 
 test('adding a new section places it last before Footer in Body', async ({ page }) => {
   await page.getByRole('button', { name: 'Add New Section' }).click()
-  await expect(page.getByText('Add new section:')).toBeVisible()
+  await expect(page.getByRole('dialog', { name: 'Add new section:' })).toBeVisible()
   await page.locator('button[name="HalfWidthContainer"]').click()
 
   const saved = await capturePutBody(page, () =>

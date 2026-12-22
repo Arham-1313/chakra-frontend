@@ -69,6 +69,7 @@ test('a main tab is deleted only after confirming', async ({ page }) => {
   const saves = countSaves(page)
   await openMainTabs(page)
   await row(page, 'Dam Chat').locator('svg').nth(1).click()
+  await expect(page.getByRole('dialog', { name: 'Remove tab' })).toBeVisible()
   await expect(page.getByText('Its sub menu will be removed too.')).toBeVisible()
   await page.getByRole('button', { name: 'Cancel' }).click()
   await expect(page.getByRole('dialog')).toBeHidden()

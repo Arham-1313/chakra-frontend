@@ -20,6 +20,7 @@ import { useToast } from '../../../hooks/toastProvider'
 import NodeSearch from '../../common/NodeSearch'
 
 export default function AddPageModal(props) {
+  const titleId = React.useId()
   const styles = useStyles()
   const { generateToast } = useToast()
 
@@ -142,12 +143,12 @@ export default function AddPageModal(props) {
         Add New Page
       </MenuItem>
 
-      <Dialog open={open} onClose={handleClose} fullScreen>
+      <Dialog open={open} onClose={handleClose} fullScreen aria-labelledby={titleId}>
         <Box className={styles.addpageContainer}>
           <Box className={styles.addpageForm} display='flex'>
             <Box display='flex' className={styles.headingClosebutton}>
               <Box>
-                <p className={styles.headingText}> Add new page:</p>
+                <h2 id={titleId} className={styles.headingText}> Add new page:</h2>
               </Box>
               <Box>
                 <IconButton aria-label='delete' onClick={handleClose}>

@@ -12,6 +12,7 @@ import NodeSearch from '../../common/NodeSearch'
 import MenuItem from '@material-ui/core/MenuItem'
 
 export default function StaticNodeModal(props) {
+  const titleId = React.useId()
   const styles = useStyles()
   const { generateToast } = useToast()
 
@@ -61,13 +62,13 @@ export default function StaticNodeModal(props) {
       <MenuItem onClick={handleClickOpen} className={styles.menuItem}>
         Add Static Node
       </MenuItem>
-      <Dialog open={open} onClose={handleClose} fullScreen>
+      <Dialog open={open} onClose={handleClose} fullScreen aria-labelledby={titleId}>
         <Box className={styles.container}>
           <Box className={styles.form} display='flex'>
             <Box display='flex' className={styles.formFields}>
               <Box display='flex' className={styles.headingClosebutton}>
                 <Box>
-                  <p className={styles.headingText}> Add Static Folder In:</p>
+                  <h2 id={titleId} className={styles.headingText}> Add Static Folder In:</h2>
                 </Box>
                 <Box>
                   <IconButton aria-label='delete' onClick={handleClose}>

@@ -18,6 +18,7 @@ import { duplicatePage } from '../../../redux/actions/Home'
 import { useToast } from '../../hooks/toastProvider'
 
 export default function DuplicatePageModal (props) {
+  const titleId = React.useId()
   const classes = useStyles()
   const { generateToast } = useToast()
 
@@ -74,12 +75,12 @@ export default function DuplicatePageModal (props) {
       <IconButton onClick={handleOpenDialog} style={{ padding: '0px' }}>
         <DuplicateIcon />
       </IconButton>
-      <Dialog open={openDialog} onClose={handleCloseDialog}>
+      <Dialog open={openDialog} onClose={handleCloseDialog} aria-labelledby={titleId}>
         <Box className={classes.addpageContainer}>
           <Box className={classes.addpageForm} display='flex'>
             <Box display='flex' className={classes.headingClosebutton}>
               <Box>
-                <p className={classes.headingText}> Duplicate Page:</p>
+                <h2 id={titleId} className={classes.headingText}> Duplicate Page:</h2>
               </Box>
               <Box>
                 <IconButton aria-label='delete' onClick={handleCloseDialog}>
