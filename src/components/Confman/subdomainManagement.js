@@ -33,6 +33,19 @@ import {
 import { useToast } from '../../hooks/toastProvider'
 import { status } from 'nprogress'
 import { RejectModal } from './RejectModal'
+import IconControl from '../common/IconControl'
+
+// Shows or hides one of the lists of requests: 'pending', 'approved' or 'declined'.
+const ListToggle = ({ list, open, onToggle }) => (
+  <IconControl
+    label={`${open ? 'Hide' : 'Show'} ${list} requests`}
+    aria-expanded={open}
+    aria-controls={`${list}-requests`}
+    onClick={onToggle}
+  >
+    {open ? <CollapseIcon /> : <ExpandIcon />}
+  </IconControl>
+)
 
 export default function SubdomainManagement() {
   const classes = useStyles()
@@ -104,27 +117,6 @@ export default function SubdomainManagement() {
     )
   }
 
-  const handlePendingExpand = () => {
-    setExpandPending(false)
-  }
-  const handlePendingCollapse = () => {
-    setExpandPending(true)
-  }
-
-  const handleApprovedExpand = () => {
-    setExpandApproved(false)
-  }
-  const handleApprovedCollapse = () => {
-    setExpandApproved(true)
-  }
-
-  const handleDeclinedExpand = () => {
-    setExpandDeclined(false)
-  }
-  const handleDeclinedCollapse = () => {
-    setExpandDeclined(true)
-  }
-
   return (
     <Box>
       <Typography className={classes.subdomain}>Sub-domain requests</Typography>
@@ -133,11 +125,11 @@ export default function SubdomainManagement() {
         <Box className={classes.statusBox}>
           <div>
             <span>
-              {expandPending === true ? (
-                <CollapseIcon onClick={handlePendingExpand} />
-              ) : (
-                <ExpandIcon onClick={handlePendingCollapse} />
-              )}
+              <ListToggle
+                list='pending'
+                open={expandPending}
+                onToggle={() => setExpandPending(open => !open)}
+              />
             </span>
             <span className={classes.status}>Pending</span>
             <span className={classes.dash}>-</span>
@@ -153,7 +145,7 @@ export default function SubdomainManagement() {
             </span>
           </div>
         </Box>
-        <Collapse in={expandPending}>
+        <Collapse in={expandPending} id='pending-requests'>
           <div>
             {subdomainData &&
               subdomainData.map(
@@ -196,11 +188,11 @@ export default function SubdomainManagement() {
         <Box className={classes.statusBox}>
           <div>
             <span>
-              {expandApproved === true ? (
-                <CollapseIcon onClick={handleApprovedExpand} />
-              ) : (
-                <ExpandIcon onClick={handleApprovedCollapse} />
-              )}
+              <ListToggle
+                list='approved'
+                open={expandApproved}
+                onToggle={() => setExpandApproved(open => !open)}
+              />
             </span>
             <span className={classes.status}>Approved</span>
             <span className={classes.dash}>-</span>
@@ -216,7 +208,7 @@ export default function SubdomainManagement() {
             </span>
           </div>
         </Box>
-        <Collapse in={expandApproved}>
+        <Collapse in={expandApproved} id='approved-requests'>
           <div>
             {subdomainData &&
               subdomainData.map(
@@ -252,11 +244,11 @@ export default function SubdomainManagement() {
         <Box className={classes.statusBox}>
           <div>
             <span>
-              {expandDeclined === true ? (
-                <CollapseIcon onClick={handleDeclinedExpand} />
-              ) : (
-                <ExpandIcon onClick={handleDeclinedCollapse} />
-              )}
+              <ListToggle
+                list='declined'
+                open={expandDeclined}
+                onToggle={() => setExpandDeclined(open => !open)}
+              />
             </span>
             <span className={classes.status}>Declined</span>
             <span className={classes.dash}>-</span>
@@ -271,7 +263,7 @@ export default function SubdomainManagement() {
             </span>
           </div>
         </Box>
-        <Collapse in={expandDeclined}>
+        <Collapse in={expandDeclined} id='declined-requests'>
           <div>
             {subdomainData &&
               subdomainData.map(

@@ -32,6 +32,7 @@ import {
   StyledTypographyPewterBlue
 } from '../../../styles/typography.module.css'
 import { useToast } from '../../hooks/toastProvider'
+import IconControl from '../common/IconControl'
 
 const ROLES = ['Node Maintainer', 'Page Maintainer', 'Josh User']
 
@@ -87,12 +88,14 @@ function PermissionsTable (props) {
                   </StyledTypographyPewterBlue>
                 </Grid>
                 <Grid item xs={1}>
-                  <DeleteIcon
-                    style={{ cursor: 'pointer' }}
+                  <IconControl
+                    label={`Remove permission for ${permission.user.email}`}
                     onClick={e => {
                       props.onDelete(permission.id)
                     }}
-                  />
+                  >
+                    <DeleteIcon />
+                  </IconControl>
                 </Grid>
               </React.Fragment>
             )
