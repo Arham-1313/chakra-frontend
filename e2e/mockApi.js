@@ -1,17 +1,19 @@
 const USER = { id: 1, is_chakra_admin: false, is_josh_user: false }
 
-const page = (id, title) => ({
+const page = (id, title, link = '') => ({
   id,
   title,
   status: 'draft',
-  link: '',
+  link,
   can_duplicate: false
 })
+
+const ALPHA_LANDING_LINK = 'https://iitr.ac.in/alpha/landing'
 
 const folder = (id, name) => ({ id, folder_name: name })
 
 const NODES = {
-  1: { id: 1, folder_name: 'Alpha', folders: [folder(2, 'Alpha Docs')], pages: [page(10, 'Alpha Landing')] },
+  1: { id: 1, folder_name: 'Alpha', folders: [folder(2, 'Alpha Docs')], pages: [page(10, 'Alpha Landing', ALPHA_LANDING_LINK)] },
   2: { id: 2, folder_name: 'Alpha Docs', folders: [], pages: [] },
   5: { id: 5, folder_name: 'Beta', folders: [folder(6, 'Beta Docs')], pages: [page(11, 'Beta Landing')] },
   6: { id: 6, folder_name: 'Beta Docs', folders: [], pages: [] }
@@ -85,4 +87,4 @@ async function mockApi (page, { loggedIn = true } = {}) {
   })
 }
 
-module.exports = { mockApi, MENU }
+module.exports = { mockApi, MENU, ALPHA_LANDING_LINK }

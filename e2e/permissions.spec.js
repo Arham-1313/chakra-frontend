@@ -27,6 +27,18 @@ test.describe('manage permissions', () => {
     await expect(page.getByText('asha@example.org')).toBeVisible()
   })
 
+  test('a permission is removed with the keyboard', async ({ page }) => {
+    await openManage(page)
+    await viewAccess(page)
+    const remove = page.getByRole('button', { name: 'Remove permission for asha@example.org' })
+    await remove.focus()
+    const [request] = await Promise.all([
+      page.waitForRequest(request => request.method() === 'DELETE'),
+      page.keyboard.press('Space')
+    ])
+    expect(new URL(request.url()).pathname).toMatch(/\/user_permissions\/9\/?$/)
+  })
+
   test('reports a failed lookup and allows another try', async ({ page }) => {
     await openManage(page, { permissions: { status: 404, json: {} } })
     await viewAccess(page)

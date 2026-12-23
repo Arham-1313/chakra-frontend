@@ -33,6 +33,7 @@ import Link from 'next/link'
 import NewNodeModal from './NewNodeModal'
 import { PublishAllModal } from './PublishAllModal'
 import StaticNodeModal from './StaticFolderModal'
+import IconControl from '../common/IconControl'
 
 const NodeLabel = props => {
   const classes = useStyles()
@@ -51,19 +52,14 @@ const NodeLabel = props => {
 
 const PageLabel = props => {
   const classes = useStyles()
-  const [isCopied, setIsCopied] = useState('')
+  const [isCopied, setIsCopied] = useState(false)
 
-  const handleCopyToClipboard = text => {
+  const handleCopyToClipboard = async text => {
     try {
-      var input = document.createElement('textarea')
-      input.innerHTML = text
-      document.body.appendChild(input)
-      input.select()
-      var result = document.execCommand('copy')
-      document.body.removeChild(input)
-      setIsCopied(text)
+      await navigator.clipboard.writeText(text)
+      setIsCopied(true)
       setTimeout(() => {
-        setIsCopied('')
+        setIsCopied(false)
       }, 1500)
     } catch (error) {
       console.log(error)
@@ -103,18 +99,24 @@ const PageLabel = props => {
       </Grid>
       <Grid item xs={4}>
         <Box className={classes.iconFlex}>
-          {isCopied === props.page.link
-            ? 'Copied!'
-            : props.page.link && (
-              <Tooltip title='Copy'>
-                <InsertLinkIcon
-                  style={{ cursor: 'pointer' }}
-                  onClick={e => {
-                    handleCopyToClipboard(props.page.link)
-                  }}
-                />
-              </Tooltip>
-            )}
+          {props.page.link && (
+            <Tooltip title='Copy'>
+              <IconControl
+                label={`Copy link to ${props.page.title}`}
+                className={classes.copyLink}
+                onClick={e => {
+                  // Otherwise the row takes the click too, and the focus with it.
+                  e.stopPropagation()
+                  handleCopyToClipboard(props.page.link)
+                }}
+              >
+                {isCopied ? 'Copied!' : <InsertLinkIcon />}
+              </IconControl>
+            </Tooltip>
+          )}
+          <span role='status' className={classes.visuallyHidden}>
+            {isCopied ? 'Link copied' : ''}
+          </span>
 
           <Tooltip title='Edit'>
             <Link href={`/edit/${props.page.id}`}>
